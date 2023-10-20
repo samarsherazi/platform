@@ -1,0 +1,672 @@
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica.woff2') format('woff2'),
+        url('Helvetica.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica75';
+    src: url('Helvetica75-Bold.woff2') format('woff2'),
+        url('Helvetica75-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-BoldOblique.woff2') format('woff2'),
+        url('Helvetica-BoldOblique.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue.woff2') format('woff2'),
+        url('HelveticaNeue.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('HelveticaBoldOblique.woff2') format('woff2'),
+        url('HelveticaBoldOblique.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica87-CondensedHeavy';
+    src: url('Helvetica87-CondensedHeavy.woff2') format('woff2'),
+        url('Helvetica87-CondensedHeavy.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-CondensedLight';
+    src: url('Helvetica-CondLtObl.woff2') format('woff2'),
+        url('Helvetica-CondLtObl.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica87-CondensedHeavy';
+    src: url('Helvetica87-CondHvyObl.woff2') format('woff2'),
+        url('Helvetica87-CondHvyObl.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Condensed';
+    src: url('Helvetica-CondensedBold.woff2') format('woff2'),
+        url('Helvetica-CondensedBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-CondensedBlack';
+    src: url('Helvetica-CondBlkObl.woff2') format('woff2'),
+        url('Helvetica-CondBlkObl.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica57-Condensed';
+    src: url('Helvetica57-Condensed.woff2') format('woff2'),
+        url('Helvetica57-Condensed.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-CondensedBlack';
+    src: url('Helvetica-CondensedBlack.woff2') format('woff2'),
+        url('Helvetica-CondensedBlack.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeue-BlackItalic.woff2') format('woff2'),
+        url('HelveticaNeue-BlackItalic.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Condensed';
+    src: url('Helvetica-CondBoldObl.woff2') format('woff2'),
+        url('Helvetica-CondBoldObl.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-CondensedLight';
+    src: url('Helvetica-CondensedLight.woff2') format('woff2'),
+        url('Helvetica-CondensedLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-BlackOblique.woff2') format('woff2'),
+        url('Helvetica-BlackOblique.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Black Hollow';
+    src: url('Helvetica-BlackHo-Black.woff2') format('woff2'),
+        url('Helvetica-BlackHo-Black.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica95';
+    src: url('Helvetica95-Black.woff2') format('woff2'),
+        url('Helvetica95-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-Black.woff2') format('woff2'),
+        url('Helvetica-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica37-CondensedThin';
+    src: url('Helvetica37-CondensedThin.woff2') format('woff2'),
+        url('Helvetica37-CondensedThin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaCndObl';
+    src: url('HelveticaCndObl-Thin.woff2') format('woff2'),
+        url('HelveticaCndObl-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica67-CondensedMedium';
+    src: url('Helvetica67-CondensedMedium.woff2') format('woff2'),
+        url('Helvetica67-CondensedMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Condensed';
+    src: url('Helvetica-CondensedOblique.woff2') format('woff2'),
+        url('Helvetica-CondensedOblique.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Compressed';
+    src: url('Helvetica-Compressed.woff2') format('woff2'),
+        url('Helvetica-Compressed.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/**************/
+
+@font-face {
+    font-family: 'HelveticaNeue MediumCond';
+    src: url('HelveticaNeue-MediumCond.woff2') format('woff2'),
+        url('HelveticaNeue-MediumCond.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica93-ExtendedBlack';
+    src: url('Helvetica93-ExtendedBlack.woff2') format('woff2'),
+        url('Helvetica93-ExtendedBlack.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica56';
+    src: url('Helvetica56-Italic.woff2') format('woff2'),
+        url('Helvetica56-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica33-ExtendedThin';
+    src: url('Helvetica33-ExtendedThin.woff2') format('woff2'),
+        url('Helvetica33-ExtendedThin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica43-ExtendedLight';
+    src: url('Helvetica43-ExtendedLight.woff2') format('woff2'),
+        url('Helvetica43-ExtendedLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-Light.woff2') format('woff2'),
+        url('Helvetica-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica63-ExtendedMedium';
+    src: url('Helvetica63-ExtendedMedium.woff2') format('woff2'),
+        url('Helvetica63-ExtendedMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica83-ExtendedHeavy';
+    src: url('Helvetica83-ExtendedHeavy.woff2') format('woff2'),
+        url('Helvetica83-ExtendedHeavy.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-ExtraCompressed';
+    src: url('Helvetica-ExtraCompressed.woff2') format('woff2'),
+        url('Helvetica-ExtraCompressed.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaInserat';
+    src: url('HelveticaInserat.woff2') format('woff2'),
+        url('HelveticaInserat.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica53-Extended';
+    src: url('Helvetica53-Extended.woff2') format('woff2'),
+        url('Helvetica53-Extended.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica65';
+    src: url('Helvetica65-Medium.woff2') format('woff2'),
+        url('Helvetica65-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-LightOblique.woff2') format('woff2'),
+        url('Helvetica-LightOblique.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica85';
+    src: url('Helvetica85-Heavy.woff2') format('woff2'),
+        url('Helvetica85-Heavy.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica73-Extended';
+    src: url('Helvetica73-ExtendedBold.woff2') format('woff2'),
+        url('Helvetica73-ExtendedBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue MediumCond';
+    src: url('HelveticaNeue-MediumCondObl.woff2') format('woff2'),
+        url('HelveticaNeue-MediumCondObl.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue MediumExt';
+    src: url('HelveticaNeue-MediumExt.woff2') format('woff2'),
+        url('HelveticaNeue-MediumExt.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue MediumExt';
+    src: url('HelveticaNeue-MediumExtOblique.woff2') format('woff2'),
+        url('HelveticaNeue-MediumExtOblique.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica 65';
+    src: url('HelveticaNeue-MediumItalic.woff2') format('woff2'),
+        url('HelveticaNeue-MediumItalic.woff') format('woff');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+/************/
+
+@font-face {
+    font-family: 'HelvNueOutline';
+    src: url('HelvNueOutline.woff2') format('woff2'),
+        url('HelvNueOutline.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelvMono';
+    src: url('HelvMono-Bold.woff2') format('woff2'),
+        url('HelvMono-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelvMono';
+    src: url('HelvMono.woff2') format('woff2'),
+        url('HelvMono.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueItalic.woff2') format('woff2'),
+        url('HelveticaNeueItalic.woff') format('woff');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelvMono';
+    src: url('HelvMono-Oblique.woff2') format('woff2'),
+        url('HelvMono-Oblique.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueMedium.woff2') format('woff2'),
+        url('HelveticaNeueMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Neue';
+    src: url('HelveticaNeueCE-Black.woff2') format('woff2'),
+        url('HelveticaNeueCE-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueBold.woff2') format('woff2'),
+        url('HelveticaNeueBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueLight.woff2') format('woff2'),
+        url('HelveticaNeueLight.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelvMono';
+    src: url('HelvMono-Bold-Oblique.woff2') format('woff2'),
+        url('HelvMono-Bold-Oblique.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueHeavy.woff2') format('woff2'),
+        url('HelveticaNeueHeavy.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaNeue';
+    src: url('HelveticaNeueRegular.woff2') format('woff2'),
+        url('HelveticaNeueRegular.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica75Outline';
+    src: url('Helvetica75Outline-Bold.woff2') format('woff2'),
+        url('Helvetica75Outline-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Narrow';
+    src: url('Helvetica-Narrow.woff2') format('woff2'),
+        url('Helvetica-Narrow.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica Narrow Profi';
+    src: url('Helvetica-NarrowProfi-Bold.woff2') format('woff2'),
+        url('Helvetica-NarrowProfi-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-Oblique.woff2') format('woff2'),
+        url('Helvetica-Oblique.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica';
+    src: url('Helvetica-Oblique.woff2') format('woff2'),
+        url('Helvetica-Oblique.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Narrow Lefty';
+    src: url('HelveticaNarrowLefty.woff2') format('woff2'),
+        url('HelveticaNarrowLefty.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Narrow-Bold Lefty';
+    src: url('HelveticaNarrowBoldLefty.woff2') format('woff2'),
+        url('HelveticaNarrowBoldLefty.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-Normal';
+    src: url('Helvetica-Normal.woff2') format('woff2'),
+        url('Helvetica-Normal.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/*******************/
+
+@font-face {
+    font-family: 'HelveticaRounded';
+    src: url('HelveticaRounded-Bold.woff2') format('woff2'),
+        url('HelveticaRounded-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaRounded';
+    src: url('HelveticaRounded-Black.woff2') format('woff2'),
+        url('HelveticaRounded-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaRounded';
+    src: url('HelveticaRounded-BoldOblique.woff2') format('woff2'),
+        url('HelveticaRounded-BoldOblique.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaRounded';
+    src: url('HelveticaRounded-BlackOblique.woff2') format('woff2'),
+        url('HelveticaRounded-BlackOblique.woff') format('woff');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelvLight';
+    src: url('HelvLight-Normal.woff2') format('woff2'),
+        url('HelvLight-Normal.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica 25';
+    src: url('HelveticaNeue-UltraLightItal.woff2') format('woff2'),
+        url('HelveticaNeue-UltraLightItal.woff') format('woff');
+    font-weight: 200;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica 25';
+    src: url('HelveticaNeue-UltraLight.woff2') format('woff2'),
+        url('HelveticaNeue-UltraLight.woff') format('woff');
+    font-weight: 200;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaRounded-Condensed';
+    src: url('HelveticaRounded-CondBold.woff2') format('woff2'),
+        url('HelveticaRounded-CondBold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica-UltraCompressed';
+    src: url('Helvetica-UltraCompressed.woff2') format('woff2'),
+        url('Helvetica-UltraCompressed.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Helvetica35';
+    src: url('Helvetica35-Thin.woff2') format('woff2'),
+        url('Helvetica35-Thin.woff') format('woff');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'HelveticaRounded-Condensed';
+    src: url('HelveticaRounded-CondBoldObl.woff2') format('woff2'),
+        url('HelveticaRounded-CondBoldObl.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+

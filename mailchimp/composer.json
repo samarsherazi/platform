@@ -1,0 +1,6 @@
+{
+    "require": {
+        "mailchimp/transactional": "^1.0",
+        "phpmailer/phpmailer": "^6.2"
+    }
+}

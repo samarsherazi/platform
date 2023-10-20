@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create your first campaign</title>
+    <link rel="stylesheet" type="text/css" href="./css/custom_style.css">
+    <link rel="stylesheet" type="text/css" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="./fonts/stylesheet.css">
+    <link href="http://fonts.cdnfonts.com/css/helvetica-neue-9" rel="stylesheet">
+                
+    <!-- <link rel="stylesheet" type="text/css" href="./css/ionicons.min.css"> -->
+    <link rel="stylesheet" type="text/css" href="http://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" type="text/css" href="https://raw.githubusercontent.com/forsigner/magic-check/master/css/magic-check.css">
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/custom.js"></script>    
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+</head>
+<body>
+    <div id="logo">
+        <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="50" height="50" fill="white"/>
+        <path d="M25.0003 28.0832C26.7032 28.0832 28.0837 26.7027 28.0837 24.9998C28.0837 23.297 26.7032 21.9165 25.0003 21.9165C23.2974 21.9165 21.917 23.297 21.917 24.9998C21.917 26.7027 23.2974 28.0832 25.0003 28.0832Z" fill="#4AC4D3" stroke="#4AC4D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25.0003 13.5002C26.7032 13.5002 28.0837 12.1197 28.0837 10.4168C28.0837 8.71395 26.7032 7.3335 25.0003 7.3335C23.2974 7.3335 21.917 8.71395 21.917 10.4168C21.917 12.1197 23.2974 13.5002 25.0003 13.5002Z" fill="#4AC4D3" stroke="#4AC4D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M25.0003 42.6667C26.7032 42.6667 28.0837 41.2862 28.0837 39.5833C28.0837 37.8805 26.7032 36.5 25.0003 36.5C23.2974 36.5 21.917 37.8805 21.917 39.5833C21.917 41.2862 23.2974 42.6667 25.0003 42.6667Z" fill="#4AC4D3" stroke="#4AC4D3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- <span class="big-logo"><i class="ionicons ion-ios-more"></i></span> -->
+        <!-- <span class="small-logo"><i class="ionicons ion-ios-more"></i></span> -->
+    </div><!--logo-->
+    <div id="left-menu">
+        <div class="menu_midel">
+            <ul>
+                <li class="active"><a href="#">
+                    <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7.25 1V23.9167" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12.4583 5.1665H4.64583C3.6789 5.1665 2.75157 5.55062 2.06784 6.23434C1.38411 6.91807 1 7.8454 1 8.81234C1 9.77927 1.38411 10.7066 2.06784 11.3903C2.75157 12.0741 3.6789 12.4582 4.64583 12.4582H9.85417C10.8211 12.4582 11.7484 12.8423 12.4322 13.526C13.1159 14.2097 13.5 15.1371 13.5 16.104C13.5 17.0709 13.1159 17.9983 12.4322 18.682C11.7484 19.3657 10.8211 19.7498 9.85417 19.7498H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- <span>Dashboard</span> -->
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M16.6663 16.6668V13.5418M8.33301 16.6668V8.3335V16.6668ZM12.4997 16.6668V11.4585V16.6668Z" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.125 21.25V3.75C3.125 3.58424 3.19085 3.42527 3.30806 3.30806C3.42527 3.19085 3.58424 3.125 3.75 3.125H21.25C21.4158 3.125 21.5747 3.19085 21.6919 3.30806C21.8092 3.42527 21.875 3.58424 21.875 3.75V21.25C21.875 21.4158 21.8092 21.5747 21.6919 21.6919C21.5747 21.8092 21.4158 21.875 21.25 21.875H3.75C3.58424 21.875 3.42527 21.8092 3.30806 21.6919C3.19085 21.5747 3.125 21.4158 3.125 21.25V21.25Z" stroke="black" stroke-width="1.5"/>
+                        </svg>
+                        <!-- <span>UI Elements</span> -->
+                    </a>
+                </li>
+                <li><a href="#">
+                    <svg width="27" height="21" viewBox="0 0 27 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 10.0909C1 10.0909 5.54545 1 13.5 1C21.4545 1 26 10.0909 26 10.0909C26 10.0909 21.4545 19.1818 13.5 19.1818C5.54545 19.1818 1 10.0909 1 10.0909Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13.4999 13.4998C15.3827 13.4998 16.909 11.9735 16.909 10.0907C16.909 8.20794 15.3827 6.68164 13.4999 6.68164C11.6171 6.68164 10.0908 8.20794 10.0908 10.0907C10.0908 11.9735 11.6171 13.4998 13.4999 13.4998Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- <span>Users</span> -->
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <svg width="25" height="22" viewBox="0 0 25 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7.8125 12.5H7.03125C5.30518 12.5 3.90625 13.9014 3.90625 15.6309V18.7441C3.90625 20.4731 5.30518 21.875 7.03125 21.875H7.8125C8.67529 21.875 9.375 21.1738 9.375 20.3096V14.0654C9.375 13.2007 8.67529 12.5 7.8125 12.5ZM17.9688 12.5H17.1875C16.3247 12.5 15.625 13.2007 15.625 14.0654V20.3096C15.625 21.1738 16.3247 21.875 17.1875 21.875H17.9688C19.6948 21.875 21.0938 20.4731 21.0938 18.7441V15.6309C21.0938 13.9019 19.6948 12.5 17.9688 12.5ZM12.5 0C5.51318 0 0.223145 5.81689 0 12.5V17.9688C0 18.4004 0.349609 18.75 0.78125 18.75H1.5625C1.99414 18.75 2.34375 18.4004 2.34375 17.9688V12.5C2.34375 6.90088 6.90088 2.35352 12.5 2.35254C18.0991 2.35352 22.6562 6.90088 22.6562 12.5V17.9688C22.6562 18.4004 23.0059 18.75 23.4375 18.75H24.2188C24.6504 18.75 25 18.4004 25 17.9688V12.5C24.7769 5.81689 19.4868 0 12.5 0Z" fill="black"/>
+                        </svg>
+                        <!-- <span>UI Elements</span> -->
+                    </a>
+                </li>
+                <li><a href="#">
+                    <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.458 15.583C14.1839 15.583 15.583 14.1839 15.583 12.458C15.583 10.7321 14.1839 9.33301 12.458 9.33301C10.7321 9.33301 9.33301 10.7321 9.33301 12.458C9.33301 14.1839 10.7321 15.583 12.458 15.583Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20.1667 15.5833C20.028 15.8975 19.9866 16.246 20.0479 16.5839C20.1092 16.9219 20.2703 17.2337 20.5104 17.4792L20.5729 17.5417C20.7666 17.7352 20.9203 17.9649 21.0251 18.2178C21.13 18.4707 21.1839 18.7418 21.1839 19.0156C21.1839 19.2894 21.13 19.5605 21.0251 19.8134C20.9203 20.0663 20.7666 20.2961 20.5729 20.4896C20.3794 20.6833 20.1497 20.8369 19.8967 20.9418C19.6438 21.0466 19.3727 21.1006 19.099 21.1006C18.8252 21.1006 18.5541 21.0466 18.3012 20.9418C18.0483 20.8369 17.8185 20.6833 17.625 20.4896L17.5625 20.4271C17.317 20.1869 17.0052 20.0258 16.6673 19.9646C16.3294 19.9033 15.9808 19.9447 15.6667 20.0833C15.3586 20.2154 15.0958 20.4346 14.9107 20.7141C14.7257 20.9936 14.6263 21.3211 14.625 21.6562V21.8333C14.625 22.3859 14.4055 22.9158 14.0148 23.3065C13.6241 23.6972 13.0942 23.9167 12.5417 23.9167C11.9891 23.9167 11.4592 23.6972 11.0685 23.3065C10.6778 22.9158 10.4583 22.3859 10.4583 21.8333V21.7396C10.4503 21.3948 10.3387 21.0604 10.138 20.7799C9.9374 20.4994 9.65702 20.2857 9.33333 20.1667C9.01915 20.028 8.67063 19.9866 8.33272 20.0479C7.99481 20.1092 7.683 20.2703 7.4375 20.5104L7.375 20.5729C7.18151 20.7666 6.95175 20.9203 6.69883 21.0251C6.44592 21.13 6.17482 21.1839 5.90104 21.1839C5.62726 21.1839 5.35616 21.13 5.10325 21.0251C4.85034 20.9203 4.62057 20.7666 4.42708 20.5729C4.23338 20.3794 4.07972 20.1497 3.97488 19.8967C3.87003 19.6438 3.81607 19.3727 3.81607 19.099C3.81607 18.8252 3.87003 18.5541 3.97488 18.3012C4.07972 18.0483 4.23338 17.8185 4.42708 17.625L4.48958 17.5625C4.72973 17.317 4.89082 17.0052 4.95209 16.6673C5.01336 16.3294 4.97199 15.9808 4.83333 15.6667C4.70129 15.3586 4.48204 15.0958 4.20257 14.9107C3.9231 14.7257 3.59561 14.6263 3.26042 14.625H3.08333C2.5308 14.625 2.00089 14.4055 1.61019 14.0148C1.21949 13.6241 1 13.0942 1 12.5417C1 11.9891 1.21949 11.4592 1.61019 11.0685C2.00089 10.6778 2.5308 10.4583 3.08333 10.4583H3.17708C3.52187 10.4503 3.85625 10.3387 4.13677 10.138C4.41728 9.9374 4.63095 9.65702 4.75 9.33333C4.88866 9.01915 4.93002 8.67063 4.86875 8.33272C4.80748 7.99481 4.64639 7.683 4.40625 7.4375L4.34375 7.375C4.15005 7.18151 3.99638 6.95175 3.89154 6.69883C3.7867 6.44592 3.73274 6.17482 3.73274 5.90104C3.73274 5.62726 3.7867 5.35616 3.89154 5.10325C3.99638 4.85034 4.15005 4.62057 4.34375 4.42708C4.53724 4.23338 4.767 4.07972 5.01992 3.97488C5.27283 3.87003 5.54393 3.81607 5.81771 3.81607C6.09149 3.81607 6.36259 3.87003 6.6155 3.97488C6.86841 4.07972 7.09818 4.23338 7.29167 4.42708L7.35417 4.48958C7.59967 4.72973 7.91147 4.89082 8.24939 4.95209C8.5873 5.01336 8.93582 4.97199 9.25 4.83333H9.33333C9.64143 4.70129 9.90418 4.48204 10.0893 4.20257C10.2743 3.9231 10.3737 3.59561 10.375 3.26042V3.08333C10.375 2.5308 10.5945 2.00089 10.9852 1.61019C11.3759 1.21949 11.9058 1 12.4583 1C13.0109 1 13.5408 1.21949 13.9315 1.61019C14.3222 2.00089 14.5417 2.5308 14.5417 3.08333V3.17708C14.543 3.51228 14.6423 3.83977 14.8274 4.11923C15.0125 4.3987 15.2752 4.61796 15.5833 4.75C15.8975 4.88866 16.246 4.93002 16.5839 4.86875C16.9219 4.80748 17.2337 4.64639 17.4792 4.40625L17.5417 4.34375C17.7352 4.15005 17.9649 3.99638 18.2178 3.89154C18.4707 3.7867 18.7418 3.73274 19.0156 3.73274C19.2894 3.73274 19.5605 3.7867 19.8134 3.89154C20.0663 3.99638 20.2961 4.15005 20.4896 4.34375C20.6833 4.53724 20.8369 4.767 20.9418 5.01992C21.0466 5.27283 21.1006 5.54393 21.1006 5.81771C21.1006 6.09149 21.0466 6.36259 20.9418 6.6155C20.8369 6.86841 20.6833 7.09818 20.4896 7.29167L20.4271 7.35417C20.1869 7.59967 20.0258 7.91147 19.9646 8.24939C19.9033 8.5873 19.9447 8.93582 20.0833 9.25V9.33333C20.2154 9.64143 20.4346 9.90418 20.7141 10.0893C20.9936 10.2743 21.3211 10.3737 21.6562 10.375H21.8333C22.3859 10.375 22.9158 10.5945 23.3065 10.9852C23.6972 11.3759 23.9167 11.9058 23.9167 12.4583C23.9167 13.0109 23.6972 13.5408 23.3065 13.9315C22.9158 14.3222 22.3859 14.5417 21.8333 14.5417H21.7396C21.4044 14.543 21.0769 14.6423 20.7974 14.8274C20.518 15.0125 20.2987 15.2752 20.1667 15.5833V15.5833Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- <span>Users</span> -->
+                    </a>
+                </li>
+                <li><a href="#">
+                    <svg width="19" height="21" viewBox="0 0 19 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17.6667 19.75V17.6667C17.6667 16.5616 17.2277 15.5018 16.4463 14.7204C15.6649 13.939 14.6051 13.5 13.5 13.5H5.16667C4.0616 13.5 3.00179 13.939 2.22039 14.7204C1.43899 15.5018 1 16.5616 1 17.6667V19.75" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M9.33268 9.33333C11.6339 9.33333 13.4993 7.46785 13.4993 5.16667C13.4993 2.86548 11.6339 1 9.33268 1C7.0315 1 5.16602 2.86548 5.16602 5.16667C5.16602 7.46785 7.0315 9.33333 9.33268 9.33333Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- <span>Users</span> -->
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <svg width="17" height="25" viewBox="0 0 17 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8.29167 15.5833C12.3187 15.5833 15.5833 12.3187 15.5833 8.29167C15.5833 4.26459 12.3187 1 8.29167 1C4.26459 1 1 4.26459 1 8.29167C1 12.3187 4.26459 15.5833 8.29167 15.5833Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4.3444 14.4269L3.08398 23.9165L8.29232 20.7915L13.5007 23.9165L12.2402 14.4165" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <!-- <span>UI Elements</span> -->
+                    </a>
+                </li>
+                <!-- <li class="has-sub">
+                    <a href="#">
+                        <i class="ion-ios-chatboxes-outline"></i>
+                        <span>Report</span>
+                    </a>
+                    <ul>
+                        <li><a href="#">Report Item 1</a></li>
+                        <li><a href="#">Report Item 2</a></li>
+                        <li><a href="#">Report Item 3</a></li>
+                        <li><a href="#">Report Item 3</a></li>
+                        <li><a href="#">Report Item 3</a></li>
+                        <li><a href="#">Report Item 3</a></li>
+                        <li><a href="#">Report Item 3</a></li>
+                    </ul>
+                </li> -->
+            </ul>
+        </div>
+    </div><!--left-menu-->
+    <div id="main-content">
+        <div id="header">
+            <!-- <div class="header-left float-left">
+                <i id="toggle-left-menu" class="ion-android-menu"></i>
+            </div> -->
+            <div class="header-right float-right">
+                <ul class="ruser_menu inline-block p-0 m-0">
+                    <li>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M30 13.3335C30 10.6813 28.9464 8.13779 27.0711 6.26243C25.1957 4.38706 22.6522 3.3335 20 3.3335C17.3478 3.3335 14.8043 4.38706 12.9289 6.26243C11.0536 8.13779 10 10.6813 10 13.3335C10 25.0002 5 28.3335 5 28.3335H35C35 28.3335 30 25.0002 30 13.3335Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M22.8829 35C22.5899 35.5051 22.1693 35.9244 21.6633 36.2159C21.1572 36.5073 20.5835 36.6608 19.9995 36.6608C19.4156 36.6608 18.8419 36.5073 18.3358 36.2159C17.8298 35.9244 17.4092 35.5051 17.1162 35" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </li>
+                    <li>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M33.3337 35V31.6667C33.3337 29.8986 32.6313 28.2029 31.381 26.9526C30.1308 25.7024 28.4351 25 26.667 25H13.3337C11.5655 25 9.86986 25.7024 8.61961 26.9526C7.36937 28.2029 6.66699 29.8986 6.66699 31.6667V35" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M19.9997 18.3333C23.6816 18.3333 26.6663 15.3486 26.6663 11.6667C26.6663 7.98477 23.6816 5 19.9997 5C16.3178 5 13.333 7.98477 13.333 11.6667C13.333 15.3486 16.3178 18.3333 19.9997 18.3333Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="page-container">
+            <div class="page_content">
+                <div class="page_head text-center">
+                    <div class="logo">
+                        <img src="./images/Yeesshh-alto.png">
+                    </div>
+                    <div class="page_title">
+                        <h1>Let's create your first campaign</h1>
+                    </div>
+                </div><!--page_head-->
+                <div class="steps_tab text-center">
+                    <ul class="nav nav-pills mb-3 justify-content-center" id="campaigns-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link active" id="campaign_one_tab" data-toggle="campaign" href="#campaign_one" role="tab" aria-controls="campaign-setting" aria-selected="true"><img src="./images/Jelly_active.png"></a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="campaign_two_tab" data-toggle="campaign" href="#campaign_two" role="tab" aria-controls="campaign-category" aria-selected="false"><img src="./images/Jelly_inactive.png"></a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="campaign_three_tab" data-toggle="campaign" href="#campaign_three" role="tab" aria-controls="country-bid" aria-selected="false"><img src="./images/Jelly_inactive.png"></a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="campaign_four_tab" data-toggle="campaign" href="#campaign_four" role="tab" aria-controls="compaign-url" aria-selected="false"><img src="./images/Jelly_inactive.png"></a>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link" id="campaign_five_tab" data-toggle="campaign" href="#campaign_five" role="tab" aria-controls="review-complete" aria-selected="false"><img src="./images/Jelly_inactive.png"></a>
+                        </li>
+                    </ul>
+                </div><!--steps_tab-->
+                <div class="row">
+                    <div class="col-md-6">
+                        <!--Accordion wrapper-->
+                        <div class="campan_filds accordion md-accordion" id="accordionEx" role="tablist" aria-multiselectable="true">
+                            <div class="tab-content" id="pills-tabContent">
+                                <!-- Accordion card -->
+                                <div class="card tab-pane fade show active" id="campaign_one" role="tabpanel" aria-labelledby="campaign_one_tab">
+                                  <!-- Card header -->
+                                  <div class="card-header" role="tab" id="headingOne1">
+                                    <a data-toggle="collapse" data-parent="#accordionEx" href="#collapseOne1" aria-expanded="true"
+                                       aria-controls="collapseOne1">
+                                        <h5 class="mb-0">Campaign setting</h5>
+                                        <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
+                                        </svg>
+                                    </a>
+                                  </div><!-- Card body -->
+                                  <div id="collapseOne1" class="collapse show" role="tabpanel" aria-labelledby="headingOne1"
+                                       data-parent="#accordionEx">
+                                    <div class="card-body">
+                                        <div class="campaign_form">
+                                            <form>
+                                                <div class="input_filed">
+                                                    <label>What is your campaign name</label>
+                                                    <input type="text" name="Campaign" placeholder="Ex.Betting ww">
+                                                </div>
+                                                <div class="option_sec">
+                                                    <h5>Choose add format</h5>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Push (Classic)
+                                                                <input type="radio" name="format">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Pop
+                                                                <input type="radio" name="format">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div><!--option_filed-->
+                                                <div class="option_sec">
+                                                    <h5>Choose device</h5>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Mobile
+                                                                <input type="radio" name="device">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Desktop
+                                                                <input type="radio" name="device">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div><!--option_filed-->
+                                                <div class="option_sec">
+                                                    <h5>Type of traffic</h5>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Mainstream
+                                                                <input type="radio" name="traffic">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                        <div class="option_item">
+                                                            <label class="opt_selt">Adult
+                                                                <input type="radio" name="traffic">
+                                                                <span class="checkmark"></span>
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                </div><!--option_filed-->
+                                                <div class="steps_btn">
+                                                    <button>Next</button>
+                                                </div>
+                                            </form>
+                                        </div><!--campaign_form-->
+                                    </div>
+                                  </div>
+                                </div><!-- Accordion card -->
+
+                                <!-- Accordion card -->
+                                <div class="card tab-pane "id="campaign_two" role="tabpanel" aria-labelledby="campaign_two_tab">
+                                  <!-- Card header -->
+                                  <div class="card-header" role="tab" id="headingTwo2">
+                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx" href="#collapseTwo2"
+                                       aria-expanded="false" aria-controls="collapseTwo2">
+                                        <h5 class="mb-0">Campaign Category</h5>
+                                        <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
+                                        </svg>
+                                    </a>
+                                  </div>
+                                  <!-- Card body -->
+                                  <div id="collapseTwo2" class="collapse" role="tabpanel" aria-labelledby="headingTwo2"
+                                       data-parent="#accordionEx">
+                                    <div class="card-body">
+                                      Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3
+                                      wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum
+                                      eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla
+                                      assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
+                                      nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer
+                                      farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus
+                                      labore sustainable VHS.
+                                    </div>
+                                  </div>
+                                </div><!-- Accordion card -->
+
+                                <!-- Accordion card -->
+                                <div class="card tab-pane " id="campaign_three" role="tabpanel" aria-labelledby="campaign_three_tab">
+                                  <!-- Card header -->
+                                  <div class="card-header" role="tab" id="headingThree3">
+                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx" href="#collapseThree3"
+                                       aria-expanded="false" aria-controls="collapseThree3">
+                                        <h5 class="mb-0">Country & Bid</h5>
+                                        <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
+                                        </svg>
+                                    </a>
+                                  </div>
+                                  <!-- Card body -->
+                                  <div id="collapseThree3" class="collapse" role="tabpanel" aria-labelledby="headingThree3"
+                                       data-parent="#accordionEx">
+                                    <div class="card-body">
+                                      Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3
+                                      wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum
+                                      eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla
+                                      assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
+                                      nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer
+                                      farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus
+                                      labore sustainable VHS.
+                                    </div>
+                                  </div>
+                                </div><!-- Accordion card -->
+
+                                <!-- Accordion card -->
+                                <div class="card tab-pane " id="campaign_four" role="tabpanel" aria-labelledby="campaign_four_tab">
+                                  <!-- Card header -->
+                                  <div class="card-header" role="tab" id="headingThree3">
+                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx" href="#collapseThree3"
+                                       aria-expanded="false" aria-controls="collapseThree3">
+                                        <h5 class="mb-0">Compaign URL</h5>
+                                        <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
+                                        </svg>
+                                    </a>
+                                  </div>
+                                  <!-- Card body -->
+                                  <div id="collapseThree3" class="collapse" role="tabpanel" aria-labelledby="headingThree3"
+                                       data-parent="#accordionEx">
+                                    <div class="card-body">
+                                      Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3
+                                      wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum
+                                      eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla
+                                      assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
+                                      nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer
+                                      farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus
+                                      labore sustainable VHS.
+                                    </div>
+                                  </div>
+                                </div><!-- Accordion card -->
+
+                                <!-- Accordion card -->
+                                <div class="card tab-pane " id="campaign_five" role="tabpanel" aria-labelledby="campaign_five_tab">
+                                  <!-- Card header -->
+                                  <div class="card-header" role="tab" id="headingThree3">
+                                    <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx" href="#collapseThree3"
+                                       aria-expanded="false" aria-controls="collapseThree3">
+                                        <h5 class="mb-0">Review & Complete</h5>
+                                        <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
+                                        </svg>
+                                    </a>
+                                  </div>
+                                  <!-- Card body -->
+                                  <div id="collapseThree3" class="collapse" role="tabpanel" aria-labelledby="headingThree3"
+                                       data-parent="#accordionEx">
+                                    <div class="card-body">
+                                      Anim pariatur cliche reprehenderit, enim eiusmod high life accusamus terry richardson ad squid. 3
+                                      wolf moon officia aute, non cupidatat skateboard dolor brunch. Food truck quinoa nesciunt laborum
+                                      eiusmod. Brunch 3 wolf moon tempor, sunt aliqua put a bird on it squid single-origin coffee nulla
+                                      assumenda shoreditch et. Nihil anim keffiyeh helvetica, craft beer labore wes anderson cred
+                                      nesciunt sapiente ea proident. Ad vegan excepteur butcher vice lomo. Leggings occaecat craft beer
+                                      farm-to-table, raw denim aesthetic synth nesciunt you probably haven't heard of them accusamus
+                                      labore sustainable VHS.
+                                    </div>
+                                  </div>
+                                </div><!-- Accordion card -->
+
+                            </div><!--tab-content-->
+                        </div><!-- Accordion wrapper -->
+                    </div>
+                    <div class="col-md-6">
+                        <div class="campaign_right_content">
+                            <h3 class="text-center">Click here to toggle Mobile & Desktop Volumes</h3>
+                            <p class="text-center">Data available for the last 2 days</p> 
+                            <p class="text-center">Listing is ranked from biggest to smallest in bussiness size</h5>
+                            <div class="traffic_device">
+                                <ul class="nav nav-tabs d-flex justify-content-center align-items-center" >
+                                    <li><a data-toggle="tab" href="#mobile_table">
+                                        <svg width="22" height="34" viewBox="0 0 22 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0)">
+                                            <path d="M21.6355 32.8705V30.1996V1.42775C21.6369 1.31427 21.5978 1.20399 21.5254 1.11662C21.5017 1.01011 21.4459 0.913454 21.3654 0.839806C21.2849 0.766159 21.1836 0.719095 21.0755 0.704981C14.3623 -0.186783 7.56247 -0.212539 0.842791 0.62838C0.766107 0.636034 0.691901 0.659862 0.625084 0.698261C0.558266 0.736661 0.500333 0.788767 0.455113 0.851171C0.409893 0.913575 0.37842 0.984866 0.362736 1.06032C0.347052 1.13577 0.347533 1.21367 0.364138 1.28892C0.356462 1.33487 0.356462 1.3818 0.364138 1.42775C0.364138 11.9581 0.364138 22.4885 0.364138 33.0189C0.363076 33.085 0.375703 33.1505 0.401241 33.2115C0.426779 33.2724 0.464701 33.3275 0.512549 33.3731C0.512549 33.5 0.562956 33.6218 0.652721 33.7115C0.742486 33.8013 0.864255 33.8517 0.991202 33.8517L11.804 33.8996C14.9343 33.8996 18.1461 34.1341 21.2286 33.4688H21.3004C21.3644 33.4562 21.4249 33.4299 21.4777 33.3916C21.5306 33.3533 21.5745 33.304 21.6063 33.2471C21.6382 33.1902 21.6573 33.1271 21.6623 33.062C21.6674 32.997 21.6582 32.9316 21.6355 32.8705ZM20.6255 1.63836V2.75839C20.5778 2.88653 20.5778 3.02755 20.6255 3.15568C20.6255 3.63434 20.6255 4.11299 20.6255 4.59164C20.5609 4.5622 20.4907 4.54748 20.4197 4.54855H1.33103C1.33103 3.56253 1.33103 2.58129 1.33103 1.59527C7.74019 0.822204 14.2199 0.836684 20.6255 1.63836ZM20.6255 32.6168C17.5286 33.2247 14.2642 32.9614 11.129 32.9471L1.33103 32.904V29.2423C7.74601 28.5737 14.2139 28.5898 20.6255 29.2901V32.6168ZM1.33103 28.2515V5.4963H20.4197C20.4907 5.49738 20.5609 5.48265 20.6255 5.45321V28.2754C14.2193 27.5867 7.75812 27.5787 1.35019 28.2515H1.33103Z" fill="#65C4D5"></path>
+                                            <path d="M9.59999 2.3269L7.99646 2.37476C7.86507 2.37476 7.73909 2.42696 7.64618 2.51987C7.55327 2.61277 7.5011 2.73876 7.5011 2.87015C7.5011 3.00154 7.55327 3.12756 7.64618 3.22046C7.73909 3.31337 7.86507 3.36557 7.99646 3.36557L9.59999 3.31769C9.73138 3.31769 9.85737 3.26552 9.95028 3.17261C10.0432 3.0797 10.0954 2.95369 10.0954 2.8223C10.0954 2.69091 10.0432 2.56489 9.95028 2.47198C9.85737 2.37908 9.73138 2.3269 9.59999 2.3269Z" fill="#65C4D5"></path>
+                                            <path d="M14.0084 2.30762H12.4049C12.2741 2.30762 12.1487 2.35957 12.0562 2.45203C11.9638 2.54448 11.9119 2.66989 11.9119 2.80064C11.9119 2.9314 11.9638 3.0568 12.0562 3.14926C12.1487 3.24172 12.2741 3.29364 12.4049 3.29364H14.0084C14.1391 3.29364 14.2645 3.24172 14.357 3.14926C14.4494 3.0568 14.5014 2.9314 14.5014 2.80064C14.5014 2.66989 14.4494 2.54448 14.357 2.45203C14.2645 2.35957 14.1391 2.30762 14.0084 2.30762Z" fill="#65C4D5"></path>
+                                            <path d="M11.0024 29.6148C10.8437 29.5302 10.667 29.4848 10.4872 29.4823C10.3074 29.4798 10.1295 29.5202 9.96846 29.6003C9.8074 29.6803 9.66782 29.7977 9.56127 29.9426C9.45471 30.0875 9.3843 30.2557 9.35589 30.4333C9.32808 30.817 9.44753 31.1969 9.68993 31.4956C9.93232 31.7944 10.2794 31.9896 10.6606 32.0414C11.0418 32.0932 11.4285 31.9979 11.7418 31.7747C12.0552 31.5516 12.2718 31.2174 12.3475 30.8402C12.3659 30.664 12.3427 30.4861 12.2797 30.3206C12.2167 30.1551 12.1156 30.0067 11.9847 29.8875C11.8538 29.7682 11.6967 29.6814 11.5261 29.634C11.3554 29.5867 11.1761 29.5801 11.0024 29.6148ZM11.3518 30.8114C11.2752 31.0364 10.9881 31.0891 10.7871 31.0556C10.6807 31.0548 10.5773 31.0207 10.4914 30.958C10.4055 30.8953 10.3415 30.8072 10.3084 30.7061C10.2749 30.5195 10.3946 30.3998 10.5525 30.5147C10.6256 30.5699 10.7145 30.6001 10.8062 30.6008C10.8536 30.6221 10.905 30.6331 10.957 30.6331C11.0089 30.6331 11.0603 30.6221 11.1077 30.6008C11.2944 30.5482 11.4141 30.6248 11.3518 30.8114Z" fill="#65C4D5"></path>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0">
+                                            <rect width="21.324" height="33.97" fill="white" transform="translate(0.338013 0.0148926)"></rect>
+                                            </clipPath>
+                                            </defs>
+                                        </svg>
+                                        <span>Rates Mobile</span> 
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <div class="move_arrow">
+                                            <a href="#"><i class="ionicons ion-chevron-left"></i></a>
+                                            <a href="#"><i class="ionicons ion-chevron-right"></i></a>
+                                        </div>
+                                    </li>
+                                    <li><a data-toggle="tab" href="#desktop_table"> 
+                                        <svg width="35" height="36" viewBox="0 0 35 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <g clip-path="url(#clip0_5_4632)">
+                                            <path d="M19.1499 22.8124C19.0323 22.4993 18.8142 22.2343 18.53 22.0591C18.2459 21.8839 17.9118 21.8083 17.5802 21.8444C17.5106 21.7579 17.4124 21.6993 17.3034 21.6793C17.1944 21.6592 17.0818 21.679 16.9861 21.7351C16.629 21.9295 16.3539 22.2469 16.2117 22.6289C16.0694 23.0108 16.0696 23.4314 16.2121 23.8132C16.3718 24.1873 16.6644 24.4885 17.0331 24.6583C17.4018 24.8281 17.8202 24.8543 18.207 24.7319C18.5771 24.591 18.8801 24.3146 19.0551 23.9584C19.23 23.6022 19.264 23.1927 19.1499 22.8124V22.8124ZM17.8473 23.8241C17.7008 23.8551 17.5481 23.8352 17.4144 23.7677C17.2807 23.7001 17.1738 23.5888 17.1115 23.4522C17.0787 23.3629 17.0666 23.2673 17.076 23.1725C17.0855 23.0778 17.1162 22.9864 17.166 22.9054C17.2159 22.9267 17.2697 22.9377 17.324 22.9377C17.3784 22.9377 17.4321 22.9267 17.4821 22.9054C17.5448 22.8569 17.618 22.8237 17.6957 22.8084C17.7734 22.793 17.8536 22.796 17.93 22.817C18.0064 22.8381 18.077 22.8766 18.136 22.9296C18.1951 22.9825 18.2411 23.0485 18.2704 23.1224C18.2998 23.1962 18.3117 23.2758 18.3052 23.355C18.2986 23.4342 18.2739 23.5109 18.2329 23.5789C18.1919 23.6469 18.1357 23.7044 18.0688 23.747C18.0019 23.7895 17.9261 23.8159 17.8473 23.8241V23.8241Z" fill="#65C4D5"></path>
+                                            <path d="M34.4331 1.46792C34.4748 1.39444 34.4966 1.31131 34.4965 1.22676C34.4965 1.14222 34.4745 1.05914 34.4327 0.985737C34.3909 0.91233 34.3307 0.851122 34.2582 0.808129C34.1856 0.765137 34.1032 0.74186 34.0189 0.740571H33.9371L17.5149 0.647612C12.0644 0.647612 6.54854 0.259318 1.16348 0.806193C1.09089 0.817356 1.02131 0.843104 0.958891 0.881929C0.89647 0.920755 0.84246 0.971861 0.800207 1.03213C0.757955 1.0924 0.7283 1.1606 0.712981 1.23267C0.697662 1.30474 0.697051 1.37918 0.711118 1.4515C0.693237 1.50811 0.684021 1.56712 0.683839 1.62651L0.765609 20.4281C0.717772 20.5112 0.692555 20.6055 0.692555 20.7015C0.692555 20.7975 0.717772 20.8918 0.765609 20.9749C0.765609 22.5718 0.765609 24.1741 0.765609 25.771C0.76463 25.8444 0.779481 25.9172 0.809189 25.9843C0.553017 26.2796 0.656563 26.8484 1.1362 26.7991C4.01368 26.5408 6.9033 26.4441 9.79154 26.5093C8.23153 28.2569 7.08559 30.3358 6.4395 32.5906C6.36476 32.6265 6.30396 32.6862 6.26651 32.7603C6.22905 32.8345 6.2171 32.919 6.23244 33.0007L6.43411 35.046C6.45444 35.1875 6.52909 35.3153 6.64216 35.4021C6.75523 35.489 6.89772 35.5281 7.0391 35.5109L28.0125 35.3906C28.0806 35.4569 28.1666 35.5018 28.2599 35.5196C28.3531 35.5373 28.4496 35.5273 28.5372 35.4906C28.6249 35.4539 28.6998 35.3922 28.7528 35.3132C28.8058 35.2342 28.8346 35.1413 28.8355 35.046L28.7701 32.8585C28.7987 32.7598 28.7968 32.6547 28.7647 32.5571C28.7326 32.4595 28.6717 32.3739 28.5902 32.3117C28.2047 30.2267 27.2628 28.2857 25.865 26.6952L34.0407 26.7445C34.1524 26.7471 34.2611 26.7081 34.3459 26.6351C34.4458 26.6121 34.5344 26.5545 34.5962 26.4725C34.6579 26.3905 34.689 26.2893 34.6838 26.1866L34.4331 1.46792ZM1.63767 1.73589C6.88102 1.26011 12.2552 1.59369 17.5149 1.62103L33.4629 1.71399C33.5174 7.83899 33.5737 13.9658 33.6319 20.0945L17.5149 20.0015C12.2824 20.0015 6.94098 19.6406 1.70853 20.1054L1.63767 1.73589ZM7.36611 34.5156C7.32251 34.1109 7.28437 33.7117 7.24622 33.307L27.8108 33.1921L27.8489 34.3952L7.36611 34.5156ZM24.7149 26.8593C26.1615 28.3306 27.1582 30.1864 27.5873 32.2077L7.53504 32.3171C8.19796 30.2513 9.31566 28.3617 10.8053 26.7882C10.8833 26.7135 10.93 26.6118 10.9361 26.5038C13.1163 26.5421 15.2965 26.6023 17.4767 26.6187L24.5623 26.657C24.5951 26.7395 24.6475 26.8126 24.7149 26.8702V26.8593ZM17.5149 25.6398C12.2933 25.607 6.9573 25.2788 1.74665 25.7382C1.74665 24.1851 1.74665 22.6265 1.74665 21.0734C6.9682 20.6085 12.3042 20.9421 17.553 20.9695L33.681 21.0624C33.681 22.6156 33.7082 24.1742 33.7191 25.7273L17.5149 25.6398Z" fill="#65C4D5"></path>
+                                            </g>
+                                            <defs>
+                                            <clipPath id="clip0_5_4632">
+                                            <rect width="34" height="35" fill="white" transform="translate(0.661987 0.5)"></rect>
+                                            </clipPath>
+                                            </defs>
+                                        </svg>
+                                        <span>Rates Desktop</span> 
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="campaign_table tab-content">
+                                <div id="mobile_table" class="table_desing tab-pane active">
+                                    <h2>entries</h2>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <th>GEO</th>
+                                                <th>OS</th>
+                                                <th>Carrier</th>
+                                                <th>Clicks/day</th>
+                                                <th>Bids (CPM)</th>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                 <div id="desktop_table" class="table_desing tab-pane">
+                                    <h2>desktop</h2>
+                                    <table>
+                                        <tbody>
+                                            <tr>
+                                                <th>GEO</th>
+                                                <th>OS</th>
+                                                <th>Carrier</th>
+                                                <th>Clicks/day</th>
+                                                <th>Bids (CPM)</th>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                            <tr>
+                                                <td>US</td>
+                                                <td>Other</td>
+                                                <td>US WIFI</td>
+                                                <td>5,030,212</td>
+                                                <td>$0.45</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div><!--campaign_table-->
+                        </div><!--campaign_right_content-->
+                    </div>
+                </div><!--row-->
+            </div><!--page_content-->
+        </div><!--page-container-->
+    </div><!--main-content-->
+
+    <span id="show-lable">Hello</span>
+</body>
+</html>
+
+    

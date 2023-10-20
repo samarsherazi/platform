@@ -1,0 +1,249 @@
+<?
+$ip = $_SERVER['REMOTE_ADDR'];
+if(!(isset($_COOKIE['PuTlogged']))){ header('location: ../logout.php'); die(); }
+if($_COOKIE['PuTlogged']==''){ header('location: ../logout.php'); die(); }
+$user = base64_decode($_COOKIE['PuTlogged']);
+require_once 'config.php';
+$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
+$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
+if($q[id]=='') { header('location: ../logout.php'); die(); }
+//if($q[username]!='tgves' && $q[username]!='t.bogdan') { header('location: ../logout.php'); die(); }
+if($q[usertype]!='admin') { header('location: ../logout.php'); die(); }
+if($p[id]=='') { header('location: ../account_just_registered.php'); die(); }
+if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: ../logout.php'); die(); }
+if($q[status]=='Banned') { header('location: ../logout.php'); die(); }
+$stdate = date("Ymd");
+?><!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Users - myDSP</title>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="librarii/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="librarii/ionicons.min.css" rel="stylesheet" type="text/css" />
+    <link href="dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css" />
+    <link href="dist/css/skins/_all-skins.min.css" rel="stylesheet" type="text/css" />
+	<link rel="icon" type="image/png" href="images/favicon.png">
+	<link href="librarii/select2.min.css" rel="stylesheet" />
+	<link href="css/select2.css" rel="stylesheet" />
+	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.12/css/dataTables.bootstrap.min.css"/>
+    <!--[if lt IE 9]>
+        <script src="librarii/html5shiv.min.js"></script>
+        <script src="librarii/respond.min.js"></script>
+    <![endif]-->
+    <style>
+    .is-fixed { position:fixed; margin-top:-190px; z-index:1000;background:#fff; }
+    .labelcls { font-weight:400; padding:7px; margin:-7px; display:block; }
+    .selected { background:#E2ECF3; }
+    </style>
+  </head>
+  <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+  <body class="skin-red-light layout-top-nav fixed">
+  <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
+    <div class="wrapper">
+
+<? require_once 'account_menu.php'; ?>      
+      
+      
+      
+      
+      
+      
+      
+      
+      <!-- Full Width Column -->
+      <div class="content-wrapper">
+        <div class="container">
+          <!-- Content Header (Page header) -->
+          <section class="content-header">
+            <h1>
+              Users
+              <small></small>
+            </h1>
+          </section>
+
+          <!-- Main content -->
+          <section class="content">
+          
+          <?
+          $stat = $_REQUEST['stat'];
+          if($stat!='Active' && $stat!='Banned'){ $stat='Active'; }
+          ?>
+
+          
+              <!-- Custom Tabs (Pulled to the right) -->
+              <div class="nav-tabs-custom">
+                <ul class="nav nav-tabs pull-right">
+                  <li <? if($stat=='Active'){ ?> class="active" <? } ?>><a href="users.php?stat=Active">Active users</a></li>
+                  <li <? if($stat=='Banned'){ ?> class="active" <? } ?>><a href="users.php?stat=Banned">Banned users</a></li>
+                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Active'){ echo 'Active users'; } if($stat=='Banned'){ echo 'Banned users'; } ?></li>
+                </ul>
+                <div class="tab-content">
+					
+					
+					
+					<div class="col-md-12 table-responsive">
+					<table id="websites" class="table table-bordered table-hover">
+					<thead>
+						<tr>
+						<th></th>
+						<th>#ID</th>
+						<th>Username</th>
+						<th>A.money</th>
+						<th>P.money</th>
+						<th>Referrer</th>
+						<th>IP</th>
+						<th>Join date</th>
+						<th>Last online</th>
+						<th>Status</th>
+						</tr>
+						<tr>
+						<td colspan=20 style="padding:0px;">
+
+						<div style="position:relative;width:100%;height:50px;">
+						<div id=sndmenu style="background:#fff;width:100%;padding:10px 0px;">
+						<a id="b1" href="" data-toggle="modal" data-target=".bs-modal" class="btn btn-sm btn-default disabled" title="Information"><i class="fa fa-info-circle"></i> Details</a>
+						<a id="b2" href="" data-toggle="modal" data-target=".bs-modal"  class="btn btn-sm btn-default disabled"><i class="fa fa-cogs"></i> Edit</a>
+						<!--<a id="b3" href="" class="btn btn-sm btn-default disabled"><i class="fa fa-times"></i> Move $$$</a>-->
+						<a id="b4" href="" class="btn btn-sm btn-warning pull-right disabled" style="margin-right:8px;"><i class="fa fa-times"></i> Ban</a>
+						<a id="b5" href="" class="btn btn-sm btn-success pull-right disabled" style="margin-right:3px;"><i class="fa fa-check"></i> Activate</a>
+						
+						</div>
+						</div>
+
+						</td>
+						</tr>
+					</thead>
+					<tbody>
+						<? 
+						while($row=mysql_fetch_array($a)){
+						
+						echo '
+							  <tr>
+								<td width=1%><input type="radio" id="dmn" name="dmn" value="'.$row[id].'|||'.$row[username].'" autocomplete="off"></td>
+								<td width=1%>'.$row[id].'</td>
+								<td><b>'.$row[username].'</b></td>
+								<td>'.$row[money].'</td>
+								<td>'.$row[pending_money].'</td>
+								<td>'.$row[ref].'</td>
+								<td>'.$row[ip].'</td>
+								<td>'.date("Y/m/d",$row[reg_date]).'</td>
+								<td>'.date("Y/m/d H:i",$row[online]).'</td>
+								<td>'.$row[status].'</td>
+							  </tr>
+							  ';
+						}
+						?>
+					</tbody>
+					</table>
+					</div><div class="clearfix"></div>
+					
+					
+					
+                </div><!-- /.tab-content -->
+              </div><!-- nav-tabs-custom -->
+          
+
+          </section><!-- /.content -->
+        </div><!-- /.container -->
+      </div><!-- /.content-wrapper -->
+      <footer class="main-footer">
+        <div class="container">
+	        Copyright protected &copy; 2010-<?=date("Y");?> <b>Yeesshh Ltd.</b> All rights reserved.
+        </div><!-- /.container -->
+      </footer>
+    </div><!-- ./wrapper -->
+
+    <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <script src='plugins/fastclick/fastclick.min.js'></script>
+    <script src="dist/js/app.min.js" type="text/javascript"></script>
+	<script src="librarii/select2.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.12/datatables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/dataTables.bootstrap.min.js"></script>
+    <script>
+        var table = $('#websites').dataTable({
+        <? if($_REQUEST['search']!='') { ?>
+          "search": {
+		    "search": "<?=$_REQUEST['search'];?>"
+		  },
+        <? } ?>
+          "bPaginate": true,
+          "sPaginationType":"full_numbers",
+          "iDisplayLength": 30,
+          "bLengthChange": false,
+          "bFilter": true,
+	      "stateSave": true,
+          "bSort": true,
+          "bInfo": true,
+          "bAutoWidth": false,
+          "aaSorting": [[1,'desc']],
+          "aoColumnDefs": [ { 'bSortable': false, 'aTargets': [ 0 ] } ],
+          "deferRender": true,
+          "processing": true,
+          "serverSide": true,
+          "ajax": "users_ssp.php?stat=<?=$stat;?>"
+        });
+        $("select").select2();
+      $('body').on('hidden.bs.modal', '.modal', function () {
+	    $(this).removeData('bs.modal');
+		});
+	</script>
+	<script>
+    function lscript(url){
+    document.getElementById("imgscript").src=url;
+    }
+    </script>
+
+    <script>
+    $(window).on('scroll', function(){
+	
+	if($(window).scrollTop() > 190 ) {
+		$("#sndmenu").addClass('is-fixed');	
+		$("#sndmenu").width($("#sndmenu").parent().width());
+	} else {
+		$("#sndmenu").removeClass('is-fixed');
+	}
+	});
+	
+    $('#websites tbody').on( 'click', 'tr', function () {
+        if ( $(this).hasClass('selected') ) {
+            $(this).removeClass('selected');
+			$(this).find("input[type=radio]").prop("checked", false);
+			$("#b1").addClass("disabled").prop("href",""); 
+			$("#b2").addClass("disabled").prop("href","");
+			$("#b3").addClass("disabled").prop("href","");
+			$("#b4").addClass("disabled").prop("href","");
+			$("#b5").addClass("disabled").prop("href","");
+        }
+        else {
+            table.$('tr.selected').removeClass('selected');
+            $(this).addClass('selected');
+			$(this).find("input[type=radio]").prop("checked", true);
+			var vle = $(this).find("input[type=radio]").val();
+			$("#b1").removeClass("disabled").prop("href","users_info.php?id="+vle+"");
+			$("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=id&wvalue="+vle+"");
+			$("#b3").removeClass("disabled").prop("href","modify_balance.php?id="+vle+"");
+			$("#b4").removeClass("disabled").prop("href","users_deny.php?id="+vle+"");
+			$("#b5").removeClass("disabled").prop("href","users_approve.php?id="+vle+"");
+        }
+    } );
+    </script>
+
+	
+	<script>
+    function lscript(url){
+    document.getElementById("imgscript").src=url;
+    }
+    </script>
+    
+<div class="modal fade bs-modal" tabindex="-1" role="dialog" id="mmodal" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content"></div>
+  </div>
+</div>
+
+  </body>
+</html>

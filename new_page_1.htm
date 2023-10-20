@@ -1,0 +1,26 @@
+<html>
+<head>
+    <script>
+        //called only when I set the timeout
+        function onSubmit(){
+            console.log("Submitted")
+        }
+
+        //not being called by the "onload parameter of the api.js script"
+        function loadCaptcha(){
+          console.log("loaded")
+          setTimeout(function(){grecaptcha.execute()},2000)
+        }
+
+    </script>
+    <script src='https://www.google.com/recaptcha/api.js' async defer></script>
+    </head>
+<body>
+<div class="g-recaptcha"
+      data-sitekey="6LcZ1yAUAAAAAAHLPILuUWi1uhVPGVugW7h8F85K"
+      data-callback="onSubmit"
+      data-size="invisible"></div>
+<script>
+    Window.onload = setTimeout(function(){grecaptcha.execute();},2000);
+</script>
+</body>

@@ -1,0 +1,39 @@
+# Disable logs
+*.log
+
+# Disable etl folder
+etl/
+
+# Disable .csv files from logs folder
+logs/*.csv
+
+#IIS config file
+web.config
+
+*.DS_Store
+
+#Vendors , Folder and Files which are not required to update
+_admz/bootstrap
+_admz/build
+_admz/css
+_admz/dist
+_admz/fonts
+_admz/images
+_admz/js
+_admz/librarii
+_admz/plugins
+Adnmigration
+bootstrap
+build
+css
+dist
+images
+js
+jscomponent
+plugins
+rem
+ta
+vendor
+mailchimp/vendor
+namebase/vendor
+mailchimptransactional_bck_2020-12-04/vendor

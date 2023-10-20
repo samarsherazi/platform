@@ -1,0 +1,1647 @@
+<?
+require_once 'config.php';
+if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
+if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
+$user = base64_decode($_COOKIE['PuTlogged']);
+$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
+$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
+
+if($q["id"]=='') { header('location: logout.php'); die(); }
+//if($p["id"]=='') { header('location: account_just_registered.php'); die(); }
+//if($_SERVER['REMOTE_ADDR']!=$q["ip"]) { header('location: logout.php'); die(); }
+if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
+
+?><!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <title>Campaigns - myDSP</title>
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+        <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+        <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+        <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet" type="text/css" />
+        <link href="dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css" />
+        <link href="dist/css/skins/_all-skins.min.css" rel="stylesheet" type="text/css" />
+        <link rel="icon" type="image/png" href="images/favicon.png">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/css/select2.css" rel="stylesheet" />
+        <link href="css/select2.css" rel="stylesheet"/>
+        <link href="plugins/datatables/dataTables.bootstrap.css" rel="stylesheet" type="text/css" />
+        <link href="css/front-style.css" rel="stylesheet" />
+        <link rel="stylesheet" href="fnon.min.css">
+        <link href="wizard-v2/css/custom.css" rel="stylesheet" />
+        <link href="css/custom-table.css" rel="stylesheet" />
+        <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <style>
+    .is-fixed { position:fixed; margin-top:-191px; z-index:1000;background:#fff; }
+    .labelcls { font-weight:400; padding:7px; margin:-7px; display:block; }
+    .selected { background:#E2ECF3; }
+    </style>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-97850161-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-97850161-2');
+</script>
+<!-- Global site tag (gtag.js) - Google Analytics -->    
+
+
+<style type="text/css">
+     .cmncompaignpage .container {
+            max-width: 1430px;
+            width: 100%;
+        }
+
+table .even {
+    background: #f5f5f5;
+}
+.top_deletete_button_for_array{
+    background: #f098a2 !important;
+    color: #fff !important;
+}
+.odd b{
+
+    font-weight: 400 !important;
+}
+.even b{
+
+    font-weight: 400 !important;
+}
+.box-danger a.top_deletete_button_for_array:hover {
+    color: #fff !important;
+   
+}
+.box-danger a.top_deletete_button_for_array {
+   
+    border: none;
+}
+
+
+.view_columns_button {
+    padding: 0px;
+    list-style: none;
+}
+
+
+.column_button .btn{
+    background: none;
+    border: 1px solid #ddd;
+    padding: 4px 10px;
+}
+.btn:focus {
+    outline: none;
+    background-color: transparent!important;
+    border-color: #ddd!important;
+}
+.btn:focus-visible {
+    border: none;
+    outline: none;
+}
+.columnbutton_checkbox .modal-dialog{
+    max-width: 350px;
+    width: 100%;
+    margin: 0 auto;
+    top: 50%;
+    transform: translateY(-50%) !important;
+}
+
+
+div#websites_filter {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+#websites thead tr th:nth-child(2) {
+    width: 140px;
+}
+#websites thead tr th:nth-child(4) {
+    width: 50px;
+}
+.box-body .table-responsive {
+    position: relative;
+    padding-top: 60px;
+    margin-top: 20px;
+}
+#websites_filter label {
+    font-size: 16px;
+    font-weight: 600;
+}
+#websites_filter label input.form-control.input-sm {
+    width: 100%;
+    display: block;
+    margin: 4px 0 0;
+}
+#sndmenu .campaign_button {
+    order: -1;
+    margin-left: 0;
+    margin-right: 10px;
+}
+td.checkbox_list_wrapper {
+    text-align: center;
+}
+table.dataTable thead > tr > th:first-child {
+    padding: 8px;
+}
+table.table-bordered.dataTable {
+    border: 1px solid #ddd;
+}
+.table-bordered>tbody>tr>td{
+    border-color: #ddd !important;
+}
+#websites thead tr th {
+    border-right: 1px solid #ddd;
+}
+.box-body .table-responsive {
+    overflow-x: initial;
+}
+.box-body .table-responsive {
+    /*overflow-x: auto;*/
+    max-width: 100%;
+    width: 100%;
+
+}
+
+.table-responsive #websites_wrapper table#websites,
+.table-responsive #websites_wrapper table#websites thead,
+.table-responsive #websites_wrapper table#websites tbody,
+.table-responsive #websites_wrapper table#websites tr {
+    max-width: 100% !important;
+    width: 100%;
+}
+
+.table-responsive #websites_wrapper table#websites tr td .actiontblbtns a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+td.checkbox_list_wrapper {
+    text-align: left;
+}
+
+
+@media(max-width: 1170px) {
+    header.main-header .container {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .rgtsidecontent .container {
+        padding: 0 30px;
+    }
+}
+@media(max-width:  767px){
+    .main-header .navbar-toggle {
+        float: left;
+    }
+    .custom-header ul.nav.navbar-nav li {
+        display: block;
+        float: left;
+        width: 100%;
+    }
+    .main-header #navbar-collapse {
+        padding: 0 15px;
+    }
+    body.skin-red-light .main-header .navbar .nav>li>a {
+        padding: 10px 5px;
+        float: left;
+        width: 100%;
+    }
+    body.skin-red-light .main-header .navbar .nav>li.dropdown.user.user-menu a.dropdown-toggle {
+        padding: 15px 0;
+    }
+}
+
+
+@media(max-width:  640px){
+
+    .content{
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .content-header{
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .content-header a.pull-right{
+        float: none !important;
+        margin: 10px 0 0;
+    }
+    .content-header small{
+        display: block !important;
+    }
+
+
+}
+
+
+.record_text {
+    border: 1px solid #e7eaec;
+    padding: 4px 10px;
+    margin-right: 10px;
+}
+
+
+.campaign_button {
+    margin-left: 20px;
+    margin-top: -3px;
+}
+
+.enable_disable_select , .enable_disable_select_option{
+    
+    border: 1px solid #e7eaec;
+    padding: 4px 10px;
+    margin-right: 10px;
+}
+
+
+ul.nav li {
+    display: inline-block;
+}
+ul.nav {
+    display: inline-block;
+    margin: 0px;
+    padding: 0px;
+    float: right;
+}
+
+
+
+
+
+.columnbutton_checkbox .modal-body {
+    padding: 20px 30px;
+    overflow-y: auto;
+    max-height: 70vh;
+}
+
+
+ul.view_columns_button ul {
+    list-style: none;
+}
+
+.view_columns_button li ul li input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+
+input.view_columns_button_all {
+    margin-right: 5px;
+}
+
+
+
+
+
+.acccount_adviser_dashboard tbody tr:nth-child(odd) {
+    background: #fff;
+}
+
+
+
+
+/* .acccount_adviser_dashboard .container section.content {
+    padding: 15px 0 10px;
+} */
+.acccount_adviser_dashboard .container section.content .box.box-danger {
+    border: none;
+}
+div#websites_wrapper .col-sm-6 {
+    position: static;
+}
+.rgtsidecontent .container {
+    padding: 0 15px;
+}
+
+@media(max-width: 992px) {
+    .navbar-collapse.pull-left+.navbar-custom-menu {
+        position: static;
+    }
+}
+
+@media(max-width: 940px) {
+    body a.yesshbdash {
+        padding: 15px 8px !important;
+    }
+}
+@media(max-width:  768px){
+    .acccount_adviser_dashboard .content .table-responsive {
+        padding-top: 60px;
+    }
+}
+@media(max-width:  767px){
+    .box-body .table-responsive {
+        border: none !important;
+    }
+    .navbar-custom-menu ul.nav.navbar-nav li:first-child {
+        display: none;
+    }
+    .acccount_adviser_dashboard .container {
+        padding: 0 10px;
+    }
+    body:not(.noleftbar) .rgtsidecontent .container {
+        padding: 0 10px;
+    }
+
+    body:not(.noleftbar) .rgtsidecontent {
+        padding: 0;
+    }
+    .main-header .navbar-brand {
+        display: flex;
+        align-items: center;
+    }
+    .navbar-brand img {
+        max-width: 180px;
+        height: auto !important;
+    }
+    .main-header .container .navbar-custom-menu {
+        right: 0px;
+    }
+    .main-header .container .navbar-custom-menu a.dropdown-toggle {
+        padding-right: 0;
+    }
+    .navbar-collapse.pull-left+.navbar-custom-menu {
+        position: absolute;
+    }
+
+    .custom-header div#navbar-collapse {
+        width: 100%;
+    }
+
+    .custom-header div#navbar-collapse ul {
+        float: left;
+    }
+}
+
+
+.toast {
+    position: absolute;
+    z-index: 99999;
+    display: inline-block;
+    padding: 20px;
+    background: #4bb9e6;
+    right: 15%;
+    color: #fff;
+    width: 18%;
+    top: 7%;
+    font-size: 15px;
+    -webkit-animation: cssAnimation 5s forwards; 
+    animation: cssAnimation 5s forwards; 
+    font-weight: bold;
+    text-align: center;
+}
+
+@keyframes cssAnimation {
+    0%   {opacity: 1;}
+    90%  {opacity: 1;}
+    100% {opacity: 0;}
+}
+@-webkit-keyframes cssAnimation {
+    0%   {opacity: 1;}
+    90%  {opacity: 1;}
+    100% {opacity: 0;}
+}
+#websites_wrapper {
+    /*overflow-x: auto;*/
+    max-width: 100%;
+    width: 100%;
+}
+</style>
+
+  </head>
+  <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+  <body class="skin-red-light layout-top-nav fixed  acccount_adviser_dashboard cmncompaignpage noleftbar">
+  <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
+  <!-- <div class="rgtsidecontent"> -->
+    <div class="wrapper">
+
+<? require_once 'account_menu_19042022.php'; ?>      
+      
+<?php
+
+$msg = (int)$_GET['msg'];
+
+
+?>
+    
+      <!-- Full Width Column -->
+      <div class="content-wrapper">
+          <div class="rgtsidecontent">
+        <div class="container">
+          <!-- Content Header (Page header) -->
+          <section class="content-header">
+            <h1>
+              Campaigns
+              <!-- <small>User submitted campaigns.</small> -->
+              
+            </h1>
+          </section>
+
+        <!-- Main content -->
+        <section class="content">
+          
+        <div class="row">
+
+            <?
+                $time = time();
+        if(isset($_POST['add_funds'])){ 
+
+
+                  
+      
+            $cid = (int)$_REQUEST['cid'];
+            $amount = htmlspecialchars($_REQUEST['amount'],ENT_QUOTES);
+            $f = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$cid' AND `username`='".$q["username"]."'" ));
+            if($f["title"]==''){ die(); }
+                    $remainingtest = 10 - $q["test_budget"];
+          $minbid = '0.50';
+
+                    /*
+                    //min bid logic no longer exists
+          if($f["country"]!='all'){ $minbid = $minbid + 0.50; }
+          if($f["category"]!='0'){ $minbid = $minbid + 0.30; }
+          if($f["browser"]!='0'){ $minbid = $minbid + 0.30; }
+          if($f["os"]!='0'){ $minbid = $minbid + 0.30; }
+          if($f["origin"]!='0'){ $minbid = $minbid + 0.30; }
+          if($f["keyword"]!=''){ $minbid = $minbid + 2; }
+                    */
+        
+        if($amount<'0.01'){ 
+                    echo '
+                    <div style="position:relative;">
+                    <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                    <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>Invalid amount</p>
+                    </div></div>
+                    </div>
+                    </div>
+                    ';
+        } else if($f["country"]=='all' && $f["category"]=='0' && $f["browser"]=='0' && $f["os"]=='0' && $f["origin"]=='0' && $f["keyword"]=='' && $amount>$remainingtest){
+                    echo '
+                    <div style="position:relative;">
+                    <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                    <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>You can only add $'.$remainingtest.' USD more for a test campaign.</p>
+                    </div></div>
+                    </div>
+                    </div>
+                    ';
+        } else if($amount>$q["money"]){
+                    echo '
+                    <div style="position:relative;">
+                    <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                    <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>You can not add more money than you have.</p>
+                    </div></div>
+                    </div>
+                    </div>
+                    ';
+        } else {
+                    echo '
+                    <div style="position:relative;">
+                    <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                    <div class="col-md-12"><div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                    <p>You have successfully added $'.$amount.' USD to your campaign: <b>'.htmlspecialchars_decode($f["title"],ENT_QUOTES).'</b>.</p>
+                    </div></div>
+                    </div>
+                    </div>
+                    ';
+            $time = time();
+                    $campaign_status = "Out of funds";
+                    if(($f["budget"] + $amount) > 0){
+                        $campaign_status = "Active";
+                    }
+
+            mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign funding','You have successfully added $".$amount." USD to your campaign: <b>".htmlspecialchars_decode($f["title"],ENT_QUOTES)."</b>','info','$time','1')");
+            
+                    // mysql_query("UPDATE `users` SET `money`=`money`-'$amount' WHERE `username`='".$q["username"]."'");
+            
+                    mysql_query("UPDATE `campaigns` SET `budget`=`budget`+'$amount', `status`='$campaign_status', `synched` = '0', last_budget_applied = '$time:$amount' WHERE `id`='$cid'");
+        
+            if($f["country"]=='all' && $f["category"]=='0' && $f["browser"]=='0' && $f["os"]=='0' && $f["origin"]=='0' && $f["keyword"]==''){
+                mysql_query("UPDATE `users` SET `test_budget`=`test_budget`+'$amount' WHERE `username`='".$q["username"]."'");
+            }
+        
+        }
+        
+        
+        }
+
+
+
+
+        if(isset($_POST['retract_funds'])){
+        
+        
+        $cid = (int)$_REQUEST['cid'];
+        $msg = (int)$_REQUEST['msg'];
+        $amount = htmlspecialchars($_REQUEST['amount'],ENT_QUOTES);
+        $f = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$cid' AND `username`='".$q["username"]."'"));
+        if($f["title"]==''){ die(); }
+        
+        if($amount<'0.01'){ 
+                echo '
+                <div style="position:relative;">
+                <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Invalid amount</p>
+                </div></div>
+                </div>
+                </div>
+                ';
+        } else if($amount>$f["budget"]){
+                echo '
+                <div style="position:relative;">
+                <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>The amount is above the campaign remaining funds</p>
+                </div></div>
+                </div>
+                </div>
+                ';
+        } else if($f["status"]=='Pending'){
+                echo '
+                <div style="position:relative;">
+                <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                <div class="col-md-12"><div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>You can not withdraw funds from a Pending campaign.</p>
+                </div></div>
+                </div>
+                </div>
+                ';
+        } else {
+                echo '
+                <div style="position:relative;">
+                <div style="position:absolute;z-index:99999;width:70%;margin-left:15%;margin-top:50px;">
+                <div class="col-md-12"><div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p>You have successfully retracted $'.$amount.' USD from your campaign: <b>'.htmlspecialchars_decode($f["title"],ENT_QUOTES).'</b>.</p>
+                </div></div>
+                </div>
+                </div>
+                ';
+        $time = time();
+        mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign funding','You have successfully retracted $".$amount." USD from your campaign: <b>".htmlspecialchars_decode($f["title"],ENT_QUOTES)."</b>','info','$time','1')");
+        // mysql_query("UPDATE `users` SET `money`=`money`+'$amount' WHERE `username`='".$q["username"]."'");
+        mysql_query("UPDATE `campaigns` SET `budget`=`budget`-'$amount', `synched` = '0', last_budget_applied = '$time:-$amount' WHERE `id`='$cid'");
+        }
+        
+        
+        }
+
+
+
+
+            ?>
+
+
+
+<?php 
+
+$ds = $_GET['as'];
+
+if($ds){
+?>
+
+
+
+    <div class="toast" data-autohide="false">
+        <div class="toast-body">
+          Campaign Successfuly Created
+        </div>
+    </div>
+
+<?php
+}
+?>
+      <div class="col-md-12">
+      
+              <div class="box box-danger">
+                <!-- <div class="box-header with-border"> -->
+                  <!-- <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Status and specifications</h3> -->
+
+                
+
+                <!-- </div> -->
+                <div class="box-body">
+                <?php
+                    $succ = $_GET['msg'];
+                    if($succ){
+
+                        echo '<div class="alert alert-success alert-dismissable" ><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                        <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                                        <p>You have successfully modified your campaign </p>
+                                        </div>';
+                                                                
+                    }
+                ?>
+        <div class="table-responsive">
+
+                      <?php
+                          session_start();
+
+                          if($_SESSION['message']){?>
+
+                                <div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                              <h4><i class="fa fa-warning"></i> Warning!</h4>
+                              <p><? echo $_SESSION['message']; ?></p>
+                            </div>
+                              
+                        <? 
+                          
+                         }
+
+                         unset($_SESSION['message']);
+                      ?>
+
+        <div style="position:relative;width:100%;height:50px;">
+                        <div id=sndmenu align=center style="width:100%;padding:10px 0px;display: flex;">
+
+                            <div class="pull-left record_text text-left"> Selected: <span class="total_number_row_selected ">0</span>  records </div>
+                            <div class="pull-left">
+                              <select class="pull-left enable_disable_select">
+                                  <option >All Campaigns</option>
+                                  <option class="select_active_url">Active</option>
+                                  <option class="select_pause_url">Not Active</option>
+                              </select>
+                          </div>
+                           <a class="btn btn-sm btn-default pull-left disabled  top_deletete_button_for_array" style="margin-right:8px; background: #f098a2 !important;" onclick="return confirm('Are you sure you want to delete this campaign?');" href=""><i style="color:#fff;" class="fa fa-times fa-fw"></i> Delete</a>
+                          
+                          <div class="disabled pull-left">
+                              <select class="pull-left enable_disable_select_option" disabled>
+                                  <option >Set Enabled</option>
+                                  <option class="select_active_url_option">Yes</option>
+                                  <option class="select_pause_url_option">No</option>
+                              </select>
+                          </div>
+                        <!--  <a id="b6" class="btn btn-sm btn-default pull-right disabled" style="margin-right:3px;" href=""><i class="fa fa-pause fa-fw"></i> Pause</a>
+                          <a id="b5" class="btn btn-sm btn-default pull-right disabled" style="margin-right:3px;" href=""><i class="fa fa-play fa-fw"></i> Activate</a>
+
+                        -->
+
+
+                        <div class="column_button"><button type="button" class="btn btn-white" data-toggle="modal" data-target="#exampleModal"> <i class="fa fa-th-list"></i> Columns  </button></div>
+                        <div class="campaign_button">
+                            <!-- <a href="/wizard.php" class="pull-right btn btn-danger"><i class="fa fa-plus fa-fw"></i> New Campaign</a> -->
+                            <a href="/wizard.php" class="pull-right btn btn-danger"> New Campaign</a>
+                        </div>
+
+                    </div>
+
+                </div>
+        
+                <?php
+if($msg == 2){
+  ?>
+    <script>
+        alert('Sorry, you do not have enough funds to activate your campaign');
+    </script>
+  <?php 
+  }
+
+  ?>
+
+
+
+
+<!-- Modal -->
+<div class="modal fade columnbutton_checkbox" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">View columns</h5>
+        
+      </div>
+      <div class="modal-body">
+         <ul class="view_columns_button">
+             <li><input type="checkbox" name="view_columns_button1" class="view_columns_button_all" checked> All</li>
+             <li>
+                <ul class="view_columns_button_inner_div">
+                    <li>
+                        <input type="checkbox" name="view_columns_button1"  disabled checked></input>Action
+                    </li>
+                    <li>
+                        <input type="checkbox" name="view_columns_button1"  disabled checked></input>ID
+                    </li>
+                    <li>
+                        <input type="checkbox" name="view_columns_button1"  disabled checked></input>Enabled
+                    </li>
+                    <li>
+                        <input type="checkbox" value="campaign" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>Campaign
+                    </li>
+                    <li>
+                        <input type="checkbox" value="url" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>URL
+                    </li>
+                    <li>
+                        <input type="checkbox" value="bid" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>Bid 
+                    </li>
+                    <li>
+                        <input type="checkbox" value="budget" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>Budget 
+                    </li>
+                    <li>
+                        <input type="checkbox" value="viewtoday" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>View Today
+                    </li>
+                    <li>
+                        <input type="checkbox" value="totalspent" name="view_columns_button1" class="view_columns_button_inner_div_checkbox" checked></input>Total Spent
+                    </li>
+                </ul>
+             </li>
+         </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary view_button_onclick" data-dismiss="modal" >Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+        <table id="websites" class="table table-bordered table-hover">
+                    <thead>
+                      <tr>
+                        <th><input type="checkbox" id="checkall_box"></th>
+                        <th style="min-width: 100px;">Actions</th>
+                        <th>#ID</th>
+                        <th>Enabled</th>
+                        <th>Status</th>
+                        <th class="campaign">Campaign Name</th>
+                        <th class="url">URL</th>
+                        <th class="bid">Bid</th>
+                        <th class="budget">Budget</th>
+                        <th class="viewtoday">Views&nbsp;Today</th>
+                        <th class="totalspent">Total&nbsp;Spent</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+        
+                 
+
+
+            <?
+            $a = mysql_query("SELECT * FROM `campaigns` WHERE `username`='$user' AND `status` != 'Pending' AND `status` != 'Denied' ORDER BY `id` DESC");
+
+            while($row=mysql_fetch_array($a)){
+            
+            if($row["status"]=='Pending') { $status='<span class="badge">Pending</span>'; }
+            if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Out of funds</span>'; }
+                        if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
+                        if($row["status"]=='Out of funds' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Advertiser Limit Reached</span>'; }
+            if($row["status"]=='Active') { $status='<span class="badge bg-green">Active</span>'; }
+            if($row["status"]=='Paused') { $status='<span class="badge bg-orange">Paused</span>'; }
+            if($row["status"]=='Denied') { $status='<span class="badge bg-red">Denied</span>'; }
+            
+            $actions = '';
+            if($row["status"]=='Active') { $actions='1'; }
+            if($row["status"]=='Paused') { $actions='2'; }
+            if($row["status"]=='Pending') { $actions='3'; }
+            if($row["status"]=='Denied') { $actions='4'; }
+
+           
+
+
+            
+            
+                        $query = "SELECT * FROM `campaigns` p1 WHERE 
+                        (`status`='Active' OR `status`='Paused') AND 
+                        `budget`>(`cpm`/1000) AND 
+                        (`country` LIKE '%".$row["country"]."%' OR `country`='all') AND 
+                        (`category` LIKE '%".$row["category"]."%' OR `category`='0') AND 
+                        (`browser` LIKE '%".$row["browser"]."%' OR `browser`='0') AND 
+                        (`os` LIKE '%".$row["os"]."%' OR `os`='0') AND 
+                        (`origin` LIKE '%".$row["origin"]."%' OR `origin`='0') AND 
+                        `cpm`>='".$row["cpm"]."' AND `id`!='".$row["id"]."' AND `allowed`='' 
+                        ";
+
+            $position = mysql_num_rows(mysql_query($query));
+            $position=$position+1;
+
+            $checked = "";
+
+            // check box if user has selected this city
+            if ($actions == 1) {
+                $checked = 'checked="checked" ';
+            }
+
+            $budget = number_format($row["budget"],2);
+
+            $campignBudgetCheck  = number_format($row["campaign_budget"],2);
+            
+            if (($budget == 0) && ($campignBudgetCheck == '0')){
+                $budgetval = "No limit";
+            }else{
+                $budgetval = '$'.$budget; 
+            }
+
+            echo '<tr id ="' . $row["id"] . '">
+                <td class="checkbox_list_wrapper"><input type="checkbox" id="dmn" name="dmn" class="dm_checkbox_as"  value="'.$row["id"].'|||'.$actions.'"></td>
+                <td style="    text-align: center;" >
+                    <div class="actiontblbtns">
+                        <a class="btn btn-sm btn-default js-btn-tooltip editbtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Edit" href="account_advertiser_edit_campaign.php?id='.$row["id"].'"><i class="fa fa-pencil fa-fw"></i></a>
+                        <a  class="btn btn-sm btn-default b10 js-btn-tooltip copybtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Clone" cidattr='.$row["id"].' href=""><i class="fa fa-copy fa-fw"></i></a>
+
+                        <a  class="btn btn-sm btn-default viewbtn" href="account_advertiser_reports.php?&cid='.$row["id"].'&auto=ok"><i class="fa fa-bar-chart" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Stats" width="18px"></i></a> 
+
+
+
+                        <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Delete" href="action_campaign_delete.php?id='.$row["id"].'"><i style="color:#f14444;" class="fa fa-times fa-fw"></i></a>
+
+                        ';
+
+ if($budgetval == 'No limit'){
+                        echo '<a id="b3" class="btn btn-sm btn-default disabled" style="color: grey !important;
+    border-color: grey !important;" href="action_campaign_add_funds.php?cid='.$row["id"].'" data-toggle="modal" data-target=".bs-modal"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
+                    <a id="b4" class="btn btn-sm btn-default disabled"  style="color: grey !important;
+    border-color: grey !important;" href="action_campaign_retract_funds.php?cid='.$row["id"].'" data-toggle="modal" data-target=".bs-modal"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
+                    } else {
+                        echo '<a id="b3" class="btn btn-sm btn-default " style="color: #00a65a !important;
+    border-color: #00a65a !important;" href="action_campaign_add_funds.php?cid='.$row["id"].'" data-toggle="modal" data-target=".bs-modal"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
+                    <a id="b4" class="btn btn-sm btn-default "  style="color: #f39c12 !important;
+    border-color: #f39c12 !important; "href="action_campaign_retract_funds.php?cid='.$row["id"].'" data-toggle="modal" data-target=".bs-modal"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
+
+                    }
+
+
+                echo '    
+
+                    </div>
+                </td>
+                <td class="campainname_id">'.$row["id"].'</td>
+                <td>
+                    <label class="switch">
+                    <input type="checkbox" class="active_pause" '. $checked .'  id = "'.$row["id"].'">
+                      <span class="slider round"></span>
+                    </label>
+                </td>
+                <td class="campaign"><b>'.$row["status"].'</b></td>
+                <td class="update_data" col_name="title" edit_type="click" id="campaigntitle">'.$row["title"].'</td>
+                <td class="url"><a href="'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'" target=_blank>'.trim_text(htmlspecialchars_decode($row["url"],ENT_QUOTES),24).'</a><span>'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'</span></td>
+                <td class="update_data" col_name="cpm" edit_type="click">$'.number_format($row["cpm"],2).'</td>';
+
+                
+                if($row["campaign_budget"] == '1'){
+                   echo '<td class="update_data" col_name="budget" edit_type="click">$'.number_format($row["budget"],2).'</td>';
+                }else{
+                   echo '<td class="update_data" col_name="budget" edit_type="click">No limit</td>';
+                } 
+               
+                 echo '<td class="viewtoday">'.number_format($row["imp"]).'</td>
+                <td class="totalspent">$'.number_format($row["today_spent"],2).'</td>
+               
+                </tr>';
+            }
+            ?>
+        
+        
+                    </tbody>
+        </table>
+        <div class="clearfix" style="margin-bottom:20px;"></div>
+                </div>
+        </div>
+              </div>
+      
+      </div>
+      
+
+
+
+          </div><!-- /.row -->
+          
+          
+
+          </section><!-- /.content -->
+        </div><!-- /.container -->
+      </div><!-- /.content-wrapper -->
+      </div><!-- /.content-wrapper -->
+      <footer class="main-footer">
+        <div class="container">
+          Copyright protected &copy; 2010-<?=date("Y");?> <b>Yeesshh Ltd.</b> All rights reserved.
+        </div><!-- /.container -->
+      </footer>
+    </div><!-- ./wrapper -->
+
+    <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
+    <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
+    <script src='plugins/fastclick/fastclick.min.js'></script>
+    <script src="dist/js/app.min.js" type="text/javascript"></script> 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.min.js"></script>
+    <script src="plugins/datatables/jquery.dataTables.min.js" type="text/javascript"></script>
+    <script src="plugins/datatables/dataTables.bootstrap.min.js" type="text/javascript"></script>
+    <script src="//cdn.datatables.net/plug-ins/1.10.24/dataRender/ellipsis.js" type="text/javascript"></script>
+    <script type="text/javascript" src="fnon.min.js"></script>
+    <script>
+    setInterval(function () {
+        if ($(document).height() > $(window).height()) {
+            $('.main-footer').addClass('footer-static');
+        }else{
+            $('.main-footer').removeClass('footer-static');
+
+        }
+    }, 1000);
+    </script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script> 
+        <!-- Yandex.Metrika counter -->
+        <script type="text/javascript">
+        (function(m, e, t, r, i, k, a) {
+            m[i] = m[i] || function() {
+                (m[i].a = m[i].a || []).push(arguments)
+            };
+            m[i].l = 1 * new Date();
+            for (var j = 0; j < document.scripts.length; j++) {
+                if (document.scripts[j].src === r) {
+                    return;
+                }
+            }
+            k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
+        })
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+        ym(89472561, "init", {
+            clickmap: true,
+            trackLinks: true,
+            accurateTrackBounce: true
+        });
+    </script>
+    <noscript>
+        <div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt="" /></div>
+    </noscript>
+    <!-- /Yandex.Metrika counter -->
+    <script>
+ /* $("select").select2();*/
+  </script>
+
+
+  <script>
+    $(document).on('click', '.update_data', function(event) 
+	{
+		event.preventDefault(); 
+
+		if($(this).attr('edit_type') == 'button')
+		{
+			return false; 
+		}
+
+		$(this).closest('.update_data').attr('contenteditable', 'true');
+		$(this).addClass('bg-white').css('padding','6px');
+
+		$(this).focus();
+        $(this).attr('original_data',$(this).html());
+	});
+
+
+    $(document).on('keydown', '.update_data', function(event){
+        if($(this).attr('edit_type') == 'button')
+            {
+                return false; 
+            }
+            var row_id = $(this).closest('tr').attr('id'); 
+            var row_div = $(this).removeClass('bg-white').css('padding','');
+            var col_name = row_div.attr('col_name'); 
+            
+            if (col_name!="title")
+            {
+                if ((event.keyCode >= 96 && event.keyCode <= 105) || 
+                    event.keyCode == 8 || event.keyCode == 9 || event.keyCode == 37 ||
+                    event.keyCode == 39 || event.keyCode == 46 || event.keyCode == 110) {
+                } else {
+                    event.preventDefault();
+                }
+            }
+        
+     });
+
+    $(document).on('focusout', '.update_data', function(event){ 
+            if($(this).attr('edit_type') == 'button')
+            {
+                return false; 
+            }
+            var original_data=$(this).attr('original_data');
+
+            var row_id = $(this).closest('tr').attr('id'); 
+            var row_div = $(this).removeClass('bg-white').css('padding','');
+            var col_name = row_div.attr('col_name'); 
+            var col_val = row_div.html();
+            var dollarsign = col_val.includes("$"); 
+            var dotsign = col_val.includes("."); 
+            var commasign = col_val.includes(","); 
+            const currency = function(number){
+                return new Intl.NumberFormat('en-US', {style: 'currency',currency: 'USD', minimumFractionDigits: 2}).format(number);
+            };
+            
+            if (col_name=="title")
+            {
+                set_val=col_val;
+            }
+            if(col_name=="cpm")
+            {
+                if((col_val=='')||(col_val==0)||(col_val=='$NaN'))
+                {
+                    set_val=0.00;
+                    $(this).html(currency(set_val));
+                }
+                else
+                {
+                    if(commasign==true)
+                    {
+                        var col_val=col_val.replace(/([,])/g,"")
+                    }
+                    if(dollarsign==true)
+                    {
+                        var col_val=col_val.replace(/([$])/g,"")
+                    }
+                    if(original_data==col_val)
+                    {   
+                        set_val=col_val;
+                        $(this).html(currency(set_val));
+                    }
+                    else
+                    {
+                        if(dotsign==false)
+                        {
+                            set_val=col_val;
+                            $(this).html(currency(set_val));
+                        }
+                        else{
+                            var arr=col_val.split(".");
+                            var arrlength=arr.length;
+                            set_val=arr[0]+'.'+arr[1];
+                            $(this).html(currency(set_val));
+                        }
+                    }
+                }
+            }
+            if(col_name=="budget")
+            {
+                if((col_val=='')||(col_val==0)||(col_val=='$NaN')||(col_val=='No limit'))
+                {
+                    set_val=0.00;
+                    $(this).html("No limit");
+                }
+                else
+                {
+                    if(commasign==true)
+                    {
+                        var col_val=col_val.replace(/([,])/g,"")
+                    }
+                    if(dollarsign==true)
+                    {
+                        var col_val=col_val.replace(/([$])/g,"")
+                    }
+                    if(original_data==col_val)
+                    {   
+                        set_val=col_val;
+                        $(this).html(currency(set_val));
+                    }
+                    else
+                    {
+                        if(dotsign==false)
+                        {
+                            set_val=col_val;
+                            $(this).html(currency(set_val));
+                        }
+                        else{
+                            var arr=col_val.split(".");
+                            var arrlength=arr.length;
+                            set_val=arr[0]+'.'+arr[1];
+                            console.log(set_val);
+                            $(this).html(currency(set_val));
+                        }
+                    }
+                }
+            }
+            if(col_name=="budget")
+            {
+                if(set_val>10000)
+                {
+                    set_val=10000;
+                    Fnon.Hint.Danger(
+                            'Entered budget can not be greater than 10000', {
+                                position: 'center-top',
+                            });
+                    $(this).html(currency(set_val));
+                }
+                if($(this).html()=="No limit")
+                {
+                    $('#b3').attr('class','btn btn-sm btn-default disabled');
+                    $('#b3').attr('style','color: grey !important;border-color: grey !important;');
+                    $('#b4').attr('class','btn btn-sm btn-default disabled');
+                    $('#b4').attr('style','color: grey !important;border-color: grey !important;');
+                }else{  
+                    $('#b3').attr('class','btn btn-sm btn-default');
+                    $('#b3').attr('style','color: #00a65a !important;border-color: #00a65a !important;');
+                    $('#b4').attr('class','btn btn-sm btn-default');
+                    $('#b4').attr('style','color: #f39c12 !important;border-color: #f39c12 !important;');
+                }
+            }
+            
+                $.ajax({
+                            url: 'update.php',
+                            method: 'POST',
+                            data: {'row_id': row_id, 'col_val' : set_val, 'col_name' : col_name},
+                            dataType: 'JSON',
+                });
+                        
+    });
+
+
+    $('#campaigntitle').on('click',function(){
+        console.log("check");
+    });
+         var cid;
+    function lscript(url){
+    document.getElementById("imgscript").src=url;
+    }
+
+
+     $(function () {
+
+
+            jQuery.extend(jQuery.fn.dataTableExt.oSort, {
+                "currency-pre": function (a) {
+                    a = (a === "-") ? 0 : a.replace(/[^\d\-\.]/g, "");
+                    return parseFloat(a);
+                },
+                "currency-asc": function (a, b) {
+                    return a - b;
+                },
+                "currency-desc": function (a, b) {
+                    return b - a;
+                }
+            });
+
+           var table = $('#websites').dataTable({
+              "bPaginate": false,
+              "bLengthChange": false,
+              "bFilter": true,
+              'dom': 'Blfrtip',
+              "bSort": true,
+              "bInfo": false,
+              'autoWidth': false,
+              "bAutoWidth": false,
+              "aaSorting": [],
+              "aoColumnDefs": [ { 'bSortable': false, 'aTargets': [ 0 ] } ,{
+                    'targets': 4
+                }],
+              "aoColumns": [{},{},{},{},{},{},{},{"sType": "currency"},{"sType": "currency"},{},{"sType": "currency"}],
+             
+
+            });
+            
+       $(function() {
+      var thHeight = $("table#websites th:first").height();
+      // $("table#websites th:first").css
+      $("table#websites th").resizable({
+          handles: "e",
+           minHeight: thHeight,
+           maxHeight: thHeight,
+          // minWidth: 40,
+          resize: function (event, ui) {
+            var sizerID = "#" + $(event.target).attr("class") + "-sizer";
+            var sizerID1 = "#" + $(event.target).attr("class");
+            $(sizerID).width(ui.size.width);
+          }
+      });
+    });
+
+
+            $(window).on('scroll', function(){
+          
+              if($(window).scrollTop() > 191 ) {
+                $('.alert-dismissable').hide(); // hide alert message
+                $("#sndmenu").addClass('is-fixed'); 
+                $("#sndmenu").width($("#sndmenu").parent().width());
+              } else {
+                $("#sndmenu").removeClass('is-fixed');
+              }
+            });
+
+            $(document).on('change', '.active_pause', function() {
+            var cid1 = $(this).parent().parent().parent().find(".campainname_id").html();
+            var checked = $(this).is(':checked');
+
+            if (checked == true) {
+                actionurl = 'action_activate_campaign.php';
+
+            } else {
+                actionurl = 'action_pause_campaign.php';
+            }
+            $(this).removeAttr('checked');
+            $(this).attr('disabled', 'disabled');
+            $.ajax({
+                url: actionurl,
+                type: 'post',
+                data: {
+                    id: cid1
+                },
+                dataType: "json",
+                success: function(data11) {
+                    if (data11.msg == 'Campaign_start') {
+                        Fnon.Hint.Success(
+                            '<b> Congratulations !</b> Your Campaign Is Sucessfully activate', {
+                                position: 'center-top',
+                                callback: function() {
+                                    $("#" + cid1 + "").attr("disabled", false);
+                                }
+                            });
+                       $("#" + cid1 + "").prop("checked", true);
+                    } else if (data11.msg == 'Campaign_stop') {
+
+                        Fnon.Hint.Danger(
+                            '<b> Sorry !</b> you do not have enough funds to activate your campaign', {
+                                position: 'center-top',
+                                animation: 'slide-left',
+                                spacing: '30px',
+                                callback: function() {
+                                    $("#" + cid1 + "").attr("disabled", false);
+                                }
+                            });
+
+                       $("#" + cid1 + "").prop("checked", false);
+                    } else {
+                        Fnon.Hint.Danger(
+                            '<b> Congratulations !</b> Your Campaign Is Sucessfully pause', {
+                                position: 'center-top',
+                                callback: function() {
+                                    $("#" + cid1 + "").attr("disabled", false);
+                                }
+                            });
+                 $("#" + cid1 + "").prop("checked", false);
+                    }
+
+                },
+                error: function() {
+                    Fnon.Hint.Danger('Something Wrong');
+
+                }
+            });
+
+        });
+
+       
+
+        $(".b10").click(function(e) {
+            let cid1 = $(this).attr('cidattr');
+            if (cid1 != undefined && cid1 != null) {
+                    
+                    window.location = 'wizard.php?id=' + cid1 + '&platform=myDsp' ;
+                    e.preventDefault();
+
+                }
+
+           
+            //  e.preventDefault();
+            // $( "#loader" ).html( '<div align=center><img style="margin:50px;" src=images/loading2.gif></div>' );
+               
+            //     var actionurl = "_admz/clone_campaign.php";
+            //      $.ajax({
+            //             url: actionurl,
+            //             type: 'post',
+            //             data: {id:cid1},
+            //             success: function(data) {
+            //                  $( "#loader" ).html( data );
+            //                  window.location.replace(data);
+                           
+            //             },
+            //             error: function() {
+            //                        $( "#loader" ).html( '<div class="alert alert-danger" align=left><i class="clip-warning"></i> &nbsp; There was an error fetching your reports.</div>' );
+            //                      }
+            //         });
+
+        });
+});
+
+
+
+$("#checkall_box").click(function () {
+
+
+    var campain_id = [];
+
+    i = 0;
+
+    if(this.checked){
+
+
+
+            $('.dm_checkbox_as').each(function(){
+                this.checked = true;
+                $( this ).attr( 'checked', true );
+
+                var id = $(this).val();
+
+                var arr = id.split('|||');
+                
+                campain_id[i++] = arr[0];
+
+                
+           
+
+            });
+
+               
+           
+
+            $('.enable_disable_select_option').prop("disabled", false);
+
+
+            
+
+            $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
+
+            var total=$('.checkbox_list_wrapper').parent().parent().find('.dm_checkbox_as').attr( 'checked', true ).length;
+
+
+
+
+
+
+            $('.enable_disable_select_option').on('change', function() {
+
+                var selectenabledisbale = $(this).find(":selected").val() ;
+
+                  try {
+
+
+                               if( selectenabledisbale == 'Yes'){
+                                    location.href = 'action_activate_array_campaign.php?id='+campain_id;
+                                }
+                                else{
+                                    location.href = 'action_pause_array_campaign.php?id='+campain_id;
+                                }
+
+                
+             
+                    } catch (e) {
+
+                      
+                      console.log();
+
+                    }
+
+
+             
+            });
+
+
+
+            $('.total_number_row_selected').html(total);
+
+        }
+
+        else
+        {   
+
+            $('.enable_disable_select_option').prop("disabled", true);
+          
+
+             $('.dm_checkbox_as').each(function(){
+                this.checked = false;
+                $( this ).attr( 'checked', false )
+
+            });
+
+            $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
+
+                var total=$('.checkbox_list_wrapper').parent().parent().find('.dm_checkbox_as').attr( 'checked', true ).length;
+
+                $('.total_number_row_selected').html('0');
+
+              
+
+
+
+        }
+
+   
+
+ });
+
+
+$('.dm_checkbox_as').change(function() {
+
+    
+
+   
+
+    var campain_id = [];
+    var i = 0;
+
+            $("#websites tbody").find(".dm_checkbox_as").each(function(){
+                if ($(this).prop('checked')==true){ 
+                    
+                    var id = $(this).val();
+
+                    var arr = id.split('|||');
+                    
+                    campain_id[i++] = arr[0];
+
+
+                }
+            });
+
+
+    $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
+       
+    $('.enable_disable_select_option').prop("disabled", false);
+
+     $('.enable_disable_select_option').on('change', function() {
+                
+                var selectenabledisbale = $(this).find(":selected").val() ;
+
+                if( selectenabledisbale == 'Yes'){
+                    location.href = 'action_activate_array_campaign.php?id='+campain_id;
+                }
+                else{
+                    location.href = 'action_pause_array_campaign.php?id='+campain_id;
+                }
+            });
+
+
+    $('.total_number_row_selected').html(i);
+    
+
+   
+
+});
+
+
+    $('.enable_disable_select').on('change', function() {
+        var selectenabledisbale = $(this).find(":selected").val() ;
+
+      
+
+
+        if( selectenabledisbale == 'Active'){
+             location.href = 'account_advertiser_campaigns_active.php';
+        }
+        else if( selectenabledisbale == 'Campaigns'){
+            location.href = 'account_advertiser_campaigns.php';
+        }
+        else{
+             location.href = 'account_advertiser_campaigns_notactive.php';
+        }
+    });
+
+
+    </script>
+
+
+<script type="text/javascript">
+
+    $('.view_columns_button_all').on('change', function() {
+
+
+        
+
+        if ($(this).prop('checked')==true){ 
+            
+            $('.view_columns_button_inner_div_checkbox').prop( 'checked', true );
+        }
+        else{
+
+
+            $('.view_columns_button_inner_div_checkbox').prop( 'checked', false );
+
+        }
+
+
+    });
+</script>
+
+
+
+<script type="text/javascript">
+    
+    $('.view_columns_button_inner_div_checkbox').on('change', function() {
+
+        $('.view_columns_button_all').prop( 'checked', false );
+
+    });
+
+
+    $('.view_button_onclick').on('click', function() {
+
+       var names = []; 
+
+       var i = 0;
+        
+        $('.view_columns_button_inner_div_checkbox').each(function(){
+
+               
+
+            if ($(this).prop('checked')==false){ 
+
+                var hidevalue = $(this).val();
+
+
+                names[i] = hidevalue;
+
+                i++;
+
+                $('#websites').find('.'+hidevalue).hide();
+
+            }
+            else{
+                var hidevalue = $(this).val();
+
+
+                    
+
+                    
+
+
+                $('#websites').find('.'+hidevalue).show();
+
+               
+
+            }
+
+            
+
+        });
+        
+        localStorage.setItem("names", JSON.stringify(names));
+
+    });
+
+
+
+</script>
+
+<script type="text/javascript">
+    
+
+$( document ).ready(function() {
+     
+    var storedNames = JSON.parse(localStorage.getItem("names"));
+    
+   
+
+    if(storedNames != null){
+         for(var i=0;i<storedNames.length;i++){
+      
+          $('#websites').find('.'+storedNames[i]).hide();
+          $('.view_columns_button_all').prop( 'checked', false );
+
+          $('.view_columns_button_inner_div_checkbox').each(function(){
+
+                var val = $(this).val();
+
+                if( val == storedNames[i]){
+                    $(this).prop( 'checked', false );
+                }
+
+
+          });
+        }
+
+    }
+   
+});
+
+
+
+</script>
+
+
+<script type="text/javascript">
+    $('body').on('hidden.bs.modal', '.modal', function () {
+        $(this).removeData('bs.modal');
+        });
+
+
+        $( ".rgtsidecontent" ).load(function() {
+            $(this).css('padding','0px');
+  // Handler for .load() called.
+});
+</script>
+
+
+
+<div class="modal fade bs-modal" tabindex="-1" role="dialog" id="mmodal" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content"></div>
+  </div>
+</div>
+
+
+  </body>
+</html>
