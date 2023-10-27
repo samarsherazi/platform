@@ -120,7 +120,7 @@ try {
     $resultArray1 = json_decode($result);
 } catch (Exception $e) {
    echo "me In no Data";
-   mail("xander@yeesshh.com","JSON Decode Failed", "last inserted time:".$to . "\n \n" .print_r($e->getMessage(), true)); 
+   mail("fabricio@yeesshh.com","JSON Decode Failed", "last inserted time:".$to . "\n \n" .print_r($e->getMessage(), true)); 
 }
 
 
@@ -147,7 +147,7 @@ $empty_subid = 0;
 
 if(isset($resultArray->clicks->error) == "no data"){
     echo "me In no Data";
-    mail("xander@yeesshh.com","ADN download no data", "last inserted time:".$to . "\n \n" .print_r($resultArray, true));
+    mail("fabricio@yeesshh.com","ADN download no data", "last inserted time:".$to . "\n \n" .print_r($resultArray, true));
     $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','')"; 
 }else{
 
@@ -268,7 +268,7 @@ echo "<br>SELECT `username` FROM `campaigns` WHERE `id`='$key'";
 /**/
 //die;
     if($strERROR != ""){
-        mail("xander@yeesshh.com", "Stats import failed updating advertiser budget", $strERROR); 
+        mail("fabricio@yeesshh.com", "Stats import failed updating advertiser budget", $strERROR); 
     }
 
 
@@ -309,7 +309,7 @@ echo "<br>SELECT `username` FROM `campaigns` WHERE `id`='$key'";
 //die($views_track_query_data);
 
 if($empty_subid > 0){
-    mail("xander@yeesshh.com", "emtpy subid times $empty_subid", $url.print_r($data,true));
+    mail("fabricio@yeesshh.com", "emtpy subid times $empty_subid", $url.print_r($data,true));
 }
 
 
@@ -328,7 +328,7 @@ if($views_total_query_data != 0){
     echo "END views_total:".date("H:i:s")."<br>";
 } else {
     $msg = mysql_error();
-    mail("xander@yeesshh.com", "Views Total SQL Query Failed", $msg);
+    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
 }
    
 $views_check_query_data = mysql_query($views_check_query_data);
@@ -337,7 +337,7 @@ if($views_check_query_data != 0){
     echo "END views_check:".date("H:i:s")."<br>";
 } else {
     mysql_error();
-    mail("xander@yeesshh.com", "Views Check SQL Query Failed" , $msg);
+    mail("fabricio@yeesshh.com", "Views Check SQL Query Failed" , $msg);
 }
 
  
@@ -347,7 +347,7 @@ if($views_today_query_data != 0){
     echo "END views_today:".date("H:i:s")."<br>";// exit; 
 } else {
     mysql_error();
-    mail("xander@yeesshh.com", "Views Today SQL Query Failed" , $msg);
+    mail("fabricio@yeesshh.com", "Views Today SQL Query Failed" , $msg);
 }
 
    
@@ -357,7 +357,7 @@ if($views_queryval != 0){
     echo "END views_query:".date("H:i:s")."<br>";// exit; 
 } else {
     mysql_error();
-    mail("xander@yeesshh.com", "Views Query SQL Query Failed" , $msg);
+    mail("fabricio@yeesshh.com", "Views Query SQL Query Failed" , $msg);
 }
   
 //   // mysql_query($views_advertiser_query);
@@ -369,7 +369,7 @@ if($views_track_query_data != 0){
     echo "END views_track:".date("H:i:s")."<br>";// exit; 
 } else {
     mysql_error();
-    mail("xander@yeesshh.com", "Views Track SQL Query Failed" , $msg);
+    mail("fabricio@yeesshh.com", "Views Track SQL Query Failed" , $msg);
 }
   
 
