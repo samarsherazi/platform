@@ -27,8 +27,9 @@ $stdate = date("Ymd");
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link href="librarii/select2.min.css" rel="stylesheet" />
   <link href="css/select2.css" rel="stylesheet" />
-  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.12/css/dataTables.bootstrap.min.css"/>
-    <link href="plugins/daterangepicker/daterangepicker-bs3.css" rel="stylesheet" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.min.css">
+
+      <link href="plugins/daterangepicker/daterangepicker-bs3.css" rel="stylesheet" type="text/css" />
     <!--[if lt IE 9]>
         <script src="librarii/html5shiv.min.js"></script>
         <script src="librarii/respond.min.js"></script>
@@ -222,18 +223,18 @@ if($as){ ?>
                
                 <div class="col-md-1">
                 <label>Adv ID :</label>
-                  <input name="user_id" id="user_id" type="text" class="form-control" style="background-color:#FFF;" value="<?=$_REQUEST['user_id'];?>"></input>
+                  <input name="user_id" id="user_id" type="text" class="form-control" style="background-color:#FFF;" value="<?=$q['user_id'];?>"></input>
                 </div>
 
 
                 <div class="col-md-2">
                 <label>Adv Name :</label>
-                  <input name="username" id="username" type="text" class="form-control" style="background-color:#FFF;" value="<?=$_REQUEST['username'];?>"></input>
+                  <input name="username" id="username" type="text" class="form-control" style="background-color:#FFF;" autocomplete="off" value="<?=$q['username'];?>"></input>
                 </div>                
                 
                 <div class="col-md-2">
                 <label>Adv email :</label>
-                  <input name="useremail" id="useremail" type="text" class="form-control" style="background-color:#FFF;" value="<?=$_REQUEST['useremail'];?>"></input>
+                  <input name="useremail" id="useremail" type="text" class="form-control" style="background-color:#FFF;" value="<?=$q['useremail'];?>"></input>
                 </div>                
                              
                 <div class="col-md-2">
@@ -362,15 +363,14 @@ if($as){ ?>
       </footer>
     </div><!-- ./wrapper -->
 
-    <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
+  <script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
     <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
     <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
     <script src='plugins/fastclick/fastclick.min.js'></script>
     <script src="dist/js/app.min.js" type="text/javascript"></script>
     <script src="librarii/select2.min.js"></script>
     <link href="librarii/select2.css" rel="stylesheet" />
-    <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.12/datatables.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/dataTables.bootstrap.min.js"></script>
     <script src="librarii/moment.min.js" type="text/javascript"></script>
     <script src="plugins/daterangepicker/daterangepicker.js" type="text/javascript"></script> 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
@@ -394,34 +394,39 @@ if($as){ ?>
 <noscript><div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 
-    <script>
-        var table = $('#websites').dataTable({
-        <? if($_REQUEST['search']!='') { ?>
-          "search": {
-        "search": "<?=$_REQUEST['search'];?>"
-      },
-        <? } ?>
-          "bPaginate": true,
-          "sPaginationType":"50",
-          "iDisplayLength": 30,
-          "bLengthChange": false,
-          "bFilter": false,
-        "stateSave": true,
-          "bSort": true,
-          "bInfo": true,
-          "bAutoWidth": false,
-          "aaSorting": [[1,'desc']],
-          "aoColumnDefs": [ { 'bSortable': false, 'aTargets': [ 0 ] } ],
-          "deferRender": true,
-          "processing": true,
-          "serverSide": true,
-          "ajax": "users_ssp.php"
-        });
-        $("select").select2();
-      $('body').on('hidden.bs.modal', '.modal', function () {
-      $(this).removeData('bs.modal');
-    });
+  <script>
+      $(document).ready(function () {
+          var searchValue = <?php echo isset($_REQUEST['search']) ? $_REQUEST['search'] : ''; ?>;
+          var table = $('#websites').DataTable({
+              "search": searchValue !== '' ? {"search": searchValue} : undefined,
+              "paging": true,
+              "pagingType": "full_numbers",
+              "pageLength": 10,
+              "lengthChange": false,
+              "searching": false,
+              "stateSave": true,
+              "ordering": true,
+              "info": true,
+              "autoWidth": false,
+              "order": [[1,'desc']],
+              "columnDefs": [{
+                  "orderable": false,
+                  "targets": [0]
+              }],
+              "deferRender": true,
+              "processing": true,
+              "serverSide": true,
+              "ajax": "users_ssp.php"
+          });
+
+          $("select").select2();
+
+          $('body').on('hidden.bs.modal', '.modal', function () {
+              $(this).removeData('bs.modal');
+          });
+      });
   </script>
+
   <script>
     function lscript(url){
     document.getElementById("imgscript").src=url;
@@ -471,35 +476,38 @@ if($as){ ?>
       }
 
     $( "#loader" ).html( '<div align=center><img style="margin:50px;" src=images/loading2.gif></div>' );
-       
-        var actionurl = "users_ssp.php";
-         $.ajax({
+            var actionurl = "users_ssp.php";
+            $.ajax({
                 url: actionurl,
                 type: 'post',
                 data: $("#myuserform").serialize(),
                 success: function(data) {
-                           $( "#loader" ).html( data );
-                 var table = $('#websites').dataTable({
-                    "bPaginate": true,
-                    "sPaginationType":"full_numbers",
-                    "iDisplayLength": 30,
-                    "bLengthChange": false,
-                    "bFilter": false,
-                    "stateSave": true,
-                    "bSort": true,
-                    "bInfo": true,
-                    "bAutoWidth": false,
-                    "aaSorting": [[1,'desc']],
-                    "aoColumnDefs": [ { 'bSortable': false, 'aTargets': [ 0 ] } ],
-                    "deferRender": true,
-                  });
-                  // var tableTools = new $.fn.dataTable.TableTools(table, { 'sSwfPath': 'librarii/copy_csv_xls.swf', 'aButtons':['copy','csv',{'sExtends':'xls', 'sFileName':'*.xls', 'sButtonText':'XLS'},'print'] });
-                  // $(tableTools.fnContainer()).insertBefore('#websites_wrapper');
-              // $('#websites').highchartTable();
-                         },
+                    $( "#loader" ).html( data );
+                    var table = $('#websites').DataTable({
+                        "paging": true,
+                        "pagingType": "full_numbers",
+                        "pageLength": 10,
+                        "lengthChange": false,
+                        "searching": false,
+                        "stateSave": true,
+                        "ordering": true,
+                        "info": true,
+                        "autoWidth": false,
+                        "order": [[1, 'desc']],
+                        "columnDefs": [{
+                            "orderable": false,
+                            "targets": [0]
+                        }],
+                        "deferRender": true,
+                    });
+
+                    // var tableTools = new $.fn.dataTable.TableTools(table, { 'sSwfPath': 'librarii/copy_csv_xls.swf', 'aButtons':['copy','csv',{'sExtends':'xls', 'sFileName':'*.xls', 'sButtonText':'XLS'},'print'] });
+                    // $(tableTools.fnContainer()).insertBefore('#websites_wrapper');
+                    // $('#websites').highchartTable();
+                },
                 error: function() {
-                           $( "#loader" ).html( '<div class="alert alert-danger" align=left><i class="clip-warning"></i> &nbsp; There was an error fetching users.</div>' );
-                         }
+                    $( "#loader" ).html( '<div class="alert alert-danger" align=left><i class="clip-warning"></i> &nbsp; There was an error fetching users.</div>' );
+                }
             });
 
     });
@@ -697,7 +705,7 @@ function confirmDelete(e)
 
             
           }
-          if(addfs){
+          if(clickvalueusername){
 
             $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=username&wvalue="+clickvalueusername+"");
 
