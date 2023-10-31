@@ -573,41 +573,42 @@ if(isset($advsrh) && !empty($advsrh)){
           <table id="websites" class="table table-bordered table-hover">
           <thead>
             <tr>
-            <th></th>
-            <th>#ID</th>
-            <th>Username</th>
-            <th>Current Balance</th>
-            <th>Transactions</th>
-            <th>Country</th>
-            <th>IP</th>
-            <th>Join Date</th>
-            <th>Last online</th>
-            <th>Status</th>
-            <th>Actions</th>
+                <th></th>
+                <th>#ID</th>
+                <th>Username</th>
+                <th>Current Balance</th>
+                <th>Transactions</th>
+                <th>Country</th>
+                <th>IP</th>
+                <th>Join Date</th>
+                <th>Last online</th>
+                <th>Status</th>
+                <th>Actions</th>
+                <th></th>
             </tr>
             <tr>
-            <td colspan=20 style="padding:0px;">
+                <td colspan='12' style="padding:0px;">
 
-            <div style="position:relative;width:100%;height:50px;">
-               <div class="bulkbtn">
-                <span class="nm_text">Bulk Delete:</span>
-                <label class="switch">              
-                  <input type="checkbox" class="switch_btn">
-                  <span class="slider"></span>
-                </label>
-              </div>
-              <div id="sndmenu" style="background:#fff;width:100%;padding:10px 0px;">
-                <a id="b1" href="" data-toggle="modal" data-target=".bs-modal" class="btn btn-sm btn-default disabled" title="Information"><i class="fa fa-info-circle"></i> Details</a>
-                <a id="b2" href="" data-toggle="modal" data-target=".bs-modal"  class="btn btn-sm btn-default disabled"><i class="fa fa-cogs"></i> Edit</a>
-                <a id="b7" href="javascript:void(0)" onclick="confirmDelete(event);" del_id="" class="btn btn-sm btn-danger disabled"><i class="fa fa-times"></i> Delete</a>
-                <!--<a id="b3" href="" class="btn btn-sm btn-default disabled"><i class="fa fa-times"></i> Move $$$</a>-->
-                <a id="b4" href="" class="btn btn-sm btn-warning pull-right disabled" style="margin-right:8px;"><i class="fa fa-times"></i> Ban</a>
-                <a id="b5" href="" class="btn btn-sm btn-success pull-right disabled" style="margin-right:3px;"><i class="fa fa-check"></i> Activate</a>
-                <a id="b6" href="" class="btn btn-sm btn-success pull-right disabled" style="margin-right:3px;"><i class="fa fa-check"></i> Resend Email</a>
-              </div>
-            </div>
+                <div style="position:relative;width:100%;height:50px;">
+                   <div class="bulkbtn">
+                    <span class="nm_text">Bulk Delete:</span>
+                    <label class="switch">
+                      <input type="checkbox" class="switch_btn">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                  <div id="sndmenu" style="background:#fff;width:100%;padding:10px 0px;">
+                    <a id="b1" href="" data-toggle="modal" data-target=".bs-modal" class="btn btn-sm btn-default disabled" title="Information"><i class="fa fa-info-circle"></i> Details</a>
+                    <a id="b2" href="" data-toggle="modal" data-target=".bs-modal"  class="btn btn-sm btn-default disabled"><i class="fa fa-cogs"></i> Edit</a>
+                    <a id="b7" href="javascript:void(0)" onclick="confirmDelete(event);" del_id="" class="btn btn-sm btn-danger disabled"><i class="fa fa-times"></i> Delete</a>
+                    <!--<a id="b3" href="" class="btn btn-sm btn-default disabled"><i class="fa fa-times"></i> Move $$$</a>-->
+                    <a id="b4" href="" class="btn btn-sm btn-warning pull-right disabled" style="margin-right:8px;"><i class="fa fa-times"></i> Ban</a>
+                    <a id="b5" href="" class="btn btn-sm btn-success pull-right disabled" style="margin-right:3px;"><i class="fa fa-check"></i> Activate</a>
+                    <a id="b6" href="" class="btn btn-sm btn-success pull-right disabled" style="margin-right:3px;"><i class="fa fa-check"></i> Resend Email</a>
+                  </div>
+                </div>
 
-            </td>
+                </td>
             </tr>
           </thead>
           <tbody>
@@ -660,7 +661,7 @@ if(isset($advsrh) && !empty($advsrh)){
               }, 1000);
             
           }
-          if(addfs){
+          if(clickvalueusername){
 
             $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=username&wvalue="+clickvalueusername+"");
 
