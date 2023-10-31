@@ -216,25 +216,25 @@ if($as){ ?>
                 <label>Join date :</label>
                 <div class="input-group">
                     <span class="input-group-addon"><i class="fa fa-calendar fa-fw"></i></span>
-                    <input name="daterange" id="daterange" type="text" class="form-control" readonly style="background-color:#FFF;" value="<?=$_REQUEST['daterange'];?>"></input>
+                    <input name="daterange" id="daterange" type="text" class="form-control" readonly style="background-color:#FFF;" ></input>
                 </div>
                 </div>
                 
                
                 <div class="col-md-1">
                 <label>Adv ID :</label>
-                  <input name="user_id" id="user_id" type="text" class="form-control" style="background-color:#FFF;" value="<?=$q['user_id'];?>"></input>
+                  <input name="user_id" id="user_id" type="text" class="form-control" style="background-color:#FFF;" ></input>
                 </div>
 
 
                 <div class="col-md-2">
                 <label>Adv Name :</label>
-                  <input name="adv_name" id="adv_name" type="text" class="form-control" style="background-color:#FFF;" autocomplete="off" value="<?=$q['username'];?>"></input>
+                  <input name="adv_name" id="adv_name" type="text" class="form-control" style="background-color:#FFF;" autocomplete="off" ></input>
                 </div>                
                 
                 <div class="col-md-2">
                 <label>Adv email :</label>
-                  <input name="useremail" id="useremail" type="text" class="form-control" style="background-color:#FFF;" value="<?=$q['useremail'];?>"></input>
+                  <input name="useremail" id="useremail" type="text" class="form-control" style="background-color:#FFF;" ></input>
                 </div>                
                              
                 <div class="col-md-2">
