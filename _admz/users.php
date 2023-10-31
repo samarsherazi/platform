@@ -229,7 +229,7 @@ if($as){ ?>
 
                 <div class="col-md-2">
                 <label>Adv Name :</label>
-                  <input name="username" id="username" type="text" class="form-control" style="background-color:#FFF;" autocomplete="off" value="<?=$q['username'];?>"></input>
+                  <input name="adv_name" id="adv_name" type="text" class="form-control" style="background-color:#FFF;" autocomplete="off" value="<?=$q['username'];?>"></input>
                 </div>                
                 
                 <div class="col-md-2">
@@ -396,7 +396,7 @@ if($as){ ?>
 
   <script>
       $(document).ready(function () {
-          var searchValue = <?php echo isset($_REQUEST['search']) ? $_REQUEST['search'] : ''; ?>;
+          var searchValue = '<?=isset($_REQUEST['search']) ? $_REQUEST['search'] : ''; ?>';
           var table = $('#websites').DataTable({
               "search": searchValue !== '' ? {"search": searchValue} : undefined,
               "paging": true,
@@ -477,10 +477,13 @@ if($as){ ?>
 
     $( "#loader" ).html( '<div align=center><img style="margin:50px;" src=images/loading2.gif></div>' );
             var actionurl = "users_ssp.php";
-            $.ajax({
+            var serializedData = $("#myuserform").serialize();
+            serializedData = serializedData.replace(/adv_name=/g, 'username=');
+
+        $.ajax({
                 url: actionurl,
                 type: 'post',
-                data: $("#myuserform").serialize(),
+                data: serializedData,
                 success: function(data) {
                     $( "#loader" ).html( data );
                     var table = $('#websites').DataTable({
