@@ -718,7 +718,6 @@ function confirmDelete(e)
               url: frm.attr('action'),
               data: frm.serialize(),
               success: function(response) {
-                  console.log(response);
                   if (status ==1){
                       $('#confirmation').show().delay(5000).fadeOut();
                   }else{
