@@ -43,6 +43,7 @@ $stdate = date("Ymd");
       display: inline-block;
       width: 60px;
       height: 34px;
+      margin-bottom: unset !important;
     }
 
     .switch input { 
@@ -683,47 +684,20 @@ function confirmDelete(e)
 
     </script>
 
-     <script type="text/javascript">
-        
-       
-
-        $( document ).ajaxComplete(function() {
-
-
-       
-          var clickStauts = $('#clickvalue').val();
-
-          
-
-          var clickvalueusername = $('#clickvalueusername').val();
-
-          console.log(clickStauts);
-          console.log(clickvalueusername);
-            
-          if(clickStauts){
-
-            $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=id&wvalue="+clickStauts+"");
-
-            
-
-            
-          }
-          if(clickvalueusername){
-
-            $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=username&wvalue="+clickvalueusername+"");
-
-                    
-          }
-
-        
-
-
-        });
-
-
-      
-
-    </script>
+<script type="text/javascript">
+    // $( document ).ajaxComplete(function() {
+    //     var clickStauts = $('#clickvalue').val();
+    //     var clickvalueusername = $('#clickvalueusername').val();
+    //     console.log(clickStauts);
+    //     console.log(clickvalueusername);
+    //     if(1==0){
+    //         $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=id&wvalue="+clickStauts+"");
+    //     }
+    //     if(1==0){
+    //         $("#b2").removeClass("disabled").prop("href","admin_edit.php?table=users&wfield=username&wvalue="+clickvalueusername+"");
+    //     }
+    // });
+</script>
 
 <script type="text/javascript">
   $(".close").on("click",function(){
@@ -732,8 +706,30 @@ function confirmDelete(e)
 
 });
 </script>
-
-
+  <script>
+      $(document).change('#vipAccess', () => {
+          var status = $('#vipAccess').is(':checked') ? 1 : 0;
+          $("input[name='myDSP']").val(status);
+          var frm = $('#admin_edit');
+          console.log(frm.serialize(), status );
+          $('#loading').show();
+          $.ajax({
+              type: frm.attr('method'),
+              url: frm.attr('action'),
+              data: frm.serialize(),
+              success: function(response) {
+                  if (status ==1){
+                      $('#confirmation').show().delay(5000).fadeOut();
+                  }else{
+                      $('#revoked').show().delay(5000).fadeOut();
+                  }
+              },
+              complete: function() {
+                  $('#loading').hide();
+              }
+          });
+      });
+  </script>
 
     
 <div class="modal fade bs-modal" tabindex="-1" role="dialog" id="mmodal" aria-labelledby="myModalLabel" aria-hidden="true">
