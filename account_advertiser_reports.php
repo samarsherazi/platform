@@ -922,14 +922,18 @@ div#websites_wrapper div#websites_filter > label input.form-control {
     <script src="dist/js/app.min.js" type="text/javascript"></script> 
   <script src="http://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.min.js"></script>
     <script src="plugins/datatables/jquery.dataTables.min.js" type="text/javascript"></script>
-    <script src="plugins/datatables/dataTables.bootstrap.min.js" type="text/javascript"></script> 
+    <script src="plugins/datatables/dataTables.bootstrap.min.js" type="text/javascript"></script>
   <script src="http://code.highcharts.com/highcharts.js"></script>
   <script src="js/jquery.highchartTable.js"></script> 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.10.2/moment.min.js" type="text/javascript"></script>
     <script src="plugins/datepicker/bootstrap-datepicker.js" type="text/javascript"></script>    
     <script src="http://cdn.datatables.net/tabletools/2.2.4/js/dataTables.tableTools.min.js" type="text/javascript"></script>
-    <!-- Yandex.Metrika counter -->
-<script type="text/javascript" >
+  <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.dataTables.min.css">
+  <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+  <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
+  <script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+  <script type="text/javascript" >
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
    m[i].l=1*new Date();
    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
@@ -994,10 +998,8 @@ div#websites_wrapper div#websites_filter > label input.form-control {
                 type: 'post',
                 data: $("#myform").serialize(),
                 success: function(data) {
-
-                  console.log(data);
-                           $( "#loader" ).html( data );
-                 var table = $('#websites').dataTable({
+                    $( "#loader" ).html( data );
+                    var table = $('#websites').dataTable({
                     "bPaginate": false,
                     "bLengthChange": false,
                     "bFilter": true,
@@ -1005,11 +1007,15 @@ div#websites_wrapper div#websites_filter > label input.form-control {
                     "bInfo": true,
                     "bAutoWidth": false,
                     "aaSorting": [],
-                	language: {
-				        searchPlaceholder: "Search"
-				    }
-                    
-                  });
+                    language: {
+                        searchPlaceholder: "Search"
+                    },
+                     "dom": 'Bfrtip',
+                     "buttons": [
+                          'csv', 'excel'
+                     ]
+
+                    });
                   var tableTools = new $.fn.dataTable.TableTools(table, { 'sSwfPath': 'http://cdn.datatables.net/tabletools/2.2.4/swf/copy_csv_xls.swf', 'aButtons':['copy','csv',{'sExtends':'xls', 'sFileName':'*.xls', 'sButtonText':'XLS'},'print'] });
                   $(tableTools.fnContainer()).insertBefore('#websites_wrapper');
               $('#websites').highchartTable();
