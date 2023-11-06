@@ -128,8 +128,7 @@ function hitCurl($url){
 }
 $yes_login = "https://login.yeesshh.com/admin/auth?login=dev3_yeesshh&password=9n1d7GZw99L8";
 $yeesshhToken = hitCurl($yes_login);
-$eureka_login = "https://login.eureekkaa.com/admin/auth?login=dev3_yeesshh&password=9n1d7GZw99L8";
-$erkToken = hitCurl($eureka_login);
+
 
 
 ?><!DOCTYPE html>
