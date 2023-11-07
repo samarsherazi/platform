@@ -3003,7 +3003,7 @@
                 console.log('click: Erk');
                 $('.eurekacheck').trigger('click');
             }
-           
+
         });
 
         $('input[name="pushOrPop"]').on('click change', function(e) {
@@ -3863,14 +3863,6 @@
             }
         
         }
-        
-
-        
-
-        
-
-        
-
 
             var platformType =  $('#types').val();
 
@@ -5031,7 +5023,7 @@
                       var eurkBalance = objectResult.eurrekabalanc; 
                       console.log(eurkBalance);
                       $('#erkbal').text(eurkBalance);
-                      if(eurkBalance < 1){ 
+                      if(eurkBalance < 1 || isNaN(eurkBalance)){
                         $('.eurekacheck').prop( "disabled", true);
                         $('.eurekacheck').parent().parent().addClass('disable');
                         $('.mydspcheck').trigger('click');
