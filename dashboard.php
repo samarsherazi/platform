@@ -1,19 +1,7 @@
 <?
+header('Cache-Control: no cache'); 
+session_cache_limiter('private_no_expire'); 
 session_start();
-
-   // if($_SERVER['REMOTE_ADDR'] == '51.178.249.191') {
-
-   //      $_SESSION['login_flow_error'] = "failure";
-          
-   //        print_r($_COOKIE);
-
-   //        echo "HERE";
-
-   //        print_r($_SESSION);
-
-
-   //        exit;
-   //    }
 
 
 require_once 'config.php';
