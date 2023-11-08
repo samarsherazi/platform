@@ -17,7 +17,7 @@ if(isset($_POST['dosub'])){
 	if($country=='EG'){ die("Access for users from Egypt has been temporarily restricted due to multiple abuses"); }
 
 	$username=htmlspecialchars($_REQUEST['username'],ENT_QUOTES);
-	$password=htmlspecialchars($_REQUEST['password'],ENT_QUOTES);
+	$password=$_REQUEST['password'];
 	$remember = isset($_REQUEST['remember_me']) ? $_REQUEST['remember_me'] : "";
 	$error = 0;
 
@@ -51,8 +51,7 @@ if(isset($_POST['dosub'])){
 		$error='1'; $mes = '<div class="alert alert-success"><h4><i class="fa fa-warning"></i> Note!</h4> Please enter NEEDSTOBECHANGED as password to login.</div>';
 	}else{
 		
-		$query .= " AND `password`='$password'";
-		
+		$query = "SELECT * FROM `users` WHERE `username`=? AND `password`=?";
 		$mysqli = new mysqli("192.168.0.3","pads_popeyeads_web","p0p3y3ads","popeyeads_web_db");
 
 		// Check connection
@@ -61,16 +60,18 @@ if(isset($_POST['dosub'])){
 		  exit();
 		}
 
+		$stmt = $mysqli->prepare($query);
+		$stmt->bind_param("ss", $username, $password);
 
-		$result = $mysqli -> query($query);
+		$stmt->execute();
 
-		// Associative array
-		$test = $result -> fetch_assoc();
-		
+		$result = $stmt->get_result();
+		$test = $result->fetch_assoc();
+
 		if($test=='') { 
 			$error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> User not found, Message support for Help</div>'; 
 		}
-	
+
 		$mysqli -> close();
 
 
@@ -104,8 +105,8 @@ if(isset($_POST['dosub'])){
 	$yes_login = "https://login.yeesshh.com/admin/auth?login=dev3_yeesshh&password=9n1d7GZw99L8";
 	$yeesshhToken = hitCurl($yes_login);
      ////////   Yeesssh campiagns ////////
-     
-    
+
+
 	$getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = ".$test["id"]." and platform_name = 'my.yeesshh'");
    if(mysql_num_rows($getAdvertiserId) > 0){
         $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
@@ -114,13 +115,13 @@ if(isset($_POST['dosub'])){
         if(!empty($getYesToken)){
             $getCampaign = hitCurl("https://login.yeesshh.com/admin/api/Campaign/?token=".$getYesToken."&columns=id&filters=advertiser:$getPlatform_id[platform_user_id]");
             $jsonDecodeYeesh = json_decode($getCampaign, true);
-           
+
             if(!empty($jsonDecodeYeesh['response'])){
                   $YessshhCampaigns = "exist";
             }
         }
     }
-   
+
 
 
 	if($test["id"]=='' && $error!='1') { $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid username / password combination.</div>'; }
@@ -140,14 +141,14 @@ if(isset($_POST['dosub'])){
 		setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
 		$ip = $_SERVER['REMOTE_ADDR'];
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
-                
+
 
         $query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
 	    $test = mysql_num_rows(mysql_query($query));
-		
+
 	    if($test == '0' && $YessshhCampaigns == ""){
   			header("Location: https://platform.yeesshh.com/wizard.php", true, 307 ); // 307 is temporary redirect
-		
+
 		}else{
 			if($mydsp_val=="1")
 			{
@@ -162,7 +163,7 @@ if(isset($_POST['dosub'])){
 					header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
 					exit;
 			}
-		    
+
 
 		}
 	}
@@ -197,9 +198,9 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 <!-- @*Prevent Cross-Frame Scripting attacks*@ -->
 <script>
     (function (window) {
-        if (window.location !== window.top.location)
+		if (window.location !== window.top.location)
             window.top.location = window.location;
-    })(this);
+	})(this);
 </script>
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-97850161-2"></script>
@@ -237,7 +238,7 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 	}
 	 p { font-size:14px !important;color:#838181; font-weight:400; }
 	 h9 { color:#333; font-weight:bold;line-height:20px;margin-bottom:10px; font-size:16px;font-weight: 600; display:block;}
-	 
+
 	 .or span { position:absolute; padding:5px 10px;background:#fff; margin-top:-15px; margin-left:-20px;font-size: 12px;}
 	 .btn { border-radius:0px; }
 	 body {
@@ -441,7 +442,7 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 		  -moz-user-select: none;
 		  -ms-user-select: none;
 		  user-select: none;
-		  
+
 		}
 		.checkboxstyle strong{
 			font-weight: 500;
@@ -595,7 +596,7 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 					$error = 1;
 					$mes = $_SESSION['updatepassw'];
 					unset($_SESSION['updatepassw']);
-		
+
  				}
 
 
@@ -606,7 +607,7 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 					<img src="images/yeesshh-logo.png" alt="logo-image" class="logo-div" />
 					<h4>Login in to see it in action.</h4>
 				</div>
-				
+
 				<form role="form" action="<?php echo htmlspecialchars($_SERVER[" PHP_SELF "]);?>" method="post">
 					<fieldset>				
 						<?php 
@@ -660,15 +661,15 @@ if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = tim
 	<!-- Yandex.Metrika counter -->
 <script type="text/javascript" >
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+	   m[i].l=1*new Date();
+	   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+	   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
    (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
 
    ym(89472561, "init", {
-        clickmap:true,
-        trackLinks:true,
-        accurateTrackBounce:true
+	   clickmap:true,
+	   trackLinks:true,
+	   accurateTrackBounce:true
    });
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
