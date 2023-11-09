@@ -1,6 +1,7 @@
 <?
 error_reporting(0);
 date_default_timezone_set('America/Los_Angeles');
+header('X-Frame-Options: DENY');
 
 
 $ho="192.168.0.3"; $ur="pads_popeyeads_web"; $ps="p0p3y3ads"; $db_name="popeyeads_web_db";
