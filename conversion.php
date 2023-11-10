@@ -29,7 +29,7 @@ $checkPostback = mysql_fetch_assoc(mysql_query("SELECT * FROM `postback` WHERE `
 
 if(!$checkPostback || @$checkPostback['advertiser_id'] == 11366){
 
-	$viewData =  mysql_fetch_assoc(mysql_query("SELECT * FROM `views` WHERE `impression_id` = '$clickID' "));
+	$viewData =  mysql_fetch_assoc(mysql_query("SELECT * FROM `views_adn` WHERE `impression_id` = '$clickID' "));
 
 	
 
