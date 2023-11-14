@@ -394,10 +394,17 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 <div class="container">
                     <!-- Content Header (Page header) -->
                     <section class="content-header">
+                        <?php if(isset($_REQUEST['cloned']) && $_REQUEST['cloned'] == true ) { ?>
+                            <h1>
+                                Clone campaign
+                                <small>Modify campaign details.</small>
+                            </h1>
+                        <?php } else { ?>
                         <h1>
                             Edit campaign
                             <small>Modify campaign details.</small>
                         </h1>
+                        <?php } ?>
                     </section>
 
                     <!-- Main content -->
