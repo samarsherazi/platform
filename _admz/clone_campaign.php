@@ -73,7 +73,7 @@
 			 $query1 = 'INSERT INTO campaign_domains as campaign_domains (`campaign_id`,`domain`,`bid_adjustment`)VALUES'.$finalvaluesFordomain.'';
 			  $query_resul1t = mysql_query($query1);
 
-		 echo $redirectTo = '/_admz/account_advertiser_edit_campaign.php?id='.$campaign_id;exit;
+		 echo $redirectTo = '/_admz/account_advertiser_edit_campaign.php?id='.$campaign_id."&cloned=true";exit;
 
 	 }
 	// }
