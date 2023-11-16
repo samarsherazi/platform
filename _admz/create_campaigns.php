@@ -105,710 +105,715 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                 </div>
                 <form action="create_campaigns.php" method=post>
                 <div class="box-body newcmpgn">
-                <?
-                if(isset($_POST['dosub'])){ ?>
+                <?php if(isset($_POST['dosub'])){ ?>
                     <input type="hidden"  id="chacksubmit" value="1">
-                <?php $pref = $_SERVER['HTTP_REFERER'];
-                if(!preg_match("/\/create_campaigns.php/i",$pref)){ die(); }
-                
-                $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
-                $advertiserValue = htmlspecialchars(strip_tags($_REQUEST['advertiser']),ENT_QUOTES);
-                $allow_adult = (int)$_REQUEST['allow_adult'];
-                $adult_content = (int)$_REQUEST['adult_content'];
-                $url = htmlspecialchars(strip_tags($_REQUEST['url']),ENT_QUOTES);
-                //min bid concept no longer supported, we have a single bid
-                //$minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']),ENT_QUOTES);
-                $minbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
-                $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
-                $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
-                
-                $dlimit = htmlspecialchars(strip_tags($_REQUEST['dlimit']),ENT_QUOTES);
+                    <?php $pref = $_SERVER['HTTP_REFERER'];
+                        if(!preg_match("/\/create_campaigns.php/i",$pref)){ die(); }
+                        
+                        $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
+                        $advertiserValue = htmlspecialchars(strip_tags($_REQUEST['advertiser']),ENT_QUOTES);
+                        $allow_adult = (int)$_REQUEST['allow_adult'];
+                        $adult_content = (int)$_REQUEST['adult_content'];
+                        $url = htmlspecialchars(strip_tags($_REQUEST['url']),ENT_QUOTES);
+                        //min bid concept no longer supported, we have a single bid
+                        //$minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']),ENT_QUOTES);
+                        $minbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
+                        $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
+                        if(isset($_REQUEST['budget']) && $_REQUEST['budget'] != ''){
+                            $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
+                            $campaign_budget = 1;
+                        }else{
+                            $budget = NULL;
+                            $campaign_budget = 0;
+                        }                       
 
-              
+                        $dlimit = htmlspecialchars(strip_tags($_REQUEST['dlimit']),ENT_QUOTES);
 
-                // var_dump($dlimit);exit;
-                if($dlimit == 1 ){
-                    $daily_limit = '';
-                    $daily_budget_limit = '';
-                    $dlimit1 = "checked";
-                    $dlimit2 = "";
-                    $dlimit3 = "";
-                }else if($dlimit == 2){
-                    $daily_limit = htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
-                    $daily_budget_limit = '';
-                    $dlimit2 = "checked";
-                    $dlimit1 = "";
-                    $dlimit3 = "";
+                        // var_dump($dlimit);exit;
+                        if($dlimit == 1 ){
+                            $daily_limit = 0;
+                            $daily_budget_limit = 0;
+                            $dlimit1 = "checked";
+                            $dlimit2 = "";
+                            $dlimit3 = "";
+                        }else if($dlimit == 2){
+                            $daily_limit = htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
+                            $daily_budget_limit = 0;
+                            $dlimit2 = "checked";
+                            $dlimit1 = "";
+                            $dlimit3 = "";
 
-                }else if($dlimit == 3){
-                    $daily_limit = '';
-                    $daily_budget_limit = htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
-                     $dlimit3 = "checked";
-                     $dlimit1 = "";
-                     $dlimit2 = "";
+                        }else if($dlimit == 3){
+                            $daily_limit = 0;
+                            $daily_budget_limit = htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
+                            $dlimit3 = "checked";
+                            $dlimit1 = "";
+                            $dlimit2 = "";
 
-                }else{
-                    $daily_limit = '';
-                    $daily_budget_limit = '';
-                     $dlimit1 = "checked";
-                     $dlimit2 = "";
-                     $dlimit3 = "";
-                }
-
-                $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'],ENT_QUOTES);
-                $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES);
-                if($blacklisting == 1 ) {
-                        $blacklistingYes = "checked";
-                        $blacklistingNo = "";
-                }else{
-                        $blacklistingYes = "";
-                        $blacklistingNo = "checked";
-                }
-
-                $startend = htmlspecialchars($_REQUEST['startend'],ENT_QUOTES);
-                $startend = explode(" - ",$startend);
-                $start_date = (int)str_replace("/","",$startend[0]);
-                $end_date = (int)str_replace("/","",$startend[1]);
-
-                $frequency = (int)htmlspecialchars($_REQUEST['frequency'],ENT_QUOTES);
-                $frequencyperiod = htmlspecialchars($_REQUEST['frequencyperiod'],ENT_QUOTES);
-                
-                $dspeed = htmlspecialchars($_REQUEST['dspeed'],ENT_QUOTES);
-                $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$advertiserValue' LIMIT 1"));
-
-               
-                
-                $remainingtest = 10 - $q[test_budget];
-                
-                $co = htmlspecialchars($_REQUEST['co'],ENT_QUOTES);
-                    if($co=='all'){
-
-                        $countrypost='all'; 
-                        $allC = getCountArray();
-                        $same  = array_diff($allC, $_POST['country']);
-                        if(!empty($same))
-                        {
-
-                            // print_r("NOT SAME");exit;
-                            $countrypost = '';
-                            $co='selected';
-                            $_REQUEST['co'] = 'selected';
+                        }else{
+                            $daily_limit = 0;
+                            $daily_budget_limit = 0;
+                            $dlimit1 = "checked";
+                            $dlimit2 = "";
+                            $dlimit3 = "";
                         }
 
-                     }
-                    if($co=='selected') { $countrypre = $_POST['country']; foreach($countrypre as $countryafter){ $countrypost.=$countryafter.";"; } $countryarr=substr($countrypost,0,-1); $countryarr=explode(";",$countryarr); }
-                //echo "publishers";
-                /*
-                '$publisherspost','$subidpost','$publisherstargetingpost','$subidtargetingpost'
-                subids
-                */
-                $publishertargeting_all = 0;
-                $pt = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-                    if($pt=='all'){ $publisherspost='0'; $publisherstargetingpost='1'; $publishertargeting_all = 1; }
-                    if($pt=='selected'||$pt=='selectedexec') { 
-                            $publisherspre = $_POST['publishers'];
-
-                          
-                            foreach($publisherspre as $publishersafter){ 
-                                $publisherspost.=$publishersafter.";"; 
-                            } 
-                            $publishersarr=substr($publisherspost,0,-1); 
-                            $publishersarr=explode(";",$publishersarr); }
-                    
-                    if($pt=='selected'){$publisherstargetingpost='1';} 
-                    if($pt=='selectedexec'){$publisherstargetingpost='0';} 
-
-                    // for blacklist //
-                    if($pt=='selectedexec' && empty($_POST['publishers'])){
-                        $publisherstargetingpost='1';
-                    }
-
-
-                // SUBID WHITLISTING/BLACKLISTING TARGETING 
-                $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-                if($st=='all'){ 
-                    $subid = 'all';
-                }
-                if($st=='selected') { 
-                      $subid = 'white';   
-                }
-                if($st=='selectedexec'){
-                   $subid = 'black';        
-                } 
-
-
-                // SUBID WHITLISTING/BLACKLISTING TARGETING 
-                $dt = htmlspecialchars($_REQUEST['dt'],ENT_QUOTES);
-                if($dt=='all'){ 
-                    $domainSelected = 'all';
-                }
-                if($dt=='selected') { 
-                      $domainSelected = 'white';   
-                }
-                if($dt=='selectedexec'){
-                   $domainSelected = 'black';        
-                }  
-                    // print_r($domainSelected);exit;
-
-                   
-
-                
-                     $categorypre = $_POST['category'];
-                      foreach($categorypre as $categoryafter){
-                       $categorypost.=$categoryafter.";"; 
-                     } 
-                     $categoryarr=substr($categorypost,0,-1); 
-                     $categoryarr=explode(";",$categoryarr); 
-
-
-                $dv = htmlspecialchars($_REQUEST['dv'],ENT_QUOTES);
-
-                 if($dv=='2'){ 
-
-                   
-
-                    $dvpost='2'; 
-                    
-                    $_POST['devicetype'] = array(2);
-
-                    $devicetypearr=substr($dvpost,0,-1); 
-
-                    $devicetypearr=explode(";",$devicetypearr);
-
-                    
-                    
-                }else { 
-
-                    $dvpost='4'; 
-                    
-                    $_POST['devicetype'] = array(4);
-
-                    $devicetypearr=substr($dvpost,0,-1); 
-
-                    $devicetypearr=explode(";",$devicetypearr); 
-                }
-
-
-
-
-               
-          
-                $db = htmlspecialchars($_REQUEST['db'],ENT_QUOTES);
-
-                    if($db=='all'){ $devicebrandpost='0'; }
-                    if($db=='selected') { $dbpre = $_POST['devicebrand']; foreach($dbpre as $dbafter){ $devicebrandpost.=$dbafter.";"; } $devicebrandarr=substr($devicebrandpost,0,-1); $devicebrandarr=explode(";",$devicebrandarr); }
-
-                $ct = htmlspecialchars($_REQUEST['ct'],ENT_QUOTES);
-
-                    if($ct=='all'){ $connectiontypepost='0'; }
-                    if($ct=='selected') { $ctpre = $_POST['connectiontype']; foreach($ctpre as $ctafter){ $connectiontypepost.=$ctafter.";"; } $connectiontypearr=substr($connectiontypepost,0,-1); $connectiontypearr=explode(";",$connectiontypearr); }
-
-                $mc = htmlspecialchars($_REQUEST['mc'],ENT_QUOTES);
-
-                    if($mc=='all'){ $mobilecarrierpost='0'; }
-                    if($mc=='selected') { $mobilecarrierpost = $_POST['mobilecarrier']; $mobilecarrierarr=substr($mobilecarrierpost,0,-1); $mobilecarrierarr=explode(";",$mobilecarrierarr); }
-
-
-
-
-                $br = htmlspecialchars($_REQUEST['br'],ENT_QUOTES);
-                    if($br=='all'){ $browserpost='0'; 
-                     $br ='selected'; 
-                      $_POST['browser'] = array(1,2,3,4,5,6,7,8,9,10);
-                    }
-                    if($br=='selected') { $browserpre = $_POST['browser']; foreach($browserpre as $browserafter){ $browserpost.=$browserafter.";"; } $browserarr=substr($browserpost,0,-1); $browserarr=explode(";",$browserarr); }
-                
-                $ops = htmlspecialchars($_REQUEST['os'],ENT_QUOTES);
-                    if($ops=='all'){ $opsyspost='0';
-                     $ops = 'selected';
-                     $_POST['opsys'] = array(28,15,14,0,13,2,27,8);
-
-                     }
-                    if($ops=='selected') { $opsyspre = $_POST['opsys']; foreach($opsyspre as $opsysafter){ $opsyspost.=$opsysafter.";"; } $opsysarr=substr($opsyspost,0,-1); $opsysarr=explode(";",$opsysarr); }
-                
-                $or = htmlspecialchars($_REQUEST['or'],ENT_QUOTES);
-                    if($or=='all'){ $originpost='0'; }
-                    if($or=='selected') { $originpre = $_POST['origin']; foreach($originpre as $originafter){ $originpost.=$originafter.";"; } $originarr=substr($originpost,0,-1); $originarr=explode(";",$originarr); }
-
-                $ke = htmlspecialchars($_REQUEST['ke'],ENT_QUOTES);
-                    if($ke=='all'){ $keywordpost=''; }
-                    if($ke=='selected') { $keywordpre = $_POST['keyword']; foreach($keywordpre as $keywordafter){ $keywordpost.=$keywordafter.";"; } $keywordarr=substr($keywordpost,0,-1); $keywordarr=explode(";",$keywordarr); }
-                
-                // $dt = htmlspecialchars($_REQUEST['dt'],ENT_QUOTES);
-                    if($dt=='all'){ $dtpost=''; }
-                    if($dt=='selected') { $dtpre = $_POST['domain_targeted']; foreach($dtpre as $dtafter){ $dtpost.=$dtafter.";"; } $dtarr=substr($dtpost,0,-1); $dtarr=explode(";",$dtarr); }
-
-                $dayparting = implode(";",$_POST['dayparting']).';';
-                $dpartarr = explode(";",$dayparting);
-
-
-                 $domainsArray = explode("\n",$_REQUEST['domain_targeted']); 
-                $domainsArray = array_filter($domainsArray, 'trim');
-                $domains = array_map('trim',$domainsArray);
-                $domains = array_unique($domains);
-        
-                $domainErrors ='';
-                $validUrl = "";
-                if($url){
-                    //$Checkurl = parse_url($url);
-                    if ((substr($url, 0, 7) == "http://") || (substr($url, 0, 8) == "https://") ){
-                      $validUrl = '1';
-                    }else{
-                     $validUrl = '0';
-                    }
-                }
-                foreach ($domains as $key => $value) {  
-
-                        if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
-                            
-                                $domainErrors .=  "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
-                                <h4><i class='fa fa-warning'></i> Warning!</h4>
-                                <p> ".$value." is not a valid domain.</p>
-                                </div>";
+                        $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'],ENT_QUOTES);
+                        $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES);
+                        if($blacklisting == 1 ) {
+                                $blacklistingYes = "checked";
+                                $blacklistingNo = "";
+                        }else{
+                                $blacklistingYes = "";
+                                $blacklistingNo = "checked";
                         }
-                    }    
-                  /// validation for the subid
-                $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-            
 
-                if($pt1=='all'){ 
-                    $pub1 = 'all';
-                }
-                if($pt1=='selected') { 
-                      $pub1 = 'white';   
-                }
-                if($pt1=='selectedexec'){
-                   $pub1 = 'black';        
-                } 
-                $selectpub =  "";
-                /// validate oubid //
-               if($pub1 == 'black' || $pub1 == 'white' ){
-                    if((!isset($_POST['publishers']) && (empty($_POST['publishers'])))){
-                          $selectpub =  0;
-                     }
-               }
-               /// subid
-               $checksub = "";
-                 $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-                    if($st=='all'){ 
-                        $subid = 'all';
-                    }
-                    if($st=='selected') { 
-                          $subid = 'white';   
-                    }
-                    if($st=='selectedexec'){
-                       $subid = 'black';        
-                    }  
-                $subiddd = explode("\n",$_REQUEST['publisher_subid']);
+                        $startend = htmlspecialchars($_REQUEST['startend'],ENT_QUOTES);
+                        $startend = explode(" - ",$startend);
+                        $start_date = (int)str_replace("/","",$startend[0]);
+                        $end_date = (int)str_replace("/","",$startend[1]);
 
-                if($subid != 'all' ){
-                    foreach($subiddd as $subidcheck){
-                     
-                        if(strpos($subidcheck, '.') !== false){
-                                $checksub = 1;
-                            }else{
-                              
-                                $checksub = 0;
-                                break;
+                        $frequency = (int)htmlspecialchars($_REQUEST['frequency'],ENT_QUOTES);
+                        $frequencyperiod = htmlspecialchars($_REQUEST['frequencyperiod'],ENT_QUOTES);
+                        
+                        $dspeed = htmlspecialchars($_REQUEST['dspeed'],ENT_QUOTES);
+                        $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$advertiserValue' LIMIT 1"));
+
+                    
+                        
+                        $remainingtest = 10 - $q[test_budget];
+                        
+                        $co = htmlspecialchars($_REQUEST['co'],ENT_QUOTES);
+                            if($co=='all'){
+
+                                $countrypost='all'; 
+                                $allC = getCountArray();
+                                $same  = array_diff($allC, $_POST['country']);
+                                if(!empty($same))
+                                {
+
+                                    // print_r("NOT SAME");exit;
+                                    $countrypost = '';
+                                    $co='selected';
+                                    $_REQUEST['co'] = 'selected';
+                                }
+
                             }
-                    } 
+                            if($co=='selected') { $countrypre = $_POST['country']; foreach($countrypre as $countryafter){ $countrypost.=$countryafter.";"; } $countryarr=substr($countrypost,0,-1); $countryarr=explode(";",$countryarr); }
+                        //echo "publishers";
+                        /*
+                        '$publisherspost','$subidpost','$publisherstargetingpost','$subidtargetingpost'
+                        subids
+                        */
+                        $publishertargeting_all = 0;
+                        $pt = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
+                            if($pt=='all'){ $publisherspost='0'; $publisherstargetingpost='1'; $publishertargeting_all = 1; }
+                            if($pt=='selected'||$pt=='selectedexec') { 
+                                    $publisherspre = $_POST['publishers'];
 
-                foreach ($subiddd as $subb) {
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if(strlen($pubidsnew) == 0 ){
-                             if($subid != 'all'){
-                          
-                                $checksub = 0;
-                             }
-                             break;
-                        }  
-                           
-                    }
-                }
-                if($subid == 'black' || $subid == 'white' ){
-                    if((!isset($_POST['publisher_subid']) && (empty($_REQUEST['publisher_subid'])))){
-                   
-                          $checksub =  0;
-                     }
-               }  
-                              /// for blacklist ///  
-               $totalblacklist  = "";               
-               if( $pub1 == 'black' ){
-                   $totalpub = count($_POST['publishers']);
-                   $avaliablepub = $_POST['countpub'];
-                   if($avaliablepub == $totalpub ){
-                        $totalblacklist = 1;
-                   }
-               }
-        /////    stop the duplicate subids ////
-                $duplictaesubid = 0;
-                $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-                $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
-                $subiddd = array_filter($subiddd, 'trim');
-                if($st == 'selected'  || $st == 'selectedexec'){
-                    $newsubid =(array_map(function($num){
-                            return '"'.trim($num).'"';
-                        },$subiddd)); 
-
-                    $unique = array_unique($newsubid);
-                    $uniquesubid = count(array_unique($newsubid));
-                    $subidcount = count($newsubid);
-                    if($uniquesubid < $subidcount){
-                            $duplictaesubid = 1;
-                    }
-
-                }
-        /// for with respect pubid //
-            $relativesubid = 1; 
-             if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
-                /// for with respect pubid //
-                $publishersIdscheck = array();
-                /// white pubid //
-                if($pt1=='selected') { 
-                foreach ($publisherspre as $key => $publisher_ids) {
-                    $bid_value = 100;
-                    if(!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100){            
-                        $bid_value = 100;   
-                    }
-
-                    if(isset($publishersarr_values[$publisher_ids]) && $publishersarr_values[$publisher_ids] <> 0 && $publishersarr_values[$publisher_ids] <> 100){         
-                        $bid_value = $publishersarr_values[$publisher_ids];
-                    }
-                    $publishersIdscheck[] = $publisher_ids;              
-                    }
-
-               }
-            //// black pubid //
-                 if($pt1=='selectedexec') { 
-                    foreach ($publisherspre as $key => $publisher_ids) {
-                        $publishersIdscheck[] = $publisher_ids;              
-                    }
-
-                }
-
-                $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-                $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
-                $subiddd = array_filter($subiddd, 'trim');
-                /// white  subid //
-                if($st == 'selected'){
-                    /*$dt = explode(".",$subb);
-                   // echo "me hwr";*/
-                    foreach($subiddd as $subb){
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if (!in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-                              break;
-                        }
-                    }
-                }
-              
-                /// blacksubid
-                 $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-                if($st == 'selectedexec' && $pt1 != 'selectedexec'){
-                    
-                    foreach($subiddd as $subb){ 
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if (!in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-                             break;
-                        }
-                    }
-                }
-            }    
-                if($title==''){ 
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Enter your campaign title.</p>
-                </div>';
-                }else if($advertiserValue=='') {
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select advertiser.</p>
-                </div>';
-                 }else if($duplictaesubid == '1'){
-               
-                       echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                        <p>  Duplicate subids not allowed.</p>
-                        </div>';
-                             
-                   }else if($relativesubid == '0'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>Please add a subid which correspond to your whitelisted publisher(s). </p>
-                                    </div>';       
-                 }else if($totalblacklist == '1'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>You can`t blacklist the all Publisher Ids. </p>
-                                    </div>'; 
-
-                }  else if($url=='') {
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Enter your landing page URL.</p>
-                </div>';
-                 }else if($validUrl == '0'){
-               
-                       echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                        <p>Please add the Landing Url with the https or http.</p>
-                        </div>';
-                 }else if($checksub == '0'){
-               
-                       echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                        <p>Please add the subids  proper format. </p>
-                        </div>';
-                 }else if($selectpub == '0'){
-               
-                       echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                        <p>Please add the publishers ID. </p>
-                        </div>';                
-                }else if($pt == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select publishers.</p>
-                </div>';
-                }
-                else if($st == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select subids.</p>
-                </div>';
-                }else if($dv == 'selected' && in_array(2, $_POST['devicetype']) && $db == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select mobile brands.</p>
-                </div>';
-                }else if($br == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select browsers.</p>
-                </div>';
-                }else if($co == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select countries.</p>
-                </div>';
-                }else if($dv == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select devices.</p>
-                </div>';
-                }else if($ct == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select connection type.</p>
-                </div>';
-                }else if($ct == 'selected' && in_array(2, $_POST['connectiontype']) && $mc == ''){
-                     echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select mobile carrier.</p>
-                </div>';
-                }else if($ops == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select operating system.</p>
-                </div>';
-                } else if($dt == ''){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select domain targeting.</p>
-                </div>';
-                } else if($minbid>$maxbid){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The maximum bid must be equal or higher than the minimum bid.</p>
-                </div>';
-                } else if($maxbid<0.10){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The bid must be equal or higher than $0.10 USD.</p>
-                </div>';
-                } else if($budget<'1'){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The budget must be higher or equal to $1.00 USD.</p>
-                </div>';
-                 } else if ($domainErrors){
-                    echo $domainErrors;
-
-                } else if($budget<$maxbid){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The budget must be higher or equal to your maximum bid.</p>
-                </div>';
-                }
-                //  else if($budget>$q[money]){
-                // echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                // <h4><i class="fa fa-warning"></i> Warning!</h4>
-                // <p>You can not allocate a budget higher than your available funds.</p>
-                // </div>';
-                // } 
-                else if($blacklisting == 1 && $blacklisting_value <= 0  ){
-                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please enter max impressions.</p>
-                </div>';
-                }
-                else if($daily_limit>'0' && (!(is_numeric($daily_limit)))){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Invalid daily limit amount.</p>
-                </div>';
-                } 
-                else if($countrypost==''){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select the countries if you have chosen the "Selected countries" option.</p>
-                </div>';
-                } else if($categorypost==''){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select at least one category.</p>
-                </div>';
-                } else if($browserpost==''){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select the browsers if you have chosen the "Selected browsers" option.</p>
-                </div>';
-                } else if($opsyspost==''){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select the operating systems if you have chosen the "Selected operating systems" option.</p>
-                </div>';
-                } else if($dayparting==''){
-                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>Please select at least one value in the day parting section.</p>
-                </div>';
-                } else {
-                echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
-                <p>You have successfully submitted your campaign for verification.</p>
-                </div>';
-                $time = time();
-                ?>
-                 <input type="hidden"  id="chacksubmit" value="1">
-                <?php
-                //mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$advertiserValue','Campaign submission','Your campaign has been successfully submitted. A <b>myDSP</b> agent will review it A.S.A.P.','info','$time','1')");
-                   
-                $url = htmlspecialchars_decode($url);
-                
-                // $sqlselect = "SELECT `id` FROM `campaigns` ORDER BY `id` desc limit 1";
-                // $SelectDataRows = mysql_query($sqlselect);
-                
-                // while($data=mysql_fetch_assoc($SelectDataRows)){ 
-                //     $last_id=$data['id']+1;
-                //     $camp_sql = "INSERT INTO `campaigns` (`id`,`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`budget`,`status`,`allowed`,`domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,`devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,`last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`) VALUES('$last_id','$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','Pending','2','','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget','".$q["auto_cloaker"]."', 'New','$publishertargeting_all')";
-
-                //     // echo $camp_sql;
-                //     mysql_query($camp_sql);
-
-                //     $campaign_id = $last_id;
-                // }
-                $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`budget`,`status`,`allowed`,`domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,`devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,`last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`) VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','Pending','2','','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget','".$q["auto_cloaker"]."', 'New','$publishertargeting_all')";
-
-                // echo $camp_sql;
-                mysql_query($camp_sql);
-
-                $campaign_id = mysql_insert_id();
-
-                if($pt == 'all'){
-                   /* $ids = join(',', array_map('intval', $categorypre));
-
-                    $query = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
-
-                    while ($row = mysql_fetch_assoc($query)) {
-
-                      mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$campaign_id','$row[publiser_id]','100')");     
-                    }*/
-
-                   mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
-                     
-                }elseif($pt == 'selected'){
-
-                  foreach ($publisherspre as $key => $publisher_ids) {
-
-                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','100')");      
-                }
-                
-                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')");      
-
-                }elseif($pt == 'selectedexec'){
-
-                    foreach ($publisherspre as $key => $publisher_ids) {
-
-                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','0')");      
-                }
-                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')"); 
-                   
-                     
-                }
-
-                $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
-                
-                $subiddd = array_filter($subiddd, 'trim');
-
-                if($subid == 'all'){
-                   mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')"); 
-                }elseif($subid == 'white'){
-                                      foreach ($subiddd as $subb) {
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        $subidnew1 = substr($subb, strpos($subb, '.'));
-                        $subidnew = ltrim($subidnew1, '.');
-                       // echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')";
-                        //echo "<br>";
-                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')");      
-                    }
-
-                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')"); 
-
-                }elseif($subid == 'black'){
-
-                      foreach ($subiddd as $subb) {
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        $subidnew1 = substr($subb, strpos($subb, '.'));
-                          $subidnew = ltrim($subidnew1, '.');
-                         /* echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew,'0')";
-                            echo "<br>";*/
-                        $dt = explode(".",$subb);
-                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','0')");      
-                    }
-                  
-                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
-                }
-
-                if($domainSelected == 'all'){
-                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");  
-                    }elseif($domainSelected == 'white'){
-                        foreach ($domains as $domainValue) {
-
-                                  
-                            mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");      
-                        }
-
-                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','0')");   
-
-                    }elseif($domainSelected == 'black'){
-                        foreach ($domains as $domainValue) {
+                                
+                                    foreach($publisherspre as $publishersafter){ 
+                                        $publisherspost.=$publishersafter.";"; 
+                                    } 
+                                    $publishersarr=substr($publisherspost,0,-1); 
+                                    $publishersarr=explode(";",$publishersarr); }
                             
-                            // $dt = explode(".",$subb);
-                            mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','0')");      
-                        }
-                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')"); 
-                    }
+                            if($pt=='selected'){$publisherstargetingpost='1';} 
+                            if($pt=='selectedexec'){$publisherstargetingpost='0';} 
 
-                // mysql_query("UPDATE `users` SET `money`=`money`-'$budget' WHERE `username`='$user'");
+                            // for blacklist //
+                            if($pt=='selectedexec' && empty($_POST['publishers'])){
+                                $publisherstargetingpost='1';
+                            }
+
+
+                        // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                        $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
+                        if($st=='all'){ 
+                            $subid = 'all';
+                        }
+                        if($st=='selected') { 
+                            $subid = 'white';   
+                        }
+                        if($st=='selectedexec'){
+                        $subid = 'black';        
+                        } 
+
+
+                        // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                        $dt = htmlspecialchars($_REQUEST['dt'],ENT_QUOTES);
+                        if($dt=='all'){ 
+                            $domainSelected = 'all';
+                        }
+                        if($dt=='selected') { 
+                            $domainSelected = 'white';   
+                        }
+                        if($dt=='selectedexec'){
+                        $domainSelected = 'black';        
+                        }  
+                            // print_r($domainSelected);exit;
+
+                        
+
+                        
+                        $categorypre = $_POST['category'];
+                        foreach($categorypre as $categoryafter){
+                        $categorypost.=$categoryafter.";"; 
+                        } 
+                        $categoryarr=substr($categorypost,0,-1); 
+                        $categoryarr=explode(";",$categoryarr); 
+
+
+                        $dv = htmlspecialchars($_REQUEST['dv'],ENT_QUOTES);
+
+                        if($dv=='2'){ 
+
+                            $dvpost='2'; 
+                            
+                            $_POST['devicetype'] = array(2);
+
+                            $devicetypearr=substr($dvpost,0,1); 
+
+                            $devicetypearr=explode(";",$devicetypearr);
+
+                        }else { 
+
+                            $dvpost='4'; 
+                            
+                            $_POST['devicetype'] = array(4);
+
+                            $devicetypearr=substr($dvpost,0,1); 
+
+                            $devicetypearr=explode(";",$devicetypearr);
+
+                        }
+
+
+                        $db = htmlspecialchars($_REQUEST['db'],ENT_QUOTES);
+
+                            if($db=='all'){ $devicebrandpost='0'; }
+                            if($db=='selected') { $dbpre = $_POST['devicebrand']; foreach($dbpre as $dbafter){ $devicebrandpost.=$dbafter.";"; } $devicebrandarr=substr($devicebrandpost,0,-1); $devicebrandarr=explode(";",$devicebrandarr); }
+
+                        $ct = htmlspecialchars($_REQUEST['ct'],ENT_QUOTES);
+
+                            if($ct=='all'){ $connectiontypepost='0'; }
+                            if($ct=='selected') { $ctpre = $_POST['connectiontype']; foreach($ctpre as $ctafter){ $connectiontypepost.=$ctafter.";"; } $connectiontypearr=substr($connectiontypepost,0,-1); $connectiontypearr=explode(";",$connectiontypearr); }
+
+                        $mc = htmlspecialchars($_REQUEST['mc'],ENT_QUOTES);
+
+                            if($mc=='all'){ $mobilecarrierpost='0'; }
+                            if($mc=='selected') { $mobilecarrierpost = $_POST['mobilecarrier']; $mobilecarrierarr=substr($mobilecarrierpost,0,-1); $mobilecarrierarr=explode(";",$mobilecarrierarr); }
+
+
+
+
+                        $br = htmlspecialchars($_REQUEST['br'],ENT_QUOTES);
+                            if($br=='all'){ $browserpost='0'; 
+                            $br ='selected'; 
+                            $_POST['browser'] = array(1,2,3,4,5,6,7,8,9,10);
+                            }
+                            if($br=='selected') { $browserpre = $_POST['browser']; foreach($browserpre as $browserafter){ $browserpost.=$browserafter.";"; } $browserarr=substr($browserpost,0,-1); $browserarr=explode(";",$browserarr); }
+                        
+                        $ops = htmlspecialchars($_REQUEST['os'],ENT_QUOTES);
+                            if($ops=='all'){ $opsyspost='0';
+                            $ops = 'selected';
+                            $_POST['opsys'] = array(28,15,14,0,13,2,27,8);
+
+                            }
+                            if($ops=='selected') { $opsyspre = $_POST['opsys']; foreach($opsyspre as $opsysafter){ $opsyspost.=$opsysafter.";"; } $opsysarr=substr($opsyspost,0,-1); $opsysarr=explode(";",$opsysarr); }
+                        
+                        $or = htmlspecialchars($_REQUEST['or'],ENT_QUOTES);
+                            if($or=='all'){ $originpost='0'; }
+                            if($or=='selected') { $originpre = $_POST['origin']; foreach($originpre as $originafter){ $originpost.=$originafter.";"; } $originarr=substr($originpost,0,-1); $originarr=explode(";",$originarr); }
+
+                        $ke = htmlspecialchars($_REQUEST['ke'],ENT_QUOTES);
+                            if($ke=='all'){ $keywordpost=''; }
+                            if($ke=='selected') { $keywordpre = $_POST['keyword']; foreach($keywordpre as $keywordafter){ $keywordpost.=$keywordafter.";"; } $keywordarr=substr($keywordpost,0,-1); $keywordarr=explode(";",$keywordarr); }
+                        
+                        // $dt = htmlspecialchars($_REQUEST['dt'],ENT_QUOTES);
+                            if($dt=='all'){ $dtpost=''; }
+                            if($dt=='selected') { $dtpre = $_POST['domain_targeted']; foreach($dtpre as $dtafter){ $dtpost.=$dtafter.";"; } $dtarr=substr($dtpost,0,-1); $dtarr=explode(";",$dtarr); }
+
+                        $dayparting = implode(";",$_POST['dayparting']).';';
+                        $dpartarr = explode(";",$dayparting);
+
+
+                        $domainsArray = explode("\n",$_REQUEST['domain_targeted']); 
+                        $domainsArray = array_filter($domainsArray, 'trim');
+                        $domains = array_map('trim',$domainsArray);
+                        $domains = array_unique($domains);
                 
-                }
+                        $domainErrors ='';
+                        $validUrl = "";
+                        if($url){
+                            //$Checkurl = parse_url($url);
+                            if ((substr($url, 0, 7) == "http://") || (substr($url, 0, 8) == "https://") ){
+                            $validUrl = '1';
+                            }else{
+                            $validUrl = '0';
+                            }
+                        }
+                        foreach ($domains as $key => $value) {  
+
+                                if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
+                                    
+                                        $domainErrors .=  "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
+                                        <h4><i class='fa fa-warning'></i> Warning!</h4>
+                                        <p> ".$value." is not a valid domain.</p>
+                                        </div>";
+                                }
+                            }    
+                        /// validation for the subid
+                        $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
+                    
+
+                        if($pt1=='all'){ 
+                            $pub1 = 'all';
+                        }
+                        if($pt1=='selected') { 
+                            $pub1 = 'white';   
+                        }
+                        if($pt1=='selectedexec'){
+                        $pub1 = 'black';        
+                        } 
+                        $selectpub =  "";
+                        /// validate oubid //
+                        if($pub1 == 'black' || $pub1 == 'white' ){
+                                if((!isset($_POST['publishers']) && (empty($_POST['publishers'])))){
+                                    $selectpub =  0;
+                                }
+                        }
+                        /// subid
+                        $checksub = "";
+                        $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
+                            if($st=='all'){ 
+                                $subid = 'all';
+                            }
+                            if($st=='selected') { 
+                                $subid = 'white';   
+                            }
+                            if($st=='selectedexec'){
+                            $subid = 'black';        
+                            }  
+                        $subiddd = explode("\n",$_REQUEST['publisher_subid']);
+
+                        if($subid != 'all' ){
+                            foreach($subiddd as $subidcheck){
+                            
+                                if(strpos($subidcheck, '.') !== false){
+                                        $checksub = 1;
+                                    }else{
+                                    
+                                        $checksub = 0;
+                                        break;
+                                    }
+                            } 
+
+                        foreach ($subiddd as $subb) {
+                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                if(strlen($pubidsnew) == 0 ){
+                                    if($subid != 'all'){
+                                
+                                        $checksub = 0;
+                                    }
+                                    break;
+                                }  
+                                
+                            }
+                        }
+                        if($subid == 'black' || $subid == 'white' ){
+                            if((!isset($_POST['publisher_subid']) && (empty($_REQUEST['publisher_subid'])))){
+                        
+                                $checksub =  0;
+                            }
+                        }  
+                                        /// for blacklist ///  
+                        $totalblacklist  = "";               
+                        if( $pub1 == 'black' ){
+                            $totalpub = count($_POST['publishers']);
+                            $avaliablepub = $_POST['countpub'];
+                            if($avaliablepub == $totalpub ){
+                                    $totalblacklist = 1;
+                            }
+                        }
+                        /////    stop the duplicate subids ////
+                        $duplictaesubid = 0;
+                        $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
+                        $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
+                        $subiddd = array_filter($subiddd, 'trim');
+                        if($st == 'selected'  || $st == 'selectedexec'){
+                            $newsubid =(array_map(function($num){
+                                    return '"'.trim($num).'"';
+                                },$subiddd)); 
+
+                            $unique = array_unique($newsubid);
+                            $uniquesubid = count(array_unique($newsubid));
+                            $subidcount = count($newsubid);
+                            if($uniquesubid < $subidcount){
+                                    $duplictaesubid = 1;
+                            }
+
+                        }
+                        /// for with respect pubid //
+                        $relativesubid = 1; 
+                        if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
+                            /// for with respect pubid //
+                            $publishersIdscheck = array();
+                            /// white pubid //
+                            if($pt1=='selected') { 
+                                foreach ($publisherspre as $key => $publisher_ids) {
+                                    $bid_value = 100;
+                                    if(!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100){            
+                                        $bid_value = 100;   
+                                    }
+
+                                    if(isset($publishersarr_values[$publisher_ids]) && $publishersarr_values[$publisher_ids] <> 0 && $publishersarr_values[$publisher_ids] <> 100){         
+                                        $bid_value = $publishersarr_values[$publisher_ids];
+                                    }
+                                    $publishersIdscheck[] = $publisher_ids;              
+                                }
+
+                            }
+                            //// black pubid //
+                            if($pt1=='selectedexec') { 
+                                foreach ($publisherspre as $key => $publisher_ids) {
+                                    $publishersIdscheck[] = $publisher_ids;              
+                                }
+
+                            }
+
+                            $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
+                            $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
+                            $subiddd = array_filter($subiddd, 'trim');
+                            /// white  subid //
+                            if($st == 'selected'){
+                                /*$dt = explode(".",$subb);
+                            // echo "me hwr";*/
+                                foreach($subiddd as $subb){
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (!in_array($pubidsnew, $publishersIdscheck)){
+                                        $relativesubid = '0';
+                                        break;
+                                    }
+                                }
+                            }
+                        
+                            /// blacksubid
+                            $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
+                            if($st == 'selectedexec' && $pt1 != 'selectedexec'){
+                                
+                                foreach($subiddd as $subb){ 
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (!in_array($pubidsnew, $publishersIdscheck)){
+                                        $relativesubid = '0';
+                                        break;
+                                    }
+                                }
+                            }
+                        }    
+                        if($title==''){ 
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Enter your campaign title.</p>
+                            </div>';
+                        }else if($advertiserValue=='') {
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select advertiser.</p>
+                            </div>';
+                        }else if($duplictaesubid == '1'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>  Duplicate subids not allowed.</p>
+                            </div>';      
+                        }else if($relativesubid == '0'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please add a subid which correspond to your whitelisted publisher(s). </p>
+                            </div>';       
+                        }else if($totalblacklist == '1'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>You can`t blacklist the all Publisher Ids. </p>
+                            </div>'; 
+                        }else if($url=='') {
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Enter your landing page URL.</p>
+                            </div>';
+                        }else if($validUrl == '0'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please add the Landing Url with the https or http.</p>
+                            </div>';
+                        }else if($checksub == '0'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please add the subids  proper format. </p>
+                            </div>';
+                        }else if($selectpub == '0'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please add the publishers ID. </p>
+                            </div>';                
+                        }else if($pt == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select publishers.</p>
+                            </div>';
+                        }else if($st == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select subids.</p>
+                            </div>';
+                        }else if($dv == 'selected' && in_array(2, $_POST['devicetype']) && $db == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select mobile brands.</p>
+                            </div>';
+                        }else if($br == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select browsers.</p>
+                            </div>';
+                        }else if($co == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select countries.</p>
+                            </div>';
+                        }else if($dv == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select devices.</p>
+                            </div>';
+                        }else if($ct == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select connection type.</p>
+                            </div>';
+                        }else if($ct == 'selected' && in_array(2, $_POST['connectiontype']) && $mc == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select mobile carrier.</p>
+                            </div>';
+                        }else if($ops == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select operating system.</p>
+                            </div>';
+                        }else if($dt == ''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select domain targeting.</p>
+                            </div>';
+                        }else if($minbid>$maxbid){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>The maximum bid must be equal or higher than the minimum bid.</p>
+                            </div>';
+                        }else if($maxbid<0.10){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>The bid must be equal or higher than $0.10 USD.</p>
+                            </div>';
+                        // } else if($budget<'1'){
+                        // echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        // <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        // <p>The budget must be higher or equal to $1.00 USD.</p>
+                        // </div>';
+                        }else if ($domainErrors){
+                            echo $domainErrors;
+
+                        }else if($budget<$maxbid && $budget>'0'){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>The budget must be higher or equal to your maximum bid.</p>
+                            </div>';
+                        }
+                        //  else if($budget>$q[money]){
+                        // echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        // <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        // <p>You can not allocate a budget higher than your available funds.</p>
+                        // </div>';
+                        // } 
+                        else if($blacklisting == 1 && $blacklisting_value <= 0  ){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please enter max impressions.</p>
+                            </div>';
+                        }
+                        else if($daily_limit>'0' && (!(is_numeric($daily_limit)))){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Invalid daily limit amount.</p>
+                            </div>';
+                        } 
+                        else if($countrypost==''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select the countries if you have chosen the "Selected countries" option.</p>
+                            </div>';
+                        } else if($categorypost==''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select at least one category.</p>
+                            </div>';
+                        } else if($browserpost==''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select the browsers if you have chosen the "Selected browsers" option.</p>
+                            </div>';
+                        } else if($opsyspost==''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select the operating systems if you have chosen the "Selected operating systems" option.</p>
+                            </div>';
+                        } else if($dayparting==''){
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>Please select at least one value in the day parting section.</p>
+                            </div>';
+                        } else {
+                        
+                            $time = time();
+                            ?>
+                            <input type="hidden"  id="chacksubmit" value="1">
+                            <?php
+                            //mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$advertiserValue','Campaign submission','Your campaign has been successfully submitted. A <b>myDSP</b> agent will review it A.S.A.P.','info','$time','1')");
+                            
+                            $url = htmlspecialchars_decode($url);
+                            
+                            // $sqlselect = "SELECT `id` FROM `campaigns` ORDER BY `id` desc limit 1";
+                            // $SelectDataRows = mysql_query($sqlselect);
+                            
+                            // while($data=mysql_fetch_assoc($SelectDataRows)){ 
+                            //     $last_id=$data['id']+1;
+                            //     $camp_sql = "INSERT INTO `campaigns` (`id`,`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`budget`,`status`,`allowed`,`domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,`devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,`last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`) VALUES('$last_id','$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','Pending','2','','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget','".$q["auto_cloaker"]."', 'New','$publishertargeting_all')";
+
+                            //     // echo $camp_sql;
+                            //     mysql_query($camp_sql);
+
+                            //     $campaign_id = $last_id;
+                            // }
+                            $subidstargetingpost = 0;
+                            $blacklisting_value = 0;
+                           
+                            $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
+                            `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
+                            `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
+                            `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`) 
+                            VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','Pending','2',
+                            '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
+                            '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
+                            '".$q["auto_cloaker"]."', 'New','$publishertargeting_all', '$campaign_budget')";
+
+                            
+                            // echo $camp_sql;
+                            $abc = mysql_query($camp_sql);
+                            if (!$abc) {
+                                echo '<div class="alert alert-danger alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                <h4><i class="fa fa-danger"></i> MYSQL Validation Error!</h4>
+                                <p>Invalid query: '. mysql_error().'</p>
+                                <p>Budget: '.$budget.'</p>
+                                </div>';
+                                
+                            }else{
+                                if($pt == 'all'){
+                                    /* $ids = join(',', array_map('intval', $categorypre));
                 
-                }
-                ?>
+                                    $query = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
+                
+                                    while ($row = mysql_fetch_assoc($query)) {
+                
+                                    mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$campaign_id','$row[publiser_id]','100')");     
+                                    }*/
+                
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                    
+                                }elseif($pt == 'selected'){
+                
+                                    foreach ($publisherspre as $key => $publisher_ids) {
+                    
+                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','100')");      
+                                    }
+                                
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')");      
+                
+                                }elseif($pt == 'selectedexec'){
+                
+                                    foreach ($publisherspre as $key => $publisher_ids) {
+                
+                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','0')");      
+                                    }
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')"); 
+                                    
+                                    
+                                }
+                
+                                $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
+                                
+                                $subiddd = array_filter($subiddd, 'trim');
+                
+                                if($subid == 'all'){
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')"); 
+                                }elseif($subid == 'white'){
+                                                    foreach ($subiddd as $subb) {
+                                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                        $subidnew1 = substr($subb, strpos($subb, '.'));
+                                        $subidnew = ltrim($subidnew1, '.');
+                                        // echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')";
+                                        //echo "<br>";
+                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')");      
+                                    }
+                
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')"); 
+                
+                                }elseif($subid == 'black'){
+                
+                                    foreach ($subiddd as $subb) {
+                                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                        $subidnew1 = substr($subb, strpos($subb, '.'));
+                                        $subidnew = ltrim($subidnew1, '.');
+                                        /* echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew,'0')";
+                                            echo "<br>";*/
+                                        $dt = explode(".",$subb);
+                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','0')");      
+                                    }
+                                
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                }
+                
+                                if($domainSelected == 'all'){
+                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");  
+                                }elseif($domainSelected == 'white'){
+                                    foreach ($domains as $domainValue) {
+            
+                                            
+                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");      
+                                    }
+            
+                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','0')");   
+            
+                                }elseif($domainSelected == 'black'){
+                                    foreach ($domains as $domainValue) {
+                                        
+                                        // $dt = explode(".",$subb);
+                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','0')");      
+                                    }
+                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')"); 
+                                }
+                
+                                // mysql_query("UPDATE `users` SET `money`=`money`-'$budget' WHERE `username`='$user'");
+                                echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                                <p>You have successfully submitted your campaign for verification.</p>
+                                </div>';
+                            }
+                                
+                        }
+                
+                    } // if isset post dosub close
+                    ?>
                 <div class="row form-group">
                     <div class="col-md-3 cmntext">
                     <label>Campaign Name :</label>
@@ -1348,7 +1353,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                         </div>
                          
                         <div class="radio radio-inline radio-success" style="width:50%">
-                            <input id=dvselected type="radio" name="dv" value="4" style="float:left;" <? if(in_array('2',$devicetypearr)) { echo 'checked'; } ?> autocomplete=off  class="device_type_selection" />
+                            <input id=dvselected type="radio" name="dv" value="4" style="float:left;" <? if(in_array('4',$devicetypearr)) { echo 'checked'; } ?> autocomplete=off  class="device_type_selection" />
                             <label for=dvselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" >
                               Mobile
                             </label>
@@ -1625,7 +1630,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
 
 
 
-                <div class="row form-group">
+                <!-- <div class="row form-group">
                 <div class="col-md-3 cmntext">
                 <label style="line-height:16px;">Campaign budget :</label>
                 </div>
@@ -1636,265 +1641,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                     <span class="input-group-addon">USD</span>
                   </div>
                 </div>
-                </div>
-
-
-
-                
-                
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Day parting :</label>
-                </div>
-                <div class="col-md-9">
-                    <div class="table-responsive daysorting">
-                    <table>
-                        <tr>
-                            <th>Day/Hour&nbsp;&nbsp;</th>
-                            <th style="padding-left:5px;">0</th>
-                            <th style="padding-left:5px;">1</th>
-                            <th style="padding-left:5px;">2</th>
-                            <th style="padding-left:5px;">3</th>
-                            <th style="padding-left:5px;">4</th>
-                            <th style="padding-left:5px;">5</th>
-                            <th style="padding-left:5px;">6</th>
-                            <th style="padding-left:5px;">7</th>
-                            <th style="padding-left:5px;">8</th>
-                            <th style="padding-left:5px;">9</th>
-                            <th style="padding-left:1px;">10</th>
-                            <th style="padding-left:1px;">11</th>
-                            <th style="padding-left:1px;">12</th>
-                            <th style="padding-left:1px;">13</th>
-                            <th style="padding-left:1px;">14</th>
-                            <th style="padding-left:1px;">15</th>
-                            <th style="padding-left:1px;">16</th>
-                            <th style="padding-left:1px;">17</th>
-                            <th style="padding-left:1px;">18</th>
-                            <th style="padding-left:1px;">19</th>
-                            <th style="padding-left:1px;">20</th>
-                            <th style="padding-left:1px;">21</th>
-                            <th style="padding-left:1px;">22</th>
-                            <th style="padding-left:1px;">23</th>
-                        </tr>
-                        <tr>
-                            <td>Monday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-1-0" name="dayparting[]" value="1-0" <? if(in_array('1-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-0" name="dh-1-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-1" name="dayparting[]" value="1-1" <? if(in_array('1-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-1" name="dh-1-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-2" name="dayparting[]" value="1-2" <? if(in_array('1-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-2" name="dh-1-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-3" name="dayparting[]" value="1-3" <? if(in_array('1-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-3" name="dh-1-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-4" name="dayparting[]" value="1-4" <? if(in_array('1-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-4" name="dh-1-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-5" name="dayparting[]" value="1-5" <? if(in_array('1-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-5" name="dh-1-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-6" name="dayparting[]" value="1-6" <? if(in_array('1-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-6" name="dh-1-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-7" name="dayparting[]" value="1-7" <? if(in_array('1-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-7" name="dh-1-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-8" name="dayparting[]" value="1-8" <? if(in_array('1-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-8" name="dh-1-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-9" name="dayparting[]" value="1-9" <? if(in_array('1-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-9" name="dh-1-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-10" name="dayparting[]" value="1-10" <? if(in_array('1-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-10" name="dh-1-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-11" name="dayparting[]" value="1-11" <? if(in_array('1-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-11" name="dh-1-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-12" name="dayparting[]" value="1-12" <? if(in_array('1-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-12" name="dh-1-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-13" name="dayparting[]" value="1-13" <? if(in_array('1-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-13" name="dh-1-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-14" name="dayparting[]" value="1-14" <? if(in_array('1-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-14" name="dh-1-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-15" name="dayparting[]" value="1-15" <? if(in_array('1-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-15" name="dh-1-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-16" name="dayparting[]" value="1-16" <? if(in_array('1-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-16" name="dh-1-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-17" name="dayparting[]" value="1-17" <? if(in_array('1-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-17" name="dh-1-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-18" name="dayparting[]" value="1-18" <? if(in_array('1-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-18" name="dh-1-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-19" name="dayparting[]" value="1-19" <? if(in_array('1-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-19" name="dh-1-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-20" name="dayparting[]" value="1-20" <? if(in_array('1-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-20" name="dh-1-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-21" name="dayparting[]" value="1-21" <? if(in_array('1-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-21" name="dh-1-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-22" name="dayparting[]" value="1-22" <? if(in_array('1-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-22" name="dh-1-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-1-23" name="dayparting[]" value="1-23" <? if(in_array('1-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-23" name="dh-1-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Tuesday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-2-0" name="dayparting[]" value="2-0" <? if(in_array('2-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-0" name="dh-2-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-1" name="dayparting[]" value="2-1" <? if(in_array('2-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-1" name="dh-2-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-2" name="dayparting[]" value="2-2" <? if(in_array('2-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-2" name="dh-2-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-3" name="dayparting[]" value="2-3" <? if(in_array('2-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-3" name="dh-2-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-4" name="dayparting[]" value="2-4" <? if(in_array('2-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-4" name="dh-2-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-5" name="dayparting[]" value="2-5" <? if(in_array('2-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-5" name="dh-2-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-6" name="dayparting[]" value="2-6" <? if(in_array('2-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-6" name="dh-2-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-7" name="dayparting[]" value="2-7" <? if(in_array('2-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-7" name="dh-2-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-8" name="dayparting[]" value="2-8" <? if(in_array('2-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-8" name="dh-2-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-9" name="dayparting[]" value="2-9" <? if(in_array('2-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-9" name="dh-2-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-10" name="dayparting[]" value="2-10" <? if(in_array('2-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-10" name="dh-2-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-11" name="dayparting[]" value="2-11" <? if(in_array('2-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-11" name="dh-2-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-12" name="dayparting[]" value="2-12" <? if(in_array('2-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-12" name="dh-2-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-13" name="dayparting[]" value="2-13" <? if(in_array('2-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-13" name="dh-2-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-14" name="dayparting[]" value="2-14" <? if(in_array('2-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-14" name="dh-2-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-15" name="dayparting[]" value="2-15" <? if(in_array('2-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-15" name="dh-2-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-16" name="dayparting[]" value="2-16" <? if(in_array('2-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-16" name="dh-2-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-17" name="dayparting[]" value="2-17" <? if(in_array('2-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-17" name="dh-2-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-18" name="dayparting[]" value="2-18" <? if(in_array('2-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-18" name="dh-2-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-19" name="dayparting[]" value="2-19" <? if(in_array('2-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-19" name="dh-2-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-20" name="dayparting[]" value="2-20" <? if(in_array('2-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-20" name="dh-2-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-21" name="dayparting[]" value="2-21" <? if(in_array('2-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-21" name="dh-2-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-22" name="dayparting[]" value="2-22" <? if(in_array('2-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-22" name="dh-2-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-2-23" name="dayparting[]" value="2-23" <? if(in_array('2-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-23" name="dh-2-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Wednesday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-3-0" name="dayparting[]" value="3-0" <? if(in_array('3-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-0" name="dh-3-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-1" name="dayparting[]" value="3-1" <? if(in_array('3-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-1" name="dh-3-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-2" name="dayparting[]" value="3-2" <? if(in_array('3-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-2" name="dh-3-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-3" name="dayparting[]" value="3-3" <? if(in_array('3-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-3" name="dh-3-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-4" name="dayparting[]" value="3-4" <? if(in_array('3-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-4" name="dh-3-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-5" name="dayparting[]" value="3-5" <? if(in_array('3-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-5" name="dh-3-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-6" name="dayparting[]" value="3-6" <? if(in_array('3-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-6" name="dh-3-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-7" name="dayparting[]" value="3-7" <? if(in_array('3-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-7" name="dh-3-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-8" name="dayparting[]" value="3-8" <? if(in_array('3-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-8" name="dh-3-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-9" name="dayparting[]" value="3-9" <? if(in_array('3-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-9" name="dh-3-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-10" name="dayparting[]" value="3-10" <? if(in_array('3-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-10" name="dh-3-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-11" name="dayparting[]" value="3-11" <? if(in_array('3-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-11" name="dh-3-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-12" name="dayparting[]" value="3-12" <? if(in_array('3-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-12" name="dh-3-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-13" name="dayparting[]" value="3-13" <? if(in_array('3-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-13" name="dh-3-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-14" name="dayparting[]" value="3-14" <? if(in_array('3-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-14" name="dh-3-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-15" name="dayparting[]" value="3-15" <? if(in_array('3-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-15" name="dh-3-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-16" name="dayparting[]" value="3-16" <? if(in_array('3-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-16" name="dh-3-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-17" name="dayparting[]" value="3-17" <? if(in_array('3-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-17" name="dh-3-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-18" name="dayparting[]" value="3-18" <? if(in_array('3-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-18" name="dh-3-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-19" name="dayparting[]" value="3-19" <? if(in_array('3-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-19" name="dh-3-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-20" name="dayparting[]" value="3-20" <? if(in_array('3-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-20" name="dh-3-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-21" name="dayparting[]" value="3-21" <? if(in_array('3-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-21" name="dh-3-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-22" name="dayparting[]" value="3-22" <? if(in_array('3-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-22" name="dh-3-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-3-23" name="dayparting[]" value="3-23" <? if(in_array('3-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-23" name="dh-3-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Thursday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-4-0" name="dayparting[]" value="4-0" <? if(in_array('4-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-0" name="dh-4-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-1" name="dayparting[]" value="4-1" <? if(in_array('4-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-1" name="dh-4-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-2" name="dayparting[]" value="4-2" <? if(in_array('4-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-2" name="dh-4-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-3" name="dayparting[]" value="4-3" <? if(in_array('4-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-3" name="dh-4-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-4" name="dayparting[]" value="4-4" <? if(in_array('4-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-4" name="dh-4-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-5" name="dayparting[]" value="4-5" <? if(in_array('4-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-5" name="dh-4-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-6" name="dayparting[]" value="4-6" <? if(in_array('4-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-6" name="dh-4-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-7" name="dayparting[]" value="4-7" <? if(in_array('4-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-7" name="dh-4-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-8" name="dayparting[]" value="4-8" <? if(in_array('4-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-8" name="dh-4-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-9" name="dayparting[]" value="4-9" <? if(in_array('4-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-9" name="dh-4-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-10" name="dayparting[]" value="4-10" <? if(in_array('4-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-10" name="dh-4-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-11" name="dayparting[]" value="4-11" <? if(in_array('4-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-11" name="dh-4-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-12" name="dayparting[]" value="4-12" <? if(in_array('4-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-12" name="dh-4-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-13" name="dayparting[]" value="4-13" <? if(in_array('4-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-13" name="dh-4-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-14" name="dayparting[]" value="4-14" <? if(in_array('4-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-14" name="dh-4-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-15" name="dayparting[]" value="4-15" <? if(in_array('4-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-15" name="dh-4-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-16" name="dayparting[]" value="4-16" <? if(in_array('4-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-16" name="dh-4-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-17" name="dayparting[]" value="4-17" <? if(in_array('4-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-17" name="dh-4-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-18" name="dayparting[]" value="4-18" <? if(in_array('4-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-18" name="dh-4-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-19" name="dayparting[]" value="4-19" <? if(in_array('4-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-19" name="dh-4-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-20" name="dayparting[]" value="4-20" <? if(in_array('4-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-20" name="dh-4-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-21" name="dayparting[]" value="4-21" <? if(in_array('4-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-21" name="dh-4-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-22" name="dayparting[]" value="4-22" <? if(in_array('4-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-22" name="dh-4-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-4-23" name="dayparting[]" value="4-23" <? if(in_array('4-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-23" name="dh-4-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Friday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-5-0" name="dayparting[]" value="5-0" <? if(in_array('5-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-0" name="dh-5-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-1" name="dayparting[]" value="5-1" <? if(in_array('5-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-1" name="dh-5-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-2" name="dayparting[]" value="5-2" <? if(in_array('5-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-2" name="dh-5-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-3" name="dayparting[]" value="5-3" <? if(in_array('5-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-3" name="dh-5-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-4" name="dayparting[]" value="5-4" <? if(in_array('5-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-4" name="dh-5-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-5" name="dayparting[]" value="5-5" <? if(in_array('5-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-5" name="dh-5-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-6" name="dayparting[]" value="5-6" <? if(in_array('5-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-6" name="dh-5-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-7" name="dayparting[]" value="5-7" <? if(in_array('5-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-7" name="dh-5-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-8" name="dayparting[]" value="5-8" <? if(in_array('5-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-8" name="dh-5-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-9" name="dayparting[]" value="5-9" <? if(in_array('5-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-9" name="dh-5-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-10" name="dayparting[]" value="5-10" <? if(in_array('5-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-10" name="dh-5-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-11" name="dayparting[]" value="5-11" <? if(in_array('5-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-11" name="dh-5-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-12" name="dayparting[]" value="5-12" <? if(in_array('5-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-12" name="dh-5-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-13" name="dayparting[]" value="5-13" <? if(in_array('5-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-13" name="dh-5-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-14" name="dayparting[]" value="5-14" <? if(in_array('5-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-14" name="dh-5-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-15" name="dayparting[]" value="5-15" <? if(in_array('5-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-15" name="dh-5-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-16" name="dayparting[]" value="5-16" <? if(in_array('5-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-16" name="dh-5-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-17" name="dayparting[]" value="5-17" <? if(in_array('5-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-17" name="dh-5-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-18" name="dayparting[]" value="5-18" <? if(in_array('5-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-18" name="dh-5-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-19" name="dayparting[]" value="5-19" <? if(in_array('5-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-19" name="dh-5-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-20" name="dayparting[]" value="5-20" <? if(in_array('5-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-20" name="dh-5-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-21" name="dayparting[]" value="5-21" <? if(in_array('5-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-21" name="dh-5-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-22" name="dayparting[]" value="5-22" <? if(in_array('5-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-22" name="dh-5-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-5-23" name="dayparting[]" value="5-23" <? if(in_array('5-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-23" name="dh-5-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Saturday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-6-0" name="dayparting[]" value="6-0" <? if(in_array('6-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-0" name="dh-6-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-1" name="dayparting[]" value="6-1" <? if(in_array('6-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-1" name="dh-6-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-2" name="dayparting[]" value="6-2" <? if(in_array('6-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-2" name="dh-6-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-3" name="dayparting[]" value="6-3" <? if(in_array('6-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-3" name="dh-6-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-4" name="dayparting[]" value="6-4" <? if(in_array('6-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-4" name="dh-6-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-5" name="dayparting[]" value="6-5" <? if(in_array('6-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-5" name="dh-6-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-6" name="dayparting[]" value="6-6" <? if(in_array('6-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-6" name="dh-6-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-7" name="dayparting[]" value="6-7" <? if(in_array('6-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-7" name="dh-6-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-8" name="dayparting[]" value="6-8" <? if(in_array('6-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-8" name="dh-6-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-9" name="dayparting[]" value="6-9" <? if(in_array('6-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-9" name="dh-6-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-10" name="dayparting[]" value="6-10" <? if(in_array('6-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-10" name="dh-6-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-11" name="dayparting[]" value="6-11" <? if(in_array('6-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-11" name="dh-6-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-12" name="dayparting[]" value="6-12" <? if(in_array('6-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-12" name="dh-6-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-13" name="dayparting[]" value="6-13" <? if(in_array('6-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-13" name="dh-6-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-14" name="dayparting[]" value="6-14" <? if(in_array('6-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-14" name="dh-6-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-15" name="dayparting[]" value="6-15" <? if(in_array('6-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-15" name="dh-6-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-16" name="dayparting[]" value="6-16" <? if(in_array('6-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-16" name="dh-6-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-17" name="dayparting[]" value="6-17" <? if(in_array('6-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-17" name="dh-6-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-18" name="dayparting[]" value="6-18" <? if(in_array('6-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-18" name="dh-6-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-19" name="dayparting[]" value="6-19" <? if(in_array('6-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-19" name="dh-6-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-20" name="dayparting[]" value="6-20" <? if(in_array('6-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-20" name="dh-6-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-21" name="dayparting[]" value="6-21" <? if(in_array('6-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-21" name="dh-6-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-22" name="dayparting[]" value="6-22" <? if(in_array('6-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-22" name="dh-6-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-6-23" name="dayparting[]" value="6-23" <? if(in_array('6-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-23" name="dh-6-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                        <tr>
-                            <td>Sunday&nbsp;&nbsp;</td>
-                            <td><input type="checkbox" id="dh-7-0" name="dayparting[]" value="7-0" <? if(in_array('7-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-0" name="dh-7-0_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-1" name="dayparting[]" value="7-1" <? if(in_array('7-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-1" name="dh-7-1_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-2" name="dayparting[]" value="7-2" <? if(in_array('7-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-2" name="dh-7-2_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-3" name="dayparting[]" value="7-3" <? if(in_array('7-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-3" name="dh-7-3_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-4" name="dayparting[]" value="7-4" <? if(in_array('7-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-4" name="dh-7-4_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-5" name="dayparting[]" value="7-5" <? if(in_array('7-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-5" name="dh-7-5_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-6" name="dayparting[]" value="7-6" <? if(in_array('7-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-6" name="dh-7-6_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-7" name="dayparting[]" value="7-7" <? if(in_array('7-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-7" name="dh-7-7_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-8" name="dayparting[]" value="7-8" <? if(in_array('7-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-8" name="dh-7-8_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-9" name="dayparting[]" value="7-9" <? if(in_array('7-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-9" name="dh-7-9_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-10" name="dayparting[]" value="7-10" <? if(in_array('7-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-10" name="dh-7-10_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-11" name="dayparting[]" value="7-11" <? if(in_array('7-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-11" name="dh-7-11_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-12" name="dayparting[]" value="7-12" <? if(in_array('7-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-12" name="dh-7-12_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-13" name="dayparting[]" value="7-13" <? if(in_array('7-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-13" name="dh-7-13_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-14" name="dayparting[]" value="7-14" <? if(in_array('7-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-14" name="dh-7-14_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-15" name="dayparting[]" value="7-15" <? if(in_array('7-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-15" name="dh-7-15_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-16" name="dayparting[]" value="7-16" <? if(in_array('7-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-16" name="dh-7-16_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-17" name="dayparting[]" value="7-17" <? if(in_array('7-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-17" name="dh-7-17_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-18" name="dayparting[]" value="7-18" <? if(in_array('7-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-18" name="dh-7-18_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-19" name="dayparting[]" value="7-19" <? if(in_array('7-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-19" name="dh-7-19_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-20" name="dayparting[]" value="7-20" <? if(in_array('7-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-20" name="dh-7-20_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-21" name="dayparting[]" value="7-21" <? if(in_array('7-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-21" name="dh-7-21_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-22" name="dayparting[]" value="7-22" <? if(in_array('7-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-22" name="dh-7-22_lbl" class="css-label med elegant"></label></td>
-                            <td><input type="checkbox" id="dh-7-23" name="dayparting[]" value="7-23" <? if(in_array('7-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-23" name="dh-7-23_lbl" class="css-label med elegant"></label></td>
-                        </tr>
-                    </table>
-
-                    <div class="time_zone_paltform  text-right col-md-9" style="margin-top: 10px;"><b>Time Zone: Pacific Standard Time (PST)</b></div>
-                </div>
-                </div>
-                </div>
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Delivery speed :</label>
-                </div>
-                <div class="col-md-8">
-                    
-                    <div class="radio radio-inline" style="width:35%">
-                    <input id="dspeedasap" type="radio" name="dspeed" value="asap" style="float:left;" <? if($_REQUEST['dspeed']=='asap') { echo 'checked'; } if($_REQUEST['dspeed']=='') { echo 'checked'; } ?> />
-                    <label for="dspeedasap" style="font-weight:400; margin-right:10px;">
-                      A.S.A.P.
-                    </label>
-                    </div>
-                     
-                    <div class="radio radio-inline" style="width:50%">
-                    <input id="dspeedasapeven" type="radio" name="dspeed" value="even" style="float:left;" <? if($_REQUEST['dspeed']=='even') { echo 'checked'; } ?> autocomplete=off/>
-                    <label for="dspeedasapeven" style="font-weight:400;margin-left:10px;">
-                      Even delivery
-                    </label>
-                    </div>
-                    
-                </div>
-                </div>
-
-
+                </div> -->
 
                 <div class="row form-group">
                     <div class="col-md-3 cmntext">
@@ -1939,6 +1686,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                         </div>
                     </div>
                 </div>
+                
                 <div class="row form-group">
                     <div class="col-md-3 cmntext" align="right">
                         <label style="line-height:16px;">Total budget :</label>
@@ -1946,26 +1694,286 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                     <div class="col-md-3">
                         <div class="input-group" data-toggle="tooltip" title="" data-original-title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
                             <span class="input-group-addon">$</span>
-                            <input type="text" class="form-control" name="budget" id="budget" value="" autocomplete="off">
+                            <input type="text" class="form-control" name="budget" id="budget" value="<?=htmlspecialchars($_REQUEST['budget'],ENT_QUOTES);?>" autocomplete="off">
                             <span class="input-group-addon">USD</span>
                         </div>
                     </div>
-                </div>                          
-            <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label style="line-height:16px;">Frequency :</label>
                 </div>
-                <div class="col-md-6">
-                  <div class="input-group" data-toggle="tooltip" title="Maximum clicks / visitor. 0 = no limit.">
-                    <input type="number" min=0 class="form-control" name="frequency" id="frequency" value="<?=htmlspecialchars($_REQUEST['frequency']==""?"5":$_REQUEST['frequency'],ENT_QUOTES);?>" autocomplete="off">
-                    <span class="input-group-addon">per</span>
-                    <select name="frequencyperiod" id="frequencyperiod" class="form-control">
-                        <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Minute"?"selected":"",ENT_QUOTES);?> >Minute</option>
-                        <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Hour"?"selected":"",ENT_QUOTES);?> >Hour</option>
-                        <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Day"||$_REQUEST['frequencyperiod']==""?"selected":"",ENT_QUOTES);?> >Day</option>
-                    </select>
-                  </div>
+
+
+                <div class="row form-group">
+                    <div class="col-md-3 cmntext">
+                        <label>Day parting :</label>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="table-responsive daysorting">
+                            <table>
+                                <tr>
+                                    <th>Day/Hour&nbsp;&nbsp;</th>
+                                    <th style="padding-left:5px;">0</th>
+                                    <th style="padding-left:5px;">1</th>
+                                    <th style="padding-left:5px;">2</th>
+                                    <th style="padding-left:5px;">3</th>
+                                    <th style="padding-left:5px;">4</th>
+                                    <th style="padding-left:5px;">5</th>
+                                    <th style="padding-left:5px;">6</th>
+                                    <th style="padding-left:5px;">7</th>
+                                    <th style="padding-left:5px;">8</th>
+                                    <th style="padding-left:5px;">9</th>
+                                    <th style="padding-left:1px;">10</th>
+                                    <th style="padding-left:1px;">11</th>
+                                    <th style="padding-left:1px;">12</th>
+                                    <th style="padding-left:1px;">13</th>
+                                    <th style="padding-left:1px;">14</th>
+                                    <th style="padding-left:1px;">15</th>
+                                    <th style="padding-left:1px;">16</th>
+                                    <th style="padding-left:1px;">17</th>
+                                    <th style="padding-left:1px;">18</th>
+                                    <th style="padding-left:1px;">19</th>
+                                    <th style="padding-left:1px;">20</th>
+                                    <th style="padding-left:1px;">21</th>
+                                    <th style="padding-left:1px;">22</th>
+                                    <th style="padding-left:1px;">23</th>
+                                </tr>
+                                <tr>
+                                    <td>Monday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-1-0" name="dayparting[]" value="1-0" <? if(in_array('1-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-0" name="dh-1-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-1" name="dayparting[]" value="1-1" <? if(in_array('1-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-1" name="dh-1-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-2" name="dayparting[]" value="1-2" <? if(in_array('1-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-2" name="dh-1-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-3" name="dayparting[]" value="1-3" <? if(in_array('1-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-3" name="dh-1-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-4" name="dayparting[]" value="1-4" <? if(in_array('1-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-4" name="dh-1-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-5" name="dayparting[]" value="1-5" <? if(in_array('1-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-5" name="dh-1-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-6" name="dayparting[]" value="1-6" <? if(in_array('1-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-6" name="dh-1-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-7" name="dayparting[]" value="1-7" <? if(in_array('1-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-7" name="dh-1-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-8" name="dayparting[]" value="1-8" <? if(in_array('1-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-8" name="dh-1-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-9" name="dayparting[]" value="1-9" <? if(in_array('1-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-9" name="dh-1-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-10" name="dayparting[]" value="1-10" <? if(in_array('1-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-10" name="dh-1-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-11" name="dayparting[]" value="1-11" <? if(in_array('1-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-11" name="dh-1-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-12" name="dayparting[]" value="1-12" <? if(in_array('1-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-12" name="dh-1-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-13" name="dayparting[]" value="1-13" <? if(in_array('1-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-13" name="dh-1-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-14" name="dayparting[]" value="1-14" <? if(in_array('1-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-14" name="dh-1-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-15" name="dayparting[]" value="1-15" <? if(in_array('1-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-15" name="dh-1-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-16" name="dayparting[]" value="1-16" <? if(in_array('1-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-16" name="dh-1-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-17" name="dayparting[]" value="1-17" <? if(in_array('1-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-17" name="dh-1-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-18" name="dayparting[]" value="1-18" <? if(in_array('1-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-18" name="dh-1-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-19" name="dayparting[]" value="1-19" <? if(in_array('1-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-19" name="dh-1-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-20" name="dayparting[]" value="1-20" <? if(in_array('1-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-20" name="dh-1-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-21" name="dayparting[]" value="1-21" <? if(in_array('1-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-21" name="dh-1-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-22" name="dayparting[]" value="1-22" <? if(in_array('1-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-22" name="dh-1-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-1-23" name="dayparting[]" value="1-23" <? if(in_array('1-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-1-23" name="dh-1-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Tuesday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-2-0" name="dayparting[]" value="2-0" <? if(in_array('2-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-0" name="dh-2-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-1" name="dayparting[]" value="2-1" <? if(in_array('2-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-1" name="dh-2-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-2" name="dayparting[]" value="2-2" <? if(in_array('2-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-2" name="dh-2-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-3" name="dayparting[]" value="2-3" <? if(in_array('2-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-3" name="dh-2-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-4" name="dayparting[]" value="2-4" <? if(in_array('2-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-4" name="dh-2-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-5" name="dayparting[]" value="2-5" <? if(in_array('2-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-5" name="dh-2-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-6" name="dayparting[]" value="2-6" <? if(in_array('2-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-6" name="dh-2-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-7" name="dayparting[]" value="2-7" <? if(in_array('2-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-7" name="dh-2-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-8" name="dayparting[]" value="2-8" <? if(in_array('2-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-8" name="dh-2-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-9" name="dayparting[]" value="2-9" <? if(in_array('2-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-9" name="dh-2-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-10" name="dayparting[]" value="2-10" <? if(in_array('2-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-10" name="dh-2-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-11" name="dayparting[]" value="2-11" <? if(in_array('2-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-11" name="dh-2-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-12" name="dayparting[]" value="2-12" <? if(in_array('2-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-12" name="dh-2-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-13" name="dayparting[]" value="2-13" <? if(in_array('2-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-13" name="dh-2-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-14" name="dayparting[]" value="2-14" <? if(in_array('2-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-14" name="dh-2-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-15" name="dayparting[]" value="2-15" <? if(in_array('2-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-15" name="dh-2-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-16" name="dayparting[]" value="2-16" <? if(in_array('2-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-16" name="dh-2-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-17" name="dayparting[]" value="2-17" <? if(in_array('2-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-17" name="dh-2-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-18" name="dayparting[]" value="2-18" <? if(in_array('2-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-18" name="dh-2-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-19" name="dayparting[]" value="2-19" <? if(in_array('2-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-19" name="dh-2-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-20" name="dayparting[]" value="2-20" <? if(in_array('2-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-20" name="dh-2-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-21" name="dayparting[]" value="2-21" <? if(in_array('2-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-21" name="dh-2-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-22" name="dayparting[]" value="2-22" <? if(in_array('2-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-22" name="dh-2-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-2-23" name="dayparting[]" value="2-23" <? if(in_array('2-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-2-23" name="dh-2-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Wednesday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-3-0" name="dayparting[]" value="3-0" <? if(in_array('3-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-0" name="dh-3-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-1" name="dayparting[]" value="3-1" <? if(in_array('3-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-1" name="dh-3-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-2" name="dayparting[]" value="3-2" <? if(in_array('3-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-2" name="dh-3-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-3" name="dayparting[]" value="3-3" <? if(in_array('3-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-3" name="dh-3-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-4" name="dayparting[]" value="3-4" <? if(in_array('3-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-4" name="dh-3-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-5" name="dayparting[]" value="3-5" <? if(in_array('3-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-5" name="dh-3-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-6" name="dayparting[]" value="3-6" <? if(in_array('3-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-6" name="dh-3-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-7" name="dayparting[]" value="3-7" <? if(in_array('3-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-7" name="dh-3-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-8" name="dayparting[]" value="3-8" <? if(in_array('3-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-8" name="dh-3-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-9" name="dayparting[]" value="3-9" <? if(in_array('3-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-9" name="dh-3-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-10" name="dayparting[]" value="3-10" <? if(in_array('3-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-10" name="dh-3-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-11" name="dayparting[]" value="3-11" <? if(in_array('3-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-11" name="dh-3-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-12" name="dayparting[]" value="3-12" <? if(in_array('3-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-12" name="dh-3-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-13" name="dayparting[]" value="3-13" <? if(in_array('3-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-13" name="dh-3-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-14" name="dayparting[]" value="3-14" <? if(in_array('3-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-14" name="dh-3-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-15" name="dayparting[]" value="3-15" <? if(in_array('3-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-15" name="dh-3-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-16" name="dayparting[]" value="3-16" <? if(in_array('3-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-16" name="dh-3-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-17" name="dayparting[]" value="3-17" <? if(in_array('3-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-17" name="dh-3-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-18" name="dayparting[]" value="3-18" <? if(in_array('3-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-18" name="dh-3-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-19" name="dayparting[]" value="3-19" <? if(in_array('3-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-19" name="dh-3-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-20" name="dayparting[]" value="3-20" <? if(in_array('3-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-20" name="dh-3-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-21" name="dayparting[]" value="3-21" <? if(in_array('3-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-21" name="dh-3-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-22" name="dayparting[]" value="3-22" <? if(in_array('3-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-22" name="dh-3-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-3-23" name="dayparting[]" value="3-23" <? if(in_array('3-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-3-23" name="dh-3-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Thursday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-4-0" name="dayparting[]" value="4-0" <? if(in_array('4-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-0" name="dh-4-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-1" name="dayparting[]" value="4-1" <? if(in_array('4-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-1" name="dh-4-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-2" name="dayparting[]" value="4-2" <? if(in_array('4-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-2" name="dh-4-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-3" name="dayparting[]" value="4-3" <? if(in_array('4-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-3" name="dh-4-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-4" name="dayparting[]" value="4-4" <? if(in_array('4-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-4" name="dh-4-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-5" name="dayparting[]" value="4-5" <? if(in_array('4-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-5" name="dh-4-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-6" name="dayparting[]" value="4-6" <? if(in_array('4-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-6" name="dh-4-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-7" name="dayparting[]" value="4-7" <? if(in_array('4-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-7" name="dh-4-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-8" name="dayparting[]" value="4-8" <? if(in_array('4-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-8" name="dh-4-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-9" name="dayparting[]" value="4-9" <? if(in_array('4-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-9" name="dh-4-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-10" name="dayparting[]" value="4-10" <? if(in_array('4-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-10" name="dh-4-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-11" name="dayparting[]" value="4-11" <? if(in_array('4-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-11" name="dh-4-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-12" name="dayparting[]" value="4-12" <? if(in_array('4-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-12" name="dh-4-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-13" name="dayparting[]" value="4-13" <? if(in_array('4-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-13" name="dh-4-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-14" name="dayparting[]" value="4-14" <? if(in_array('4-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-14" name="dh-4-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-15" name="dayparting[]" value="4-15" <? if(in_array('4-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-15" name="dh-4-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-16" name="dayparting[]" value="4-16" <? if(in_array('4-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-16" name="dh-4-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-17" name="dayparting[]" value="4-17" <? if(in_array('4-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-17" name="dh-4-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-18" name="dayparting[]" value="4-18" <? if(in_array('4-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-18" name="dh-4-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-19" name="dayparting[]" value="4-19" <? if(in_array('4-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-19" name="dh-4-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-20" name="dayparting[]" value="4-20" <? if(in_array('4-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-20" name="dh-4-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-21" name="dayparting[]" value="4-21" <? if(in_array('4-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-21" name="dh-4-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-22" name="dayparting[]" value="4-22" <? if(in_array('4-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-22" name="dh-4-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-4-23" name="dayparting[]" value="4-23" <? if(in_array('4-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-4-23" name="dh-4-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Friday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-5-0" name="dayparting[]" value="5-0" <? if(in_array('5-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-0" name="dh-5-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-1" name="dayparting[]" value="5-1" <? if(in_array('5-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-1" name="dh-5-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-2" name="dayparting[]" value="5-2" <? if(in_array('5-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-2" name="dh-5-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-3" name="dayparting[]" value="5-3" <? if(in_array('5-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-3" name="dh-5-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-4" name="dayparting[]" value="5-4" <? if(in_array('5-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-4" name="dh-5-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-5" name="dayparting[]" value="5-5" <? if(in_array('5-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-5" name="dh-5-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-6" name="dayparting[]" value="5-6" <? if(in_array('5-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-6" name="dh-5-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-7" name="dayparting[]" value="5-7" <? if(in_array('5-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-7" name="dh-5-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-8" name="dayparting[]" value="5-8" <? if(in_array('5-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-8" name="dh-5-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-9" name="dayparting[]" value="5-9" <? if(in_array('5-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-9" name="dh-5-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-10" name="dayparting[]" value="5-10" <? if(in_array('5-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-10" name="dh-5-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-11" name="dayparting[]" value="5-11" <? if(in_array('5-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-11" name="dh-5-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-12" name="dayparting[]" value="5-12" <? if(in_array('5-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-12" name="dh-5-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-13" name="dayparting[]" value="5-13" <? if(in_array('5-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-13" name="dh-5-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-14" name="dayparting[]" value="5-14" <? if(in_array('5-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-14" name="dh-5-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-15" name="dayparting[]" value="5-15" <? if(in_array('5-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-15" name="dh-5-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-16" name="dayparting[]" value="5-16" <? if(in_array('5-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-16" name="dh-5-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-17" name="dayparting[]" value="5-17" <? if(in_array('5-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-17" name="dh-5-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-18" name="dayparting[]" value="5-18" <? if(in_array('5-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-18" name="dh-5-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-19" name="dayparting[]" value="5-19" <? if(in_array('5-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-19" name="dh-5-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-20" name="dayparting[]" value="5-20" <? if(in_array('5-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-20" name="dh-5-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-21" name="dayparting[]" value="5-21" <? if(in_array('5-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-21" name="dh-5-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-22" name="dayparting[]" value="5-22" <? if(in_array('5-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-22" name="dh-5-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-5-23" name="dayparting[]" value="5-23" <? if(in_array('5-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-5-23" name="dh-5-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Saturday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-6-0" name="dayparting[]" value="6-0" <? if(in_array('6-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-0" name="dh-6-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-1" name="dayparting[]" value="6-1" <? if(in_array('6-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-1" name="dh-6-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-2" name="dayparting[]" value="6-2" <? if(in_array('6-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-2" name="dh-6-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-3" name="dayparting[]" value="6-3" <? if(in_array('6-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-3" name="dh-6-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-4" name="dayparting[]" value="6-4" <? if(in_array('6-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-4" name="dh-6-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-5" name="dayparting[]" value="6-5" <? if(in_array('6-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-5" name="dh-6-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-6" name="dayparting[]" value="6-6" <? if(in_array('6-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-6" name="dh-6-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-7" name="dayparting[]" value="6-7" <? if(in_array('6-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-7" name="dh-6-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-8" name="dayparting[]" value="6-8" <? if(in_array('6-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-8" name="dh-6-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-9" name="dayparting[]" value="6-9" <? if(in_array('6-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-9" name="dh-6-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-10" name="dayparting[]" value="6-10" <? if(in_array('6-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-10" name="dh-6-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-11" name="dayparting[]" value="6-11" <? if(in_array('6-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-11" name="dh-6-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-12" name="dayparting[]" value="6-12" <? if(in_array('6-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-12" name="dh-6-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-13" name="dayparting[]" value="6-13" <? if(in_array('6-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-13" name="dh-6-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-14" name="dayparting[]" value="6-14" <? if(in_array('6-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-14" name="dh-6-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-15" name="dayparting[]" value="6-15" <? if(in_array('6-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-15" name="dh-6-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-16" name="dayparting[]" value="6-16" <? if(in_array('6-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-16" name="dh-6-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-17" name="dayparting[]" value="6-17" <? if(in_array('6-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-17" name="dh-6-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-18" name="dayparting[]" value="6-18" <? if(in_array('6-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-18" name="dh-6-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-19" name="dayparting[]" value="6-19" <? if(in_array('6-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-19" name="dh-6-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-20" name="dayparting[]" value="6-20" <? if(in_array('6-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-20" name="dh-6-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-21" name="dayparting[]" value="6-21" <? if(in_array('6-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-21" name="dh-6-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-22" name="dayparting[]" value="6-22" <? if(in_array('6-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-22" name="dh-6-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-6-23" name="dayparting[]" value="6-23" <? if(in_array('6-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-6-23" name="dh-6-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday&nbsp;&nbsp;</td>
+                                    <td><input type="checkbox" id="dh-7-0" name="dayparting[]" value="7-0" <? if(in_array('7-0',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-0" name="dh-7-0_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-1" name="dayparting[]" value="7-1" <? if(in_array('7-1',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-1" name="dh-7-1_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-2" name="dayparting[]" value="7-2" <? if(in_array('7-2',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-2" name="dh-7-2_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-3" name="dayparting[]" value="7-3" <? if(in_array('7-3',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-3" name="dh-7-3_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-4" name="dayparting[]" value="7-4" <? if(in_array('7-4',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-4" name="dh-7-4_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-5" name="dayparting[]" value="7-5" <? if(in_array('7-5',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-5" name="dh-7-5_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-6" name="dayparting[]" value="7-6" <? if(in_array('7-6',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-6" name="dh-7-6_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-7" name="dayparting[]" value="7-7" <? if(in_array('7-7',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-7" name="dh-7-7_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-8" name="dayparting[]" value="7-8" <? if(in_array('7-8',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-8" name="dh-7-8_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-9" name="dayparting[]" value="7-9" <? if(in_array('7-9',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-9" name="dh-7-9_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-10" name="dayparting[]" value="7-10" <? if(in_array('7-10',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-10" name="dh-7-10_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-11" name="dayparting[]" value="7-11" <? if(in_array('7-11',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-11" name="dh-7-11_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-12" name="dayparting[]" value="7-12" <? if(in_array('7-12',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-12" name="dh-7-12_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-13" name="dayparting[]" value="7-13" <? if(in_array('7-13',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-13" name="dh-7-13_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-14" name="dayparting[]" value="7-14" <? if(in_array('7-14',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-14" name="dh-7-14_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-15" name="dayparting[]" value="7-15" <? if(in_array('7-15',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-15" name="dh-7-15_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-16" name="dayparting[]" value="7-16" <? if(in_array('7-16',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-16" name="dh-7-16_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-17" name="dayparting[]" value="7-17" <? if(in_array('7-17',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-17" name="dh-7-17_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-18" name="dayparting[]" value="7-18" <? if(in_array('7-18',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-18" name="dh-7-18_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-19" name="dayparting[]" value="7-19" <? if(in_array('7-19',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-19" name="dh-7-19_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-20" name="dayparting[]" value="7-20" <? if(in_array('7-20',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-20" name="dh-7-20_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-21" name="dayparting[]" value="7-21" <? if(in_array('7-21',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-21" name="dh-7-21_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-22" name="dayparting[]" value="7-22" <? if(in_array('7-22',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-22" name="dh-7-22_lbl" class="css-label med elegant"></label></td>
+                                    <td><input type="checkbox" id="dh-7-23" name="dayparting[]" value="7-23" <? if(in_array('7-23',$dpartarr) || $dayparting==''){ echo 'checked="checked"'; } ?> class="css-checkbox med"/><label for="dh-7-23" name="dh-7-23_lbl" class="css-label med elegant"></label></td>
+                                </tr>
+                            </table>
+                            <div class="time_zone_paltform  text-right col-md-9" style="margin-top: 10px;">
+                                <b>Time Zone: Pacific Standard Time (PST)</b>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+
+                <div class="row form-group">
+                    <div class="col-md-3 cmntext">
+                        <label>Delivery speed :</label>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="radio radio-inline" style="width:35%">
+                            <input id="dspeedasap" type="radio" name="dspeed" value="asap" style="float:left;" <? if($_REQUEST['dspeed']=='asap') { echo 'checked'; } if($_REQUEST['dspeed']=='') { echo 'checked'; } ?> />
+                            <label for="dspeedasap" style="font-weight:400; margin-right:10px;">
+                                A.S.A.P.
+                            </label>
+                        </div>
+                        <div class="radio radio-inline" style="width:50%">
+                            <input id="dspeedasapeven" type="radio" name="dspeed" value="even" style="float:left;" <? if($_REQUEST['dspeed']=='even') { echo 'checked'; } ?> autocomplete=off/>
+                            <label for="dspeedasapeven" style="font-weight:400;margin-left:10px;">
+                                Even delivery
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                
+
+                
+                
+                <div class="row form-group">
+                    <div class="col-md-3 cmntext">
+                        <label style="line-height:16px;">Frequency :</label>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group" data-toggle="tooltip" title="Maximum clicks / visitor. 0 = no limit.">
+                            <input type="number" min=0 class="form-control" name="frequency" id="frequency" value="<?=htmlspecialchars($_REQUEST['frequency']==""?"5":$_REQUEST['frequency'],ENT_QUOTES);?>" autocomplete="off">
+                            <span class="input-group-addon">per</span>
+                            <select name="frequencyperiod" id="frequencyperiod" class="form-control">
+                                <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Minute"?"selected":"",ENT_QUOTES);?> >Minute</option>
+                                <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Hour"?"selected":"",ENT_QUOTES);?> >Hour</option>
+                                <option <?=htmlspecialchars($_REQUEST['frequencyperiod']=="Day"||$_REQUEST['frequencyperiod']==""?"selected":"",ENT_QUOTES);?> >Day</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
 
 
@@ -2746,3 +2754,10 @@ function getCountArray(){
         'ZM'
         );
 }
+// ------- Changes in Database 
+// ALTER TABLE `campaigns` CHANGE `blocked` `blocked` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, 
+// CHANGE `today_spent` `today_spent` DECIMAL(10,6) NULL DEFAULT NULL, 
+// CHANGE `today_spent_adn` `today_spent_adn` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, //
+// CHANGE `cc_blocked` `cc_blocked` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, 
+// CHANGE `backup` `backup` INT(1) NULL DEFAULT NULL, CHANGE `subids` `subids` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, 
+// CHANGE `today_impressions` `today_impressions` INT(10) UNSIGNED NULL DEFAULT NULL;
