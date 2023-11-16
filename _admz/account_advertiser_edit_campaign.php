@@ -400,10 +400,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 <small>Modify campaign details.</small>
                             </h1>
                         <?php } else { ?>
-                        <h1>
-                            Edit campaign
-                            <small>Modify campaign details.</small>
-                        </h1>
+                            <h1>
+                                Edit campaign
+                                <small>Modify campaign details.</small>
+                            </h1>
                         <?php } ?>
                     </section>
 
@@ -571,75 +571,60 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             
                                 
                                 $co = htmlspecialchars($_REQUEST['co'],ENT_QUOTES);
-                                    if($co=='all'){
-                                     $countrypost='all'; 
+                                if($co=='all'){
+                                    $countrypost='all'; 
 
-                                        $allC = getCountArray();
-                                        $same  = array_diff($allC, $_POST['country']);
-                                        if(!empty($same))
-                                        {
+                                    $allC = getCountArray();
+                                    $same  = array_diff($allC, $_POST['country']);
+                                    if(!empty($same))
+                                    {
 
-                                            // print_r("NOT SAME");exit;
-                                            $countrypost = '';
-                                            $co='selected';
-                                            $_REQUEST['co'] = 'selected';
-                                        }
+                                        // print_r("NOT SAME");exit;
+                                        $countrypost = '';
+                                        $co='selected';
+                                        $_REQUEST['co'] = 'selected';
                                     }
-                                    if($co=='selected') { $countrypre = $_POST['country']; foreach($countrypre as $countryafter){ $countrypost.=$countryafter.";"; } $countryarr=substr($countrypost,0,-1); $countryarr=explode(";",$countryarr); }
-                                $pt = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-                                             $publishertargeting_all = 0;
-                                        if($pt=='all'){ 
-                                                $publisherspost='0'; 
-                                                $publisherstargetingpost='1'; 
-                                                $publiserToRemove =$publishersarr;
-                                                $publishersarr = array();
-                                                 $publishertargeting_all = 1;
-                                        
-                                        }
+                                }
+                                if($co=='selected') { $countrypre = $_POST['country']; foreach($countrypre as $countryafter){ $countrypost.=$countryafter.";"; } $countryarr=substr($countrypost,0,-1); $countryarr=explode(";",$countryarr); }
+                                
+                                
+                                    $pt = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
+                                    $publishertargeting_all = 0;
+                                    if($pt=='all'){ 
+                                        $publisherspost='0'; 
+                                        $publisherstargetingpost='1'; 
+                                        $publiserToRemove =$publishersarr;
+                                        $publishersarr = array();
+                                        $publishertargeting_all = 1;
+                                    
+                                    }
                                                 
-                                        if($pt=='selected'||$pt=='selectedexec') {
-                                                // $publishersSpecial= mysql_query("SELECT `publisher_id` FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND (`bid_adjustment` != 0 OR`bid_adjustment` != 100 )  ");
+                                    if($pt=='selected'||$pt=='selectedexec') {
+                                        
+                                        $publishersarr     =  $publisherspre  = $_POST['publishers'];
+            
+                                    }
 
-                                                // $publishersSpecialArr = array();
+                                    if($pt=='selectedexec' && empty($_POST['publishers'])){ 
+                                        $publishertargeting_all = 1;
+                                    }
 
-                                                // while ($row = mysql_fetch_assoc($publishersSpecial)) {
-                                                //   $publishersSpecialArr[] =  $row['publisher_id'];
-                                                // }
-
-
-                                                // $publisherspre  =   array_merge($_POST['publishers'] ,$publishersSpecialArr );   
-
-                                                // $publiserToRemove  =  array_diff($publishersarr, $publisherspre);
-                                                // $publisherCommon   =  array_diff($publisherspre, $publiserToRemove); 
-                                                // $publisherspost    =  array_diff($publisherCommon, $publishersarr);
-                                                // if(!$publisherspre){
-                                                //     $publiserToRemove =$publishersarr;
-                                                // }    
-                                                  $publishersarr     =  $publisherspre  = $_POST['publishers'];
-                
-
-                                        }
-
-                                         if($pt=='selectedexec' && empty($_POST['publishers'])){ 
-                                            $publishertargeting_all = 1;
-                                        }
-
-                                        if($pt=='selected'){$publisherstargetingpost='1';} 
-                                        if($pt=='selectedexec'){$publisherstargetingpost='0';}
-                                        $campaign[publishertargeting] = $pt;
+                                    if($pt=='selected'){$publisherstargetingpost='1';} 
+                                    if($pt=='selectedexec'){$publisherstargetingpost='0';}
+                                    $campaign[publishertargeting] = $pt;
 
 
-                                        // SUBID WHITLISTING/BLACKLISTING TARGETING 
-                                        $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-                                        if($st=='all'){ 
-                                                $subid = 'all';
-                                        }
-                                        if($st=='selected') { 
-                                                    $subid = 'white';   
-                                        }
-                                        if($st=='selectedexec'){
-                                             $subid = 'black';        
-                                        }    
+                                    // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                                    $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
+                                    if($st=='all'){ 
+                                            $subid = 'all';
+                                    }
+                                    if($st=='selected') { 
+                                                $subid = 'white';   
+                                    }
+                                    if($st=='selectedexec'){
+                                            $subid = 'black';        
+                                    }    
 
 
                                         // SUBID WHITLISTING/BLACKLISTING TARGETING 
@@ -898,22 +883,22 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
               
              /// for with respect pubid //
             $relativesubid = 1; 
-             if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
+            if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
                 /// for with respect pubid //
                
                 $publishersIdscheck = array();
                 /// white pubid //
                 if($pt1=='selected') { 
-                foreach ($publisherspre as $key => $publisher_ids) {
-                    $bid_value = 100;
-                    if(!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100){            
-                        $bid_value = 100;   
-                    }
+                    foreach ($publisherspre as $key => $publisher_ids) {
+                        $bid_value = 100;
+                        if(!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100){            
+                            $bid_value = 100;   
+                        }
 
-                    if(isset($publishersarr_values[$publisher_ids]) && $publishersarr_values[$publisher_ids] <> 0 && $publishersarr_values[$publisher_ids] <> 100){         
-                        $bid_value = $publishersarr_values[$publisher_ids];
-                    }
-                    $publishersIdscheck[] = $publisher_ids;              
+                        if(isset($publishersarr_values[$publisher_ids]) && $publishersarr_values[$publisher_ids] <> 0 && $publishersarr_values[$publisher_ids] <> 100){         
+                            $bid_value = $publishersarr_values[$publisher_ids];
+                        }
+                        $publishersIdscheck[] = $publisher_ids;              
                     }
 
                }
@@ -936,45 +921,45 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $subiddd = array_filter($subiddd, 'trim');
                 $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
 
-                if ($st == 'selected' && $pt1 == 'selectedexec' || $st == 'selectedexec' && $pt1 == 'selected') {
-                    $relativesubid = '0';
-                    // break;
-                }
-
-               // echo "";
-                //print_r($subiddd);
-                /// white  subid //
-                if($st == 'selected' && $pt1 == 'selected'){
-                    /*$dt = explode(".",$subb);
-                   // echo "me hwr";*/
+                if ($pt1 == 'selected' && $st == 'selectedexec'){  
                     foreach($subiddd as $subb){
                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
                         if (!in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-                              break;
+                            $allSubIDsAreAlreadyBlacklistedError = true;
+                            break;
                         }
                     }
                 }
-              
-                /// blacksubid
-             /*  echo $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-               echo "<br>";*/
-               $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-               // $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
-               // $subiddd = array_filter($subiddd, 'trim');
-                /// white  subid //
-                if($st == 'selectedexec' && $pt1 == 'selectedexec'){
-                    foreach($subiddd as $subb){ 
+                if ($pt1 == 'selectedexec' && $st == 'selected'){  
+                    foreach($subiddd as $subb){
                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if (!in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-                             break;
+                        if (in_array($pubidsnew, $publishersIdscheck)){
+                            $childWhitelistedParentBlacklistedError = true;
+                            break;
                         }
                     }
-
                 }
+                if ($pt1 == 'selectedexec' && $st == 'selectedexec'){  
+                    foreach($subiddd as $subb){
+                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                        if (in_array($pubidsnew, $publishersIdscheck)){
+                            $parentBlacklistedChildBlacklistError = true;
+                            break;
+                        }
+                    }
+                }
+                if ($pt1 == 'selected' && $st == 'selected'){  
+                    foreach($subiddd as $subb){
+                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                        if (in_array($pubidsnew, $publishersIdscheck)){
+                            $parentWhitelistedChildWhitelistError = true;
+                            break;
+                        }
+                    }
+                }
+               
+               $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
             }  
-
             $limitshow = 0;
             if($dlimit == 3){
 
@@ -986,210 +971,313 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
           $pieces = explode(";", $countrypost);
 
 
-                                if(is_null($campaign['budget']) && $title==''){ 
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Enter your campaign title.</p>
-                                </div>';
-                                }else if($duplictaesubid == '1'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>  Duplicate subids not allowed.</p>
-                                    </div>';
-                                  } else if($relativesubid == '0'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>Please add a subid which correspond to your publisher(s). </p>
-                                    </div>';
-                                 }else if($checksub == '0'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>Please add the subids  proper format. </p>
-                                    </div>';
-                                }else if($totalblacklist == '1'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>You can`t blacklist the all Publisher Ids. </p>
-                                    </div>';    
-                                }else if($selectpub == '0'){
-               
-                                       echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                        <p>Please add the publishers ID. </p>
-                                        </div>';      
-                               // }else if(is_null($campaign['budget']) && $budget <1){
-                                }else if( $campaign['budget'] == '0' && $budget <1 && ($checkbudget == 1)){
-                                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                        <p>The budget must be higher or equal to $1.00 USD.</p>
-                                        </div>';
-
-
-                                 } else if( $campaign['budget'] == '0' && $budget<$maxbid && $checkbudget == 1){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>The budget must be higher or equal to your maximum bid.</p>
-                                    </div>';
-                                } 
-                            
-                                   else if ($domainErrors){
-                                        echo $domainErrors;
-
-                                    }
-                                else if($url=='') {
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>Enter your landing page URL.</p>
-                                    </div>';
-                                  }else if($validUrl == '0'){
-               
-                                   echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                    <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                    <p>Please add the Landing Url with the https or http.</p>
-                                    </div>';    
-                                }  else if($pt == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select publishers.</p>
-                                </div>';
-                                }
-                                else if($st == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select subids.</p>
-                                </div>';
-                                }else if($db == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select mobile brands.</p>
-                                </div>';
-                                }else if($br == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select browsers.</p>
-                                </div>';
-                                }else if($co == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select countries.</p>
-                                </div>';
-                                }else if($dv == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select devices.</p>
-                                </div>';
-                                }else if($ct == ''){
-                                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select connection type.</p>
-                                </div>';
-                                }else if($ct == 'selected' && in_array(2, $_POST['connectiontype']) && $mc == ''){
-                                     echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select mobile carrier.</p>
-                                </div>';
-                                }
-                                else if($daily_limit < 0 || (!(is_numeric($daily_limit)))){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Invalid daily limit amount.</p>
-                                </div>';
-                                } else if($countrypost==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select the countries if you have chosen the "Selected countries" option.</p>
-                                </div>';
-                                } else if($categorypost==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select at least one category.</p>
-                                </div>';
-                                } 
-                                 else if(count($categorypre) > 1){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select only one category.</p>
-                                </div>';
-                                } 
-                                else if($browserpost==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select the browsers if you have chosen the "Selected browsers" option.</p>
-                                </div>';
-                                }
-                                                /// validation fro impression // 
-                               else if($maxbid > 4 && $daily_budget_limit < $limitshow){
-                                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                            <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                            <p>The daily Limit should be equal or greater than '.$limitshow.'.</p>
-                                            </div>';
-                                     
-                                }
-
-                                else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999){
-                                 
-                                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                            <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                            <p>The daily Limit should be equal or greater than 5000.</p>
-                                            </div>';
-                                    
-                                } 
-
-                                else if($blacklisting == 1 && $blacklisting_value <= 0  ){
-                                        echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please enter max impressions.</p>
-                                </div>';
-                                } else if($opsyspost==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select the operating systems if you have chosen the "Selected operating systems" option.</p>
-                                </div>';
-                                /*
-                                } else if($originpost==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select the visit origin if you have chosen the "Selected visit origins" option.</p>
-                                </div>';
-                                } */ 
-                                } else if($dayparting==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select at least one value in the day parting section.</p>
-                                </div>';
-                                } else if($pt==''){
-                                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                <p>Please select Publisher targeting type.</p>
-                                </div>';
-                                } 
-
-                                  else if( ($maxbid > 10) && (sizeof(array_filter($pieces)) > 1) ){     
-
-                                                       
-                                     echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                        <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                        <p>Please limit your targeting to ONE only country. (error message source: high CPM)</p>
-                                        </div>';
-                                }
-                                
-                                else {
-
-                                        if($updateURL == 1){
-                                                echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                                                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
-                                                                <p>You have successfully modified your campaign.<br>We will review the new URL and reactivate the campaign as soon as we possible.</p>
-                                                                </div>';
-                                        }else{
-                                                 echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                                                                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
-                                                                <p>You have successfully modified your campaign.</p>
-                                                                </div>';
-                                        }
+          if(is_null($campaign['budget']) && $title==''){ 
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Enter your campaign title.</p>
+            </div>
+            ';
+            }else if($duplictaesubid == '1'){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>  Duplicate subids not allowed.</p>
+            </div>
+            ';
+            } else if($allSubIDsAreAlreadyBlacklistedError == true){
+                echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Redundant Blacklisted SubID Warning!</h4>
+                        <p>SubID Except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
+                    </div>
+                ';
+            } else if($childWhitelistedParentBlacklistedError == true){
+                echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Publisher Blacklisted Warning!</h4>
+                        <p>Cannot whitelist SubID, Corresponding Publisher is blacklisted. </p>
+                    </div>
+                ';
+            } else if($parentBlacklistedChildBlacklistError == true){
+                echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Blacklisting Redundancy Warning!</h4>
+                        <p>Corresponding Publisher is blacklisted, Cannot blacklist SubID Again. </p>
+                    </div>
+                ';
+            } else if($parentWhitelistedChildWhitelistError == true){
+                echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Whitelisting Redundancy Warning!</h4>
+                        <p>Corresponding Publisher is whitelisted, Cannot whitelist SubID Again. </p>
+                    </div>
+                ';
+            }else if($checksub == '0'){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please add the subids  proper format. </p>
+            </div>
+            ';
+            }else if($totalblacklist == '1'){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>You can`t blacklist the all Publisher Ids. </p>
+            </div>
+            ';    
+            }else if($selectpub == '0'){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please add the publishers ID. </p>
+            </div>
+            ';      
+            // }else if(is_null($campaign['budget']) && $budget <1){
+            }else if( $campaign['budget'] == '0' && $budget <1 && ($checkbudget == 1)){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>The budget must be higher or equal to $1.00 USD.</p>
+            </div>
+            ';
+            } else if( $campaign['budget'] == '0' && $budget<$maxbid && $checkbudget == 1){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>The budget must be higher or equal to your maximum bid.</p>
+            </div>
+            ';
+            } 
+            else if ($domainErrors){
+            echo $domainErrors;
+            }
+            else if($url=='') {
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Enter your landing page URL.</p>
+            </div>
+            ';
+            }else if($validUrl == '0'){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please add the Landing Url with the https or http.</p>
+            </div>
+            ';    
+            }  else if($pt == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select publishers.</p>
+            </div>
+            ';
+            }
+            else if($st == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select subids.</p>
+            </div>
+            ';
+            }else if($db == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select mobile brands.</p>
+            </div>
+            ';
+            }else if($br == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select browsers.</p>
+            </div>
+            ';
+            }else if($co == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select countries.</p>
+            </div>
+            ';
+            }else if($dv == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select devices.</p>
+            </div>
+            ';
+            }else if($ct == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select connection type.</p>
+            </div>
+            ';
+            }else if($ct == 'selected' && in_array(2, $_POST['connectiontype']) && $mc == ''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select mobile carrier.</p>
+            </div>
+            ';
+            }
+            else if($daily_limit < 0 || (!(is_numeric($daily_limit)))){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Invalid daily limit amount.</p>
+            </div>
+            ';
+            } else if($countrypost==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select the countries if you have chosen the "Selected countries" option.</p>
+            </div>
+            ';
+            } else if($categorypost==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select at least one category.</p>
+            </div>
+            ';
+            } 
+            else if(count($categorypre) > 1){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select only one category.</p>
+            </div>
+            ';
+            } 
+            else if($browserpost==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select the browsers if you have chosen the "Selected browsers" option.</p>
+            </div>
+            ';
+            }
+            /// validation fro impression // 
+            else if($maxbid > 4 && $daily_budget_limit < $limitshow){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>The daily Limit should be equal or greater than '.$limitshow.'.</p>
+            </div>
+            ';
+            }
+            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>The daily Limit should be equal or greater than 5000.</p>
+            </div>
+            ';
+            } 
+            else if($blacklisting == 1 && $blacklisting_value <= 0  ){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please enter max impressions.</p>
+            </div>
+            ';
+            } else if($opsyspost==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select the operating systems if you have chosen the "Selected operating systems" option.</p>
+            </div>
+            ';
+            /*
+            } else if($originpost==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select the visit origin if you have chosen the "Selected visit origins" option.</p>
+            </div>
+            ';
+            } */ 
+            } else if($dayparting==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select at least one value in the day parting section.</p>
+            </div>
+            ';
+            } else if($pt==''){
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please select Publisher targeting type.</p>
+            </div>
+            ';
+            } 
+            else if( ($maxbid > 10) && (sizeof(array_filter($pieces)) > 1) ){     
+            echo '
+            <div class="alert alert-warning alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Please limit your targeting to ONE only country. (error message source: high CPM)</p>
+            </div>
+            ';
+            }
+            else {
+            if($updateURL == 1){
+            echo '
+            <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p>You have successfully modified your campaign.<br>We will review the new URL and reactivate the campaign as soon as we possible.</p>
+            </div>
+            ';
+            }else{
+            echo '
+            <div class="alert alert-success alert-dismissable">
+                <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p>You have successfully modified your campaign.</p>
+            </div>
+            ';
+            }
                                 
                 $time = time();
 
