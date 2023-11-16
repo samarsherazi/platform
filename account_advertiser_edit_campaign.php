@@ -4011,7 +4011,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     <script>
         $(document).ready(function(){
             if($('#modifiedsuccessfully').hasClass('modified')==true){
-                window.location.href = "http://platforms.yeesshh.local/account_advertiser_campaigns.php"+'?msg=success';
+                window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
             }
         });
     </script>
