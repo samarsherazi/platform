@@ -1,0 +1,551 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "",
+    "version": "1.0.3",
+    "title": "MYDSP"
+  },
+  "host": "api.mydsp.yeesshh.com",
+  "basePath": "/campaign",
+  "tags": [],
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/stats.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "GET CAMPAIGN STATS",
+        "description": "Returns all the campaign stats",
+        "operationId": "getCampaignStats",
+        "produces": [
+          "application/x-www-form-urlencoded"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "advertiserId",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "dateFrom",
+            "in": "query",
+            "description": "dateFrom",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "dateTo",
+            "in": "query",
+            "description": "dateTo",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "format",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+           "100": {
+            "description": "Validation Error"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/start.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "START CAMPAIGN",
+        "description": "UPDATE CAMPAIGN STATUS",
+        "operationId": "startCampaign",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "Advertiser ID",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "campaignId",
+            "in": "query",
+            "description": "Campaign ID",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/stop.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "STOP CAMPAIGN",
+        "description": "UPDATE CAMPAIGN STATUS",
+        "operationId": "stopCampaign",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "Advertiser ID",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "campaignId",
+            "in": "query",
+            "description": "Campaign ID",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/list.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "CAMPAIGNS LIST",
+        "description": "GET ALL THE CAMPAIGNS",
+        "operationId": "getCampaigns",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "Advertiser ID",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/show.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "CAMPAIGNS DETAILS",
+        "description": "GET DETAILS CAMPAIGNS",
+        "operationId": "getCampaignsDetail",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "Advertiser ID",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          },
+          {
+            "name": "campaignId",
+            "in": "query",
+            "description": "Campaign ID",
+            "required": true,
+            "type": "integer",
+            "format": "int64"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/categories.php": {
+      "get": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "CATEGORIES LIST",
+        "description": "GET CATEGORIES FOR CAMPAIGNS",
+        "operationId": "getCategoryList",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "advertiserId",
+            "in": "query",
+            "description": "Advertiser ID",
+            "required": false,
+            "type": "integer",
+            "format": "int64"
+          }
+         
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/create.php": {
+      "post": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "CREATE CAMPAIGN",
+        "description": "CREATE CAMPAIGN",
+        "operationId": "createCampagin",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "CREATE CAMPAIGN BODY",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Campaign"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    },
+    "/edit.php": {
+      "post": {
+        "tags": [
+          "CAMPAIGNS"
+        ],
+        "summary": "EDIT CAMPAIGN",
+        "description": "EDIT CAMPAIGN",
+        "operationId": "editCampagin",
+        "produces": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "description": "Campaing details here",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/CampaignEdit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successfull operation",
+            "schema": {}
+          },
+          "100": {
+            "description": "Validation Error"
+          },
+          "400": {
+            "description": "Invalid ID supplied"
+          },
+          "404": {
+            "description": "Campaign not found"
+          }
+        },
+        "security": [
+          {
+            "api-key": []
+          }
+        ]
+      }
+    }
+  },
+  "securityDefinitions": {
+    "api-key": {
+      "type": "apiKey",
+      "name": "api-key",
+      "in": "header"
+    }
+  },
+  "definitions": {
+    "Campaign": {
+      "type": "object",
+      "required": [
+        "advertiserId",
+        "title",
+        "url",
+        "budget"
+      ],
+      "properties": {
+        "advertiserId": {
+          "type": "integer",
+          "format": "int64"
+        },
+        
+        "title": {
+          "type": "string",
+          "example": "TITLE OF CAMPAIGN"
+        },
+        "url": {
+          "type": "string",
+          "example": "URL OF CAMPAIGN"
+        },
+        "start_date": {
+          "type": "string",
+          "example": "20200229"
+        },
+         "end_date": {
+          "type": "string",
+          "example": "20200229"
+        },
+        "bid": {
+          "type": "string",
+          "example": "0.50"
+        },
+        "budget": {
+          "type": "string",
+          "example": "40"
+        },
+        "frequency_interval": {
+          "type": "string",
+          "example": "Day"
+        },
+        "frequency_value": {
+          "type": "string",
+          "example": "5"
+        },
+         "adult_content": {
+          "type": "integer",
+          "example": "0"
+        },
+        
+       
+         "category": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "xml": {
+              "name": "tag"
+            }
+          }
+        },
+        "allow_adult": {
+          "type": "string",
+           "example":"0"
+        }
+      }
+    },
+    "CampaignEdit": {
+      "type": "object",
+      "required": [
+        "advertiserId",
+        "id"
+      ],
+      "properties": {
+        "advertiserId": {
+          "type": "integer",
+          "format": "int64"
+        },
+         "id": {
+          "type": "integer",
+          "format": "int64"
+        },
+      
+        "url": {
+          "type": "string",
+          "example": "URL OF CAMPAIGN"
+        },
+        "start_date": {
+          "type": "string",
+          "example": "20200229"
+        },
+         "end_date": {
+          "type": "string",
+          "example": "20200229"
+        },
+        "bid": {
+          "type": "string",
+          "example": "0.50"
+        },
+        "budget": {
+          "type": "string",
+          "example": "40"
+        },
+        "frequency_interval": {
+          "type": "string",
+          "example": "Day"
+        },
+        "frequency_value": {
+          "type": "string",
+          "example": "5"
+        },
+         "adult_content": {
+          "type": "integer",
+          "example": "0"
+        },
+         "category": {
+          "type": "array",
+          "xml": {
+            "wrapped": true
+          },
+          "items": {
+            "xml": {
+              "name": "tag"
+            }
+          }
+        },
+        "allow_adult": {
+          "type": "string",
+           "example":"0"
+        }
+      }
+    }
+  }
+}

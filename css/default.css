@@ -1,0 +1,91 @@
+textarea {
+  border:1px solid #ccc;
+  padding: 10px;
+  vertical-align: top;
+  
+}
+
+.animated {
+  -webkit-transition: height 0.2s;
+  -moz-transition: height 0.2s;
+  transition: height 0.2s;
+  width: 60%;
+}
+.clicklink {
+    float: left;
+    padding-top: 6px;
+}
+.clicklink i.fa-info-circle {
+    margin-right: 4px;
+}
+#filter{
+
+  margin-bottom: 10px;
+    margin-top: 15px;
+}
+
+.disabledDiv{
+    pointer-events: none;
+    opacity: 0.4;
+}
+.landinput {
+    display: flex;
+    align-items: center;
+}
+.infotoggle > a {
+    margin-left: 10px;
+    color: #000;
+}
+.landurlbox {
+    position: absolute;
+    right: 0;
+    max-width: 280px;
+    z-index: 9;
+    background: #ffff;
+    box-shadow: 0 1px 7px rgba(0,0,0,0.2);
+    width: 100%;
+    top: 42px;
+    display: none;
+}
+.landurlbox:after {
+    content: "";
+    border-style: solid;
+    border-width: 11px;
+    height: 0;
+    width: 0;
+    top: -22px;
+    right: 12px;
+    position: absolute;
+    border-color: transparent transparent #f3f3f3 transparent;
+    z-index: 99;
+}
+.landurlbox h4 {
+    background: #f7f7f7;
+    padding: 12px 15px;
+    font-weight: 500;
+    margin: 0;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.landbtmurls{
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+.landbtmurls ul{
+  padding: 15px 15px 15px 35px;
+  margin-bottom: 0;
+}
+
+.landbtmurls ul li{
+ margin-bottom: 10px;
+ font-size: 16px;
+}
+.landbtmurls li a {
+    color: #000;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+span.macro:hover {
+    cursor: pointer;
+}

@@ -1,0 +1,1 @@
+{"campaign_name":"Lazada_mobile","adulttraf":"no","platformType":"yeessh","category":"103","feedvalue":"330494","maxbid":"0.065","country":["ID"],"url":"https:\/\/bit.ly\/3sL6kmi","device_types":"mobile","imp_url":"","daily_budget":"10"}

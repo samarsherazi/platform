@@ -1,0 +1,42 @@
+<?php
+$pagetitle=$_POST['pagetitle'];
+$usermoney=$_POST['usermoney'];
+$row_id=str_replace("idrow_", "", $_POST['row_id']);
+$col_name=$_POST['col_name'];
+$original_data=$_POST['original_data'];
+$dollarsign=$_POST['dollarsign'];
+$dotsign=$_POST['dotsign'];
+$commasign=$_POST['commasign'];
+$checknolimit=$_POST['checknolimit'];
+
+$file_pointer = fopen('update.log',"a+");
+fwrite($file_pointer, "####################################################### STARTS HERE #######################################################\n\r");
+fwrite($file_pointer, print_r($pagetitle,true));
+fwrite($file_pointer, "\n\r");
+fwrite($file_pointer, "---------------------------Original Values ".date('Y-m-d h:i:s')."----------------------------------\n\r"); 
+fwrite($file_pointer, "User Funds = ");
+    fwrite($file_pointer, print_r($usermoney,true));
+    fwrite($file_pointer, "\n\r");
+    fwrite($file_pointer, "ID = ");
+    fwrite($file_pointer, print_r($row_id,true));
+    fwrite($file_pointer, "\n\r");
+    fwrite($file_pointer, "Col_name = ");
+    fwrite($file_pointer, print_r($col_name,true));
+    fwrite($file_pointer, "\n\r");
+    fwrite($file_pointer, "Original Val = ");
+    fwrite($file_pointer, print_r($original_data,true));
+    fwrite($file_pointer, "\n\r");
+    fwrite($file_pointer, "Dollar Sign = ");
+    fwrite($file_pointer, print_r($dollarsign,true));
+    fwrite($file_pointer, "\n\r");    
+    fwrite($file_pointer, "Dot Sign = ");
+    fwrite($file_pointer, print_r($dotsign,true));
+    fwrite($file_pointer, "\n\r");  
+    fwrite($file_pointer, "Comma Sign = ");
+    fwrite($file_pointer, print_r($commasign,true));
+    fwrite($file_pointer, "\n\r");  
+    fwrite($file_pointer, "checknolimit = ");
+    fwrite($file_pointer, print_r($checknolimit,true));
+    fwrite($file_pointer, "\n\r"); 
+fclose($file_pointer);
+?>

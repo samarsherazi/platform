@@ -1,0 +1,296 @@
+
+input:focus,textarea:focus{
+    outline: none;
+    box-shadow: none !important;
+}
+.wizardpgehdr .emptydiv img {
+    max-width: 25px;
+    width: 100%;
+}
+.menu_midel ul svg {
+    max-width: 25px;
+}
+.wizardlefttablist {
+    position: sticky;
+    top: 0;
+}
+.wizardlefttablist ul li{
+    list-style: none;
+}
+.wizardlefttablist > ul{
+	padding: 0;
+	max-width: 240px;
+}
+.wizardlefttablist > ul > li{
+	list-style: none;
+}
+.wizardlefttablist > ul > li span {
+    position: relative;
+    padding: .75rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    color: #33475b;
+    font-size: 14px;
+    line-height: 1rem;    
+    width: 100%;
+}
+.wizardlefttablist > ul > li span:hover{
+	background-color: rgba(0, 164, 189, .1);
+}
+.wizardlefttablist > ul > li > a{
+	margin-right: 10px;	
+}
+.wizardlefttablist > ul > li > span > .listarw {
+    transform: rotate(-90deg);
+    cursor: pointer;
+    -webkit-transition: all ease 0.3;
+    -ms-transition: all ease 0.3;
+    transition: all ease 0.3;
+}
+.wizardlefttablist > ul > li.active span .listarw {
+    transform: rotate(0deg);
+}
+.wizardlefttablist > ul > li ul{
+    padding: 0;
+    display: none;
+}
+.wizardlefttablist > ul > li ul li span{
+    padding-left: 2rem
+}
+.wizardlefttablist > ul > li ul li a{
+    font-size: 12px;
+    color: #33475b;
+}
+.wizardrgttabcnt h4{
+	font-size: 1.375rem;
+    line-height: 1.875rem;
+    font-weight: 600;
+}
+.wizardrgttabcnt h3,.wizardrgttabcnt h4{
+	margin: 1.25rem 0 0;
+}
+.wizardrgttabcnt p{
+	margin: .5rem 0 .625rem;
+}
+
+.wizardrgttabcnt ul{
+	margin: 1.25rem 0 1.25rem 8px;
+}
+.wizardrgttabcnt ul li{
+	margin-left: 17px;
+    padding-left: 8px;
+    margin-bottom: 0.625rem;
+    font-weight: 400 !important;
+}
+.wizardrgttabcnt figure {
+    padding: 0 0px;
+}
+.wizardrgttabcnt h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 2.75rem;
+}
+.wizardrgttabcnt > div:not(:first-child){
+	display: none;
+}
+.wizardcatitms {
+    padding-bottom: 1rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid #dfe3eb;
+}
+.wizardcatitms:last-child {
+    padding-bottom: 0;
+    margin-bottom: 1rem;
+    border-bottom: 0 none;
+}
+.wizardcatlist h4 {
+    margin-top: 1.75rem;
+    margin-bottom: 0.625rem;
+}
+.wizardcatlist ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.wizardcatlist ul li {
+    line-height: 1.5rem;
+    margin: 0;
+    padding: 0 0 .75rem 0;
+}
+.wizardcatlist ul li a{
+    color: #00a4bd;
+    font-size: .875rem;
+}
+.wizardcatlist ul li a:hover{
+    text-decoration: underline;
+}
+.kb-subcategory__expand-articles-toggle {
+    color: #516f90;
+    display: inline-block;
+    margin-top: 1.5rem;
+}
+.leaveticketform{
+    font-family: 'Helvetica';
+}
+.borderdivider {
+    padding-bottom: 1.3125rem;
+    margin-bottom: 1.75rem;
+    margin-top: .375rem;
+    border-bottom: 1px solid #dfe3eb;
+}
+.leaveticketform h2 {
+    font-family: 'Helvetica';
+    font-weight: 700;
+    font-size: 22px;
+    color: #000 !important;
+    line-height: inherit;
+    margin: 0;
+}
+.leaveticketform label {
+    height: 24px;
+    color: #000;
+    font-family: 'Helvetica';
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 24px;
+}
+.leaveticketform input[type="text"],
+.leaveticketform input[type="email"]{
+    height: 50px;
+    width: 100%;
+    background-color: transparent;
+    font-size: 14px;
+    padding: 0 8px;
+    border: 1.56361px solid #C4C4C4;
+    border-radius: 6.25446px !important;
+}
+.leaveticketform textarea{
+    min-height: 100px;
+    width: 100%;
+    background-color: transparent;
+    font-size: 14px;
+    padding: 0 8px;
+    border: 1.56361px solid #C4C4C4;
+    border-radius: 6.25446px !important;
+    padding: 8px;
+    resize: none;
+}
+input.hs-input:not([type=file]) {
+    border: 1.56361px solid #C4C4C4;
+    border-radius: 6.25446px !important;
+    padding: 15px 15px;
+    width: 100% !important;
+    max-width: 100%;
+    font-family: 'Helvetica';
+    font-size: 16px;
+    font-weight: 400 !important;
+    background: transparent;
+    height: 50px;
+
+}
+form.hs-form .hs-form-field textarea {
+    border: 1.56361px solid #C4C4C4 !important;
+    background: transparent !important;
+    border-radius: 6.25446px !important;
+    height: 120px !important;
+    max-width: 100%;
+    width: 100% !important;
+}
+form.hs-form .hs-form-field > label {
+    width: 100%;
+    font-weight: 700;
+    font-size: 16px !important;
+    line-height: 18px;
+    font-family: 'Helvetica' !important;
+    color: #000 !important;
+    margin-bottom: 15px;
+    display: inline-flex;
+    align-items: center;
+}
+form.hs-form .hs-button,form.hs-form .hs-button:hover {
+    background: #4AC4D3;
+    border-radius: 6.25446px;
+    padding: 11px 0px 10px;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 18.4px;
+    text-transform: uppercase;
+    border: 1px solid #4AC4D3;
+    color: #000;
+    -webkit-appearance: none;
+    font-family: 'Arial', sans-serif;
+    max-width: 183px;
+    width: 100%;
+}
+.hs-form-f2b5fb56-58c8-4f84-b390-a38393f28d80_aa79143c-7630-474d-be74-bcbe404606db fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+}
+form.hs-form fieldset {
+    max-width: 100%;
+}
+.leaveticketform input[type="submit"],.leaveticketform input[type="submit"]:focus,.leaveticketform input[type="submit"]:active {
+    border: 1px solid #4AC4D3 !important;
+    border-radius: 6.25446px !important;
+    background-color: #4AC4D3;
+    padding: 13px;
+    min-width: 150px;
+    color: #000;
+    font-size: 16px;
+    font-weight:  700 !important;
+    line-height: 14px;
+    text-align: center;
+    cursor: pointer;
+    text-transform: uppercase;
+}
+.defalutshowcont,
+.trackingsetupsec {
+    color: #000;
+    font-family: 'Helvetica';
+    font-weight:
+}
+.trackingsetupsec li,
+.trackingsetupsec p{
+    font-weight: 400 !important;
+    word-break: break-word;
+}
+.defalutshowcont li,
+.defalutshowcont p{
+    font-weight: 400 !important;
+}
+
+.trackingimages {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    flex-wrap: wrap;
+}
+.trackingimages a {
+    margin: 15px;
+}
+.trackingsetupsec ol {
+    margin: 1.25rem 0 1.25rem 8px;
+    padding: 0;
+}
+.trackingsetupsec ol li {
+    list-style-position: unset;
+    margin-left: 17px;
+    padding-left: 8px;
+}
+
+
+.mainleavetckt {
+    width: 100%;
+    max-width: 750px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.defalutshowcont img {
+    max-width: 100%;
+    margin: 15px 0;
+}

@@ -1,0 +1,81 @@
+<?
+error_reporting(e_all);
+date_default_timezone_set('America/Los_Angeles');
+require_once 'function.php';
+
+
+$ho="192.168.0.3"; $ur="pads_popeyeads_web"; $ps="p0p3y3ads"; $db_name="popeyeads_web_db";
+$link = mysql_connect("$ho", "$ur", "$ps")or die('Can not connect.'); 
+mysql_select_db("$db_name")or die("cannot select DB");
+$str_error = "";
+// $yesterday = date('Y-m-d', time() - 60 * 60 * 24);
+// $currentDate = date('Y-m-d');
+$date = strtotime("-10 day");
+$newdate = date('Y-m-d', $date); 
+$sql = "SELECT * FROM `campaigns` where status='Paused' and last_updated>='$newdate'";
+$userDataRows = mysql_query($sql);
+$usermapped = array();
+$file = fopen('logs/paused_campaign.log', 'a');
+fwrite($file, "\n______________ ".date('Y-m-d h:i:s')."__________________ \n");
+fwrite($file, "\n".$sql."\n");
+fwrite($file, "\n_________________DATA_________________ \n");
+while($f=mysql_fetch_assoc($userDataRows)){
+	$data['id'] = $f['id'];
+	$data['username'] = $f['username'];
+	$data['title'] =  $f['title'];
+	$data['url'] =$f['url'];
+    $data['country'] = $f['country'] ;
+    $data['category'] = $f['category'] ;
+    $data['browser'] = $f['browser'] ;
+    $data['os'] =  $f['os'] ;
+    $data['origin'] =  $f['origin'] ;
+    $data['keyword'] =  $f['keyword'] ;
+    $data['cpm'] =  $f['cpm'] ;
+    $data['budget'] =  $f['budget'] ;
+    $data['blocked'] =  $f['blocked'] ;
+    $data['status'] =  $f['status'] ;
+    $data['imp'] =  $f['imp'] ;
+    $data['allowed'] =  $f['allowed'] ;
+    $data['today_spent'] =  $f['today_spent'] ;
+    $data['today_spent_adn'] =  $f['today_spent_adn'] ;
+    $data['cc_blocked'] =  $f['cc_blocked'] ;
+    $data['domain_targeted'] =  $f['domain_targeted'] ;
+    $data['adult_content'] =  $f['adult_content'] ;
+    $data['allow_adult'] =  $f['allow_adult'] ;
+    $data['backup'] =  $f['backup'] ;
+    $data['start_date'] =  $f['start_date'] ;
+    $data['end_date'] =  $f['end_date'] ;
+    $data['delivery_speed'] =  $f['delivery_speed'] ;
+    $data['frequency_value'] =  $f['frequency_value'] ;
+    $data['frequency_interval'] =  $f['frequency_interval'] ;
+    $data['dayparting'] =  $f['dayparting'] ;
+    $data['devices'] =  $f['devices'] ;	
+    $data['devicebrand'] =  $f['devicebrand'] ;
+    $data['connectiontype'] =  $f['connectiontype'] ;
+    $data['mobilecarrier'] =  $f['mobilecarrier'] ;
+    $data['subids'] =  $f['subids'] ;
+    $data['publishertargeting'] =  $f['publishertargeting'] ;
+    $data['subidtargeting'] =  $f['subidtargeting'] ;
+    $data['daily_budget_limit'] =  $f['daily_budget_limit'] ;
+    $data['today_impressions'] =  $f['today_impressions'] ;
+    $data['synched'] =  $f['synched'] ;
+    $data['blacklisting'] =  $f['blacklisting'] ;
+    $data['cloaking'] =  $f['cloaking'] ;
+    $data['last_budget_applied'] =  $f['last_budget_applied'] ;
+    $data['previous_status'] =  $f['previous_status'] ;
+    $data['campaign_date_created'] =  $f['campaign_date_created'] ;
+    $data['daily_limit_cross'] =  $f['daily_limit_cross'] ;
+    $data['advertiser_limit_cross'] =  $f['advertiser_limit_cross'] ;
+    $data['publishertargeting_all'] =  $f['publishertargeting_all'] ;
+    $data['last_user_edit'] =  $f['last_user_edit'] ;
+    $data['last_user_ip'] =  $f['last_user_ip'] ;
+    $data['migration_done'] =  $f['migration_done'] ;
+    $data['campaign_budget'] =  $f['campaign_budget'] ;
+    $data['last_updated'] =  $f['last_updated'] ;
+    $data['total_budget'] =  $f['total_budget'] ;
+    $data['created'] =  $f['created'] ;
+	fwrite($file, print_r($data,1));
+	
+}
+    fclose($file);
+?>

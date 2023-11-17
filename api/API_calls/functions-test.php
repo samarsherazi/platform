@@ -1,0 +1,459 @@
+<?php
+
+include_once '../api/classes/dbclass.php';
+require_once '../api/API_calls/functions-test.php';
+
+
+
+ //        $sql = "SELECT `users`.*,`users`.username as UNAME , users_profile.f_name ,users_profile.l_name FROM `users`,users_profile where users_profile.username=users.username and users.id='$id' limit 1 ";
+
+ //        $result   = $connection->query($sql);
+ //        $records = $result->fetch_assoc();
+
+ // print_r($records);exit;
+function AuthenticateRequest($user_id,$key)
+    {
+        // global $connection;
+        $sql = "SELECT * FROM `api_athentication`  limit 1;";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+    if($records["API_USER_ID"]==$user_id && $records["SECRET_KEY"]==$key)
+    return true;
+    else return false;
+    }
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    function GetUserData($email)
+    {
+        // global $connection;
+        $sql = "SELECT `users`.*,users_profile.* FROM `users`,users_profile where users.username=users.username and users.email='$email' limit 1 ";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+        if(count($records)>5){
+           $records["password"]="";
+        return $records;
+        }
+        else
+        return false;
+    }
+
+    // CREATE HUBSPOT DEAL
+
+
+    function checkCreateHubspotAccount($id,$gateway,$amount,$status){
+
+
+
+    
+        $user = GetUserDataByIdHub($id);
+       
+
+        $url  = "https://api.hubapi.com/contacts/v1/search/query?q=".$user["email"]."&hapikey=add59d28-aa68-4430-93de-1424fdac34af";
+        $output =  httpGet($url);
+        // print_r($output);exit;
+        if(@$output->total){
+            $finalOutput = createHubspotDeal($output,$gateway,$amount,$status);   
+
+        }else{
+            $finalOutput = createHubspotAccount($user,$gateway,$amount,$status);
+
+        }
+
+
+
+    }
+
+
+    function createHubspotDeal($input,$gateway,$amount,$status){
+
+
+        $closeDate = (string) (time()*1000);
+
+        if($status == "APPROVED"){
+            $setStatus = "closedwon";
+        }
+        if($status == "PENDING" || $status == "DECLINED"){
+            $setStatus = "contractsent";
+            $amount = 0;
+        }
+        if($status == "LOST"){
+            $setStatus = "closedlost";
+            $amount = $amount * -1;
+        }
+
+
+        // $type = "Paypal";
+        $data = array(
+
+                'associations' => array(
+                    "associatedVids" => [$input->contacts[0]->vid]
+                ),
+                'properties' => array(
+                    array(
+                        'name' => 'dealname',
+                        'value' => "MyDSP $gateway"
+                    ),
+                    array(
+                        'name' => 'dealstage',
+                        'value' => "$setStatus"
+                    ),
+                    array(
+                        'name' => 'pipeline',
+                        'value' => 'default'
+                    ),
+                    array(
+                        'name' => 'amount',
+                        'value' => "$amount"
+                    ),
+                    array(
+                        'name' => 'closedate',
+                        'value' => "$closeDate"
+                    ),
+                    array(
+                        'name'=>'hubspot_owner_id',
+                        'value'=>"31872519"
+                    )
+                )
+            );
+
+        
+        $url = "https://api.hubapi.com/deals/v1/deal?hapikey=add59d28-aa68-4430-93de-1424fdac34af";
+        $output = httpPost($url, $data);
+
+
+
+        return $output;
+
+    } 
+
+    // HUBSPOT FUNCTIONS ENDS HERE
+
+  
+
+    // CREATE HUBSPOT ACCOUNT
+    function createHubspotAccount($user,$gateway,$amount,$status){
+
+        $data = array(
+                'properties' => array(
+                    array(
+                        'property' => 'email',
+                        'value' => $user["email"]
+                    ),
+                    array(
+                        'property' => 'firstname',
+                        'value' => @$user["f_name"]
+                    ),
+                    array(
+                        'property' => 'lastname',
+                        'value' => @$user["l_name"]
+                    ),
+                    array(
+                        'property' => 'product_bought',
+                        'value' => 'MyDSP (ADN)'
+                    ),
+                    array(
+                        'property' => 'contact_type',
+                        'value' => 'Advertiser'
+                    ),
+                    array(
+                        'property' => 'client_platfrom_id',
+                        'value' => 'DSP'.$user["id"]
+                    ),
+                    array(
+                        'property' => 'credit_rate',
+                        'value' => 'Approved'
+                    ),
+                    array(
+                        'property' => 'hubspot_owner_id',
+                        'value' => "31872519"
+                    )
+                )
+            );
+
+        
+        $url = "https://api.hubapi.com/contacts/v1/contact?hapikey=add59d28-aa68-4430-93de-1424fdac34af";
+        $output = httpPost($url,$data);
+
+
+        
+
+        if(@$output->vid){
+            sleep(4);
+            checkCreateHubspotAccount($user["id"],$gateway,$amount,$status);
+        }
+    } 
+
+
+  // CURL FUNCTIONS STARTS HERE
+    function httpGet($url)
+    {
+        $ch = curl_init();  
+        curl_setopt($ch,CURLOPT_URL,$url);
+        curl_setopt($ch,CURLOPT_RETURNTRANSFER,true); 
+        $output=curl_exec($ch);
+        $status_code = @curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curl_errors = curl_error($ch);
+        curl_close($ch);
+
+        $result = json_decode($output);
+        unset($output);
+
+        return $result;
+    }
+
+
+    function httpPost($url,$data){
+
+        $post_json = json_encode($data);
+
+        $ch = @curl_init();
+        @curl_setopt($ch, CURLOPT_POST, true);
+        @curl_setopt($ch, CURLOPT_POSTFIELDS, $post_json);
+        @curl_setopt($ch, CURLOPT_URL, $url);
+        @curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type: application/json'));
+        @curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+       
+        $output = @curl_exec($ch);
+        $status_code = @curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $curl_errors = curl_error($ch);
+
+        // echo "output  "; print_r($output);
+        // echo "status_code  "; print_r($status_code);
+        // echo "curl_errors  "; print_r($curl_errors);
+
+        // exit;
+       
+        @curl_close($ch);
+
+        if($status_code == 200){
+            return json_decode($output);
+        }else{
+            echo "output  "; print_r($output);
+            echo "status_code  "; print_r($status_code);
+            echo "curl_errors  "; print_r($curl_errors);
+            exit;
+        }
+
+    }
+
+
+
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    function RecordTransaction($data,$username,$_type="")
+    {
+        // global $connection;
+        $today=date("Y-m-d H:i:s");
+        $TYPE=  filter_var($data->data->type, FILTER_SANITIZE_STRING);
+        $AMOUNT=filter_var($data->data->amount, FILTER_SANITIZE_STRING);
+        $TYPE=  "Credit";
+        if($_type=="charge")
+        $TYPE=  "Charge";
+        $DATE=  filter_var($data->data->date, FILTER_SANITIZE_STRING);
+
+        $STATUS=  filter_var($data->data->approving_status, FILTER_SANITIZE_STRING);
+        if(isset($data->data->GATEWAY))
+        $PAYMENT_GATEWAY=  filter_var($data->data->GATEWAY, FILTER_SANITIZE_STRING);
+        else
+        $PAYMENT_GATEWAY="PAYPAL";
+        $GATEWAY_RESPONSE=  json_encode($data->gateway_response);
+        $DESCRIPTION=  filter_var($data->data->description, FILTER_SANITIZE_STRING);
+        $COMMENTS=  filter_var($data->data->comments, FILTER_SANITIZE_STRING);
+        $USERID=  filter_var($data->data->advertiser_id, FILTER_SANITIZE_STRING);
+        if(strtoupper(trim($STATUS))=="APPROVED"){
+        $sql = "INSERT INTO `transactions` (`user_id`, `username`, `type`, `paypal`, `amount`, `tax`, `bonus`, `date`, `status`, `gateway`, `gateway_response`, `comments`, `description`,`money_applied_date`) ";
+        $sql.="VALUES ('$USERID', '$username', '$TYPE', 'Paypal', '$AMOUNT', '0.00', '0.00', '$DATE', '$STATUS', '$PAYMENT_GATEWAY', '$GATEWAY_RESPONSE', '$COMMENTS', '$DESCRIPTION','$today'); ";
+
+        }
+        else 
+        {
+        $sql = "INSERT INTO `transactions` (`user_id`, `username`, `type`, `paypal`, `amount`, `tax`, `bonus`, `date`, `status`, `gateway`, `gateway_response`, `comments`, `description`) ";
+        $sql.="VALUES ('$USERID', '$username', '$TYPE', 'Paypal', '$AMOUNT', '0.00', '0.00', '$DATE', '$STATUS', '$PAYMENT_GATEWAY', '$GATEWAY_RESPONSE', '$COMMENTS', '$DESCRIPTION'); ";
+
+        if($STATUS == "PENDING" && $_type!="charge")
+            checkCreateHubspotAccount($USERID,$PAYMENT_GATEWAY,$AMOUNT,$STATUS);
+        }
+        $result   = $connection->query($sql);
+
+        $lastID= $connection->insert_id;
+        if((strtoupper(trim($STATUS))=="APPROVED" || strtoupper(trim($STATUS))=="DECLINED") && $_type!="charge"){
+            AddAmountToUser($USERID,0,$AMOUNT);
+            checkCreateHubspotAccount($USERID,$PAYMENT_GATEWAY,$AMOUNT,$STATUS);
+        }
+        else if(strtoupper(trim($STATUS))=="APPROVED" && $_type=="charge"){
+            SubtractAmountToUser($USERID,0,$AMOUNT);
+            checkCreateHubspotAccount($USERID,$PAYMENT_GATEWAY,$AMOUNT,$STATUS = "LOST");
+        }    
+        return $lastID;
+
+
+    }
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    function GetUserDataById($id)
+    {
+        // global $connection;
+        $sql = "SELECT `users`.*,`users`.username as UNAME , users_profile.f_name ,users_profile.l_name FROM `users`,users_profile where users_profile.username=users.username and users.id='$id' limit 1 ";
+
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+
+   if(count($records)>5){
+     $records["password"]="";
+    return $records;
+    }
+    else
+    return false;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    function GetUserDataByIdHub($id)
+    {
+         global $connection;
+        $sql = "SELECT `users`.*,`users`.username as UNAME , users_profile.f_name ,users_profile.l_name FROM `users`,users_profile where users_profile.username=users.username and users.id='$id' limit 1 ";
+
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+
+   if($records){
+     // $records["password"]="";
+    return $records;
+    }
+    else
+    return false;
+    }
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    function GetUserDataByIdHub($id)
+    {
+         global $connection;
+        $sql = "SELECT `users`.*,`users`.username as UNAME , users_profile.f_name ,users_profile.l_name FROM `users`,users_profile where users_profile.username=users.username and users.id='$id' limit 1 ";
+
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+
+   if($records){
+     // $records["password"]="";
+    return $records;
+    }
+    else
+    return false;
+    }
+
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////ChangeUserStatus/////////////////////////////////////////////////////
+    function ChangeUserStaus($UserID,$status,$comments="")
+    {
+        // global $connection;
+        $UserID=  filter_var($UserID, FILTER_SANITIZE_NUMBER_INT);
+        $status=filter_var($status, FILTER_SANITIZE_STRING);
+        $comments=  filter_var($comments, FILTER_SANITIZE_STRING);
+        $sql = "UPDATE `users` SET `status` = '$status', `comments` = '$comments' WHERE `users`.`id` = $UserID;";
+        $result   = $connection->query($sql);
+        $records = $connection->affected_rows;
+   if($records){
+    return $records;
+    }
+    else
+    return false;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+       function UpdateTransaction($data,$username)
+    {
+        // global $connection;
+        $today=date("Y-m-d H:i:s");
+        $STATUS=  filter_var($data->data->approving_status, FILTER_SANITIZE_STRING);
+        $TID=filter_var($data->TID, FILTER_SANITIZE_NUMBER_INT);
+        $sql="UPDATE transactions SET status = '$STATUS' , money_applied_date='$today' WHERE id = $TID";
+        
+        if(isset($data->data->comments)){
+        $COMMENTS=  filter_var($data->data->comments, FILTER_SANITIZE_STRING);
+        $sql="UPDATE transactions SET status = '$STATUS', comments = '$COMMENTS' , money_applied_date='$today' WHERE id = $TID";
+        }
+        
+        $myfile = fopen("tmp/debug.log", "a");
+        fwrite($myfile, "---------------------------UpdateTransaction( $timestamp----------------------------------\n\r");
+        fwrite($myfile, "\n\r");
+        fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+        fclose($myfile);
+
+        $result   = $connection->query($sql);
+        $sql = "SELECT amount,user_id FROM transactions Where id=$TID AND UPPER(status)='APPROVED'";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $user_id=$records["user_id"];
+        AddAmountToUser($user_id,0,$amount);
+
+
+    }
+    
+    function AddAmountToUser($user_id,$tid=0,$amount=0)
+    {
+        // global $connection;
+        if($amount>0)
+        $sql="UPDATE users SET money = money  + $amount WHERE id = $user_id";
+        else if($tid>0)
+        {
+        $sql = "SELECT amount FROM transactions Where id=$tid AND UPPER(status)='APPROVED'";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $sql="UPDATE users SET money = money  + $amount WHERE id = $user_id";
+        }
+        if($amount>0)
+        $result   = $connection->query($sql);
+        
+        $myfile = fopen("tmp/debug.log", "a");
+        fwrite($myfile, "---------------------------AddAmountToUser $sql $timestamp----------------------------------\n\r");
+        fwrite($myfile, "\n\r");
+        fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+        fclose($myfile);
+        
+    }
+    
+    
+    
+    function SubtractAmountToUser($user_id,$tid=0,$amount=0)
+    {
+        // global $connection;
+        if($amount>0)
+        $sql="UPDATE users SET money = money - $amount WHERE id = $user_id";
+        else if($tid>0)
+        {
+        $sql = "SELECT amount FROM transactions Where id=$tid AND UPPER(status)='APPROVED'";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $sql="UPDATE users SET money = money - $amount WHERE id = $user_id";
+        }
+        if($amount>0)
+        $result   = $connection->query($sql);
+        
+        $myfile = fopen("tmp/debug.log", "a");
+        fwrite($myfile, "---------------------------SubtractAmountToUser$sql $timestamp----------------------------------\n\r");
+        fwrite($myfile, "\n\r");
+        fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+        fclose($myfile);
+        
+    }
+?>

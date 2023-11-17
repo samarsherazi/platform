@@ -1,0 +1,185 @@
+<?php
+function AuthenticateRequest($user_id,$key)
+	{
+		global $connection;
+		$sql = "SELECT * FROM `api_athentication`  limit 1;";
+		$result   = $connection->query($sql);
+		$records = $result->fetch_assoc();
+	if($records["API_USER_ID"]==$user_id && $records["SECRET_KEY"]==$key)
+	return true;
+	else return false;
+	}
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    function GetUserData($email)
+    {
+        global $connection;
+		$sql = "SELECT `users`.*,users_profile.* FROM `users`,users_profile where users.username=users.username and users.email='$email' limit 1 ";
+		$result   = $connection->query($sql);
+		$records = $result->fetch_assoc();
+	if(count($records)>5){
+	   $records["password"]="";
+	return $records;
+    }
+	else
+    return false;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    function RecordTransaction($data,$username,$_type="")
+    {
+        global $connection;
+        $today=date("Y-m-d H:i:s");
+        $TYPE=  filter_var($data->data->type, FILTER_SANITIZE_STRING);
+        $AMOUNT=filter_var($data->data->amount, FILTER_SANITIZE_STRING);
+        $TYPE=  "Credit";
+        if($_type=="charge")
+        $TYPE=  "Charge";
+        $DATE=  filter_var($data->data->date, FILTER_SANITIZE_STRING);
+
+        $STATUS=  filter_var($data->data->approving_status, FILTER_SANITIZE_STRING);
+        if(isset($data->data->GATEWAY))
+        $PAYMENT_GATEWAY=  filter_var($data->data->GATEWAY, FILTER_SANITIZE_STRING);
+        else
+        $PAYMENT_GATEWAY="PAYPAL";
+        $GATEWAY_RESPONSE=  json_encode($data->gateway_response);
+        $DESCRIPTION=  filter_var($data->data->description, FILTER_SANITIZE_STRING);
+        $COMMENTS=  filter_var($data->data->comments, FILTER_SANITIZE_STRING);
+        $USERID=  filter_var($data->data->advertiser_id, FILTER_SANITIZE_STRING);
+        if(strtoupper(trim($STATUS))=="APPROVED"){
+		$sql = "INSERT INTO `transactions` (`user_id`, `username`, `type`, `paypal`, `amount`, `tax`, `bonus`, `date`, `status`, `gateway`, `gateway_response`, `comments`, `description`,`money_applied_date`) ";
+	    $sql.="VALUES ('$USERID', '$username', '$TYPE', 'Paypal', '$AMOUNT', '0.00', '0.00', '$DATE', '$STATUS', '$PAYMENT_GATEWAY', '$GATEWAY_RESPONSE', '$COMMENTS', '$DESCRIPTION','$today'); ";
+        }
+        else 
+        {
+        $sql = "INSERT INTO `transactions` (`user_id`, `username`, `type`, `paypal`, `amount`, `tax`, `bonus`, `date`, `status`, `gateway`, `gateway_response`, `comments`, `description`) ";
+	    $sql.="VALUES ('$USERID', '$username', '$TYPE', 'Paypal', '$AMOUNT', '0.00', '0.00', '$DATE', '$STATUS', '$PAYMENT_GATEWAY', '$GATEWAY_RESPONSE', '$COMMENTS', '$DESCRIPTION'); ";
+       
+        }
+        $result   = $connection->query($sql);
+
+        $lastID= $connection->insert_id;
+        if(strtoupper(trim($STATUS))=="APPROVED" && $_type!="charge")
+        AddAmountToUser($USERID,0,$AMOUNT);
+        else if(strtoupper(trim($STATUS))=="APPROVED" && $_type=="charge")
+        SubtractAmountToUser($USERID,0,$AMOUNT);
+        
+        return $lastID;
+
+
+    }
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////////////////////////////////////////////////////////////////////
+    function GetUserDataById($id)
+    {
+        global $connection;
+		$sql = "SELECT `users`.*,`users`.username as UNAME ,users_profile.* FROM `users`,users_profile where users.username=users.username and users.id='$id' limit 1 ";
+		$result   = $connection->query($sql);
+		$records = $result->fetch_assoc();
+   if(count($records)>5){
+	 $records["password"]="";
+	return $records;
+    }
+	else
+    return false;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////ChangeUserStatus/////////////////////////////////////////////////////
+    function ChangeUserStaus($UserID,$status,$comments="")
+    {
+        global $connection;
+        $UserID=  filter_var($UserID, FILTER_SANITIZE_NUMBER_INT);
+        $status=filter_var($status, FILTER_SANITIZE_STRING);
+        $comments=  filter_var($comments, FILTER_SANITIZE_STRING);
+		$sql = "UPDATE `users` SET `status` = '$status', `comments` = '$comments' WHERE `users`.`id` = $UserID;";
+		$result   = $connection->query($sql);
+		$records = $connection->affected_rows;
+   if($records){
+	return $records;
+    }
+	else
+    return false;
+    }
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+       function UpdateTransaction($data,$username)
+    {
+        global $connection;
+        $today=date("Y-m-d H:i:s");
+        $STATUS=  filter_var($data->data->approving_status, FILTER_SANITIZE_STRING);
+        $TID=filter_var($data->TID, FILTER_SANITIZE_NUMBER_INT);
+        $sql="UPDATE transactions SET status = '$STATUS' , money_applied_date='$today' WHERE id = $TID";
+        
+        if(isset($data->data->comments)){
+        $COMMENTS=  filter_var($data->data->comments, FILTER_SANITIZE_STRING);
+        $sql="UPDATE transactions SET status = '$STATUS', comments = '$COMMENTS' , money_applied_date='$today' WHERE id = $TID";
+        }
+        
+        $myfile = fopen("tmp/debug.log", "a");
+		fwrite($myfile, "---------------------------UpdateTransaction( $timestamp----------------------------------\n\r");
+	    fwrite($myfile, "\n\r");
+		fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+		fclose($myfile);
+
+        $result   = $connection->query($sql);
+        $sql = "SELECT amount,user_id FROM transactions Where id=$TID AND UPPER(status)='APPROVED'";
+        $result   = $connection->query($sql);
+        $records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $user_id=$records["user_id"];
+        AddAmountToUser($user_id,0,$amount);
+
+
+    }
+    
+    function AddAmountToUser($user_id,$tid=0,$amount=0)
+    {
+        global $connection;
+        if($amount>0)
+        $sql="UPDATE users SET money = money  + $amount WHERE id = $user_id";
+        else if($tid>0)
+        {
+        $sql = "SELECT amount FROM transactions Where id=$tid AND UPPER(status)='APPROVED'";
+		$result   = $connection->query($sql);
+		$records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $sql="UPDATE users SET money = money  + $amount WHERE id = $user_id";
+        }
+        if($amount>0)
+        $result   = $connection->query($sql);
+        
+        $myfile = fopen("tmp/debug.log", "a");
+		fwrite($myfile, "---------------------------AddAmountToUser $sql $timestamp----------------------------------\n\r");
+	    fwrite($myfile, "\n\r");
+		fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+		fclose($myfile);
+        
+    }
+    
+    
+    
+    function SubtractAmountToUser($user_id,$tid=0,$amount=0)
+    {
+        global $connection;
+        if($amount>0)
+        $sql="UPDATE users SET money = money - $amount WHERE id = $user_id";
+        else if($tid>0)
+        {
+        $sql = "SELECT amount FROM transactions Where id=$tid AND UPPER(status)='APPROVED'";
+		$result   = $connection->query($sql);
+		$records = $result->fetch_assoc();
+        $amount=$records["amount"];
+        $sql="UPDATE users SET money = money - $amount WHERE id = $user_id";
+        }
+        if($amount>0)
+        $result   = $connection->query($sql);
+        
+        $myfile = fopen("tmp/debug.log", "a");
+		fwrite($myfile, "---------------------------SubtractAmountToUser$sql $timestamp----------------------------------\n\r");
+	    fwrite($myfile, "\n\r");
+		fwrite($myfile, "#######################################################RECORD ENDS HERE #########################################################\n\r");
+		fclose($myfile);
+        
+    }
+?>
