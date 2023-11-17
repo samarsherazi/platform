@@ -455,7 +455,6 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
 
                         }
                         /// for with respect pubid //
-                        $relativesubid = 1; 
                         if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
                             /// for with respect pubid //
                             $publishersIdscheck = array();
@@ -485,27 +484,40 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                             $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
                             $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
                             $subiddd = array_filter($subiddd, 'trim');
-                            /// white  subid //
-                            if($st == 'selected'){
-                                /*$dt = explode(".",$subb);
-                            // echo "me hwr";*/
+                            
+                            $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
+                            if ($pt1 == 'selected' && $st == 'selectedexec'){  
                                 foreach($subiddd as $subb){
                                     $pubidsnew = substr($subb, 0, strpos($subb, '.'));
                                     if (!in_array($pubidsnew, $publishersIdscheck)){
-                                        $relativesubid = '0';
+                                        $allSubIDsAreAlreadyBlacklistedError = true;
                                         break;
                                     }
                                 }
                             }
-                        
-                            /// blacksubid
-                            $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-                            if($st == 'selectedexec' && $pt1 != 'selectedexec'){
-                                
-                                foreach($subiddd as $subb){ 
+                            if ($pt1 == 'selectedexec' && $st == 'selected'){  
+                                foreach($subiddd as $subb){
                                     $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                    if (!in_array($pubidsnew, $publishersIdscheck)){
-                                        $relativesubid = '0';
+                                    if (in_array($pubidsnew, $publishersIdscheck)){
+                                        $childWhitelistedParentBlacklistedError = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            if ($pt1 == 'selectedexec' && $st == 'selectedexec'){  
+                                foreach($subiddd as $subb){
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (in_array($pubidsnew, $publishersIdscheck)){
+                                        $parentBlacklistedChildBlacklistError = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            if ($pt1 == 'selected' && $st == 'selected'){  
+                                foreach($subiddd as $subb){
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (in_array($pubidsnew, $publishersIdscheck)){
+                                        $parentWhitelistedChildWhitelistError = true;
                                         break;
                                     }
                                 }
@@ -526,11 +538,38 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                             <h4><i class="fa fa-warning"></i> Warning!</h4>
                             <p>  Duplicate subids not allowed.</p>
                             </div>';      
-                        }else if($relativesubid == '0'){
-                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h4><i class="fa fa-warning"></i> Warning!</h4>
-                            <p>Please add a subid which correspond to your whitelisted publisher(s). </p>
-                            </div>';       
+                        } else if($allSubIDsAreAlreadyBlacklistedError == true){
+                            echo '
+                                <div class="alert alert-warning alert-dismissable">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h4><i class="fa fa-warning"></i> Redundant Blacklisted SubID Warning!</h4>
+                                    <p>SubID Except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
+                                </div>
+                            ';
+                        } else if($childWhitelistedParentBlacklistedError == true){
+                            echo '
+                                <div class="alert alert-warning alert-dismissable">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h4><i class="fa fa-warning"></i> Publisher Blacklisted Warning!</h4>
+                                    <p>Cannot whitelist SubID, Corresponding Publisher is blacklisted. </p>
+                                </div>
+                            ';
+                        } else if($parentBlacklistedChildBlacklistError == true){
+                            echo '
+                                <div class="alert alert-warning alert-dismissable">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h4><i class="fa fa-warning"></i> Blacklisting Redundancy Warning!</h4>
+                                    <p>Corresponding Publisher is blacklisted, Cannot blacklist SubID Again. </p>
+                                </div>
+                            ';
+                        } else if($parentWhitelistedChildWhitelistError == true){
+                            echo '
+                                <div class="alert alert-warning alert-dismissable">
+                                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h4><i class="fa fa-warning"></i> Whitelisting Redundancy Warning!</h4>
+                                    <p>Corresponding Publisher is whitelisted, Cannot whitelist SubID Again. </p>
+                                </div>
+                            ';     
                         }else if($totalblacklist == '1'){
                             echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning!</h4>

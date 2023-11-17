@@ -947,7 +947,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
               
              /// for with respect pubid //
-            $relativesubid = 1; 
              if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
                 /// for with respect pubid //
                
@@ -977,31 +976,11 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                 }
 
-           // echo "<pre>";
-           // print_r($publishersIdscheck);
-
-       
                 $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
                 $subiddd = array_filter($subiddd, 'trim');
                 $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
 
-
-                // if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
-
-                //                     print_r($st);
-                //                     print_r($subiddd);
-                //                     // print_r($pt1);exit;
-
-                //                 }
-
-                // if ($st == 'selected' && $pt1 == 'selectedexec' || $st == 'selectedexec' && $pt1 == 'selected') {
-                //     $relativesubid = '0';
-                //     // break;
-                // }
-               // echo "";
-                //print_r($subiddd);
-                /// white  subid //
                 if ($pt1 == 'selected' && $st == 'selectedexec'){  
                     foreach($subiddd as $subb){
                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
@@ -1037,39 +1016,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             break;
                         }
                     }
-                }
-                /// blacksubid
-             /*  echo $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
-               echo "<br>";*/
-               $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-               // $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
-               // $subiddd = array_filter($subiddd, 'trim');
-                /// white  subid //
-                if($st == 'selectedexec' && $pt1 == 'selectedexec'){
-                    foreach($subiddd as $subb){ 
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if (in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-                             break;
-                        }
-                    }
-
-                }
-                if($st == 'selected' && $pt1 == 'selectedexec'){
-
-
-                    
-
-                    foreach($subiddd as $subb){ 
-                        $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                        if (!in_array($pubidsnew, $publishersIdscheck)){
-                             $relativesubid = '0';
-
-                             
-                             break;
-                        }
-                    }
-
                 }
             }  
 
