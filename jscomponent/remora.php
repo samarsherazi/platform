@@ -1,0 +1,1 @@
+{"type":"success","data":{"id":1,"whitelisted_urls":["localhost"],"publisher":"mirzoni","min_visits":7,"min_interval_between_ads":2,"advertisment_type":"T","allow_adult":"0"}}
