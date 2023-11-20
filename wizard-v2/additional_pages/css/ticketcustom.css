@@ -1,0 +1,41 @@
+body form label {
+    width: 100%;
+    font-weight: 400 !important;
+    font-size: 16px !important;
+    line-height: 18px;
+    font-family: 'Helvetica' !important;
+    color: #000 !important;
+    margin-bottom: 15px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.leaveticketform h2 {
+	color: #333 !important;
+	font-weight: 400;
+    font-size: 26px;
+    font-family: 'Source Sans Pro', sans-serif !important;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin: 0 0 0px;
+    padding: 0 15px;
+}
+@media(max-width: 480px) {
+    .leaveticketform h2 {
+        font-size: 20px;
+    }
+    .wizardrgttabcnt {
+        padding: 15px;
+    }
+    .input {
+	    margin-right: 0 !important;
+	}
+}
+@media(max-width: 375px) {
+    .leaveticketform h2 {
+        font-size: 18px;
+    }
+    .wizardrgttabcnt {
+        padding: 15px;
+    }
+}
