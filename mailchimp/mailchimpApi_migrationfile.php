@@ -6,7 +6,7 @@
   date_default_timezone_set('America/Los_Angeles');
 
     function connection_db(){
-        $ho="192.168.0.3"; $ur="pads_popeyeads_web"; $ps="p0p3y3ads"; $db_name="popeyeads_web_db";
+        $ho="localhost"; $ur="root"; $ps="root"; $db_name="platform_yeesshh";
         $con = mysqli_connect("$ho", "$ur", "$ps", "$db_name");
 
         // Check connection
