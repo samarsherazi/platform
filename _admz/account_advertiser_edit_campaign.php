@@ -882,10 +882,11 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
               
              /// for with respect pubid //
-            $relativesubid = 1; 
             if($pt1 =='selectedexec' || $pt1 =='selected' ){ 
                 /// for with respect pubid //
-               
+                if(empty($_POST['publishers'])){
+                    $publisherSelectedAndFieldEmpty = true;
+                }
                 $publishersIdscheck = array();
                 /// white pubid //
                 if($pt1=='selected') { 
@@ -920,7 +921,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']); 
                 $subiddd = array_filter($subiddd, 'trim');
                 $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-
+                
                 if ($pt1 == 'selected' && $st == 'selectedexec'){  
                     foreach($subiddd as $subb){
                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
@@ -987,6 +988,14 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 <p>  Duplicate subids not allowed.</p>
             </div>
             ';
+            } else if($publisherSelectedAndFieldEmpty == true){
+                echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Publisher\'s Field Empty Warning</h4>
+                        <p>Publisher\'s Field cannot be empty if selected as blacklisted or whitelisted. </p>
+                    </div>
+                ';
             } else if($allSubIDsAreAlreadyBlacklistedError == true){
                 echo '
                     <div class="alert alert-warning alert-dismissable">
