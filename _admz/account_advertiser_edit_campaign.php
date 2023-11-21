@@ -530,7 +530,12 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
 
 
-                                 $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'],ENT_QUOTES);   
+                                if (isset($_REQUEST['blacklisting_value']) && !empty($_REQUEST['blacklisting_value'])) {
+                                    $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'], ENT_QUOTES);
+                                } else {
+                                    $blacklisting_value = '0';
+                                }
+                                
                                  $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES); 
                                  $url = htmlspecialchars($_REQUEST['url'],ENT_QUOTES); 
                                  $old_url = htmlspecialchars($_REQUEST['old_url'],ENT_QUOTES);  
@@ -613,7 +618,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     if($pt=='selectedexec'){$publisherstargetingpost='0';}
                                     $campaign[publishertargeting] = $pt;
 
-
+                                    
                                     // SUBID WHITLISTING/BLACKLISTING TARGETING 
                                     $st = htmlspecialchars($_REQUEST['st'],ENT_QUOTES);
                                     if($st=='all'){ 
@@ -1316,7 +1321,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 							 
                              $url = htmlspecialchars_decode($url);
                             
-                            $camp_sql = "UPDATE `campaigns` SET `url`='$url',`status`='$status', $titleCol  $budgetCol `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '$subidstargetingpost' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                            $camp_sql = "UPDATE `campaigns` SET `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
                             
                             mysql_query("INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$id','$user','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','$blockedpost','$status','".$campaign["imp"]."','".$campaign["allowed"]."','".$campaign["today_spent"]."','$daily_limit','".$campaign["cc_blocked"]."','','$adult_content','$allow_adult','".$campaign["backup"]."','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','".$campaign["subids"]."','$publisherstargetingpost','$subidstargetingpost','$daily_budget_limit','$today_impressions','0','$blacklisting_value','".$q["auto_cloaker"]."','".$campaign["last_budget_applied"]."','".$campaign["status"]."','".$campaign["last_user_edit"]."','".$campaign["last_user_ip"]."')");
                             // // print_r($browserpost);
@@ -1339,7 +1344,14 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                         mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign edit','Your campaign has been successfully modified.','success','$time','1')");
                                 }
 
-                        mysql_query($camp_sql);
+                        $abc = mysql_query($camp_sql);
+                        if (!$abc) {
+                            echo '<div class="alert alert-danger alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-danger"></i> MYSQL Validation Error!</h4>
+                            <p>Invalid query: '. mysql_error().'</p>
+                            </div>';
+                            die();
+                        }
 
                         $camp_sql_delete_pub = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND (bid_adjustment = 0  OR bid_adjustment = 100);";
                        /* if($pt == 'selected'){
@@ -1355,23 +1367,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                         $publishersIds = array();
                         if($pt == 'all'){
 
-
-                            /*$ids = join(',', array_map('intval', $categorypre));
-
-                            $query = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
-
-                            while ($row = mysql_fetch_assoc($query)) {
-                                if(!isset($publishersarr_values[$row[publiser_id]]) || $publishersarr_values[$row[publiser_id]] == 0 || $publishersarr_values[$row[publiser_id]] == 100){   
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$row[publiser_id]','*','100')");  
-                                }
-
-
-
-                            }*/
-
                             mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
-
-                              
 
                         }elseif($pt == 'selected'){
                                 foreach ($publisherspre as $key => $publisher_ids) {
@@ -1423,25 +1419,25 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                 $subiiid = array_map('trim',$subiidArray);
                                 $subiddd = array_unique($subiiid);
 
-                                    foreach ($subiddd as $subb) {
+                                foreach ($subiddd as $subb) {
 
-                                            $dt = explode(".",$subb);
-                                            $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                            if (in_array($pubidsnew, $publishersIds)){
-                                               $updatewhitelist =  "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
-                                               mysql_query($updatewhitelist);
-                                            }
-
-                                             $updatewhitelistall =  "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `campaign_id` = '$id' AND `publisher_id` = '*' AND `publisher_subid` = '*' ";
-                                               mysql_query($updatewhitelistall);
-
-                                            $subidnew1 = substr($subb, strpos($subb, '.'));
-                                            $subidnew = ltrim($subidnew1, '.');
-
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (in_array($pubidsnew, $publishersIds)){
+                                        $updatewhitelist =  "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
+                                        mysql_query($updatewhitelist);
+                                        
+                                    }else{
+                                        $updatewhitelist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','0')";
+                                        mysql_query($updatewhitelist);
                                     }
 
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");   
+                                    $subidnew1 = substr($subb, strpos($subb, '.'));
+                                    $subidnew = ltrim($subidnew1, '.');
+
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
+                                }
+
+                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");   
 
                                 
 
@@ -1451,15 +1447,25 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                 $subiiid = array_map('trim',$subiidArray);
                                 $subiddd = array_unique($subiiid);
 
-                                    foreach ($subiddd as $subb) {
+                                foreach ($subiddd as $subb) {
 
-                                            $dt = explode(".",$subb);
-                                             $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                             $subidnew1 = substr($subb, strpos($subb, '.'));
-                                               $subidnew = ltrim($subidnew1, '.');
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
+                                    $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+                                    if (in_array($pubidsnew, $publishersIds)){
+                                        $updateblacklist =  "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 100 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
+                                        mysql_query($updateblacklist);
+                                        
+                                    }else{
+                                        $updateblacklist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','100')";
+                                        mysql_query($updateblacklist);
                                     }
-                                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
+                                    $subidnew1 = substr($subb, strpos($subb, '.'));
+                                    $subidnew = ltrim($subidnew1, '.');
+
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
+                                }
+
+                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
+
                             }
 
 
@@ -1596,7 +1602,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                 }
                                 
                                 }
-                                ?>
+                                                                ?>
                                 
                                 
                                 <?php if( is_null($campaign['budget'])){ ?>
@@ -2076,11 +2082,11 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                         </div>
                                          
                                         <div class="radio radio-inline radio-success" style="width:60%;">
-                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign[publishertargeting]=='1' && $campaign[publishertargeting_all] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                             Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         </label>
-                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign[publishertargeting]=='0' && $campaign[publishertargeting_all] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='0' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip">
                                             Blacklist publishers
                                         </label>
@@ -2105,9 +2111,12 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                             $publishers= mysql_query($sql_pubs); 
                                             $publishersarr = array();
                                             while ($row = mysql_fetch_assoc($publishers)) {
-                                                if($row['publisher_subid'] == '*'){
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
                                                     $publishersarr[] =  $row['publisher_id'];
-                                                }    
+                                                }
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
+                                                    $publishersarr[] =  $row['publisher_id'];
+                                                }
                                             }
 
 
