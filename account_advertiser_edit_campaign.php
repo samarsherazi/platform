@@ -555,8 +555,11 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
 
 
-                                 $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'],ENT_QUOTES);   
-                                 $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES); 
+                                if (isset($_REQUEST['blacklisting_value']) && !empty($_REQUEST['blacklisting_value'])) {
+                                    $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'], ENT_QUOTES);
+                                } else {
+                                    $blacklisting_value = '0';
+                                }                                 $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES); 
                                  $url = htmlspecialchars($_REQUEST['url'],ENT_QUOTES); 
                                  $old_url = htmlspecialchars($_REQUEST['old_url'],ENT_QUOTES);  
                                  $updateURL = 0;
@@ -1366,7 +1369,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                              
                              $url = htmlspecialchars_decode($url);
                             
-                            $camp_sql = "UPDATE `campaigns` SET `url`='$url',`status`='$status', $titleCol  $budgetCol `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '$subidstargetingpost' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                             $camp_sql = "UPDATE `campaigns` SET `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
 
                             // print_r($browserpost);
                          
@@ -1388,7 +1391,14 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign edit','Your campaign has been successfully modified.','success','$time','1')");
                                 }
 
-                        mysql_query($camp_sql);
+                                $abc = mysql_query($camp_sql);
+                                if (!$abc) {
+                                    echo '<div class="alert alert-danger alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                    <h4><i class="fa fa-danger"></i> MYSQL Validation Error!</h4>
+                                    <p>Invalid query: '. mysql_error().'</p>
+                                    </div>';
+                                    die();
+                                }
 
                         $camp_sql_delete_pub = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND (bid_adjustment = 0  OR bid_adjustment = 100);";
                        /* if($pt == 'selected'){
@@ -2138,11 +2148,11 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                          
                                         <div class="radio radio-inline radio-success" style="width:60%;">
-                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign[publishertargeting]=='1' && $campaign[publishertargeting_all] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                             Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         </label>
-                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign[publishertargeting]=='0' && $campaign[publishertargeting_all] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='0' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip">
                                             Blacklist publishers
                                         </label>
@@ -2167,9 +2177,12 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             $publishers= mysql_query($sql_pubs); 
                                             $publishersarr = array();
                                             while ($row = mysql_fetch_assoc($publishers)) {
-                                                if($row['publisher_subid'] == '*'){
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
                                                     $publishersarr[] =  $row['publisher_id'];
-                                                }    
+                                                }
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
+                                                    $publishersarr[] =  $row['publisher_id'];
+                                                }  
                                             }
 
 
