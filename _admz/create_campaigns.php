@@ -805,32 +805,55 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                 $subiddd = array_filter($subiddd, 'trim');
                 
                                 if($subid == 'all'){
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')"); 
+
+                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+
                                 }elseif($subid == 'white'){
-                                                    foreach ($subiddd as $subb) {
+
+                                    foreach ($subiddd as $subb) {
+
                                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+
+                                        if (in_array($pubidsnew, $publishersIds)){
+                                            $updatewhitelist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','0')";
+                                            mysql_query($updatewhitelist);
+                                            
+                                        }else{
+                                            $updatewhitelist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','100')";
+                                            mysql_query($updatewhitelist);
+                                        }
+
                                         $subidnew1 = substr($subb, strpos($subb, '.'));
                                         $subidnew = ltrim($subidnew1, '.');
-                                        // echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')";
-                                        //echo "<br>";
-                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','100')");      
+    
+                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
+
                                     }
                 
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')"); 
+                                    mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')"); 
                 
                                 }elseif($subid == 'black'){
                 
                                     foreach ($subiddd as $subb) {
                                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+
+                                        if (in_array($pubidsnew, $publishersIds)){
+                                            $updateblacklist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','100')";
+                                            mysql_query($updateblacklist);
+                                            
+                                        }else{
+                                            $updateblacklist =  "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','0')";
+                                            mysql_query($updateblacklist);
+                                        }
+
                                         $subidnew1 = substr($subb, strpos($subb, '.'));
                                         $subidnew = ltrim($subidnew1, '.');
-                                        /* echo "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew,'0')";
-                                            echo "<br>";*/
+                                        
                                         $dt = explode(".",$subb);
                                         mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','0')");      
                                     }
                                 
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                    mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
                                 }
                 
                                 if($domainSelected == 'all'){
