@@ -158,8 +158,11 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                             $dlimit3 = "";
                         }
 
-                        $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'],ENT_QUOTES);
-                        $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES);
+                        if (isset($_REQUEST['blacklisting_value']) && !empty($_REQUEST['blacklisting_value'])) {
+                            $blacklisting_value = htmlspecialchars($_REQUEST['blacklisting_value'], ENT_QUOTES);
+                        } else {
+                            $blacklisting_value = '0';
+                        }                         $blacklisting = htmlspecialchars($_REQUEST['blacklisting'],ENT_QUOTES);
                         if($blacklisting == 1 ) {
                                 $blacklistingYes = "checked";
                                 $blacklistingNo = "";
@@ -764,7 +767,6 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                 echo '<div class="alert alert-danger alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                                 <h4><i class="fa fa-danger"></i> MYSQL Validation Error!</h4>
                                 <p>Invalid query: '. mysql_error().'</p>
-                                <p>Budget: '.$budget.'</p>
                                 </div>';
                                 
                             }else{
