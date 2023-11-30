@@ -477,7 +477,6 @@
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="option_item">
                                                                         <label class="opt_selt">Active
-                                                                            <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
                                                                             <input id="traffic_from_m"  <?=($row1['status_after_approval']== 1 || $row1['status_after_approval']== "1")?'checked':'';?>  type="radio" name="status_after_approval" class="coselected dis" value="1" required>
                                                                             <span class="checkmark"></span>
                                                                         </label>
