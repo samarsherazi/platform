@@ -477,13 +477,13 @@
                                                                 <div class="d-flex align-items-center">
                                                                     <div class="option_item">
                                                                         <label class="opt_selt">Active
-                                                                            <input id="traffic_from_m"  <?=($row1['status_after_approval']== 1 || $row1['status_after_approval']== "1")?'checked':'';?>  type="radio" name="status_after_approval" class="coselected dis" value="1" required>
+                                                                            <input id="status_after_approval_true"  <?=($row1['status_after_approval']== 1 || $row1['status_after_approval']== "1")?'checked':'';?>  type="radio" name="status_after_approval" class="coselected dis" value="1" required>
                                                                             <span class="checkmark"></span>
                                                                         </label>
                                                                     </div>
                                                                     <div class="option_item">
                                                                         <label class="opt_selt">Paused
-                                                                            <input id="traffic_from_d" type="radio"  <?=($row1['status_after_approval']==0 ||  $row1['status_after_approval']== "0")?'checked':''; ?> class="coselected dis" name="status_after_approval" value="0"  required>
+                                                                            <input id="status_after_approval_false" type="radio"  <?=($row1['status_after_approval']==0 ||  $row1['status_after_approval']== "0")?'checked':''; ?> class="coselected dis" name="status_after_approval" value="0"  required>
                                                                             <span class="checkmark"></span>
                                                                         </label>
                                                                     </div>
@@ -3844,7 +3844,7 @@
 
        var arr_ck='<?php echo $_COOKIE['PuTlogged'] ?>' ;
         var campaign_name = $("#campaign_name").val();
-
+        var status_after_approval = $("input[name='status_after_approval']:checked").val();
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
 
@@ -4078,7 +4078,7 @@
                 url: "wizard-v2-create.php",
                 type:"POST",
                 // data:{campaign_name:campaign_name,adulttraf:adulttraf,platformType:platformType,category:category, feedvalue:feedvalue,maxbid:maxbid,country:country,url:campaign_url,device_types:device_types,imp_url:imp_url,total_budget:total_budget,daily_budget:daily_budget},
-                data:{campaign_name:campaign_name,adulttraf:adulttraf,platformType:platformType,category:category, feedvalue:feedvalue,maxbid:maxbid,country:country,url:campaign_url,device_types:device_types,imp_url:imp_url,daily_budget:daily_budget},
+                data:{status_after_approval:status_after_approval,campaign_name:campaign_name,adulttraf:adulttraf,platformType:platformType,category:category, feedvalue:feedvalue,maxbid:maxbid,country:country,url:campaign_url,device_types:device_types,imp_url:imp_url,daily_budget:daily_budget},
                 success: function(output){    
 
                     console.log(output);
