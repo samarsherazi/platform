@@ -472,6 +472,25 @@
                                                                 </div>
                                                                 <p class="error c_pushorpop_erro"></p>
                                                             </div><!--option_filed-->
+                                                            <div class="option_sec">
+                                                                <h5>Choose status of campaign after approval</h5>
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">Active
+                                                                            <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
+                                                                            <input id="traffic_from_m"  <?=($row1['status_after_approval']== 1 || $row1['status_after_approval']== "1")?'checked':'';?>  type="radio" name="status_after_approval" class="coselected dis" value="1" required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">Paused
+                                                                            <input id="traffic_from_d" type="radio"  <?=($row1['status_after_approval']==0 ||  $row1['status_after_approval']== "0")?'checked':''; ?> class="coselected dis" name="status_after_approval" value="0"  required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                </div>
+                                                                <p class="error c_devices_erro"></p>
+                                                            </div><!--option_filed-->
                                                             <div class="option_sec disable mobileordesktopwrapper">
                                                                 <h5>Choose device</h5>
                                                                 <div class="d-flex align-items-center">

@@ -21,6 +21,7 @@ Conditions:
 - status = pending
 - money = advertiser has $ on myDSP
 - auto_approve = is set to TRUE for this advertiser
+- status_after_approval = is set to 1
 
 With that list we will send these users an email about hteir campaing going live now
 
@@ -30,7 +31,18 @@ With that list we will send these users an email about hteir campaing going live
 exit;
 */
 
-$selectQuery1 = mysql_query("SELECT campaigns.* FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1 and users.status = 'Active'  WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING'))",$link);
+///   1   0   NULL
+
+$selectQuery1 = mysql_query(
+	"SELECT campaigns.* FROM campaigns 
+	where id IN (
+		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and 
+		users.auto_approve_campaigns = 1 and users.status = 'Active'  
+		WHERE   users.money > 0  AND campaigns.`status` = 'PENDING'
+		AND (
+			campaigns.`previous_status` = 'New' OR campaigns.`previous_status` = 'Paused' OR campaigns.`previous_status` = 'PENDING'
+		)
+	)",$link);
 //$selectQuery1 = mysql_query("SELECT campaigns.* FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on users.auto_approve_campaigns = 1   WHERE   users.money >= 0  AND campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING')) and campaigns.username not like 'yeess%' and campaigns.username not like '%shh' and campaigns.username not like '%tgves'",$link);
 //$selectQuery1 = mysql_query("SELECT campaigns.* FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on users.auto_approve_campaigns = 1   WHERE    campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING')) and campaigns.username not like 'yeess%' and campaigns.username not like '%shh' and campaigns.username not like '%tgves'",$link);
 
@@ -83,7 +95,16 @@ $emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
 //we are autoapproving all campaigns which are currently pending and the advertiser is set to auto_approve_campaigns to TRUE
 //since the campaign was never live it is being set tu Paused
 // THIS part is IMPORTANT - since the campaign is new (never live before) we set it to PAUSED. NOT direclty live.
-$sql = "update campaigns set status = 'Paused' , `last_user_edit`='Cron AA paused', `last_user_ip` = '$ip'  where id IN (SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1  and users.status = 'Active'  WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING'))";
+$sql = "update campaigns set status = 'Paused' , `last_user_edit`='Cron AA paused', `last_user_ip` = '$ip'  
+	where id IN (
+		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1  
+		and users.status = 'Active'  WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' and 
+		(
+			campaigns.`previous_status` = 'New'    OR 
+			campaigns.`previous_status` = 'Paused' OR 
+			campaigns.`previous_status` = 'PENDING'
+		)
+	)";
 
 if (!$result=mysql_query($sql,$link)){
 	$str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
@@ -96,7 +117,18 @@ PART 2
 
 */
 
-$selectQuery = mysql_query("SELECT campaigns.* FROM campaigns  WHERE id IN (SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and  users.auto_approve_campaigns = 1 and users.status = 'Active' WHERE users.money > 0 AND campaigns.`status` = 'PENDING' and campaigns.`previous_status` = 'Active')",$link);
+$selectQuery = mysql_query(
+	"SELECT campaigns.* FROM campaigns  
+		WHERE id IN (
+			SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and  
+			users.auto_approve_campaigns = 1 and 
+			users.status = 'Active' 
+			WHERE users.money > 0 
+			AND campaigns.`status` = 'PENDING' 
+			AND campaigns.`status_after_approval` != 0 
+			and campaigns.`previous_status` = 'Active'
+		)",$link);
+
 $email_content = getEmailContent('campaign_approved');
 
 while ($row = mysql_fetch_assoc($selectQuery)) {	
@@ -142,14 +174,29 @@ $emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
 }
 
 //activating campaigns for users who have budget
-$sql = "update campaigns set status = 'Active' , `last_user_edit`='Cron AA active', `last_user_ip` = '$ip'  where id IN (SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1   and users.status = 'Active' WHERE users.money > 0 AND campaigns.`status` = 'PENDING' and campaigns.`previous_status` = 'Active')";
+$sql = "update campaigns set status = 'Active' , `last_user_edit`='Cron AA active', `last_user_ip` = '$ip'  
+	where id IN (
+		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username 
+		AND users.auto_approve_campaigns = 1   
+		AND users.status = 'Active' 
+		WHERE users.money > 0 
+		AND campaigns.`status` = 'PENDING'
+		AND campaigns.`status_after_approval` != 0  
+		AND campaigns.`previous_status` = 'Active'
+	)";
 
 if (!$result=mysql_query($sql,$link)){
 	$str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
 }
 
 //pausing campaigns for users who do not have budget
-$sql = "update campaigns set status = 'Out of funds' , `last_user_edit`='Cron AA oof', `last_user_ip` = '$ip', `advertiser_limit_cross`= 1  where id IN (SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1  WHERE users.money <= 0 AND campaigns.`status` = 'PENDING' and campaigns.`previous_status` = 'Active')";
+$sql = "update campaigns set status = 'Out of funds' , `last_user_edit`='Cron AA oof', `last_user_ip` = '$ip', `advertiser_limit_cross`= 1  
+	where id IN (
+		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username 
+		AND users.auto_approve_campaigns = 1  
+		WHERE users.money <= 0 
+		AND campaigns.`status` = 'PENDING' 
+		AND campaigns.`previous_status` = 'Active')";
 
 if (!$result=mysql_query($sql,$link)){
 	$str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
