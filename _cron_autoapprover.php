@@ -38,14 +38,16 @@ $selectQuery1 = mysql_query(
 	where id IN (
 		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and 
 		users.auto_approve_campaigns = 1 and users.status = 'Active'  
-		WHERE   users.money > 0  AND campaigns.`status` = 'PENDING'
+		WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' AND campaigns.status_after_approval != 0
 		AND (
-			campaigns.`previous_status` = 'New' OR campaigns.`previous_status` = 'Paused' OR campaigns.`previous_status` = 'PENDING'
+			campaigns.`previous_status` = 'New' OR campaigns.`previous_status` = 'Paused' OR campaigns.`previous_status` = 'Pending'
 		)
 	)",$link);
 //$selectQuery1 = mysql_query("SELECT campaigns.* FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on users.auto_approve_campaigns = 1   WHERE   users.money >= 0  AND campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING')) and campaigns.username not like 'yeess%' and campaigns.username not like '%shh' and campaigns.username not like '%tgves'",$link);
 //$selectQuery1 = mysql_query("SELECT campaigns.* FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on users.auto_approve_campaigns = 1   WHERE    campaigns.`status` = 'PENDING' and (campaigns.`previous_status` = 'New' or campaigns.`previous_status` = 'Paused' or campaigns.`previous_status` = 'PENDING')) and campaigns.username not like 'yeess%' and campaigns.username not like '%shh' and campaigns.username not like '%tgves'",$link);
-
+if (!$selectQuery1){
+    $str_error.= "Error " . mysql_error($link)."\n";
+}
 
 
 $email_content = getEmailContent('campaign_approved');
@@ -78,11 +80,11 @@ while ($row1 = mysql_fetch_assoc($selectQuery1)) {
 			$emailQueueData['eq_subject'] = $e_subject;
 			$emailQueueData['eq_content'] = $e_content;
 			//$emailQueueData['eq_to_email'] = $q['email'];
-$emailQueueData['eq_to_email'] = "fabricio+paused@yeesshh.com";
+			$emailQueueData['eq_to_email'] = "fabricio+paused@yeesshh.com";
 			$emailQueueData['eq_from_email'] = $e_from;
 			$emailQueueData['eq_from_name'] = $e_from_name;
 			//$emailQueueData['eq_bcc_email'] = $e_bcc;
-$emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
+			$emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
 			$emailQueueData['eq_reply_to_email'] = $e_reply_to;
 			addDataToEailQueue($emailQueueData);
 			
@@ -98,11 +100,11 @@ $emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
 $sql = "update campaigns set status = 'Paused' , `last_user_edit`='Cron AA paused', `last_user_ip` = '$ip'  
 	where id IN (
 		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username and users.auto_approve_campaigns = 1  
-		and users.status = 'Active'  WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' and 
+		and users.status = 'Active'  WHERE   users.money > 0  AND campaigns.`status` = 'PENDING' AND campaigns.status_after_approval != 1 and 
 		(
 			campaigns.`previous_status` = 'New'    OR 
 			campaigns.`previous_status` = 'Paused' OR 
-			campaigns.`previous_status` = 'PENDING'
+			campaigns.`previous_status` = 'Pending'
 		)
 	)";
 
@@ -124,9 +126,9 @@ $selectQuery = mysql_query(
 			users.auto_approve_campaigns = 1 and 
 			users.status = 'Active' 
 			WHERE users.money > 0 
-			AND campaigns.`status` = 'PENDING' 
+			AND campaigns.`status` = 'Pending' 
 			AND campaigns.`status_after_approval` != 0 
-			and campaigns.`previous_status` = 'Active'
+		    AND (campaigns.`previous_status` IN ('New', 'Paused', 'Pending', 'Active'))
 		)",$link);
 
 $email_content = getEmailContent('campaign_approved');
@@ -160,11 +162,11 @@ while ($row = mysql_fetch_assoc($selectQuery)) {
 			$emailQueueData['eq_subject'] = $e_subject;
 			$emailQueueData['eq_content'] = $e_content;
 			//$emailQueueData['eq_to_email'] = $q['email'];
-$emailQueueData['eq_to_email'] = "fabricio+active@yeesshh.com";
+			$emailQueueData['eq_to_email'] = "fabricio+active@yeesshh.com";
 			$emailQueueData['eq_from_email'] = $e_from;
 			$emailQueueData['eq_from_name'] = $e_from_name;
 			//$emailQueueData['eq_bcc_email'] = $e_bcc;
-$emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
+			$emailQueueData['eq_bcc_email'] = "prashant@yeesshh.com";
 			$emailQueueData['eq_reply_to_email'] = $e_reply_to;
 			addDataToEailQueue($emailQueueData);
 			
@@ -180,9 +182,9 @@ $sql = "update campaigns set status = 'Active' , `last_user_edit`='Cron AA activ
 		AND users.auto_approve_campaigns = 1   
 		AND users.status = 'Active' 
 		WHERE users.money > 0 
-		AND campaigns.`status` = 'PENDING'
+		AND campaigns.`status` = 'Pending'
 		AND campaigns.`status_after_approval` != 0  
-		AND campaigns.`previous_status` = 'Active'
+		AND (campaigns.`previous_status` IN ('New', 'Paused', 'Pending'))
 	)";
 
 if (!$result=mysql_query($sql,$link)){
@@ -195,7 +197,8 @@ $sql = "update campaigns set status = 'Out of funds' , `last_user_edit`='Cron AA
 		SELECT campaigns.id FROM `campaigns` right join users on campaigns.username = users.username 
 		AND users.auto_approve_campaigns = 1  
 		WHERE users.money <= 0 
-		AND campaigns.`status` = 'PENDING' 
+		AND campaigns.`status` = 'Pending' 
+        AND campaigns.`status_after_approval` != 0 
 		AND campaigns.`previous_status` = 'Active')";
 
 if (!$result=mysql_query($sql,$link)){
