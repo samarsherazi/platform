@@ -3055,28 +3055,28 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
 
                                 <!-- start delivery speed -->
-                                <div class="row form-group">
-                                <div class="col-md-3" align=right>
-                                <label>Delivery speed :</label>
-                                </div>
-                                <div class="col-md-8">
-                                        
-                                        <div class="radio radio-inline" style="width:35%">
-                                        <input id="dspeedasap" type="radio" name="dspeed" value="asap" style="float:left;" <? if($campaign[delivery_speed]=='asap') { echo 'checked'; } if($campaign[delivery_speed]=='') { echo 'checked'; } ?> />
-                                        <label for="dspeedasap" style="font-weight:400; margin-right:10px;">
-                                            A.S.A.P.
-                                        </label>
-                                        </div>
-                                         
-                                        <div class="radio radio-inline" style="width:50%">
-                                        <input id="dspeedasapeven" type="radio" name="dspeed" value="even" style="float:left;" <? if($campaign[delivery_speed]=='even') { echo 'checked'; } ?> autocomplete=off/>
-                                        <label for="dspeedasapeven" style="font-weight:400;margin-left:10px;">
-                                            Even delivery
-                                        </label>
-                                        </div>
-                                        
-                                </div>
-                                </div>
+<!--                                <div class="row form-group">-->
+<!--                                <div class="col-md-3" align=right>-->
+<!--                                <label>Delivery speed :</label>-->
+<!--                                </div>-->
+<!--                                <div class="col-md-8">-->
+<!--                                        -->
+<!--                                        <div class="radio radio-inline" style="width:35%">-->
+<!--                                        <input id="dspeedasap" type="radio" name="dspeed" value="asap" style="float:left;" --><?// if($campaign[delivery_speed]=='asap') { echo 'checked'; } if($campaign[delivery_speed]=='') { echo 'checked'; } ?><!-- />-->
+<!--                                        <label for="dspeedasap" style="font-weight:400; margin-right:10px;">-->
+<!--                                            A.S.A.P.-->
+<!--                                        </label>-->
+<!--                                        </div>-->
+<!--                                         -->
+<!--                                        <div class="radio radio-inline" style="width:50%">-->
+<!--                                        <input id="dspeedasapeven" type="radio" name="dspeed" value="even" style="float:left;" --><?// if($campaign[delivery_speed]=='even') { echo 'checked'; } ?><!-- autocomplete=off/>-->
+<!--                                        <label for="dspeedasapeven" style="font-weight:400;margin-left:10px;">-->
+<!--                                            Even delivery-->
+<!--                                        </label>-->
+<!--                                        </div>-->
+<!--                                        -->
+<!--                                </div>-->
+<!--                                </div>-->
                                 <!-- end delivery speed -->
 
                                 <!-- start frequency -->
