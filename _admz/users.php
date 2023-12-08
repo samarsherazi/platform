@@ -707,25 +707,47 @@ function confirmDelete(e)
 });
 </script>
   <script>
-      $(document).change('#vipAccess', () => {
+      $(document).on('change','#vipAccess', () => {
           var status = $('#vipAccess').is(':checked') ? 1 : 0;
           $("input[name='myDSP']").val(status);
           var frm = $('#admin_edit');
-          console.log(frm.serialize(), status );
+          console.log(frm.serialize(), status);
           $('#loading').show();
           $.ajax({
               type: frm.attr('method'),
               url: frm.attr('action'),
               data: frm.serialize(),
-              success: function(response) {
-                  if (status ==1){
+              success: function (response) {
+                  if (status == 1) {
                       $('#confirmation').show().delay(5000).fadeOut();
-                  }else{
+                  } else {
                       $('#revoked').show().delay(5000).fadeOut();
                   }
               },
-              complete: function() {
+              complete: function () {
                   $('#loading').hide();
+              }
+          });
+      });
+      $(document).on('change','#couponCategory', () => {
+          var status = $('#couponCategory').is(':checked') ? 1 : 0;
+          $("input[name='couponCategory']").val(status);
+          var frm = $('#admin_edit');
+          console.log(frm.serialize(), status);
+          $('#loadingCoupon').show();
+          $.ajax({
+              type: frm.attr('method'),
+              url: frm.attr('action'),
+              data: frm.serialize(),
+              success: function (response) {
+                  if (status == 1) {
+                      $('#confirmationCoupon').show().delay(5000).fadeOut();
+                  } else {
+                      $('#revokedCoupon').show().delay(5000).fadeOut();
+                  }
+              },
+              complete: function () {
+                  $('#loadingCoupon').hide();
               }
           });
       });
