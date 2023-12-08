@@ -50,7 +50,7 @@ $a2 = mysql_query($query2);
             
         </div>';
     $construct .= '<div class="row" style="display: flex; align-items: center; margin-bottom: 15px">
-        <div class="col-md-3 text-bold">Coupon Category</div>
+        <div class="col-md-3 text-bold">Coupon Access</div>
             <div class="col-md-4">
                 <label class="switch">
                     <input type="checkbox" id="couponCategory" '.$checkedCoupon.' >
@@ -59,8 +59,8 @@ $a2 = mysql_query($query2);
             </div>
             <div class="col-md-5">
                 <div id="loadingCoupon" class="loading" style="display:none;"><img src="images/loading2.gif"></div>
-                <div id="confirmationCoupon" class="confirmation" style="display:none;">Coupon Category Enabled!</div>
-                <div id="revokedCoupon" class="confirmation" style="display:none;">Couponn Category Disabled!</div>
+                <div id="confirmationCoupon" class="confirmation" style="display:none;">Coupon Access Granted!</div>
+                <div id="revokedCoupon" class="confirmation" style="display:none;">Coupon Access Revoked!</div>
             </div>
             <div class="clearfix"></div>
         </div>';
