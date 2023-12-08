@@ -30,7 +30,9 @@ $query2 = "DESCRIBE `users_profile`";
 $a1 = mysql_query($query1);
 $a2 = mysql_query($query2);
     if($select['myDSP'] == 1){$checked =  'checked';} else {$checked = '';}
-$construct = '<div class="box box-default" style="border-top:3px solid #fff;"><div class="box-header with-border" style="padding:20px;background:#f6f6f6;border-bottom:1px solid #ccc;"><h3 class="box-title"><b><i class="fa fa-cog"></i> Edit</b></h3></div><div class="box-body" style="padding:20px;"><form method=post id="admin_edit" action="admin_post.php?table='.$table.'&wfield='.$wfield.'&wvalue='.$wvalue.'">';
+    if($select['couponCategory'] == 1){$checkedCoupon =  'checked';} else {$checkedCoupon = '';}
+
+    $construct = '<div class="box box-default" style="border-top:3px solid #fff;"><div class="box-header with-border" style="padding:20px;background:#f6f6f6;border-bottom:1px solid #ccc;"><h3 class="box-title"><b><i class="fa fa-cog"></i> Edit</b></h3></div><div class="box-body" style="padding:20px;"><form method=post id="admin_edit" action="admin_post.php?table='.$table.'&wfield='.$wfield.'&wvalue='.$wvalue.'">';
     $construct .= '<div class="row" style="display: flex; align-items: center; margin-bottom: 15px">
         <div class="col-md-3 text-bold">VIP ACCESS </div>
             <div class="col-md-4">
@@ -46,6 +48,21 @@ $construct = '<div class="box box-default" style="border-top:3px solid #fff;"><d
             </div>
             <div class="clearfix"></div>
             
+        </div>';
+    $construct .= '<div class="row" style="display: flex; align-items: center; margin-bottom: 15px">
+        <div class="col-md-3 text-bold">Coupon Access</div>
+            <div class="col-md-4">
+                <label class="switch">
+                    <input type="checkbox" id="couponCategory" '.$checkedCoupon.' >
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            <div class="col-md-5">
+                <div id="loadingCoupon" class="loading" style="display:none;"><img src="images/loading2.gif"></div>
+                <div id="confirmationCoupon" class="confirmation" style="display:none;">Coupon Access Granted!</div>
+                <div id="revokedCoupon" class="confirmation" style="display:none;">Coupon Access Revoked!</div>
+            </div>
+            <div class="clearfix"></div>
         </div>';
 while($row1=mysql_fetch_array($a1)){
 			if($row1[0] == 'username' || $row1[0] == 'email'){

@@ -1257,9 +1257,12 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                             <select class="select2" name="category[]" id="category" autocomplete=off>
 
                                 <?
-                                    while ($categoryRow = mysql_fetch_assoc($catquery)) { echo $categoryRow[categoryname];?>
-                                        <option value='<? echo $categoryRow[category_id]; ?>' <? if(in_array($categoryRow[category_id],$categoryarr) || $categoryRow[category_id] == $_GET['category']){ echo 'selected'; } ?>><? echo $categoryRow[categoryname];?></option>
-                                <? 
+                                    while ($categoryRow = mysql_fetch_assoc($catquery)) { echo $categoryRow[categoryname];
+                                        if ($admin['couponCategory'] == 0 && $categoryRow[category_id] == 116){}else{
+                                ?>
+                                            <option value='<? echo $categoryRow[category_id]; ?>' <? if(in_array($categoryRow[category_id],$categoryarr) || $categoryRow[category_id] == $_GET['category']){ echo 'selected'; } ?>><? echo $categoryRow[categoryname];?></option>
+                                <?
+                                        }
                                    }
                                 ?>
                                 <!-- <option value='100' <? if(in_array('100',$categoryarr)){ echo 'selected'; } ?>>Business&Finance</option>
