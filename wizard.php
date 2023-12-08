@@ -43,6 +43,7 @@
     $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
 
     $isMyDSP = $q["myDSP"];
+    $isCouponCategory = $q['couponCategory'];
 
     if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
         // print_r($_GET);exit;
@@ -660,7 +661,15 @@
                                                                         </label>
                                                                     </div> -->
                                                                     <!--option_item-->
-                                                                     <div class="option_item Rotator_cheaper_class">
+                                                                    <?php if($isCouponCategory == 1){ ?>
+                                                                        <div class="option_item">
+                                                                            <label class="opt_selt">Coupon
+                                                                                <input type="radio" value="116" name="campaign_cateogry"<?=($row1['category']== 116 ||  $row1['category']== "116")?'checked':''; ?> >
+                                                                                <span class="checkmark"></span>
+                                                                            </label>
+                                                                        </div><!--option_item-->
+                                                                    <?php } ?>
+                                                                    <div class="option_item Rotator_cheaper_class">
                                                                         <label class="opt_selt">Rotator
                                                                             <input type="radio" value="205" onclick="confirmation(this)" name="campaign_cateogry"<?=($row1['category']== 205 ||  $row1['category']== "205")?'checked':''; ?> >
                                                                             <span class="checkmark"></span>
