@@ -1980,23 +1980,30 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                              <input type="hidden" id="techid" name="techid" value="<?php echo $categoryarr[0];?>">
                                             <select name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
 
-                                                
+
                                                 <?
-                                                  if($categoryarr[0] != '109'){
+                                                if ($categoryarr[0] != '109') {
                                                     while ($categoryRow = mysql_fetch_assoc($catquery)) {
-                                                       
-                                                     ?>
-                                                        <option value='<? echo $categoryRow[category_id]; ?>' <? if(in_array($categoryRow[category_id],$categoryarr)){ echo 'selected'; } ?>
+                                                        if ($q['couponCategory'] == 0 && $categoryRow[category_id] == 116) {
+                                                        } else {
+                                                            ?>
+                                                            <option value='<? echo $categoryRow[category_id]; ?>'
+                                                                <? if (in_array($categoryRow[category_id], $categoryarr)) {
+                                                                        echo 'selected';
+                                                                    }
+                                                                ?>
+                                                            >
+                                                        <? }
+                                                        echo $categoryRow[categoryname]; ?></option>
+                                                    <? }
+                                                } else { ?>
 
-                                                        ><? echo $categoryRow[categoryname];?></option>
-                                                <? }
-                                                 }else{ ?>
+                                                    <option value='<? echo $categoryarr[0]; ?>'
+                                                    >Tech and support
+                                                    </option>
+                                                    <?
+                                                }
 
-                                                     <option value='<? echo $categoryarr[0]; ?>'
-                                                         >Tech and support</option>
-                                                 <?
-                                                  }
-                                             
                                                 ?>
                                                 <!-- <option value='100' <? if(in_array('100',$categoryarr)){ echo 'selected'; } ?>>Business&Finance</option>
                                                 <option value='101' <? if(in_array('101',$categoryarr)){ echo 'selected'; } ?>>Dating</option>
