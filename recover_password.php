@@ -5,6 +5,7 @@ if (isset($_POST['dosub'])) {
 		die();
 	}
 	require_once 'config.php';
+	require_once 'function.php';
 	$email = htmlspecialchars($_REQUEST['email'], ENT_QUOTES);
 
 	if ($email == '') {
