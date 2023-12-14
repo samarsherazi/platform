@@ -1436,9 +1436,9 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
                                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
                                 }
-
-                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");   
-
+                                if($pt == 'all') {
+                                     mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");
+                                }
                                 
 
                             }elseif($subid == 'black'){
@@ -1463,9 +1463,9 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
                                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
                                 }
-
-                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
-
+                                if($pt == 'all') {
+                                    mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");
+                                }
                             }
 
 

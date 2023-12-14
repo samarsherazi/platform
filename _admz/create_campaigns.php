@@ -831,9 +831,9 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                         mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
 
                                     }
-                
-                                    mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')"); 
-                
+                                    if($pt == 'all') {
+                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')");
+                                    }
                                 }elseif($subid == 'black'){
                 
                                     foreach ($subiddd as $subb) {
@@ -854,8 +854,9 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                         $dt = explode(".",$subb);
                                         mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','0')");      
                                     }
-                                
-                                    mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                    if($pt == 'all') {
+                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                    }
                                 }
                 
                                 if($domainSelected == 'all'){
