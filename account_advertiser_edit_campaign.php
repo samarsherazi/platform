@@ -1499,8 +1499,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
                             }
+                            if($pt == 'all'){
+                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");
+                            }
 
-                            mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");   
 
                             
 
@@ -1526,8 +1528,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
                             }
-
-                            mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
+                            if($pt == 'all'){
+                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");
+                            }
 
                         }
 
