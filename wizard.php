@@ -3960,27 +3960,27 @@
 
                 if(platformType =='yeessh'){
 
-                    if(campaign_url.includes('[')){
-                        $('.c_campaignurl_erro').html('Please add Macros from the list');
-                        return false;
-                    }
-                    if(campaign_url.includes(']')){
-                        $('.c_campaignurl_erro').html('Please add Macros from the list');
-                        return false;
-                    }
+                    // if(campaign_url.includes('[')){
+                    //     $('.c_campaignurl_erro').html('Please add Macros from the list');
+                    //     return false;
+                    // }
+                    // if(campaign_url.includes(']')){
+                    //     $('.c_campaignurl_erro').html('Please add Macros from the list');
+                    //     return false;
+                    // }
 
                 }
 
                 if(platformType =='myDsp'){
 
-                    if(campaign_url.includes('{')){
-                        $('.c_campaignurl_erro').html('Please add Macros from the list');
-                        return false;
-                    }
-                    if(campaign_url.includes('}')){
-                        $('.c_campaignurl_erro').html('Please add Macros from the list');
-                        return false;
-                    }
+                    // if(campaign_url.includes('{')){
+                    //     $('.c_campaignurl_erro').html('Please add Macros from the list');
+                    //     return false;
+                    // }
+                    // if(campaign_url.includes('}')){
+                    //     $('.c_campaignurl_erro').html('Please add Macros from the list');
+                    //     return false;
+                    // }
 
                 }
 
