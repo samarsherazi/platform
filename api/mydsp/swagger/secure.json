@@ -23,15 +23,14 @@
         "produces": [
           "application/x-www-form-urlencoded"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "advertiserId",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "advertiserId",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        },
           {
             "name": "dateFrom",
             "in": "query",
@@ -62,18 +61,16 @@
           "400": {
             "description": "Invalid ID supplied"
           },
-           "100": {
+          "100": {
             "description": "Validation Error"
           },
           "404": {
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/start.php": {
@@ -87,15 +84,14 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "Advertiser ID",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "Advertiser ID",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        },
           {
             "name": "campaignId",
             "in": "query",
@@ -120,11 +116,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/stop.php": {
@@ -138,15 +132,14 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "Advertiser ID",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "Advertiser ID",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        },
           {
             "name": "campaignId",
             "in": "query",
@@ -171,11 +164,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/list.php": {
@@ -189,16 +180,14 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "Advertiser ID",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          }
-        ],
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "Advertiser ID",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        }],
         "responses": {
           "200": {
             "description": "successfull operation",
@@ -214,11 +203,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/show.php": {
@@ -232,15 +219,14 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "Advertiser ID",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "Advertiser ID",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        },
           {
             "name": "campaignId",
             "in": "query",
@@ -265,11 +251,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/categories.php": {
@@ -283,16 +267,15 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "name": "advertiserId",
-            "in": "query",
-            "description": "Advertiser ID",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          }
-         
+        "parameters": [{
+          "name": "advertiserId",
+          "in": "query",
+          "description": "Advertiser ID",
+          "required": false,
+          "type": "integer",
+          "format": "int64"
+        }
+
         ],
         "responses": {
           "200": {
@@ -309,11 +292,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/create.php": {
@@ -327,17 +308,15 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "CREATE CAMPAIGN BODY",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/Campaign"
-            }
+        "parameters": [{
+          "in": "body",
+          "name": "body",
+          "description": "CREATE CAMPAIGN BODY",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/Campaign"
           }
-        ],
+        }],
         "responses": {
           "200": {
             "description": "successfull operation",
@@ -353,11 +332,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     },
     "/edit.php": {
@@ -371,17 +348,15 @@
         "produces": [
           "application/json"
         ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "body",
-            "description": "Campaing details here",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/CampaignEdit"
-            }
+        "parameters": [{
+          "in": "body",
+          "name": "body",
+          "description": "Campaing details here",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/CampaignEdit"
           }
-        ],
+        }],
         "responses": {
           "200": {
             "description": "successfull operation",
@@ -397,11 +372,9 @@
             "description": "Campaign not found"
           }
         },
-        "security": [
-          {
-            "api-key": []
-          }
-        ]
+        "security": [{
+          "api-key": []
+        }]
       }
     }
   },
@@ -426,7 +399,7 @@
           "type": "integer",
           "format": "int64"
         },
-        
+
         "title": {
           "type": "string",
           "example": "TITLE OF CAMPAIGN"
@@ -439,7 +412,7 @@
           "type": "string",
           "example": "20200229"
         },
-         "end_date": {
+        "end_date": {
           "type": "string",
           "example": "20200229"
         },
@@ -459,13 +432,13 @@
           "type": "string",
           "example": "5"
         },
-         "adult_content": {
+        "adult_content": {
           "type": "integer",
           "example": "0"
         },
-        
-       
-         "category": {
+
+
+        "category": {
           "type": "array",
           "xml": {
             "wrapped": true
@@ -478,7 +451,15 @@
         },
         "allow_adult": {
           "type": "string",
-           "example":"0"
+          "example": "0"
+        },
+        "total_budget": {
+          "type": "integer",
+          "example": ""
+        },
+        "daily_budget": {
+          "type": "integer",
+          "example": ""
         }
       }
     },
@@ -493,11 +474,11 @@
           "type": "integer",
           "format": "int64"
         },
-         "id": {
+        "id": {
           "type": "integer",
           "format": "int64"
         },
-      
+
         "url": {
           "type": "string",
           "example": "URL OF CAMPAIGN"
@@ -506,7 +487,7 @@
           "type": "string",
           "example": "20200229"
         },
-         "end_date": {
+        "end_date": {
           "type": "string",
           "example": "20200229"
         },
@@ -526,11 +507,11 @@
           "type": "string",
           "example": "5"
         },
-         "adult_content": {
+        "adult_content": {
           "type": "integer",
           "example": "0"
         },
-         "category": {
+        "category": {
           "type": "array",
           "xml": {
             "wrapped": true
@@ -543,7 +524,7 @@
         },
         "allow_adult": {
           "type": "string",
-           "example":"0"
+          "example": "0"
         }
       }
     }
