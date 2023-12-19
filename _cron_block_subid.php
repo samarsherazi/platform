@@ -46,6 +46,8 @@
                 $sqlBlock = "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `id` = '$subidQueryExist[id]'";
                 mysql_query($sqlBlock);
             }
+			
+			echo "<hr>$sqlBlock";
         }    
        
          
