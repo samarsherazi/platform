@@ -47,7 +47,7 @@
                 mysql_query($sqlBlock);
             }
 			
-			echo "<hr>$sqlBlock";
+			echo "<hr>ALL:$subidQueryAll <br>Exist:$subidQueryExist<br>$sqlBlock";
         }    
        
          
