@@ -23,7 +23,7 @@
     
 	$viewsData = mysql_query($sqlData);
 
-	echo $sqlData;
+	echo $sqlData."<hr>";
 
     $msg  = "";
     while($row=mysql_fetch_assoc($viewsData)){
