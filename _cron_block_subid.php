@@ -19,14 +19,11 @@
                 UNION
                 (SELECT campaigns.subidtargeting, 0 as total_impressions, sum(q2.impressions) as invalid_imps, q2.campaign, q2.publisher, q2.domain  ,q2.advertiser FROM `views_total_adn` q2 RIGHT JOIN campaigns on campaigns.id = q2.campaign  WHERE q2.created_at > '$date' and paid = 2 group by q2.campaign, q2.publisher, q2.domain having  invalid_imps > 90 )
 
-            )as final_result group by final_result.campaign, final_result.publisher, final_result.domain HAVING  (sum(final_result.invalid_imps) * 100/sum(final_result.total_impressions)) > $percent ORDER BY final_result.`campaign` ASC"
+            )as final_result group by final_result.campaign, final_result.publisher, final_result.domain HAVING  (sum(final_result.invalid_imps) * 100/sum(final_result.total_impressions)) > $percent ORDER BY final_result.`campaign` ASC";
     
 	$viewsData = mysql_query($sqlData);
 
 	echo $sqlData;
-
-
- 
 
     $msg  = "";
     while($row=mysql_fetch_assoc($viewsData)){
@@ -53,7 +50,7 @@
        
          
     }
-    $to = "fabricio@yeesshh.com,gergana@yeesshh.com";
+    $to = "fabricio@yeesshh.com";
     // $to = "swt.test2018@gmail.com";
     $headers = "From: root@popeyeads.net";
 
