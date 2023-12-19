@@ -30,12 +30,16 @@
 
         if($row['domain']){
             $subidQueryAll ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$row[campaign]' AND `publisher_id`= '$row[publisher]' AND `publisher_subid`= '$row[domain]' AND `bid_adjustment` = 0";
+
+echo "$subidQueryAll<br>";
             $subidQueryAll = mysql_fetch_assoc(mysql_query($subidQueryAll));
 
 
             $subidQueryExist ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$row[campaign]' AND `publisher_id`= '$row[publisher]' AND `publisher_subid`= '$row[domain]' AND `bid_adjustment` != 0";
-            $subidQueryExist = mysql_fetch_assoc(mysql_query($subidQueryExist));
 
+echo "$subidQueryExist<br>";
+
+            $subidQueryExist = mysql_fetch_assoc(mysql_query($subidQueryExist));
 
 
 
