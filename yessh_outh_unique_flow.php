@@ -2,9 +2,9 @@
 
 class YeesshOuth
 {
-    private function logRequestResponse($url, $requestData, $response){
+    private function logRequestResponse($url, $requestData, $response, $username){
         $ip = $this->_get_client_ip();
-        $logMessage = "Request made from IP: $ip\n";
+        $logMessage = "Request made from IP: '$ip' with Username: $username\n ";
         $logMessage .= "URL: $url\n";
         $logMessage .= "Request Data:\n" . print_r(json_decode($requestData), true) . "\n";
         $logMessage .= "Response:\n" . print_r($response, true) . "\n";
@@ -195,7 +195,7 @@ class YeesshOuth
             setcookie("login_flow_error", null, -1, "/", ".yeesshh.com");
         }
         // }
-        $this->logRequestResponse($yeesshOuthUrl, $data1, $outhTokens);
+        $this->logRequestResponse($yeesshOuthUrl, $data1, $outhTokens, $username);
         return $outhTokens;
     }
 
