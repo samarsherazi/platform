@@ -55,6 +55,7 @@ $activecamp = ($explodeurl[1]);
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.12/css/dataTables.bootstrap.min.css"/>
     <link href="css/newstyle.css" rel="stylesheet" />
     <link rel="stylesheet" href="../fnon.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
     <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
 
     <!--[if lt IE 9]>
@@ -807,7 +808,7 @@ $activecamp = ($explodeurl[1]);
                                             <tr class="camp_head">
                                                 <th class="thnmbr"><input type="checkbox" name="multiselectcheckbox" class="multideleteall"></th>
                                                 <th id="actionn" class="thaction"><span>Action</span></th>
-                                                <th id="enabledd" class="thactive"><span>Enabled</span></th>
+                                                            <th id="enabledd" class="thactive"><span>Status</span></th>
                                                 <th id="approvee" class="thaprove"><span>Approve</span></th>
                                                 <th id="idd" class="thid"><span>#ID</span></th>
                                                 <th id="adveriser" class="thadvr"><span>Adveriser</span></th>
@@ -1113,12 +1114,12 @@ ul#tabs-navs {
                         if(data.msg =='Campaign_stop'){
                             var ggg =    $("#"+id+"").prop("checked", false);
                             Fnon.Hint.Danger(
-                            '<b> Insufficient funds </b> Campaign cannot be activate', {
+                                '<b> Insufficient funds </b> Campaign cannot be activated', {
                                 position: 'center-top',
                                 animation: 'slide-left',
                                 spacing: '30px',
                             });
-                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activate',});
+                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activated',});
                         }else{
                             var ggg =    $("#"+id+"").prop("checked", true);
                             $("#"+id+"").parents('tr').remove();
@@ -1128,6 +1129,7 @@ ul#tabs-navs {
                                 animation: 'slide-left',
                                 spacing: '30px',
                             });
+                            location.reload(); // Set the first parameter to null to reload all data
                             // Fnon.Hint.Success('status',{title:'Campaign activate successfully',});
                             // setTimeout(function() { window.location=window.location;},2000);
                         }
@@ -1151,6 +1153,7 @@ ul#tabs-navs {
                             animation: 'slide-left',
                             spacing: '30px',
                         });
+                        location.reload(); // Set the first parameter to null to reload all data
                         // Fnon.Hint.Danger('Status',{title:'Campaign deactivate successfully',});
                         // setTimeout(function() { window.location=window.location;},2000);
                         },
@@ -1322,9 +1325,127 @@ ul#tabs-navs {
    
 </script>
 <script type="text/javascript">
+
+    setTimeout(statusChange, 1000);
+
+
+    function statusChange() {
+        var elements = document.getElementsByClassName("status_change");
+
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].addEventListener("change", function () {
+                var selectedValue = this.value;
+                var selectedId = this.id;
+
+                if (selectedValue == "Active" || selectedValue == "Paused") {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: 'Do you want to set the value to ' + selectedValue,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes, Change to ' + selectedValue
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            // Activate the campaign
+                            //alert(selectedId);
+
+
+                            if (selectedValue == "Active") {
+
+                                $.ajax({
+                                    url: "/_admz/campaigns_active.php?id="+selectedId,
+                                    type: "post",
+                                    dataType: "json",
+                                    success: function (data) {
+                                        console.log(data.msg);
+                                        if(data.msg =='Campaign_stop'){
+                                            var ggg =    $("#"+id+"").prop("checked", false);
+                                            Fnon.Hint.Danger(
+                                                '<b> Insufficient funds </b> Campaign cannot be activate', {
+                                                    position: 'center-top',
+                                                    animation: 'slide-left',
+                                                    spacing: '30px',
+                                                });
+                                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activate',});
+                                        }else{
+
+                                            Fnon.Hint.Success(
+                                                '<b> Congratulations !</b> Campaign activate successfully', {
+                                                    position: 'center-top',
+                                                    animation: 'slide-left',
+                                                    spacing: '30px',
+                                                });
+
+                                            // Fnon.Hint.Success('status',{title:'Campaign activate successfully',});
+                                            // setTimeout(function() { window.location=window.location;},2000);
+                                        }
+                                    },
+                                    error: function(jqXHR, textStatus, errorThrown) {
+                                        console.log(textStatus, errorThrown);
+                                    }
+                                });
+
+                                // alert(selectedId);
+                            }
+                            // Pause the campaign
+                            else if (selectedValue == "Paused") {
+                                var currentUrl = window.location.href;
+
+                                var currentDirectory = currentUrl.substring(0, currentUrl.lastIndexOf('/'));
+                                //console.log(currentDirectory);
+
+                                // alert(currentDirectory);
+                                $.ajax({
+                                    url: currentDirectory+"/campaigns_pause.php?id="+selectedId,
+                                    type: "post",
+                                    dataType: "json",
+                                    success: function (data) {
+                                        console.log(data.msg);
+                                        if(data.msg =='Campaign_stop'){
+                                            var ggg =    $("#"+id+"").prop("checked", false);
+                                            Fnon.Hint.Danger(
+                                                '<b> Insufficient funds </b> Campaign cannot be activate', {
+                                                    position: 'center-top',
+                                                    animation: 'slide-left',
+                                                    spacing: '30px',
+                                                });
+                                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activate',});
+                                        }else{
+
+                                            Fnon.Hint.Success(
+                                                '<b> Congratulations !</b> Campaign Paused successfully', {
+
+                                                    animation: 'slide-left',
+
+                                                });
+                                            location.reload(); // Set the first parameter to null to reload all data
+
+                                            // Fnon.Hint.Success('status',{title:'Campaign activate successfully',});
+                                            // setTimeout(function() { window.location=window.location;},2000);
+                                        }
+                                    },
+                                    error: function(jqXHR, textStatus, errorThrown) {
+                                        console.log(textStatus, errorThrown);
+                                    }
+                                });
+                            }
+
+                            // Perform AJAX request with ajaxUrl
+                            // Example using fetch API
+
+                        }
+                    });
+                }
+            });
+        }
+    }
+
     
     $('.newfilter_for_select').on('change', function(){
        window.location = $(this).val();
+
     });
 
 
