@@ -61,8 +61,7 @@
 	    		$response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot Start due to it being Pending to be validated.";
-	    	}
-	        else if($campResult->status  == 'Out of funds'){
+	    	} else if($campResult->status  == 'Out of funds'){
 	    		$response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot Start due to it being Out of funds.";
@@ -70,6 +69,18 @@
 	    		 $response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot Start due to it's daily capping has been reached.";
+	    	}else if($campResult->status  == 'Daily Budget Cap Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due Daily Budget Cap Reached.";
+	    	}else if($campResult->status  == 'Daily Impression Cap Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due to Daily Impression Cap Reached.";
+	    	}else if($campResult->status  == 'Advertiser Budget Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due to Advertiser Budget Reached";
 	    	}else if($campResult->status  == 'Active'){
 	    		$response = new stdClass;
 				$response->status  = 200;

@@ -66,6 +66,18 @@
 	    		$response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot Start due to it being Out of funds.";
+	    	}else if($campResult->status  == 'Daily Budget Cap Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due Daily Budget Cap Reached.";
+	    	}else if($campResult->status  == 'Daily Impression Cap Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due to Daily Impression Cap Reached.";
+	    	}else if($campResult->status  == 'Advertiser Budget Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due to Advertiser Budget Reached";
 	    	}else if($campResult->daily_limit_cross == 1){
 	    		 $response = new stdClass;
 				$response->status  = 200;
