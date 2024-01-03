@@ -110,7 +110,7 @@ $sear =  $_REQUEST['sear'];
           
           <?
           $stat = $_REQUEST['stat'];
-          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat!='Daily Budget Cap Reached' && $stat!='Daily Impression Cap Reached' && $stat!='Advertiser Budget Reached' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; } 
+          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat!='Daily Budget Cap Reached' && $stat!='Daily Impression Cap Reached' && $stat!='Advertiser Budget Reached' && $stat!='Campaign Budget Reached' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; }
           ?>
 
           
@@ -123,7 +123,7 @@ $sear =  $_REQUEST['sear'];
                   <li <? if($stat=='Out of funds'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=Out of funds">Depleted campaigns</a></li>
                   <li <? if($stat=='daily limit reached'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=daily limit reached">Daily Limit</a></li>
                   <!--<li><a href="campaigns_bid.php">Modificare bid-uri</a></li>-->
-                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; } ?></li>
+                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; }if($stat=='Campaign Budget Reached'){ echo 'Campaign Budget Reached'; } ?></li>
                 </ul>
 				
 				<div class="srchfltr">

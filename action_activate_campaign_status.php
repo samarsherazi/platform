@@ -22,6 +22,8 @@ if($cpm['status'] == 'Active') {
 	$result['msg'] ='Daily Impression Cap Reached';
 }else if($cpm['status'] == 'Advertiser Budget Reached'){
 	$result['msg'] ='Advertiser Budget Reached';
+}else if($cpm['status'] == 'Campaign Budget Reached'){
+	$result['msg'] ='Campaign Budget Reached';
 }else{
         $result['msg']='Denied';
 }

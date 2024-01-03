@@ -69,6 +69,10 @@
 	    		$response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot be Stopped due to it being Out of funds.";
+	    	} else if($campResult->status  == 'Campaign Budget Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot be Stopped due to Campaign Budget Reached.";
 	    	}else if($campResult->daily_limit_cross == 1){
 	    		 $response = new stdClass;
 				$response->status  = 200;
