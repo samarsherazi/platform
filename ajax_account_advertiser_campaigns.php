@@ -53,6 +53,11 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Out of funds</span>'; }
                         if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
                         if($row["status"]=='Out of funds' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Advertiser Limit Reached</span>'; }
+
+                        if($row["status"]=='Campaign Budget Reached' ) { $status='<span class="badge">Campaign Budget Reached</span>'; }
+                        if($row["status"]=='Daily Impression Cap Reached'  ) { $status='<span class="badge bg-yellow">Daily Impression Cap Reached</span>'; }
+                        if($row["status"]=='Daily Budget Cap Reached'  ) { $status='<span class="badge bg-yellow">Daily Budget Cap Reached</span>'; }
+                        if($row["status"]=='Advertiser Budget Reached' ) { $status='<span class="badge bg-yellow">Advertiser Budget Reached</span>'; }
             if($row["status"]=='Active') { $status='<span class="badge bg-green">Active</span>'; }
             if($row["status"]=='Paused') { $status='<span class="badge bg-orange">Paused</span>'; }
             if($row["status"]=='Denied') { $status='<span class="badge bg-red">Denied</span>'; }
@@ -127,7 +132,7 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
             echo '<option  disabled selected >Paused</option></select>';
 
-        }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+        }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached" || $row["status"]=="Campaign Budget Reached"  ){
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>';
             echo '<option value="Paused" >Paused</option></select>';
 

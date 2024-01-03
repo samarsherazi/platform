@@ -21,7 +21,7 @@ $a = mysql_query("SELECT * FROM `campaigns` WHERE `budget`<=(`cpm`/1000) AND (`s
 
 
 while($row = mysql_fetch_array($a)){
-	$sql_update = "UPDATE `campaigns` SET `status`='Out of funds', `last_user_edit`='Cron inactive a' WHERE `id`='$row[id]' AND `campaign_budget` = 1 ";
+	$sql_update = "UPDATE `campaigns` SET `status`='Campaign Budget Reached', `last_user_edit`='Cron inactive a' WHERE `id`='$row[id]' AND `campaign_budget` = 1 ";
 	mysql_query($sql_update, $link);
 	
 	echo "<br>$sql_update<br>ERROR:".mysql_errno($link) . ": " . mysql_error($link) . "\n";
@@ -32,7 +32,7 @@ while($row = mysql_fetch_array($a)){
 	$email = mysql_fetch_assoc(mysql_query("SELECT `id`,`email` FROM `users` WHERE `username`='$username'"));
 	$em = $email[email];
 	
-	$subject = "Your campaign: ".$row[title]." is out of funds.";
+	$subject = "Campaign Budget Reached for campaign :  ".$row[title];
 	$text = '
 	<p>The funds allocated for your campaign: '.$row[title].' have been spent.</p>
 	<p>In order for your campaign to continue being displayed on <a href="https://mydsp.yeesshh.com">mydsp.yeesshh.com</a> please contact your Account Manager to add more funds.</p>
@@ -51,7 +51,7 @@ while($row = mysql_fetch_array($a)){
 	mail($em,$subject,$text,$headers);
 
 	$time = time();
-	mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$row[username]','Funds depleted','Your campaign: ".$row[title]." is out of funds.','warning','$time','1')");
+	mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$row[username]','Funds depleted','Your campaign: ".$row[title]." has Campaign Budget Reached','warning','$time','1')");
 
 
 	$message = $row['id'].", ".$row[title]." on ".$dateCam;
@@ -67,20 +67,20 @@ while($row = mysql_fetch_array($a)){
 $u = mysql_query("SELECT * FROM `users` WHERE `money` <= 0 AND  usertype = 'advertiser' AND (status = 'Active')");
 while($user = mysql_fetch_array($u)){
 echo "<br>uname:".$user['username'];
-	$count_sql = "SELECT count(*) num_campaigns FROM `campaigns` WHERE `username` = '".$user['username']."' AND status <> 'Out of funds'  AND `status` !=  'Denied'  ";
+	$count_sql = "SELECT count(*) num_campaigns FROM `campaigns` WHERE `username` = '".$user['username']."' AND status NOT IN  ('Out of funds','Denied','Campaign Budget Reached','Daily Impression Cap Reached','Daily Budget Cap Reached')";
 	$u_count = mysql_query($count_sql);
 	//echo "SELECT count(*) num_campaigns FROM `campaigns` WHERE id > 1000 AND `username` = '".$user['username']."' AND status <> 'Out of funds' \n ";
 	while($user_count = mysql_fetch_array($u_count)){
 		echo "<br>c:".$user_count["num_campaigns"];
 		if($user_count["num_campaigns"] > 0){
 			echo "<br>inside";
-			$sqlUpdate = "UPDATE `campaigns` SET `status`='Out of funds' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` !=  'Pending' AND `status` !=  'Denied' AND `username` = '".$user['username']."'";
+			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` !=  'Pending' AND `status` !=  'Denied' AND `username` = '".$user['username']."'";
 			echo "<br>sql: $sqlUpdate";
 /*	*/		
 			// saveCampaignHistory("Cron cic",$row['id']);		
 			if (!$result=mysql_query($sqlUpdate,$link)){
 				echo "Error inserting/updating  description: " . mysql_error($link)."<br>";
-				mail("fabricio@yeesshh.com", "error updating out of funds campaigns ", "Error inserting/updating  description: $sqlUpdate" );
+				mail("fabricio@yeesshh.com", "error updating campaigns where Campaign Budget Reached ", "Error inserting/updating  description: $sqlUpdate" );
 			} 			
 			$check = checkCreateUpdateBalanceHubspot($user['id'],'exceeded');
 /**/

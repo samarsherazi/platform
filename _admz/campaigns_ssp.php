@@ -417,14 +417,14 @@ $sear = $_REQUEST['sear'];
             array( 'db' => 'id', 'dt' => 2, 'formatter' => function( $d, $row ) {
                 if($row["status"]=="Active"){
 
-                    return '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>
+                    return '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
                     <option value="Paused">Paused</option></select>';
 
                 }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
                     return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>
                     <option  disabled selected >Paused</option></select>';
 
-                }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+                }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached" ||$row["status"]=="Campaign Budget Reached"  ){
                     return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>
                     <option value="Paused" >Paused</option></select>';
 

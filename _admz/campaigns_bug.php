@@ -432,7 +432,7 @@ if($sear){
               <div class="nav-tabs-custom cmpgntablists">
                 <ul class="nav nav-tabs pull-right">
                   <!--
-                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Paused'){ echo 'Paused campaigns'; } if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; } if($stat=='dvertiser limit reached'){ echo 'Advertiser Limit'; } ?></li>
+                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Paused'){ echo 'Paused campaigns'; } if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; } if($stat=='advertiser limit reached'){ echo 'Advertiser Limit'; }if($stat=='Campaign Budget Reached'){ echo 'Campaign Budget Reached'; } ?></li>
 
                   <li <? if($stat=='Pending'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=Pending<? echo $advWhere; echo $srcWhere?>">Pending campaigns</a></li>
                   <li <? if($stat=='Denied'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=Denied<? echo $advWhere; echo $srcWhere?>">Denied campaigns</a></li>
