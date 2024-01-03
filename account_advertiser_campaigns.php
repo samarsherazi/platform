@@ -1115,9 +1115,7 @@ if($msg == 2){
                     <li>
                         <input type="checkbox" name="view_columns_button1"  disabled checked></input>ID
                     </li>
-                    <li>
-                        <input type="checkbox" name="view_columns_button1"  disabled checked></input>Enabled
-                    </li>
+
                     <li>
                         <input type="checkbox" name="view_columns_button1"  disabled checked></input>Status
                     </li>
@@ -1162,7 +1160,7 @@ if($msg == 2){
                         <th><input type="checkbox" id="checkall_box"></th>
                         <th style="min-width: 100px;"><span>Actions</span></th>
                         <th id="idd"><span>#ID</span></th>
-                        <th id="Enabledd"><span>Enabled</span></th>
+                                                <!-- <th id="Enabledd"><span>Enabled</span></th> -->
                         <th id="Statuss"><span>Status</span></th>
                         <th id="CampaignNamee" class="campaign"><span>Campaign Name</span></th>
                         <th id="urll" class="url"><span>URL</span></th>
@@ -1250,18 +1248,7 @@ if($msg == 2){
 
                         ';
 
-//  if($budgetval == 'No limit'){
-//                         echo '<a id="b3idrow_' . $row["id"] . '" class="btn btn-sm btn-default disabled" name="adfunds" style="color: grey !important;
-//     border-color: grey !important;"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
-//                     <a id="b4idrow_' . $row["id"] . '" class="btn btn-sm btn-default disabled" name="rtfunds"  style="color: grey !important;
-//     border-color: grey !important;"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
-//                     } else {
-//                         echo '<a id="b3idrow_' . $row["id"] . '" class="btn btn-sm btn-default" name="adfunds" style="color: #00a65a !important;
-//     border-color: #00a65a !important;"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
-//                     <a id="b4idrow_' . $row["id"] . '" class="btn btn-sm btn-default" name="rtfunds"  style="color: #f39c12 !important;
-//     border-color: #f39c12 !important;"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
 
-//                     }
 
 
                 echo '    
@@ -1269,13 +1256,30 @@ if($msg == 2){
                     </div>
                 </td>
                 <td class="campainname_id">'.$row["id"].'</td>
-                <td>
-                    <label class="switch">
-                    <input type="checkbox" class="active_pause" '. $checked .'  id = "'.$row["id"].'">
-                      <span class="slider round"></span>
-                    </label>
-                </td>
-                <td class="statuss" id = "'.$row["id"].'">'.$row["status"].'</td>
+                
+              
+                <td class="statuss" id = "'.$row["id"].'">';
+                                                    if($row["status"]=="Active"){
+
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
+                                                        echo '<option value="Paused">Paused</option></select>';
+
+                                                    }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
+                                                        echo '<option  disabled selected >Paused</option></select>';
+
+                                                    }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>';
+                                                        echo '<option value="Paused" >Paused</option></select>';
+
+                                                    }else{
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                    <option disabled>Active</option>';
+                                                        echo '<option disabled selected>Paused</option></select>';
+                                                        // echo $row["status"];
+                                                    }
+                                                    //echo $row["status"];
+                                                    echo '</td>
                 <td class="campaign tblinputfld cmncamptitle"><div class="camptitle">'.$row["title"].'</div><span>'.$row["title"].'</span></td>
                 <td class="url cmncampurl"><a href="'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'" target=_blank>'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'</a><span>'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'</span></td>
                 <td class="bid tblinputfld">$'.number_format($row["cpm"],2).'</td>';
@@ -1387,10 +1391,118 @@ if($msg == 2){
     <script>
  /* $("select").select2();*/
   </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
+
 
 
   <script>
-    $('body').on('change', '#campaignlist,#ends', function(){
+
+    statusChange();
+
+    function statusChange(){
+        var elements = document.getElementsByClassName("status_change");
+
+        for (var i = 0; i < elements.length; i++) {
+            elements[i].addEventListener("change", function() {
+
+                var selectedValue = this.value;
+                var selectedId = this.id;
+                if(selectedValue == "Active" || selectedValue == "Paused" )
+                {
+                    // alert(selectedValue);
+
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: 'Do you want the set thne value to '+selectedValue,
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#3085d6',
+                        cancelButtonColor: '#d33',
+                        confirmButtonText: 'Yes, Change to '+selectedValue
+                    }).then((result) => {if (result.isConfirmed) {
+                        //activate thne campaign
+                        $ajaxUrl = "";
+                        if(selectedValue == "Active"){
+                            $ajaxUrl = "action_activate_campaign.php";
+                            // alert(selectedId);
+
+                        }//pause thne campaign
+                        else if(selectedValue == "Paused")
+                        {
+                            $ajaxUrl = "action_pause_campaign.php";
+                            // alert(selectedId);
+
+                        }
+                        //Ajax call
+                        if(selectedValue == "Active" || selectedValue == "Paused" )
+                        {
+                            $.ajax({
+                                url: $ajaxUrl,
+                                type: 'post',
+                                data: {
+                                    id: selectedId
+                                },
+                                dataType: "json",
+                                success: function(data11) {
+                                    if (data11.msg == 'Campaign_start') {
+                                        Fnon.Hint.Success(
+                                            '<b> Congratulations !</b> Your Campaign Is Sucessfully activated', {
+
+                                                callback: function() {
+                                                    $("#" + cid1 + ".active_pause").attr("disabled", false);
+                                                }
+                                            });
+                                        $("#" + cid1 + ".active_pause").prop("checked", true);
+                                        $("#" + cid1 + ".statuss").text("Active");
+
+                                    } else if (data11.msg == 'Campaign_stop') {
+
+                                        Fnon.Hint.Danger(
+                                            '<b> Sorry !</b> you do not have enough funds to activate your campaign', {
+
+                                                animation: 'slide-left',
+                                                spacing: '30px',
+                                                callback: function() {
+                                                    $("#" + cid1 + ".active_pause").attr("disabled", false);
+                                                }
+                                            });
+                                        fetchData();
+
+                                        $("#" + cid1 + ".active_pause").prop("checked", false);
+                                    } else {
+                                        Fnon.Hint.Success(
+                                            '<b> Congratulations !</b> Your Campaign Is Sucessfully paused', {
+
+                                                callback: function() {
+                                                    $("#" + cid1 + ".active_pause").attr("disabled", false);
+                                                }
+                                            }
+                                        );
+                                        fetchData();
+                                        $("#" + cid1 + ".active_pause").prop("checked", false);
+                                        $("#" + cid1 + ".statuss").text("Paused");
+
+                                    }
+
+                                },
+                                error: function() {
+                                    Fnon.Hint.Danger('Something Wrong');
+                                    fetchData();
+
+                                }
+                            });}
+                        // Swal.fire('Success', 'Campaign status set to ' + selectedValue);
+
+                    }
+                    });
+                }
+
+            });
+        }
+
+    }
+
+    function fetchData(){
             $(".customloader").css("display","block");
             $("#websites_wrapper").hide();
         var selected_id_val = $('#selected_id_val').attr("val");
@@ -1406,9 +1518,9 @@ if($msg == 2){
                     $('#websites').DataTable().destroy();
                     $('#websites').find('tbody').empty();
                     $('#websites').find('tbody').append(result);
+                statusChange();
                     table =  $('#websites').DataTable({
-                        "bPaginate": false,
-                        "bLengthChange": false,
+
                         "bFilter": true,
                         "bSort": true,
                         "bInfo": false,
@@ -1421,15 +1533,13 @@ if($msg == 2){
                             'targets': 4 //, // the target for this configuration, 0 it's the first column
                             // 'render': $.fn.dataTable.render.ellipsis(20)
                         }],
-                        "aoColumns": [{}, {}, {}, {}, {}, {"sType": "string"}, {}, {
-                            "sType": "currency"
-                        },  {"sType": "numeric"}, {
-                            "sType": "currency"
-                        }],
+                    "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {"sType": "currency"},
+                        {"sType": "numeric"}, {} ],
                         language: {
                             searchPlaceholder: "Search"
-                        }
+                    },
                     }).draw(); 
+                statusChange();
                     
                     // if (data11.msg == 'Campaign_start') {
                     //     Fnon.Hint.Success(
@@ -1471,7 +1581,15 @@ if($msg == 2){
 
                 }
             });
-        }); 
+        ;
+    }
+
+
+
+    $('body').on('change', '#campaignlist,#ends', function(){
+        fetchData();
+
+    })
 
     const currency = function(number){
                 return new Intl.NumberFormat('en-US', {style: 'currency',currency: 'USD', minimumFractionDigits: 2}).format(number);
@@ -1845,36 +1963,7 @@ if($msg == 2){
                 
             });
 
-            var table = $('#websites').dataTable({
-            "bPaginate": false,
-            "bLengthChange": false,
-            "bFilter": true,
-            "bSort": true,
-            "bInfo": false,
-            "bAutoWidth": true,
-            "aaSorting": [],
-            "aoColumnDefs": [{
-                'bSortable': false,
-                'aTargets': [0]
-            },{
-                "orderDataType": "dom-text",
-                type: 'string',
-                "aTargets": [ 3 ] 
-            },{
-                'targets': 4 //, // the target for this configuration, 0 it's the first column
-                // 'render': $.fn.dataTable.render.ellipsis(20)
-            }],
-            "aoColumns": [{}, {}, {}, {}, {}, {"sType": "string"}, {}, {
-                "sType": "currency"
-            }, {"sType": "numeric"}, {
-                "sType": "currency"
-            }],
-            language: {
-                searchPlaceholder: "Search"
-            }
-
-
-        });
+        var table = $('#websites').dataTable();
 
          
             
@@ -1944,6 +2033,7 @@ if($msg == 2){
                             });
                        $("#" + cid1 + ".active_pause").prop("checked", true);
                        $("#" + cid1 + ".statuss").text("Active");
+                        fetchData();
 
                     } else if (data11.msg == 'Campaign_stop') {
 
@@ -1958,7 +2048,9 @@ if($msg == 2){
                             });
 
                        $("#" + cid1 + ".active_pause").prop("checked", false);
+
                     } else {
+                        fetchData();
                         Fnon.Hint.Danger(
                             '<b> Congratulations !</b> Your Campaign Is Sucessfully pause', {
                                 position: 'center-top',
@@ -1969,13 +2061,14 @@ if($msg == 2){
                         );
                         $("#" + cid1 + ".active_pause").prop("checked", false);
                         $("#" + cid1 + ".statuss").text("Paused");
+                        fetchData();
 
                     }
 
                 },
                 error: function() {
                     Fnon.Hint.Danger('Something Wrong');
-
+                    fetchData();
                 }
             });
 
