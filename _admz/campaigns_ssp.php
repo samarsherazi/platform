@@ -415,43 +415,29 @@ $sear = $_REQUEST['sear'];
 
                     </div>';}, ),
             array( 'db' => 'id', 'dt' => 2, 'formatter' => function( $d, $row ) {
+                if($row["status"]=="Active"){
 
+                    return '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
+                    <option value="Paused">Paused</option></select>';
 
-                    if($row["status"]=="Active" ){  
+                }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
+                    return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>
+                    <option  disabled selected >Paused</option></select>';
 
-                        return '
-                        <div class="enableanddisbaleswitch">
-                            <label class="switch">
-                            '. $row["status"] .'
-                              <input type="hidden" class="active_pause_campaign_id" value="'.$row["id"].'" />
-                              <input type="checkbox" class="active_pause" checked="checked" id = "'.$row["id"].'">
-                              <span class="slider round"></span>
-                            </label>
-                        </div>';
+                }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+                    return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>
+                    <option value="Paused" >Paused</option></select>';
 
+                }
+                elseif($row["status"]=="Denied" || $row["status"]=="Pending" ){
+                    return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active" >Active</option>
+                    <option disabled selected  value="Paused" >'.$row["status"].'</option></select>';
 
-                    } else {
-                        if ($row["status"]=="Denied") {
-                            return '
-                            <div class="enableanddisbaleswitch">
-                                <label class="switch">
-    
-                                  <input type="hidden" class="active_pause_campaign_id" value="'.$row["id"].'" />
-                                  <input type="checkbox" class="active_pause" id="'.$row["id"].'"disabled >
-                                  <span class="slider round"></span>
-                                </label>
-                            </div>';
-                        } else {
-
-                            return '
-                            <div class="enableanddisbaleswitch">
-                                <label class="switch">
-    
-                                  <input type="hidden" class="active_pause_campaign_id" value="'.$row["id"].'" />
-                                  <input type="checkbox" class="active_pause" id="'.$row["id"].'" >
-                                  <span class="slider round"></span>
-                                </label>
-                            </div>';
+                }else{
+                    return  '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                    <option disabled>Active</option>
+                    <option disabled selected>Paused</option></select>';
+                   // echo $row["status"];
                         }
                         
                         

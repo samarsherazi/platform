@@ -21,12 +21,12 @@ Conditions:
 
 */
 
-$selectQuery1 = mysql_query("SELECT * FROM campaigns where username IN ( SELECT username FROM `users` WHERE money <= 0 ) and  status <> 'Pending' and status <> 'Out of funds' ",$link);
+$selectQuery1 = mysql_query("SELECT * FROM campaigns where username IN ( SELECT username FROM `users` WHERE money <= 0 ) and  status <> 'Pending' and status <> 'Out of funds' and status <> 'Daily Budget Cap Reached' and status <> 'Daily Impression Cap Reached' and status <> 'Advertiser Budget Reached' ",$link);
 //$email_content = getEmailContent('campaign_approved');
 
 while ($row = mysql_fetch_assoc($selectQuery1)) {	
 
-	$sql = "update campaigns set status = 'Out of funds', `last_user_edit`='Cron cab', budget = 0  where username = '".$row["username"]."' and status <> 'Pending' ";
+	$sql = "update campaigns set status = 'Advertiser Budget Reached', `last_user_edit`='Cron cab', budget = 0  where username = '".$row["username"]."' and status <> 'Pending' ";
 echo "$sql <br>";
 	if (!$result=mysql_query($sql,$link)){
 		$str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";

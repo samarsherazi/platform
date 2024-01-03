@@ -16,6 +16,12 @@ if($cpm['status'] == 'Active') {
 	    $result['msg'] ='Paused';
 }else if($cpm['status'] == 'Out of funds'){
 	    $result['msg'] ='Out of funds';
+}else if($cpm['status'] == 'Daily Budget Cap Reached'){
+	$result['msg'] ='Daily Budget Cap Reached';
+}else if($cpm['status'] == 'Daily Impression Cap Reached'){
+	$result['msg'] ='Daily Impression Cap Reached';
+}else if($cpm['status'] == 'Advertiser Budget Reached'){
+	$result['msg'] ='Advertiser Budget Reached';
 }else{
         $result['msg']='Denied';
 }

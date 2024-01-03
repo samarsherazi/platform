@@ -16,7 +16,7 @@ if (!mysql_select_db("$db_name",$link)) {
 }
 $str_error = "";
 
-echo $selectSQL1 = "SELECT id FROM campaigns where id IN (SELECT campaigns.id FROM `campaigns` right join users on users.username = campaigns.username  WHERE  campaigns.`status` = 'Out of funds' and campaigns.`daily_limit_cross`= 1 and campaigns.'advertiser_limit_cross' = 0  and campaigns.`id`> 0 and users.`money` > 0 )";
+echo $selectSQL1 = "SELECT id FROM campaigns WHERE id IN (SELECT campaigns.id FROM campaigns RIGHT JOIN users ON users.username = campaigns.username WHERE campaigns.status IN ('Out of funds', 'Daily Budget Cap Reached', 'Daily Impression Cap Reached', 'Advertiser Budget Reached') AND campaigns.daily_limit_cross = 1 AND campaigns.advertiser_limit_cross = 0 AND campaigns.id > 0 AND users.money > 0);";
 
 $selectQuery1 = mysql_query($selectSQL1);
 $toupdateIDs1 = array();
