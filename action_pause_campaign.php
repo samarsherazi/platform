@@ -21,7 +21,7 @@ $f = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$cid' 
 
 $time = time();
 
-mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id`='$cid'");
+mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0', `previous_status` = '$f[status]' WHERE `id`='$cid'");
 
 mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign Paused','You have successfully paused your campaign.','success','$time','1')");
 

@@ -132,14 +132,14 @@ if($sear){
           
           <?
           $stat = $_REQUEST['stat'];
-          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; }
+          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat!='Daily Budget Cap Reached' && $stat!='Daily Impression Cap Reached' && $stat!='Advertiser Budget Reached' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; } 
           ?>
 
           
               <!-- Custom Tabs (Pulled to the right) -->
               <div class="nav-tabs-custom cmpgntablists">
                 <ul class="nav nav-tabs pull-right">
-                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; } if($stat=='dvertiser limit reached'){ echo 'Advertiser Limit'; } ?></li>
+                  <li class="pull-left header"><i class="fa fa-th"></i> <? if($stat=='Active'){ echo 'Active campaigns'; } if($stat=='Pending'){ echo 'Pending campaigns'; } if($stat=='Denied'){ echo 'Denied campaigns'; } if($stat=='Out of funds'){ echo 'Out of funds campaigns'; } if($stat=='Daily Budget Cap Reached'){ echo 'Daily Budget Cap Reached'; } if($stat=='Daily Impression Cap Reached'){ echo 'Daily Impression Cap Reached'; } if($stat=='Advertiser Budget Reached'){ echo 'Advertiser Budget Reached'; } if($stat=='daily limit reached'){ echo 'Dailt Limit'; } if($stat=='dvertiser limit reached'){ echo 'Advertiser Limit'; } ?></li>
                   <li <? if($stat=='Pending'){ ?> class="active" <? } ?>><a href="campaigns_d.php?stat=Pending<? echo $advWhere; echo $srcWhere?>">Pending campaigns</a></li>
                   <li <? if($stat=='Denied'){ ?> class="active" <? } ?>><a href="campaigns_d.php?stat=Denied<? echo $advWhere; echo $srcWhere?>">Denied campaigns</a></li>
                   <li <? if($stat=='Active'){ ?> class="active" <? } ?>><a href="campaigns_d.php?stat=Active<? echo $advWhere; echo $srcWhere?>">Active campaigns</a></li>
