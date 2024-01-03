@@ -254,6 +254,9 @@ table.dataTable thead > tr > th{
 table.table-bordered.dataTable {
     border: 1px solid #ddd;
 }
+.dataTables_length{
+    visibility: hidden;
+}
 .table-bordered>tbody>tr>td{
     border-color: #ddd !important;
     text-align: center !important;
