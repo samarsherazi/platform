@@ -115,14 +115,30 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
 
                     </div>
                 </td>
-                <td class="campainname_id">'.$row["id"].'</td>
-                <td>
-                    <label class="switch">
-                    <input type="checkbox" class="active_pause" '. $checked .'  id = "'.$row["id"].'">
-                      <span class="slider round"></span>
-                    </label>
-                </td>
-                <td class="statuss" id = "'.$row["id"].'">'.$row["status"].'</td>
+                <td class="campainname_id">'.$row["id"].'</td>'
+        ;
+        echo ' <td class="statuss" id = "'.$row["id"].'">';
+        if($row["status"]=="Active"){
+
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
+            echo '<option value="Paused">Paused</option></select>';
+
+        }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
+            echo '<option  disabled selected >Paused</option></select>';
+
+        }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>';
+            echo '<option value="Paused" >Paused</option></select>';
+
+        }else{
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                    <option disabled>Active</option>';
+            echo '<option disabled selected>Paused</option></select>';
+            // echo $row["status"];
+        }
+        //echo $row["status"];
+        echo '</td>
                 <td class="campaign tblinputfld cmncamptitle"><div class="camptitle">'.$row["title"].'</div><span>'.$row["title"].'</span></td>
                 <td class="url cmncampurl"><a href="'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'" target=_blank>'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'</a><span>'.htmlspecialchars_decode($row["url"],ENT_QUOTES).'</span></td>
                 <td class="bid tblinputfld">$'.number_format($row["cpm"],2).'</td>';
