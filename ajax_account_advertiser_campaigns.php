@@ -132,7 +132,7 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
             echo '<option  disabled selected >Paused</option></select>';
 
-        }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached"  ){
+        }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached" || $row["status"]=="Campaign Budget Reached"  ){
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>';
             echo '<option value="Paused" >Paused</option></select>';
 
