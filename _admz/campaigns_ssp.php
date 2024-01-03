@@ -417,7 +417,7 @@ $sear = $_REQUEST['sear'];
             array( 'db' => 'id', 'dt' => 2, 'formatter' => function( $d, $row ) {
                 if($row["status"]=="Active"){
 
-                    return '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
+                    return '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>
                     <option value="Paused">Paused</option></select>';
 
                 }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
@@ -442,8 +442,6 @@ $sear = $_REQUEST['sear'];
                         
                         
 
-
-                    }
 
 
 
