@@ -51,7 +51,7 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             
             if($row["status"]=='Pending') { $status='<span class="badge">Pending</span>'; }
             if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Out of funds</span>'; }
-                        if($row["status"]=='Out of funds'  $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
+                        if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
                         if($row["status"]=='Out of funds' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Advertiser Limit Reached</span>'; }
 
                         if($row["status"]=='Campaign Budget Reached' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Campaign Budget Reached</span>'; }
