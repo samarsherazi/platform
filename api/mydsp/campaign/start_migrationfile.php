@@ -81,6 +81,10 @@
 	    		$response = new stdClass;
 				$response->status  = 200;
 				$response->message = "Error, this campaign cannot Start due to Advertiser Budget Reached";
+	    	}else if($campResult->status  == 'Campaign Budget Reached'){
+	    		$response = new stdClass;
+				$response->status  = 200;
+				$response->message = "Error, this campaign cannot Start due to Campaign Budget Reached";
 	    	}else if($campResult->status  == 'Active'){
 	    		$response = new stdClass;
 				$response->status  = 200;

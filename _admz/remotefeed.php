@@ -132,7 +132,7 @@ if($sear){
           
           <?
           $stat = $_REQUEST['stat'];
-          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; }
+          if($stat!='Active' && $stat!='Pending' && $stat!='Denied' && $stat!='Out of funds' && $stat!='Daily Budget Cap Reached' && $stat!='Daily Impression Cap Reached' && $stat!='Advertiser Budget Reached' && $stat!='Campaign Budget Reached' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached'){ $stat='Active'; }
           ?>
 
           

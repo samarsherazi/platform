@@ -1533,11 +1533,13 @@ if($msg == 2){
                             'targets': 4 //, // the target for this configuration, 0 it's the first column
                             // 'render': $.fn.dataTable.render.ellipsis(20)
                         }],
-                    "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {"sType": "currency"},
-                        {"sType": "numeric"}, {} ],
+                        "aoColumns": [{}, {}, {}, {}, {}, {"sType": "string"}, {}, {
+                            "sType": "currency"
+                        },  {"sType": "numeric"}, {},{}
+                           ],
                         language: {
                             searchPlaceholder: "Search"
-                    },
+                        }
                     }).draw(); 
                 statusChange();
                     

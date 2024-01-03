@@ -495,9 +495,17 @@ ul.nav {
             while($row=mysql_fetch_array($a)){
             
             if($row["status"]=='Pending') { $status='<span class="badge">Pending</span>'; }
+
             if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Out of funds</span>'; }
                         if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
                         if($row["status"]=='Out of funds' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Advertiser Limit Reached</span>'; }
+
+                        if($row["status"]=='Campaign Budget Reached' && $row["Campaign Budget Reached"]=='0') { $status='<span class="badge">Campaign Budget Reached</span>'; }
+                        if($row["status"]=='Daily Impression Cap Reached' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Impression Cap Reached</span>'; }
+                        if($row["status"]=='Daily Budget Cap Reached' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Budget Cap Reached</span>'; }
+                        if($row["status"]=='Advertiser Budget Reached' && $row["advertiser_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Advertiser Budget Reached</span>'; }
+
+
             if($row["status"]=='Active') { $status='<span class="badge bg-green">Active</span>'; }
             if($row["status"]=='Paused') { $status='<span class="badge bg-orange">Paused</span>'; }
             if($row["status"]=='Denied') { $status='<span class="badge bg-red">Denied</span>'; }

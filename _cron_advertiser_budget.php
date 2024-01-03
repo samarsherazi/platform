@@ -21,7 +21,13 @@ Conditions:
 
 */
 
-$selectQuery1 = mysql_query("SELECT * FROM campaigns where username IN ( SELECT username FROM `users` WHERE money <= 0 ) and  status <> 'Pending' and status <> 'Out of funds' and status <> 'Daily Budget Cap Reached' and status <> 'Daily Impression Cap Reached' and status <> 'Advertiser Budget Reached' ",$link);
+$selectQuery1 = mysql_query("SELECT * FROM campaigns where username IN ( 
+	SELECT username FROM `users` WHERE money <= 
+	0 ) and  status <> 'Pending' and status <> 'Out of 
+	funds' and status <> 'Daily Budget Cap Reached' 
+	and status <> 'Daily Impression Cap Reached' and 
+	status <> 'Advertiser Budget Reached' and 
+	status <> 'Campaign Budget Reached' ",$link);
 //$email_content = getEmailContent('campaign_approved');
 
 while ($row = mysql_fetch_assoc($selectQuery1)) {	
