@@ -14,7 +14,7 @@ $str_error = "";
 $ip = get_client_ip();
 
 /*
-We are going to fetch all the campaings where the advertiser has ran out of budget
+We are going to fetch all the campaings where the advertiser has ran out of budget FG
 
 Conditions:
 - money <= 0
@@ -35,7 +35,7 @@ while ($row = mysql_fetch_assoc($selectQuery1)) {
 	$sql = "update campaigns set status = 'Advertiser Budget Reached', `last_user_edit`='Cron cab', budget = 0  where username = '".$row["username"]."' and status = 'Active' ";
 echo "$sql <br>";
 	if (!$result=mysql_query($sql,$link)){
-		$str_error.= "Error autopausing campaigns: " . mysql_error($link)."\n";
+		$str_error.= "Error autopausing    campaigns: " . mysql_error($link)."\n";
 	}	
 
 }

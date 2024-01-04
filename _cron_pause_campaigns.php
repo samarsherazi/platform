@@ -1,6 +1,6 @@
 <?
 
-	// CRON JOB TO PAUSE THE CAMPAIGNS THAT REACH THEIR DAILY CAPPING LIMITS, RUNS EVERY MINTUTE
+	// CRON JOB TO PAUSE THE CAMPAIGNS THAT REACH THEIR DAILY CAPPING LIMITS, RUNS EVERY MINTUTE FG
 	// we are setting daily_limit_cross = 1 (flagging that daily limit reached) 
 	// and advertiser_limit_cross = 0 (flagging that advertiser limit not reached)
 	// this way we avoid overlapping pausing

@@ -1,6 +1,6 @@
 <?
 
-// Running for backwards compatibility - where old campaigns have campaign budget setup
+// Running for backwards compatibility - where old campaigns have campaign budget setup FG
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);

@@ -1,5 +1,5 @@
 <?
-	// Last update 20240104
+	// Last update 20240104 FG
 	// CRON JOB TO RESTART THE CAMPAIGNS THAT STOPS BY ADVERTISER LIMITS REACH CRON, runs every 3 minutes
 	// now supporting the new status values
 
