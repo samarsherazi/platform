@@ -113,6 +113,10 @@
 	                    $e_content = str_replace('{SKYPE}','live:supportyeesshh',$e_content);
 	                    $e_content = str_replace('{LINKEDIN}','https://www.linkedin.com/company/yeesshh/',$e_content);
 	                }
+					//Whatsapp and telegram links
+					$e_content = str_replace('{WHATSAPP}','+919284471836',$e_content);   
+					$e_content = str_replace('{TELEGRAM}','https://t.me/yeesshhsupport',$e_content);   
+					
 
 	                $e_content = str_replace('{NAME}',$e_from_name,$e_content);     
 	                $e_content = str_replace('{MAIL}',$e_from,$e_content);
