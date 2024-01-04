@@ -15,7 +15,7 @@
 
 	// mysql_query("UPDATE `campaigns` SET `status`='Active',  `daily_limit_cross` = 0, `last_user_edit`='Cron crc', `last_user_ip` = '$ip'  WHERE `daily_limit_cross`=1 AND `status` = 'Out of funds' AND `budget` > 0    ");
 
-	mysql_query("UPDATE `campaigns` SET `status`='Active',  `daily_limit_cross` = 0, `last_user_edit`='Cron crc', `last_user_ip` = '$ip'  WHERE `daily_limit_cross`=1 AND `status` = 'Out of funds' ");
+	mysql_query("UPDATE `campaigns` SET `status`='Active',  `daily_limit_cross` = 0, `last_user_edit`='Cron crc', `last_user_ip` = '$ip'  WHERE `daily_limit_cross`=1 AND (`status` = 'Out of funds' OR status = 'Daily Impression Cap Reached' OR status = 'Daily Budget Cap Reached' ) ");
 
 	// mysql_query("UPDATE `campaigns` SET  `last_user_edit`='Cron', `last_user_ip` = '$ip'  WHERE `daily_limit_cross`=1 AND `status` = 'Out of funds' AND `budget` > 0   AND `id` = 59693  ");
 

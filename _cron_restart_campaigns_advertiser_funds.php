@@ -11,10 +11,7 @@
 	mysql_connect("$ho", "$ur", "$ps")or die('Can not connect.'); 
 	mysql_select_db("$db_name")or die("cannot select DB");
 
-
-
-	
-	$campQuery = mysql_query("SELECT c.id FROM `campaigns` c LEFT JOIN users u ON u.username = c.username WHERE `advertiser_limit_cross`=1 AND u.money > 0 AND c.status = 'Out of funds' AND `budget` > 0") ;
+	$campQuery = mysql_query("SELECT c.id FROM `campaigns` c LEFT JOIN users u ON u.username = c.username WHERE `advertiser_limit_cross`=1 AND u.money > 0 AND c.status IN ('Out of funds', 'Campaign Budget Reached', 'Advertiser Budget Reached') AND `budget` > 0") ;
 
 	while ($row = mysql_fetch_assoc($campQuery)) {
 		mysql_query("UPDATE `campaigns` SET `status`='Active',  `advertiser_limit_cross` = 0 WHERE   id = '$row[id]'   ");
