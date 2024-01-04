@@ -12,7 +12,7 @@
 	mysql_select_db("$db_name")or die("cannot select DB");
 	$ip = get_client_ip();
 
-	$sqlquery = "UPDATE `campaigns` SET `status`='Out of funds',  `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ";
+	$sqlquery = "UPDATE `campaigns` SET `status`='Daily Impression Cap Reached',  `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ";
 	$fp =  fopen(__DIR__.'/logs/pause_campaign.log', 'a');
     fwrite($fp, PHP_EOL ."______________________".date('Y-m-d h:i:s')."_____________________________".PHP_EOL );
     fwrite($fp, "FUNCTION NAME : cron auto Pause campaign".PHP_EOL );
@@ -20,7 +20,7 @@
 	fclose($fp);
 
 
-	$query = mysql_query("UPDATE `campaigns` SET `status`='Out of funds',  `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ",$link);
+	$query = mysql_query("UPDATE `campaigns` SET `status`='Daily Impression Cap Reached',  `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ",$link);
 	$num_affected_rows = mysql_affected_rows();
 	
 	if($num_affected_rows > 0){
