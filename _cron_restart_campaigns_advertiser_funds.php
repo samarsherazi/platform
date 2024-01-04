@@ -15,9 +15,9 @@
 	$campQuery = mysql_query("SELECT c.id FROM `campaigns` c LEFT JOIN users u ON u.username = c.username WHERE `advertiser_limit_cross`=1 AND u.money > 0 AND c.status IN ('Out of funds', 'Advertiser Budget Reached') AND `budget` = 0 and `campaign_budget` = '0' " ) ;
 
 	while ($row = mysql_fetch_assoc($campQuery)) {
-		$strActivate = "UPDATE `campaigns` SET `last_user_edit`='Cron restart adv funds', `status`='Active', `daily_limit_cross` = 0, `advertiser_limit_cross` = 0 WHERE   id = '$row[id]'   ";
-		echo $strActivate;
-	//	mysql_query();
+		$strActivate = "UPDATE `campaigns` SET `last_user_edit`='Cron restart adv funds', `status`='Paused', `daily_limit_cross` = 0, `advertiser_limit_cross` = 0 WHERE   id = '$row[id]'   ";
+		//echo $strActivate;
+		mysql_query();
 	}
 
 	echo "K";
