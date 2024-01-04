@@ -1984,8 +1984,6 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 <?
                                                 if ($categoryarr[0] != '109') {
                                                     while ($categoryRow = mysql_fetch_assoc($catquery)) {
-                                                        if ($q['couponCategory'] == 0 && $categoryRow[category_id] == 116) {
-                                                        } else {
                                                             ?>
                                                             <option value='<? echo $categoryRow[category_id]; ?>'
                                                                 <? if (in_array($categoryRow[category_id], $categoryarr)) {
@@ -1993,7 +1991,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                                     }
                                                                 ?>
                                                             >
-                                                        <? }
+                                                        <? 
                                                         echo $categoryRow[categoryname]; ?></option>
                                                     <? }
                                                 } else { ?>
