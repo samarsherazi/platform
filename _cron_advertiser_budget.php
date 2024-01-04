@@ -32,10 +32,10 @@ $selectQuery1 = mysql_query("SELECT * FROM campaigns where username IN (
 
 while ($row = mysql_fetch_assoc($selectQuery1)) {	
 
-	$sql = "update campaigns set status = 'Advertiser Budget Reached', `last_user_edit`='Cron cab', budget = 0  where username = '".$row["username"]."' and status <> 'Pending' ";
+	$sql = "update campaigns set status = 'Advertiser Budget Reached', `last_user_edit`='Cron cab', budget = 0  where username = '".$row["username"]."' and status = 'Active' ";
 echo "$sql <br>";
 	if (!$result=mysql_query($sql,$link)){
-		$str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
+		$str_error.= "Error autopausing campaigns: " . mysql_error($link)."\n";
 	}	
 
 }

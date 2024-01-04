@@ -62,7 +62,8 @@ while($row = mysql_fetch_array($a)){
 
 }
 
-
+/*
+//20240104 - Pausing this as it is duplicated - this is also done from "_cron_advertiser_budget.php"
 // CODE FOR CHECK USER.MONEY AND STOP ALL THE CAMPAIGNS IF USER DIDN'T HAVE ENOUGH FUNDS
 //$u = mysql_query("SELECT * FROM `users` WHERE `money` <= 0 AND  usertype = 'advertiser' AND (status = 'Active' or status = 'Banned')");
 $u = mysql_query("SELECT * FROM `users` WHERE `money` <= 0 AND  usertype = 'advertiser' AND (status = 'Active')");
@@ -77,13 +78,13 @@ echo "<br>uname:".$user['username'];
 			echo "<br>inside";
 			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` = 'Active' AND `username` = '".$user['username']."'";
 			echo "<br>sql: $sqlUpdate";
-/*	*/		
+/*	* /		
 			if (!$result=mysql_query($sqlUpdate,$link)){
 				echo "Error inserting/updating  description: " . mysql_error($link)."<br>";
 				mail("fabricio@yeesshh.com", "error updating campaigns where Campaign Budget Reached ", "Error inserting/updating  description: $sqlUpdate" );
 			} 			
 			$check = checkCreateUpdateBalanceHubspot($user['id'],'exceeded');
-/**/
+/** /
 
             $fp =  fopen(__DIR__.'/logs/inactivecampaign.log', 'a');
             fwrite($fp, PHP_EOL ."______________________".date('Y-m-d h:i:s')."_____________________________".PHP_EOL );
@@ -104,6 +105,7 @@ echo "<br>uname:".$user['username'];
 	}
 
 }
+/**/
 
 // CODE FOR CHEKC USER.MONEY ENDS HERE
 $stdate = date("Ymd");
