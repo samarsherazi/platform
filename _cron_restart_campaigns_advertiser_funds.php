@@ -1,6 +1,7 @@
 <?
 
 	// CRON JOB TO RESTART THE CAMPAIGNS THAT STOPS BY ADVERTISER LIMITS REACH CRON, runs every 3 minutes
+	// now supporting the new status values
 
 	error_reporting(0);
 	date_default_timezone_set('America/Los_Angeles');
