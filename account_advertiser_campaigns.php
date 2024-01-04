@@ -1446,7 +1446,7 @@ if($msg == 2){
                                 success: function(data11) {
                                     if (data11.msg == 'Campaign_start') {
                                         Fnon.Hint.Success(
-                                            '<b> Congratulations !</b> Your Campaign Is Sucessfully activated', {
+                                            '<b> Congratulations! </b> Your campaign is successfully activated.', {
 
                                                 callback: function() {
                                                     $("#" + cid1 + ".active_pause").attr("disabled", false);
@@ -1471,7 +1471,7 @@ if($msg == 2){
                                         $("#" + cid1 + ".active_pause").prop("checked", false);
                                     } else {
                                         Fnon.Hint.Success(
-                                            '<b> Congratulations !</b> Your Campaign Is Sucessfully paused', {
+                                            '<b>Congratulations!</b> Your campaign is successfully paused.', {
 
                                                 callback: function() {
                                                     $("#" + cid1 + ".active_pause").attr("disabled", false);
@@ -2027,7 +2027,7 @@ if($msg == 2){
                 success: function(data11) {
                     if (data11.msg == 'Campaign_start') {
                         Fnon.Hint.Success(
-                            '<b> Congratulations !</b> Your Campaign Is Sucessfully activate', {
+                            '<b> Congratulations!</b> Your campaign is successfully activated.', {
                                 position: 'center-top',
                                 callback: function() {
                                     $("#" + cid1 + ".active_pause").attr("disabled", false);
@@ -2054,7 +2054,7 @@ if($msg == 2){
                     } else {
                         fetchData();
                         Fnon.Hint.Danger(
-                            '<b> Congratulations !</b> Your Campaign Is Sucessfully pause', {
+                            '<b>Congratulations!</b> Your campaign is successfully paused.', {
                                 position: 'center-top',
                                 callback: function() {
                                     $("#" + cid1 + ".active_pause").attr("disabled", false);
