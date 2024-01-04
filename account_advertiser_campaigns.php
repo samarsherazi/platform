@@ -1413,7 +1413,7 @@ if($msg == 2){
 
                     Swal.fire({
                         title: 'Are you sure?',
-                        text: 'Do you want the set thne value to '+selectedValue,
+                        text: 'Do you want to set the value to '+selectedValue,
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#3085d6',
