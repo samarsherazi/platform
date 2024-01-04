@@ -17,11 +17,11 @@ require 'function.php';
 $ip = get_client_ip();
 $dateCam = date("Y-m-d H:i:s",time());
 
-$a = mysql_query("SELECT * FROM `campaigns` WHERE `budget`<=(`cpm`/1000) AND (`status`='Active' OR `status`='Paused') AND `campaign_budget` = 1 and id > 0");
+$a = mysql_query("SELECT * FROM `campaigns` WHERE `budget`<=(`cpm`/1000) AND (`status`='Active' OR `status`='Paused') AND `campaign_budget` = 1 and id > 0 ");
 
 
 while($row = mysql_fetch_array($a)){
-	$sql_update = "UPDATE `campaigns` SET `status`='Campaign Budget Reached', `last_user_edit`='Cron inactive a' WHERE `id`='$row[id]' AND `campaign_budget` = 1 ";
+	$sql_update = "UPDATE `campaigns` SET `status`='Campaign Budget Reached', `last_user_edit`='Cron inactive a' WHERE `id`='$row[id]' AND `campaign_budget` = 1 AND `status` = 'Active'";
 	mysql_query($sql_update, $link);
 	
 	echo "<br>$sql_update<br>ERROR:".mysql_errno($link) . ": " . mysql_error($link) . "\n";
@@ -74,7 +74,7 @@ echo "<br>uname:".$user['username'];
 		echo "<br>c:".$user_count["num_campaigns"];
 		if($user_count["num_campaigns"] > 0){
 			echo "<br>inside";
-			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` !=  'Pending' AND `status` !=  'Denied' AND `username` = '".$user['username']."'";
+			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` = 'Active'  'Denied' AND `username` = '".$user['username']."'";
 			echo "<br>sql: $sqlUpdate";
 /*	*/		
 			// saveCampaignHistory("Cron cic",$row['id']);		
