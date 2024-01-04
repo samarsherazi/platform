@@ -1,5 +1,6 @@
 <?
 
+// Running for backwards compatibility - where old campaigns have campaign budget setup
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);
@@ -17,7 +18,7 @@ require 'function.php';
 $ip = get_client_ip();
 $dateCam = date("Y-m-d H:i:s",time());
 
-$a = mysql_query("SELECT * FROM `campaigns` WHERE `budget`<=(`cpm`/1000) AND (`status`='Active' OR `status`='Paused') AND `campaign_budget` = 1 and id > 0 ");
+$a = mysql_query("SELECT * FROM `campaigns` WHERE `budget`<=(`cpm`/1000) AND (`status`='Active') AND `campaign_budget` = 1 and id > 0 ");
 
 
 while($row = mysql_fetch_array($a)){
@@ -67,7 +68,7 @@ while($row = mysql_fetch_array($a)){
 $u = mysql_query("SELECT * FROM `users` WHERE `money` <= 0 AND  usertype = 'advertiser' AND (status = 'Active')");
 while($user = mysql_fetch_array($u)){
 echo "<br>uname:".$user['username'];
-	$count_sql = "SELECT count(*) num_campaigns FROM `campaigns` WHERE `username` = '".$user['username']."' AND status NOT IN  ('Out of funds','Denied','Campaign Budget Reached','Daily Impression Cap Reached','Daily Budget Cap Reached')";
+	$count_sql = "SELECT count(*) num_campaigns FROM `campaigns` WHERE `username` = '".$user['username']."' AND status IN  ('Active')";
 	$u_count = mysql_query($count_sql);
 	//echo "SELECT count(*) num_campaigns FROM `campaigns` WHERE id > 1000 AND `username` = '".$user['username']."' AND status <> 'Out of funds' \n ";
 	while($user_count = mysql_fetch_array($u_count)){
@@ -77,7 +78,6 @@ echo "<br>uname:".$user['username'];
 			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` = 'Active' AND `username` = '".$user['username']."'";
 			echo "<br>sql: $sqlUpdate";
 /*	*/		
-			// saveCampaignHistory("Cron cic",$row['id']);		
 			if (!$result=mysql_query($sqlUpdate,$link)){
 				echo "Error inserting/updating  description: " . mysql_error($link)."<br>";
 				mail("fabricio@yeesshh.com", "error updating campaigns where Campaign Budget Reached ", "Error inserting/updating  description: $sqlUpdate" );

@@ -1,6 +1,7 @@
 <?php
 
 // Last update 20240104
+// Script which restarts Daily Caps
 
 error_reporting(1);
 date_default_timezone_set('America/Los_Angeles');

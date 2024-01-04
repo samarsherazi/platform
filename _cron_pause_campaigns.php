@@ -1,6 +1,9 @@
 <?
 
 	// CRON JOB TO PAUSE THE CAMPAIGNS THAT REACH THEIR DAILY CAPPING LIMITS, RUNS EVERY MINTUTE
+	// we are setting daily_limit_cross = 1 (flagging that daily limit reached) 
+	// and advertiser_limit_cross = 0 (flagging that advertiser limit not reached)
+	// this way we avoid overlapping pausing
 
 	error_reporting(0);
 	date_default_timezone_set('America/Los_Angeles');
@@ -12,7 +15,7 @@
 	mysql_select_db("$db_name")or die("cannot select DB");
 	$ip = get_client_ip();
 
-	$sqlquery = "UPDATE `campaigns` SET `status`='Daily Impression Cap Reached',  `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ";
+	$sqlquery = "UPDATE `campaigns` SET `status`='Daily Impression Cap Reached',  `advertiser_limit_cross`=0, `daily_limit_cross` = 1 , `last_user_edit`='Cron cpc', `last_user_ip` = '$ip'  WHERE ( `today_impressions` > `daily_limit` AND `daily_limit` > 0 ) OR (`today_spent` > `daily_budget_limit` AND `daily_budget_limit` > 0) AND `status` = 'Active'  ";
 	$fp =  fopen(__DIR__.'/logs/pause_campaign.log', 'a');
     fwrite($fp, PHP_EOL ."______________________".date('Y-m-d h:i:s')."_____________________________".PHP_EOL );
     fwrite($fp, "FUNCTION NAME : cron auto Pause campaign".PHP_EOL );
