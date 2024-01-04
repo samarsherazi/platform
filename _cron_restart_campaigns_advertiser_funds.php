@@ -17,7 +17,7 @@
 	while ($row = mysql_fetch_assoc($campQuery)) {
 		$strActivate = "UPDATE `campaigns` SET `last_user_edit`='Cron restart adv funds', `status`='Paused', `daily_limit_cross` = 0, `advertiser_limit_cross` = 0 WHERE   id = '$row[id]'   ";
 		//echo $strActivate;
-		mysql_query();
+		mysql_query($strActivate);
 	}
 
 	echo "K";
