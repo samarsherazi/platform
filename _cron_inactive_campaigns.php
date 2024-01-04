@@ -74,7 +74,7 @@ echo "<br>uname:".$user['username'];
 		echo "<br>c:".$user_count["num_campaigns"];
 		if($user_count["num_campaigns"] > 0){
 			echo "<br>inside";
-			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` = 'Active'  'Denied' AND `username` = '".$user['username']."'";
+			$sqlUpdate = "UPDATE `campaigns` SET `status`='Advertiser Budget Reached' , `advertiser_limit_cross`= 1 , `last_user_edit`='Cron inactive B', `last_user_ip` = '$ip' WHERE `status` = 'Active' AND `username` = '".$user['username']."'";
 			echo "<br>sql: $sqlUpdate";
 /*	*/		
 			// saveCampaignHistory("Cron cic",$row['id']);		
