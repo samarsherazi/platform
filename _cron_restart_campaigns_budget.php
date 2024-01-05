@@ -1,7 +1,7 @@
 <?php
 
 // Last update 20240104
-// Script which restarts Daily Caps
+// Script which restarts Campaigns with budget - needed for backwards compatibility
 
 error_reporting(1);
 date_default_timezone_set('America/Los_Angeles');
@@ -19,7 +19,7 @@ if (!mysql_select_db("$db_name",$link)) {
 }
 $str_error = "";
 
-echo $selectSQL1 = "SELECT id FROM campaigns WHERE id IN (SELECT campaigns.id FROM campaigns RIGHT JOIN users ON users.username = campaigns.username WHERE campaigns.status IN ('Out of funds', 'Daily Budget Cap Reached', 'Daily Impression Cap Reached') AND campaigns.daily_limit_cross = 1 AND campaigns.advertiser_limit_cross = 0 AND campaigns.id > 0 AND users.money > 0);";
+echo $selectSQL1 = "SELECT id FROM campaigns WHERE id IN (SELECT campaigns.id FROM campaigns RIGHT JOIN users ON users.username = campaigns.username WHERE campaigns.status IN ('Out of funds', 'Campaign Budget Reached') AND `campaign_budget` = 1 AND campaigns.id > 0 AND users.money > 0 AND campaigns.`budget`>=(campaigns.`cpm`/1000));";
 
 $selectQuery1 = mysql_query($selectSQL1);
 $toupdateIDs1 = array();
@@ -39,8 +39,7 @@ fclose($file);
 
 $toupdateIDs = implode(',', $toupdateIDs1 );
 if($toupdateIDs){
-    $sql = "update campaigns set status = 'Active' , daily_limit_cross = 0 , advertiser_limit_cross = 0 , today_spent = 0 WHERE id IN (".$toupdateIDs.")";
-
+    $sql = "update campaigns set status = 'Active' , daily_limit_cross = 0 , advertiser_limit_cross = 0 WHERE id IN (".$toupdateIDs.")";
 
     if (!$result=mysql_query($sql,$link)){
         $str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
