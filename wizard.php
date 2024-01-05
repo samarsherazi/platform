@@ -3196,7 +3196,7 @@
                         if(campaign_cateogry == '116') {
                             $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").attr('disabled', true);
                             $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").closest('.option_item').css('opacity', 0.5);
-                            $("input[name='platform_cehck_category_asjsasked'][value='myDsp']").attr('checked', true);
+                            $("input[name='platform_cehck_category_asjsasked'][value='myDsp']").prop('checked', true).trigger('click');
                         }else{
                             $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").removeAttr('disabled');
                             $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").closest('.option_item').css('opacity', 1);
