@@ -44,7 +44,7 @@
 		fclose($fp);
 
 
-		mail("fabricio@yeesshh.com", "Paused Campaigns", $strMail);
+		mail("fabricio@yeesshh.com", "Paused Campaigns - Daily Impression Cap Reached", $strMail);
 
 	}
 	echo "K $strMail";
@@ -78,7 +78,7 @@
 		fclose($fp);
 
 
-		mail("fabricio@yeesshh.com", "Paused Campaigns", $strMail);
+		mail("fabricio@yeesshh.com", "Paused Campaigns - Daily Budget Cap Reached", $strMail);
 
 	}
 	echo "K $strMail";
