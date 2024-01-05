@@ -223,17 +223,26 @@ footer.main-footer {
                 $phone = htmlspecialchars($_REQUEST['phone'],ENT_QUOTES);
                 $im_type = htmlspecialchars($_REQUEST['im_type'],ENT_QUOTES);
                 $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
+                $phoneRegex = '/^\+?[0-9]+(?:[\s.-][0-9]+)*$/';
                 
                 if($f_name=='' || $l_name=='' || $address=='' || $city=='' || $state=='' || $zip=='' || $country=='' || $phone=='' || $im_type=='' || $im_id==''){
                 echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                 <h4><i class="fa fa-warning"></i> Warning!</h4>
                 <p>All fields are mandatory.</p>
                 </div>';
+                
                 } else {
+                  if(!preg_match($phoneRegex,$phone)){
+                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>Provide a valid phone number</p>
+                    </div>';
+
+                  }else{
                 echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                 <h4><i class="fa fa-check-square-o"></i> Success!</h4>
                 <p>Your profile information has been updated.</p>
-                </div>';
+                    </div>';}
                 mysql_query("UPDATE `users_profile` SET `f_name`='$f_name', `l_name`='$l_name', `address`='$address', `city`='$city', `state`='$state', `zip`='$zip', `country`='$country', `phone`='$phone', `im_type`='$im_type', `im_id`='$im_id' WHERE `username`='$user'");
 				$time = time();
 				mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Profile changes','Your profile information on myDSP has been successfully updated.','info','$time','1')");
