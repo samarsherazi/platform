@@ -22,7 +22,7 @@ function logRequestResponse($title, $username){
 	$logMessage = "Title for Log: '.$title\n ";
 	error_log($logMessage, 3, "logs/redirects_login.log");
 }
-
+logRequestResponse('25: Request Started', $username);
 if($_GET['type'] == 'eurreka'){
 	setcookie("ForceCampaign",null,-1,"/",".yeesshh.com");
 	$checkAccesToken  = mysql_fetch_assoc(mysql_query("SELECT * FROM `eurreka_outh_tokens` WHERE `user_id`='$user_id' "));
