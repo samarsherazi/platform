@@ -82,7 +82,7 @@ if($_GET['type'] == 'yeesshh'){
     
        setcookie("ForceCampaign",null,-1,"/",".yeesshh.com");
 		$checkYeeshAccesToken  = mysql_fetch_assoc(mysql_query("SELECT * FROM `yessh_outh_tokens` WHERE `user_id`='$user_id' "));
-		logRequestResponse('85: checkYeeshAccesToken', print_r(json_decode($checkYeeshAccesToken), true), $username);
+		//logRequestResponse('85: checkYeeshAccesToken', print_r(json_decode($checkYeeshAccesToken), true), $username);
 
 
         if(empty($checkYeeshAccesToken)){
@@ -143,7 +143,7 @@ if($_GET['type'] == 'yeesshh'){
           //}
 
 	    $loginYeeshMobile = "https://dsp.yeesshh.com/advertiser/api/oauth/check?accessToken=".$accessTokenRequestyessh."&successURI=".$sucessurl."&failURI=https%3A%2F%2Fmydsp.yeesshh.com%2Flogin.php";
-		logRequestResponse('146: Redirect URL',$loginYeeshMobile, $username);
+		//logRequestResponse('146: Redirect URL',$loginYeeshMobile, $username);
 
                 header("Location:$loginYeeshMobile");
 	   
