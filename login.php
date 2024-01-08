@@ -146,11 +146,11 @@ if(isset($_POST['dosub'])){
         $query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
 	    $test = mysql_num_rows(mysql_query($query));
 
-	    if($test == '0' && $YessshhCampaigns == ""){
+	    if($test == '0' && $YessshhCampaigns == "" && @$q["usertype"]!='admin'){
   			header("Location: https://platform.yeesshh.com/wizard.php", true, 307 ); // 307 is temporary redirect
 
 		}else{
-			if($mydsp_val=="1")
+			if($mydsp_val=="1" || @$q["usertype"]=='admin')
 			{
 				header("Location: https://platform.yeesshh.com/dashboard.php", true, 307 ); // 307 is temporary redirect
 				exit;
