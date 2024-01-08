@@ -742,8 +742,9 @@ $activecamp = ($explodeurl[1]);
          <div class="nav-tabs-custom">
             <div class="tabs">
                 <ul id="tabs-navs" class="nav nav-tabs pull-right">
-                   <li <? if($stat=='Active'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=Active<? echo $advWhere; echo $srcWhere?>">Enabled</a></li>
-                   <li <? if($stat!='Active'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=InActive<? echo $advWhere; echo $srcWhere?>">Disabled</a></li>
+
+                   <li <?php  if($stat=='Active'){ ?> class="active" <?php  } ?>><a  id="enabledBtn" >Enabled</a></li>
+                   <li <?php  if($stat!='Active'){ ?> class="active" <?php  } ?>><a  id="disabledBtn">Disabled</a></li>
                 </ul>
             </div>
             
