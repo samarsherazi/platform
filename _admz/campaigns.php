@@ -724,7 +724,7 @@ $activecamp = ($explodeurl[1]);
                 $stat = explode('?',$stat);
                 $stat = $stat[0];
 
-                if($stat!='Active' && $stat!='Paused' && $stat!='Pending' && $stat!='InActive' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached')
+                if($stat!='Active' && $stat!='Paused' && $stat!='Pending' && $stat!='InActive' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached' && $stat != 'Campaign Budget Reached' && $stat != 'Advertiser Budget Reached' && $stat != 'Daily Impression Cap Reached' && $stat != 'Daily Budget Cap Reached')
 
                 { 
                     $stat='Active'; 
@@ -766,11 +766,12 @@ $activecamp = ($explodeurl[1]);
                             <? if($stat!='Active'){ ?>
                                 <div class="selectfilter">
                                     <select class="newfilter_for_select">
-                                        <option value="campaigns.php?stat=InActive<? echo $advWhere; echo $srcWhere?>" <? if($stat=='InActive'){ ?> selected <? } ?> >All Inactive</option>
-                                        <option value="campaigns.php?stat=Paused<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Paused'){ ?> selected <? } ?> >Paused</option>
-                                        <option value="campaigns.php?stat=Out of funds<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Out of funds'){ ?> selected <? } ?>>Out of Funds</option>
-                                        <option value="campaigns.php?stat=Denied<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Denied'){ ?> selected <? } ?>>Denied Campaigns</option>
-                                        <option value="campaigns.php?stat=Pending<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Pending'){ ?> selected <? } ?>>Pending Campaigns</option>
+                                        <!--new statuses replacing "out of funds"-->
+                                        <option value="campaigns.php?stat=Daily Budget Cap Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Daily Budget Cap Reached'){ ?> selected <?php  } ?> >Daily Budget Cap Reached</option>
+                                        <option value="campaigns.php?stat=Daily Impression Cap Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Daily Impression Cap Reached'){ ?> selected <?php  } ?>>Daily Impression Cap Reached</option>
+                                        <option value="campaigns.php?stat=Advertiser Budget Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Advertiser Budget Reached'){ ?> selected <?php  } ?>>Advertiser Budget Reached</option>
+                                        <option value="campaigns.php?stat=Campaign Budget Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Campaign Budget Reached'){ ?> selected <?php  } ?>>Campaign Budget Reached</option>
+                                        <!--new statuses end-->
                                     </select>
                                 </div>
                             <?php } ?>
