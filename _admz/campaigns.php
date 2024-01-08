@@ -719,12 +719,21 @@ $activecamp = ($explodeurl[1]);
       </div>
       <!-- Inner Table -->
       <div class="content">
-            <?
+            <?php  
                 $stat = $_REQUEST['stat'];
+                
+                if(isset($_REQUEST['searchQuery'])){
+                    $searchQuery = $_REQUEST['searchQuery'];
+                    //echo '<h1>'.$searchQuery .'</h1>';
+                }
+                else{
+                    $searchQuery = 'empty';
+                }
+
                 $stat = explode('?',$stat);
                 $stat = $stat[0];
 
-                if($stat!='Active' && $stat!='Paused' && $stat!='Pending' && $stat!='InActive' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached')
+                if($stat!='Active' && $stat!='Paused' && $stat!='Pending' && $stat!='InActive' && $stat!='Denied' && $stat!='Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached' && $stat != 'Campaign Budget Reached' && $stat != 'Advertiser Budget Reached' && $stat != 'Daily Impression Cap Reached' && $stat != 'Daily Budget Cap Reached')
 
                 { 
                     $stat='Active'; 
@@ -733,8 +742,9 @@ $activecamp = ($explodeurl[1]);
          <div class="nav-tabs-custom">
             <div class="tabs">
                 <ul id="tabs-navs" class="nav nav-tabs pull-right">
-                   <li <? if($stat=='Active'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=Active<? echo $advWhere; echo $srcWhere?>">Enabled</a></li>
-                   <li <? if($stat!='Active'){ ?> class="active" <? } ?>><a href="campaigns.php?stat=InActive<? echo $advWhere; echo $srcWhere?>">Disabled</a></li>
+
+                   <li <?php  if($stat=='Active'){ ?> class="active" <?php  } ?>><a  id="enabledBtn" >Enabled</a></li>
+                   <li <?php  if($stat!='Active'){ ?> class="active" <?php  } ?>><a  id="disabledBtn">Disabled</a></li>
                 </ul>
             </div>
             
@@ -766,11 +776,12 @@ $activecamp = ($explodeurl[1]);
                             <? if($stat!='Active'){ ?>
                                 <div class="selectfilter">
                                     <select class="newfilter_for_select">
-                                        <option value="campaigns.php?stat=InActive<? echo $advWhere; echo $srcWhere?>" <? if($stat=='InActive'){ ?> selected <? } ?> >All Inactive</option>
-                                        <option value="campaigns.php?stat=Paused<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Paused'){ ?> selected <? } ?> >Paused</option>
-                                        <option value="campaigns.php?stat=Out of funds<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Out of funds'){ ?> selected <? } ?>>Out of Funds</option>
-                                        <option value="campaigns.php?stat=Denied<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Denied'){ ?> selected <? } ?>>Denied Campaigns</option>
-                                        <option value="campaigns.php?stat=Pending<? echo $advWhere; echo $srcWhere?>" <? if($stat=='Pending'){ ?> selected <? } ?>>Pending Campaigns</option>
+                                        <!--new statuses replacing "out of funds"-->
+                                        <option value="campaigns.php?stat=Daily Budget Cap Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Daily Budget Cap Reached'){ ?> selected <?php  } ?> >Daily Budget Cap Reached</option>
+                                        <option value="campaigns.php?stat=Daily Impression Cap Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Daily Impression Cap Reached'){ ?> selected <?php  } ?>>Daily Impression Cap Reached</option>
+                                        <option value="campaigns.php?stat=Advertiser Budget Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Advertiser Budget Reached'){ ?> selected <?php  } ?>>Advertiser Budget Reached</option>
+                                        <option value="campaigns.php?stat=Campaign Budget Reached<?php  echo $advWhere; echo $srcWhere?>" <?php  if($stat=='Campaign Budget Reached'){ ?> selected <?php  } ?>>Campaign Budget Reached</option>
+                                        <!--new statuses end-->
                                     </select>
                                 </div>
                             <?php } ?>
@@ -1022,6 +1033,51 @@ ul#tabs-navs {
       $('body').on('hidden.bs.modal', '.modal', function () {
       $(this).removeData('bs.modal');
     });
+
+    //-----------------------------------------RETAINED SEARCH FUNCTIONALITY-------------------------------------
+   
+        //------SEND SEARCH DATA TO CAMPAIGNS.PHP -------------
+        var enabledButton = document.getElementById("enabledBtn");
+        var disabledButton = document.getElementById("disabledBtn");
+
+        // Add click event listener to the enabled button
+        enabledButton.addEventListener("click", function() {
+            var searchVal = $('#websites_filter').find('input').val();
+            if(searchVal != null){
+                enabledButton.setAttribute("href", "campaigns.php?stat=Active&searchQuery="+searchVal );
+            }
+           
+           
+        });
+
+        // Add click event listener to the disabled button
+        disabledButton.addEventListener("click", function() {
+            var searchVal = $('#websites_filter').find('input').val();
+            if(searchVal != null){
+                disabledButton.setAttribute("href", "campaigns.php?stat=InActive&searchQuery="+searchVal );
+            }
+           
+        }); 
+        //---------SEND DATA END -----------
+        
+
+        //------RETIREIVE THE GET DATA IF PRESENT AND  USE IT IN AN INPUT FIELD FOR DATATABLE
+
+        var searchQuery = <?php echo json_encode($searchQuery); ?>;
+    
+
+        var dataTable = $('#websites').DataTable();
+
+        if(searchQuery!='empty') {
+        dataTable.search(searchQuery).draw();}
+
+        //---------------------------END----------------------------------------
+    
+
+
+    //----------------------------------------- END RETAINED SEARCH FUNCTIONALITY-------------------------------------
+
+
 
     $(function() {
       var thHeight = $("table#websites th:first").height();
@@ -1334,6 +1390,8 @@ ul#tabs-navs {
 
         for (var i = 0; i < elements.length; i++) {
             elements[i].addEventListener("change", function () {
+                
+                var currentIndex = this.selectedIndex;
                 var selectedValue = this.value;
                 var selectedId = this.id;
 
@@ -1427,6 +1485,12 @@ ul#tabs-navs {
                                         }
                                     },
                                     error: function(jqXHR, textStatus, errorThrown) {
+                                        if(currentIndex = 1){
+                                            this.selectedIndex = 0;
+
+                                        }else{
+                                            this.selectedIndex = 1;
+                                        }
                                         console.log(textStatus, errorThrown);
                                     }
                                 });
@@ -1435,6 +1499,16 @@ ul#tabs-navs {
                             // Perform AJAX request with ajaxUrl
                             // Example using fetch API
 
+                        }else{//if we cancel the dialog box revert the selected option
+                            // alert(currentIndex);
+                             if(currentIndex = 1){
+                                this.selectedIndex = 0;
+
+                             }else{
+                                this.selectedIndex = 1;
+                             }
+                            
+                            //
                         }
                     });
                 }

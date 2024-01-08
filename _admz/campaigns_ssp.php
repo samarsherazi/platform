@@ -544,7 +544,20 @@ $sear = $_REQUEST['sear'];
             $extraCondition = " (`status`='Denied')";
         } else if($stat=='Pending'){
             $extraCondition = " (`status`='Pending')";
-        } else {
+        }
+        //new statusses
+        else if($stat=='Campaign Budget Reached'){
+            $extraCondition = " `status` = 'Campaign Budget Reached'";
+        } else if($stat=='Advertiser Budget Reached'){
+            $extraCondition =" `status`='Advertiser Budget Reached'";
+        }else if($stat=='Daily Impression Cap Reached'){
+            $extraCondition = " (`status`='Daily Impression Cap Reached')";
+        } else if($stat=='Daily Budget Cap Reached'){
+            $extraCondition = " (`status`='Daily Budget Cap Reached')";
+        } 
+
+        //
+        else {
             $extraCondition = " (`status`!='Active')";
         }
 
