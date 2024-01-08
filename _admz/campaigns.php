@@ -719,8 +719,17 @@ $activecamp = ($explodeurl[1]);
       </div>
       <!-- Inner Table -->
       <div class="content">
-            <?
+            <?php  
                 $stat = $_REQUEST['stat'];
+                
+                if(isset($_REQUEST['searchQuery'])){
+                    $searchQuery = $_REQUEST['searchQuery'];
+                    //echo '<h1>'.$searchQuery .'</h1>';
+                }
+                else{
+                    $searchQuery = 'empty';
+                }
+
                 $stat = explode('?',$stat);
                 $stat = $stat[0];
 
@@ -1023,6 +1032,51 @@ ul#tabs-navs {
       $('body').on('hidden.bs.modal', '.modal', function () {
       $(this).removeData('bs.modal');
     });
+
+    //-----------------------------------------RETAINED SEARCH FUNCTIONALITY-------------------------------------
+   
+        //------SEND SEARCH DATA TO CAMPAIGNS.PHP -------------
+        var enabledButton = document.getElementById("enabledBtn");
+        var disabledButton = document.getElementById("disabledBtn");
+
+        // Add click event listener to the enabled button
+        enabledButton.addEventListener("click", function() {
+            var searchVal = $('#websites_filter').find('input').val();
+            if(searchVal != null){
+                enabledButton.setAttribute("href", "campaigns.php?stat=Active&searchQuery="+searchVal );
+            }
+           
+           
+        });
+
+        // Add click event listener to the disabled button
+        disabledButton.addEventListener("click", function() {
+            var searchVal = $('#websites_filter').find('input').val();
+            if(searchVal != null){
+                disabledButton.setAttribute("href", "campaigns.php?stat=InActive&searchQuery="+searchVal );
+            }
+           
+        }); 
+        //---------SEND DATA END -----------
+        
+
+        //------RETIREIVE THE GET DATA IF PRESENT AND  USE IT IN AN INPUT FIELD FOR DATATABLE
+
+        var searchQuery = <?php echo json_encode($searchQuery); ?>;
+    
+
+        var dataTable = $('#websites').DataTable();
+
+        if(searchQuery!='empty') {
+        dataTable.search(searchQuery).draw();}
+
+        //---------------------------END----------------------------------------
+    
+
+
+    //----------------------------------------- END RETAINED SEARCH FUNCTIONALITY-------------------------------------
+
+
 
     $(function() {
       var thHeight = $("table#websites th:first").height();
@@ -1335,6 +1389,8 @@ ul#tabs-navs {
 
         for (var i = 0; i < elements.length; i++) {
             elements[i].addEventListener("change", function () {
+                
+                var currentIndex = this.selectedIndex;
                 var selectedValue = this.value;
                 var selectedId = this.id;
 
@@ -1428,6 +1484,12 @@ ul#tabs-navs {
                                         }
                                     },
                                     error: function(jqXHR, textStatus, errorThrown) {
+                                        if(currentIndex = 1){
+                                            this.selectedIndex = 0;
+
+                                        }else{
+                                            this.selectedIndex = 1;
+                                        }
                                         console.log(textStatus, errorThrown);
                                     }
                                 });
@@ -1436,6 +1498,16 @@ ul#tabs-navs {
                             // Perform AJAX request with ajaxUrl
                             // Example using fetch API
 
+                        }else{//if we cancel the dialog box revert the selected option
+                            // alert(currentIndex);
+                             if(currentIndex = 1){
+                                this.selectedIndex = 0;
+
+                             }else{
+                                this.selectedIndex = 1;
+                             }
+                            
+                            //
                         }
                     });
                 }
