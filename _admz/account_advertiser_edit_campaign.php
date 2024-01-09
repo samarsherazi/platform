@@ -454,8 +454,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             /* For Campaing Budget New Functionalty by Hari*/
 
                                 $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
-                                $checkbudget = 1;
-                                if($budget == ""){
+                                if($campaign['campaign_budget'] == '1' || $campaign['campaign_budget'] == 1 ){
+                                    $checkbudget = 1;
+                                }else{
                                     $checkbudget = 2;
                                 }
 
