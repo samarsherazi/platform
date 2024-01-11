@@ -867,6 +867,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                    
 
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']);
+                $subiddd = array_filter($subiddd, 'trim');
                  if($subid != 'all' ){
                     foreach($subiddd as $subidcheck){
                      
