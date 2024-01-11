@@ -7,7 +7,7 @@ session_start();
 require_once 'config.php';
 require_once 'function.php';
 
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout_10.php'); die(); }
+if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 
 
 setcookie("FirstPop",null,-1,"/",".yeesshh.com");
@@ -53,7 +53,7 @@ if(strcmp($_SERVER['REQUEST_URI'],"/dashboard.php")==0)
 {
   if($q["myDSP"]!="1" && $YessshhCampaigns == "")
 		{
-				header("Location: https://platform.yeesshh.com/logout_56.php", true, 307 ); // 307 is temporary redirect
+				header("Location: https://platform.yeesshh.com/logout.php", true, 307 ); // 307 is temporary redirect
 				exit;
 		}
 }
@@ -67,10 +67,10 @@ $yeesshcampigns = mysql_fetch_assoc(mysql_query("SELECT * FROM `user_platform_ma
 $erkcampigns = mysql_fetch_assoc(mysql_query("SELECT * FROM `user_platform_mapping` WHERE `mydsp_user_id` ='$q[id]'  AND `platform_name` = 'eureekkaa' LIMIT 1"));
 
 
-if($q["id"]=='') { header('location: logout_70.php'); die(); }
+if($q["id"]=='') { header('location: logout.php'); die(); }
 
 
-if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout_73.php'); die(); }
+if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
 
           //$getDspCampaign = mysql_query("select * FROM campaigns where username = '".$q["username"]."'");
 
@@ -1247,7 +1247,7 @@ button#premium {
             if(result.status == 200){
               alert('Campaign deleted successfully');
             }else if(result.status == 404){
-              window.location.href = 'logout_1250.php';
+              window.location.href = 'logout.php';
             }else{
               alert('Something went wrong. Please try again later');
             }
