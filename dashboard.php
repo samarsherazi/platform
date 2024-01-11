@@ -19,12 +19,12 @@ $user = base64_decode($_COOKIE['PuTlogged']);
 $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$user' LIMIT 1"));
 
 
-if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
-    if($q["myDSP"]!="1"){
+//if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
+    if($q["usertype"]!="admin" && $q["myDSP"]!="1"){
         header("Location: https://platform.yeesshh.com/get-premium.php", true, 307 ); // 307 is temporary redirect
         exit;
     }
-}
+//}
 
 
 
@@ -51,7 +51,7 @@ if(mysql_num_rows($getAdvertiserId) > 0){
 		// }
 if(strcmp($_SERVER['REQUEST_URI'],"/dashboard.php")==0)
 {
-  if($q["myDSP"]!="1" && $YessshhCampaigns == "")
+  if($q["usertype"]!="admin" && $q["myDSP"]!="1" && $YessshhCampaigns == "")
 		{
 				header("Location: https://platform.yeesshh.com/logout.php", true, 307 ); // 307 is temporary redirect
 				exit;
