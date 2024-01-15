@@ -53,8 +53,8 @@ if(strcmp($_SERVER['REQUEST_URI'],"/dashboard.php")==0)
 {
   if($q["usertype"]!="admin" && $q["myDSP"]!="1" && $YessshhCampaigns == "")
 		{
-				header("Location: https://platform.yeesshh.com/logout.php?s=56", true, 307 ); // 307 is temporary redirect
-				exit;
+				//header("Location: https://platform.yeesshh.com/logout.php?s=56", true, 307 ); // 307 is temporary redirect
+				//exit;
 		}
 }
 
