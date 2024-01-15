@@ -21,8 +21,8 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$u
 
 //if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
     if($q["usertype"]!="admin" && $q["myDSP"]!="1"){
-        header("Location: https://platform.yeesshh.com/get-premium.php", true, 307 ); // 307 is temporary redirect
-        exit;
+        //header("Location: https://platform.yeesshh.com/get-premium.php", true, 307 ); // 307 is temporary redirect
+        //exit;
     }
 //}
 
