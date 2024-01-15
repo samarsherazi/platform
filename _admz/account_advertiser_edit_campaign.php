@@ -982,10 +982,12 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
           
             $limitshow = 0;
             if($dlimit == 3 && $iscoupon === false){
+echo "<br>985";								
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
             elseif($dlimit == 3 && $iscoupon === true) {
+echo "<br>989";				
                 $limitshow1 = $maxbid/10;
                 $limitshow  = number_format($limitshow1,2); 
             }
