@@ -970,13 +970,29 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                
                $pt1 = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
             }  
+
+            //------------------ Coupon Category -------------------------------
+
+            $isCoupon = false;         
+            if($categorypost == 116){
+                $isCoupon = true;
+            }
+    
+          
+          
             $limitshow = 0;
-            if($dlimit == 3){
+            if($dlimit == 3 && $iscoupon == false){
 
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
+            else {
+                $limitshow1 = $maxbid/10;
+                $limitshow  = number_format($limitshow1,0); 
+            }
             
+            //------------------------------------------------------------------
+
     
           $pieces = explode(";", $countrypost);
 
@@ -1208,7 +1224,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             ';
             }
             /// validation fro impression // 
-            else if($maxbid > 4 && $daily_budget_limit < $limitshow){
+            else if($maxbid > 4 && $daily_budget_limit < $limitshow && $isCoupon == false){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -1217,7 +1233,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999){
+            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999 && $isCoupon == false){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -1225,6 +1241,15 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 <p>The daily Limit should be equal or greater than 5000.</p>
             </div>
             ';
+            }
+            else if($dlimit == 2  && $daily_limit < 99 && $isCoupon == true){
+                echo '
+                <div class="alert alert-warning alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>The daily Limit should be equal or greater than 99.</p>
+                </div>
+                ';
             } 
             else if($blacklisting == 1 && $blacklisting_value <= 0  ){
             echo '
