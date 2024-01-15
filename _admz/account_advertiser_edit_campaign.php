@@ -1244,7 +1244,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 <div class="alert alert-warning alert-dismissable">
                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                     <h4><i class="fa fa-warning"></i> Warning!</h4>
-                    <p>The daily Limit should be equal or greater than 99.</p>
+                    <p>The daily Limit should be equal or greater than 100.</p>
                 </div>
                 ';
             } 
