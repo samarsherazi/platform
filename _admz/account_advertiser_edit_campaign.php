@@ -974,20 +974,18 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             //------------------ Coupon Category -------------------------------
 
             $isCoupon = false;         
-echo "<br>categorypost:$categorypost";			
             if($categorypost == 116){
-				
                 $isCoupon = true;
             }
     
           
           
             $limitshow = 0;
-            if($dlimit == 3 && $iscoupon == false){
+            if($dlimit == 3 && $iscoupon === false){
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
-            elseif($dlimit == 3 && $iscoupon == true) {
+            elseif($dlimit == 3 && $iscoupon === true) {
                 $limitshow1 = $maxbid/10;
                 $limitshow  = number_format($limitshow1,0); 
             }
