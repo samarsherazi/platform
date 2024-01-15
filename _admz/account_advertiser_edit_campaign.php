@@ -982,7 +982,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
           
             $limitshow = 0;
             if($dlimit == 3 && $iscoupon == false){
-
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
@@ -990,7 +989,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $limitshow1 = $maxbid/10;
                 $limitshow  = number_format($limitshow1,0); 
             }
-            
+          
+echo "<br>iscoupon: $iscoupon dlimit: $dlimit limitshow:$limitshow<br>";
             //------------------------------------------------------------------
 
     
