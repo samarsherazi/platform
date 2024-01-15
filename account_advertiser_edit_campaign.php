@@ -1,4 +1,3 @@
-
 <?
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -2703,7 +2702,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                              
                                                 $dailyLimitVal =  $campaign['daily_limit'];
                                                
-                                                $dailyBudgetLimitVal = (int) $campaign['daily_budget_limit'];
+                                                $dailyBudgetLimitVal = $campaign['daily_budget_limit'];
                                                 $limitValue = '';
 
                                                 
@@ -3449,7 +3448,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
  
 
-                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo (int) $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
+                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
 
                 }); 
 
