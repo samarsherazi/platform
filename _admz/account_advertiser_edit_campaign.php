@@ -986,7 +986,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
-            else {
+            elseif($dlimit == 3 && $iscoupon == true) {
                 $limitshow1 = $maxbid/10;
                 $limitshow  = number_format($limitshow1,0); 
             }
@@ -1223,13 +1223,13 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            /// validation fro impression // 
-            else if($maxbid > 4 && $daily_budget_limit < $limitshow && $isCoupon == false){
+            /// validation for impression // 
+            else if($maxbid > 4 && $daily_budget_limit < $limitshow){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                 <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The daily Limit should be equal or greater than '.$limitshow.'.</p>
+                <p>The daily Limit should be equal or greater than $'.$limitshow.'.</p>
             </div>
             ';
             }
