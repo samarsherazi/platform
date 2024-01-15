@@ -981,18 +981,18 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
           
           
             $limitshow = 0;
-            if($dlimit == 3 && $iscoupon === false){
+            if($dlimit == 3 && $isCoupon === false){
 echo "<br>985";								
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
-            elseif($dlimit == 3 && $iscoupon === true) {
+            elseif($dlimit == 3 && $isCoupon === true) {
 echo "<br>989";				
                 $limitshow1 = $maxbid/10;
                 $limitshow  = number_format($limitshow1,2); 
             }
           
-echo "<br>iscoupon: $iscoupon dlimit: $dlimit limitshow:$limitshow 2dec maxbid:$maxbid<br>";
+echo "<br>iscoupon: $isCoupon dlimit: $dlimit limitshow:$limitshow 2dec maxbid:$maxbid<br>";
             //------------------------------------------------------------------
 
     
