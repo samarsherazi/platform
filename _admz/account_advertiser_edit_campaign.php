@@ -990,7 +990,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $limitshow  = number_format($limitshow1,2); 
             }
           
-echo "<br>iscoupon: $iscoupon dlimit: $dlimit limitshow:$limitshow 2dec<br>";
+echo "<br>iscoupon: $iscoupon dlimit: $dlimit limitshow:$limitshow 2dec maxbid:$maxbid<br>";
             //------------------------------------------------------------------
 
     
