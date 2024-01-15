@@ -1230,7 +1230,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999 && $isCoupon == false){
+            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 5000 && $isCoupon == false){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -1239,7 +1239,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            else if($dlimit == 2  && $daily_limit < 99 && $isCoupon == true){
+            else if($dlimit == 2  && $daily_limit < 100 && $isCoupon == true){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
