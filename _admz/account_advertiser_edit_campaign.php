@@ -974,7 +974,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             //------------------ Coupon Category -------------------------------
 
             $isCoupon = false;         
+echo "<br>categorypost:$categorypost";			
             if($categorypost == 116){
+				
                 $isCoupon = true;
             }
     
