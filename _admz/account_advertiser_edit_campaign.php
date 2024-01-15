@@ -2635,7 +2635,8 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                              
                                                 $dailyLimitVal =  $campaign['daily_limit'];
                                                
-                                                $dailyBudgetLimitVal = (int) $campaign['daily_budget_limit'];
+                                                //$dailyBudgetLimitVal = (int) $campaign['daily_budget_limit'];
+                                                $dailyBudgetLimitVal = $campaign['daily_budget_limit'];
                                                 $limitValue = '';
 
                                                 
@@ -3399,7 +3400,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
  
 
-                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo (int) $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
+                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
 
                 }); 
 
