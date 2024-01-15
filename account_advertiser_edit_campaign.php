@@ -1001,7 +1001,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     foreach($subiddd as $subb){
                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
                         if (in_array($pubidsnew, $publishersIdscheck)){
-                            $childWhitelistedParentBlacklistedError = true;
+                            $allSubIDsAreAlreadyWhitelistedError = true;
                             break;
                         }
                     }
@@ -1064,32 +1064,32 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     echo '
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h4><i class="fa fa-warning"></i> Redundant Blacklisted SubID Warning!</h4>
-                            <p>SubID Except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
+                            <h4><i class="fa fa-warning"></i> Warning: SubID is already Blacklisted</h4>
+                            <p>SubID except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
                         </div>
                     ';
-                } else if($childWhitelistedParentBlacklistedError == true){
+                } else if($allSubIDsAreAlreadyWhitelistedError == true){
                     echo '
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h4><i class="fa fa-warning"></i> Publisher Blacklisted Warning!</h4>
-                            <p>Cannot whitelist SubID, Corresponding Publisher is blacklisted. </p>
+                            <h4><i class="fa fa-warning"></i> Warning: SubID is already Whitelisted</h4>
+                            <p>SubID except blacklisted Publisher\'s SubIDs are automatically whitelisted. </p>
                         </div>
                     ';
                 } else if($parentBlacklistedChildBlacklistError == true){
                     echo '
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h4><i class="fa fa-warning"></i> Blacklisting Redundancy Warning!</h4>
-                            <p>Corresponding Publisher is blacklisted, Cannot blacklist SubID Again. </p>
+                            <h4><i class="fa fa-warning"></i>Warning! You are Blacklisting SubIDs Again.</h4>
+                            <p>Corresponding Publisher is blacklisted, cannot blacklist SubID Again. </p>
                         </div>
                     ';
                 } else if($parentWhitelistedChildWhitelistError == true){
                     echo '
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-                            <h4><i class="fa fa-warning"></i> Whitelisting Redundancy Warning!</h4>
-                            <p>Corresponding Publisher is whitelisted, Cannot whitelist SubID Again. </p>
+                            <h4><i class="fa fa-warning"></i> Warning! You are Whitelisting SubIDs Again.</h4>
+                            <p>Corresponding Publisher is whitelisted, cannot whitelist SubID Again. </p>
                         </div>
                     ';
                 }else if($checksub == '0'){
