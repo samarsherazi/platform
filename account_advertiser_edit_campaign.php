@@ -1065,7 +1065,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning: SubID is already Blacklisted</h4>
-                            <p>SubID Except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
+                            <p>SubID except whitelisted Publisher\'s SubIDs are automatically blacklisted. </p>
                         </div>
                     ';
                 } else if($allSubIDsAreAlreadyWhitelistedError == true){
@@ -1073,7 +1073,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning: SubID is already Whitelisted</h4>
-                            <p>SubID Except blacklisted Publisher\'s SubIDs are automatically whitelisted. </p>
+                            <p>SubID except blacklisted Publisher\'s SubIDs are automatically whitelisted. </p>
                         </div>
                     ';
                 } else if($parentBlacklistedChildBlacklistError == true){
@@ -1081,7 +1081,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i>Warning! You are Blacklisting SubIDs Again.</h4>
-                            <p>Corresponding Publisher is blacklisted, Cannot blacklist SubID Again. </p>
+                            <p>Corresponding Publisher is blacklisted, cannot blacklist SubID Again. </p>
                         </div>
                     ';
                 } else if($parentWhitelistedChildWhitelistError == true){
@@ -1089,7 +1089,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         <div class="alert alert-warning alert-dismissable">
                             <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning! You are Whitelisting SubIDs Again.</h4>
-                            <p>Corresponding Publisher is whitelisted, Cannot whitelist SubID Again. </p>
+                            <p>Corresponding Publisher is whitelisted, cannot whitelist SubID Again. </p>
                         </div>
                     ';
                 }else if($checksub == '0'){
