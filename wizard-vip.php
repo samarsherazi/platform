@@ -684,14 +684,123 @@
                                                                             }
                                                                         });
                                                                         </script>
-                                                                </div>
+                                                                
 
                                                             <!--------------->
                                                             
 
-                                                                
-                                                                <p class="error c_traffic_erro"></p>
+                                                            <!--os--->
+                                                            <h5>Choose Your Browser</h5>
+                                                         
+                                            
+                                                               
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">All Browsers
+                                                                            <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
+                                                                            <input  id="bAll" type="radio"  name="bs" value="all"  required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">Selected Browsers
+                                                                            <input   id="bSelected"  type="radio" name="bs" value="selected"  required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
                                                             </div>
+                                                          
+                                                                <div class="option_item">
+                                                                <div class="input_filed" id="selectedBrowser" style="display:none">
+                                                                    
+                                                                <label>Select Your Browser</label>
+                                                                
+                                                                <select id="browser" class="select2" name="opsys[]" id="opsys" multiple="multiple" autocomplete="off">
+                                                                    <option class="pc__os" value="1" <?php if(in_array('1', $browserarr)){ echo 'selected'; } ?>>Chrome</option>
+                                                                    <option class="pc__os" value="2" <?php if(in_array('2', $browserarr)){ echo 'selected'; } ?>>Microsoft Edge</option>
+                                                                    <option class="pc__os" value="3" <?php if(in_array('3', $browserarr)){ echo 'selected'; } ?>>Firefox</option>
+                                                                    <option class="pc__os" value="4" <?php if(in_array('4', $browserarr)){ echo 'selected'; } ?>>Safari</option>
+                                                                    <option class="mobile__os" value="5" <?php if(in_array('5', $browserarr)){ echo 'selected'; } ?>>Opera</option>
+                                                                    <option class="mobile__os" value="6" <?php if(in_array('6', $browserarr)){ echo 'selected'; } ?>>Samsung Browser</option>
+                                                                    <option class="mobile__os" value="7" <?php if(in_array('7', $browserarr)){ echo 'selected'; } ?>>Huawei Browser</option>
+                                                                    <option class="mobile__os" value="8" <?php if(in_array('8', $browserarr)){ echo 'selected'; } ?>>UC Browser</option>
+                                                                    <option class="mobile__os" value="9" <?php if(in_array('9', $browserarr)){ echo 'selected'; } ?>>Webview</option>
+                                                                </select>
+
+                                                                <script>
+                                                                    document.addEventListener("DOMContentLoaded", function () {
+                                                                            var selectedDevice = '';
+                                                                            var selectedBrowserType = '';
+
+                                                                                    
+                                                                            var deviceMobile= document.getElementById("traffic_from_m");
+                                                                            var deviceDesktop = document.getElementById("traffic_from_d");
+
+                                                                            deviceMobile.addEventListener("change", function() {
+                                                                                selectedDevice = deviceMobile.value;
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            deviceDesktop.addEventListener("change", function() {
+                                                                                selectedDevice = deviceDesktop.value;
+                                                                                handleOSChange();
+                                                                            });
+
+
+                                                                            
+                                                                            var bAllRadio = document.getElementById("bAll");
+                                                                            var bSelectedRadio = document.getElementById("bSelected");
+
+                                                                            
+                                                                            bAllRadio.addEventListener("change", function() {
+                                                                                selectedBrowserType = bAllRadio.value;
+                                                                               // alert( bAllRadio.value);
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            bSelectedRadio.addEventListener("change", function() {
+                                                                                selectedBrowserType = bSelectedRadio.value;
+                                                                              //  alert(bSelectedRadio.value);
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            
+                                                                            function handleOSChange() {
+
+                                                                            var selectElement = document.getElementById('browser');
+                                                                            var options = selectElement.options;
+                                                                                
+
+                                                                            if(selectedBrowserType  == 'all'){
+                                                                                var selectElement = document.getElementById("selectedBrowser");
+
+                                                                              
+
+                                                                                selectElement.style.display = "none";
+                                                                            }
+                                                                            else if(selectedBrowserType  == 'selected'){
+                                                                                var selectElement = document.getElementById("selectedBrowser");
+
+                                                                                
+                                                                                selectElement.style.display = "block";
+                                                                            }}
+
+                                                                         
+                                       
+
+                                                                           
+
+                                                                                    
+                                                                    });
+
+
+                                                                    </script>
+                                       
+
+                                                                </div>
+                                                                </div>
+                                                            
+
                                                           
                                     
 
