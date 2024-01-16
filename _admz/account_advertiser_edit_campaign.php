@@ -976,21 +976,18 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             $isCoupon = false;         
             if($categorypost == 116){
                 $isCoupon = true;
-            }
-    
-          
+            }        
           
             $limitshow = 0;
-            if($dlimit == 3 && $iscoupon == false){
-
+            if($dlimit == 3 && $isCoupon === false){
                 $limitshow1 = $maxbid*5;
                 $limitshow  = number_format($limitshow1,0);
             }
-            else {
+            elseif($dlimit == 3 && $isCoupon === true) {
                 $limitshow1 = $maxbid/10;
-                $limitshow  = number_format($limitshow1,0); 
+                $limitshow  = number_format($limitshow1,2); 
             }
-            
+          
             //------------------------------------------------------------------
 
     
@@ -1223,17 +1220,17 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            /// validation fro impression // 
-            else if($maxbid > 4 && $daily_budget_limit < $limitshow && $isCoupon == false){
+            /// validation for impression // 
+            else if($maxbid > 4 && $daily_budget_limit < $limitshow){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                 <h4><i class="fa fa-warning"></i> Warning!</h4>
-                <p>The daily Limit should be equal or greater than '.$limitshow.'.</p>
+                <p>The daily Limit should be equal or greater than $'.$limitshow.'.</p>
             </div>
             ';
             }
-            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 4999 && $isCoupon == false){
+            else if($dlimit == 2 && $maxbid > 4 && $daily_limit < 5000 && $isCoupon == false){
             echo '
             <div class="alert alert-warning alert-dismissable">
                 <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -1242,12 +1239,12 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             </div>
             ';
             }
-            else if($dlimit == 2  && $daily_limit < 99 && $isCoupon == true){
+            else if($dlimit == 2  && $daily_limit < 100 && $isCoupon == true){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                     <h4><i class="fa fa-warning"></i> Warning!</h4>
-                    <p>The daily Limit should be equal or greater than 99.</p>
+                    <p>The daily Limit should be equal or greater than 100.</p>
                 </div>
                 ';
             } 
@@ -2638,7 +2635,8 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                              
                                                 $dailyLimitVal =  $campaign['daily_limit'];
                                                
-                                                $dailyBudgetLimitVal = (int) $campaign['daily_budget_limit'];
+                                                //$dailyBudgetLimitVal = (int) $campaign['daily_budget_limit'];
+                                                $dailyBudgetLimitVal = $campaign['daily_budget_limit'];
                                                 $limitValue = '';
 
                                                 
@@ -3402,7 +3400,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
  
 
-                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo (int) $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
+                    $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?php echo $campaign['daily_budget_limit'];?>" autocomplete="off"></div>');
 
                 }); 
 
