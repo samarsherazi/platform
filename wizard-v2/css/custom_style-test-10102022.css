@@ -435,7 +435,7 @@ a:hover {text-decoration: none; }
 .campaign_step_four .check_items label.opt_selt {height: 39px !important; }
 .full_campaing_list input,
 .full_campaing_list select,
-.full_campaing_list textarea, {
+.full_campaing_list textarea {
     font-family: 'Helvetica';
     font-weight: 400 !important;
 }
@@ -513,8 +513,8 @@ a:hover {text-decoration: none; }
 .opt_selt .checkmark:after {
     top: 2px;
     left: 2px;
-    width: 14px;
-    height: 14px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #4AC4D3;
 }
