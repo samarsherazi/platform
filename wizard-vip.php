@@ -529,9 +529,171 @@
                                                                         </label>
                                                                     </div>
                                                                 </div>
+
+                                                             
+
+                                                                <div class="input_filed">
+                                                            <label>Select the brand you want to target</label>
+                                                                <input type="text" name="description" id="campaign_name" placeholder="example: nike.com" required>
+                                                                <p class="error c_name_erro"></p>
+                                                            </div>
+
+
+                                                            <!--os--->
+                                                            <h5>Choose Your OS</h5>
+                                                         
+                                            
+                                                               
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">All OS
+                                                                            <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
+                                                                            <input  id="osAll" type="radio" name="os" value="all"  required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
+                                                                    <div class="option_item">
+                                                                        <label class="opt_selt">Selected OS
+                                                                            <input   id="osSelected"  type="radio" name="os" value="selected"  required>
+                                                                            <span class="checkmark"></span>
+                                                                        </label>
+                                                                    </div>
+
+
+                                                            <!-------------------->
+                                                                </div>
+
+
+
+                                                            <div class="option_item">
+                                                                <div class="input_filed" id="selectedOs" style="display:none">
+                                                                    
+                                                                <label>Select Your Os</label>
+                                                                
+                                                                <select id="browserhow" class="select2" name="opsys[]" id="opsys" multiple="multiple" autocomplete="off">
+                                                                    <option class="pc__os" value="1" <?php if(in_array('1', $browserarr)){ echo 'selected'; } ?>>Chrome</option>
+                                                                    <option class="pc__os" value="2" <?php if(in_array('2', $browserarr)){ echo 'selected'; } ?>>Microsoft Edge</option>
+                                                                    <option class="pc__os" value="3" <?php if(in_array('3', $browserarr)){ echo 'selected'; } ?>>Firefox</option>
+                                                                    <option class="pc__os" value="4" <?php if(in_array('4', $browserarr)){ echo 'selected'; } ?>>Safari</option>
+                                                                    <option class="mobile__os" value="5" <?php if(in_array('5', $browserarr)){ echo 'selected'; } ?>>Opera</option>
+                                                                    <option class="mobile__os" value="6" <?php if(in_array('6', $browserarr)){ echo 'selected'; } ?>>Samsung Browser</option>
+                                                                    <option class="mobile__os" value="7" <?php if(in_array('7', $browserarr)){ echo 'selected'; } ?>>Huawei Browser</option>
+                                                                    <option class="mobile__os" value="8" <?php if(in_array('8', $browserarr)){ echo 'selected'; } ?>>UC Browser</option>
+                                                                    <option class="mobile__os" value="9" <?php if(in_array('9', $browserarr)){ echo 'selected'; } ?>>Webview</option>
+                                                                </select>
+
+                                                                <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+                                                                <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+                                                                <script>
+                                                                    $(document).ready(function() {
+                                                                        // Initialize Select2 on the multiple select box
+                                                                        $('.select2').select2();
+                                                                    });
+                                                                </script>
+                                                                </div>      
+                                                            </div>     
+                                                                    <script>
+                                                                        document.addEventListener("DOMContentLoaded", function() {
+                                                                            
+
+
+
+                                                                            selectedDevice = '';
+                                                                            selectedOsType = '';
+
+                                                                            
+
+                                                                            var deviceMobile= document.getElementById("traffic_from_m");
+                                                                            var deviceDesktop = document.getElementById("traffic_from_d");
+
+                                                                            deviceMobile.addEventListener("change", function() {
+                                                                                selectedDevice = deviceMobile.value;
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            deviceDesktop.addEventListener("change", function() {
+                                                                                selectedDevice = deviceDesktop.value;
+                                                                                handleOSChange();
+                                                                            });
+
+
+                                                                            
+                                                                            var osAllRadio = document.getElementById("osAll");
+                                                                            var osSelectedRadio = document.getElementById("osSelected");
+
+                                                                            osAllRadio.addEventListener("change", function() {
+                                                                                selectedOsType = osAllRadio.value;
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            osSelectedRadio.addEventListener("change", function() {
+                                                                                selectedOsType = osSelectedRadio.value;
+                                                                                handleOSChange();
+                                                                            });
+
+                                                                            function handleOSChange(value) {
+
+                                                                                var selectElement = document.getElementById('browserhow');
+                                                                                var options = selectElement.options;
+
+                                                                                if(selectedOsType  == 'all'){
+                                                                                    var selectElement = document.getElementById("selectedOs");
+        
+                                                                                    selectElement.style.display = "none";
+                                                                                }
+                                                                                else if(selectedOsType  == 'selected'){
+                                                                                    var selectElement = document.getElementById("selectedOs");
+                                                                                    selectElement.style.display = "block";
+                                                                                }
+                                                                              
+                                                                               if(selectedDevice !== "" && selectedOsType != ""){
+                                                                                if(selectedDevice == "mobile" && selectedOsType == "selected" ) {
+                                                                                    for (var i = 0; i < options.length; i++) {
+                                                                                    // Check the class of the option
+                                                                                    var optionClass = options[i].className;
+
+                                                                                    // Disable or enable based on the class
+                                                                                    if (optionClass == 'pc__os') {
+                                                                                        // Disable Chrome, Microsoft Edge, Firefox, Safari options
+                                                                                        options[i].disabled = true;
+                                                                                    } else if (optionClass == 'mobile__os') {
+                                                                                        // Enable Opera, Samsung Browser, Huawei Browser, UC Browser, Webview options
+                                                                                        options[i].disabled = false;
+                                                                                    }
+                                                                                }
+
+                                                                                }else if(selectedDevice == "desktop" && selectedOsType == "selected" ){
+                                                                                    for (var i = 0; i < options.length; i++) {
+                                                                                        // Check the class of the option
+                                                                                    var optionClass = options[i].className;
+
+                                                                                    // Disable or enable based on the class
+                                                                                    if (optionClass == 'pc__os') {
+                                                                                        // Disable Chrome, Microsoft Edge, Firefox, Safari options
+                                                                                        options[i].disabled = false;
+                                                                                    } else if (optionClass == 'mobile__os') {
+                                                                                        // Enable Opera, Samsung Browser, Huawei Browser, UC Browser, Webview options
+                                                                                        options[i].disabled = true;
+                                                                                    }
+                                                                                }
+                                                                                }
+                                                                              
+                                                                               }
+                                                                                
+                                                                            }
+                                                                        });
+                                                                        </script>
+                                                                </div>
+
+                                                            <!--------------->
+                                                            
+
                                                                 
                                                                 <p class="error c_traffic_erro"></p>
                                                             </div>
+                                                          
+                                    
 
 
                                                             <!----------------- This Filed is hidden. USed for logic implented for API ------>
@@ -553,10 +715,21 @@
                                             </div>
                                         </div>
                                         <!--CampaignOne End-->
+
+                                        <!--Disable campign category section if the user is vip-->
+                                       <?php   if ($isMyDSP == 0 && $isCoupon == 0){
+                                        
+                                       
+                                       ?>
                                         <!--CampaignTwo Start-->
+
+                                        
+                                        
                                         <div class="campaign_step_two disable">
+                                         
                                             <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#CampaignTwo">
                                                 <a class="card-title">
+                                                    
                                                     <h5>Campaign category</h5>
                                                     <svg width="27" height="15" viewBox="0 0 27 15" fill="none" xmlns="https://www.w3.org/2000/svg">
                                                         <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z" fill="black"/>
@@ -670,7 +843,7 @@
                                                                                 <span class="checkmark"></span>
                                                                             </label>
                                                                         </div><!--option_item-->
-                                                                    <?php } ?>
+                                                                    <?php  } ?>
                                                                     <div class="option_item Rotator_cheaper_class">
                                                                         <label class="opt_selt">Rotator
                                                                             <input type="radio" value="205" onclick="confirmation(this)" name="campaign_cateogry"<?=($row1['category']== 205 ||  $row1['category']== "205")?'checked':''; ?> >
@@ -737,6 +910,11 @@
                                             </div>
                                         </div>
                                         <!--CampaignTwo End-->
+
+                                         <?php  }else{
+                                                             echo '<input type="radio" value="116" name="campaign_cateogry checked"';
+                                                             echo ' <input type="radio" value="yeesshh" name="platform_cehck_category_asjsasked" checked >';
+                                                             }?>  
                                         <!--CampaignThree Start-->
                                         <div class="campaign_step_three disable">
                                             <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#CampaignThree">
