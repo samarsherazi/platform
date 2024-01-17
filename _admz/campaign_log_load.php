@@ -81,7 +81,7 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 				$output .= '<td>'.htmlspecialchars($row['id'],ENT_QUOTES).'</td>';
 				$output .= '<td>'.$row['campaign_date_created'].'</td>';
 				if($row['audit_changedate_time']){
-					$output .= '<td>'.date('Y-m-d',strtotime($row['audit_changedate_time'])).'</td>';
+					$output .= '<td>'.date('Y-m-d H:i:s',strtotime($row['audit_changedate_time'])).'</td>';
 				}else{
 					$output .= '<td>NULL</td>';
 				}
