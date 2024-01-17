@@ -77,7 +77,7 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 			$a = mysql_query($query);
 			while($row=mysql_fetch_array($a)){
 				$output =  '<tr>';
-				$output .= '<td>'.htmlspecialchars($row['campaign_id'],ENT_QUOTES).'</td>';
+				$output .= '<td>'.htmlspecialchars($row['id'],ENT_QUOTES).'</td>';
 				if($row['audit_changedate']){
 					$output .= '<td>'.date('Y-m-d',strtotime($row['audit_changedate'])).'</td>';
 				}else{
