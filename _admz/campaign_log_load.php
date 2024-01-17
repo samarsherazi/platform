@@ -52,7 +52,7 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 			 }
 
 			 // $a = mysql_query("SELECT * FROM audit_campaigns WHERE campaign_id = '$_GET[cid]' order by id DESC");
-			$query = "SELECT * FROM audit_campaigns WHERE  $daterangeclause  order by id DESC";
+			$query = "SELECT * FROM audit_campaigns WHERE  $daterangeclause  order by audit_id DESC";
 
 			// echo $query;
 			
@@ -80,8 +80,8 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 				$output =  '<tr>';
 				$output .= '<td>'.htmlspecialchars($row['id'],ENT_QUOTES).'</td>';
 				$output .= '<td>'.$row['campaign_date_created'].'</td>';
-				if($row['audit_changedate']){
-					$output .= '<td>'.date('Y-m-d',strtotime($row['audit_changedate'])).'</td>';
+				if($row['audit_changedate_time']){
+					$output .= '<td>'.date('Y-m-d',strtotime($row['audit_changedate_time'])).'</td>';
 				}else{
 					$output .= '<td>NULL</td>';
 				}
