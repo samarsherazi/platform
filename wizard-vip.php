@@ -794,7 +794,6 @@ $yeesshhToken = creatToken();
                                                                 });
 
                                                                 function handleOSChange(value) {
-                                                                    console.log("handleOSChange");
                                                                     // Operating System
                                                                     var selectElement = document.getElementById('browserhow');
                                                                     var options = selectElement.options;
@@ -826,20 +825,11 @@ $yeesshhToken = creatToken();
                                                                 });
 
                                                                 function handleBrowserChange() {
-                                                                    console.log("handleBrowserChange");
                                                                     // Browsers
                                                                     var selectElement = document.getElementById('browser');
                                                                     var options = selectElement.options;
 
 
-                                                                    if (selectedBrowserType == 'all') {
-                                                                        var selectElement = document.getElementById("selectedBrowser");
-                                                                        selectElement.style.display = "none";
-                                                                    } else if (selectedBrowserType == 'selected') {
-                                                                        var selectElement = document.getElementById("selectedBrowser");
-                                                                        selectElement.style.display = "block";
-                                                                    }
-                                                                
                                                                     if (selectedBrowserType == 'all') {
                                                                         var selectElement = document.getElementById("selectedBrowser");
                                                                         selectElement.style.display = "none";
