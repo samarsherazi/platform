@@ -1,4 +1,4 @@
-<?
+<?php
 $ip = $_SERVER['REMOTE_ADDR'];
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: ../logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: ../logout.php'); die(); }
@@ -7,7 +7,6 @@ require_once 'config.php';
 $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
 $p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
 if($q[id]=='') { header('location: ../logout.php'); die(); }
-//if($q[username]!='tgves' && $q[username]!='t.bogdan') { header('location: ../logout.php'); die(); }
 if(($q[usertype]!='admin') && ($q[usertype]!='account_manager')) { header('location: ../logout.php'); die(); }
 if($p[id]=='') { header('location: ../account_just_registered.php'); die(); }
 if($_SERVER['REMOTE_ADDR']!=$q[ip] && $q[usertype]!='admin') { header('location: ../logout.php'); die(); }
@@ -145,33 +144,18 @@ $advertiser_filter = htmlspecialchars($_REQUEST['advertiser_filter'],ENT_QUOTES)
                           <th>Title</th>
                           <th>Status</th>
                           <th>Last user edit</th>
+                          <th>Last user approved</th>
+                          <th>Last user denied</th>
                           <th>Last user ip</th>
-                          
                       </tr>
-                      <!-- <tr>
-                          <td colspan=20 style="padding:0px;">
-                              <div style="position:relative;width:100%;height:50px;">
-                                  <div id=sndmenu style="background:#fff;width:100%;padding:10px 0px;">
-                                     <a id="b2" href="" class="btn btn-sm btn-default disabled" target="_blank" style="margin-left:9px"><i class="fa fa-cogs"></i> Edit</a>
-                                  </div>
-                              </div>
-                          </td>
-                      </tr> -->
                   </thead>
                   <tbody>
                       <?
-                          // $a = mysql_query("SELECT * FROM audit_campaigns WHERE campaign_id = '$_GET[cid]' order by id DESC");
                           $a = mysql_query("SELECT * FROM audit_campaigns WHERE id = '$_GET[cid]' order by id DESC"); //changed on 28-12-2022 as per discussed by achal sir
                           while ($row = mysql_fetch_assoc($a)) {
                       ?>
                           <tr>
-                            <?php 
-                              // $editAction = "/account_advertiser_edit_campaign.php?id=".$row['campaign_id'];
-                            ?>
-                              <!-- <td><input type="radio" name="same" onclick="myfun(<?php echo $row['id']; ?>)"></td> -->
-                              <!-- <td><a class="btn btn-sm btn-default" href=<?php echo $editAction; ?> ><i class="fa fa-cogs"></i> Edit</a></td> -->
                               <td><?php 
-                              // echo htmlspecialchars($row['campaign_id'],ENT_QUOTES);
                               echo htmlspecialchars($row['id'],ENT_QUOTES);  //changed on 28-12-2022 as per discussed by achal sir
                                ?></td>
                               <td><?php echo date('Y-m-d',strtotime($row['audit_changedate'])); ?></td>
@@ -180,8 +164,9 @@ $advertiser_filter = htmlspecialchars($_REQUEST['advertiser_filter'],ENT_QUOTES)
                               <td><?php echo htmlspecialchars($row['title'],ENT_QUOTES); ?></td>
                               <td><?php echo htmlspecialchars($row['status'],ENT_QUOTES); ?></td>
                               <td><?php echo htmlspecialchars($row['last_user_edit'],ENT_QUOTES); ?></td>
-                              <td><?php echo htmlspecialchars($row['last_user_ip'],ENT_QUOTES); ?></td>
-                              
+                              <td><?php echo htmlspecialchars($row['last_user_approved'],ENT_QUOTES); ?></td>
+                              <td><?php echo htmlspecialchars($row['last_user_denied'],ENT_QUOTES); ?></td>
+                              <td><?php echo htmlspecialchars($row['last_user_ip'],ENT_QUOTES); ?></td>                             
                           </tr>
                       <?
                           }
