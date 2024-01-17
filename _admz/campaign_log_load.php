@@ -57,15 +57,16 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 			// echo $query;
 			
 			
-		?>
-    <thead>
+		?><thead>
 		<tr>
 		  <!-- <th>Actions</th> -->
           <th>#ID</th>
-          <th>Date</th>
+          <th>Date Created</th>
+          <th>Date Changed</th>
           <th>Advertiser</th>
           <th>Title</th>
           <th>Status</th>
+		  <th>User created</th>
           <th>Last user edit</th>
 		  <th>Last user approved</th>
 		  <th>Last user denied</th>		  
@@ -78,6 +79,7 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 			while($row=mysql_fetch_array($a)){
 				$output =  '<tr>';
 				$output .= '<td>'.htmlspecialchars($row['id'],ENT_QUOTES).'</td>';
+				$output .= '<td>'.$row['campaign_date_created'].'</td>';
 				if($row['audit_changedate']){
 					$output .= '<td>'.date('Y-m-d',strtotime($row['audit_changedate'])).'</td>';
 				}else{
@@ -87,6 +89,7 @@ $search = htmlspecialchars(strip_tags($_REQUEST['search']),ENT_QUOTES);
 				$output .= '<td>'.htmlspecialchars($row['username'],ENT_QUOTES).'</td>';
 				$output .= '<td>'.$row['title'].'</td>';
 				$output .= '<td>'.strtoupper(htmlspecialchars($row['status'],ENT_QUOTES)).'</td>';
+				$output .= '<td>'.strtoupper(htmlspecialchars($row['user_created'],ENT_QUOTES)).'</td>';
 				$output .= '<td>'.strtoupper(htmlspecialchars($row['last_user_edit'],ENT_QUOTES)).'</td>';
 				$output .= '<td>'.strtoupper(htmlspecialchars($row['last_user_approved'],ENT_QUOTES)).'</td>';
 				$output .= '<td>'.strtoupper(htmlspecialchars($row['last_user_denied'],ENT_QUOTES)).'</td>';
