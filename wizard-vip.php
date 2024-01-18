@@ -41,6 +41,14 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$use
 $isMyDSP = $q["myDSP"];
 $isCouponCategory = $q['couponCategory'];
 
+
+$isVIP = 0;
+
+if($isMyDSP == 1 && $isCouponCategory == 1) {  
+    $isVIP = 1;
+    $platformType = 'myDsp';
+ }
+
 if ($_SERVER['REMOTE_ADDR'] == '51.178.249.191') {
     // print_r($_GET);exit;
 }
@@ -237,6 +245,12 @@ $yeesshhToken = creatToken();
             color: #000;
             font-family: 'Helvetica';
             font-weight: 900;
+        }
+        .full_campaing_list textarea:not(.campaing_url_withoutheight){
+            height: 75px !important;
+        }
+        .campaign_form .option_sec h5{
+            justify-content: flex-start;
         }
 
     </style>
@@ -581,14 +595,28 @@ $yeesshhToken = creatToken();
                                                     </div>
 
                                                     <!-- VIP Coupon Access Fields -->
-                                                    <?php if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
+                                                    <?php  if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
 
+                                                        
+                                                        <h5>Select the brand You want to target
+                                                         <span  class="js-btn-tooltip ml-2" data-toggle="tooltip"
+                                                          data-placement="top" data-custom-class="tooltip-primary"
+                                                          title="If you have multiple domians seprate them by a new line eg: example.com example2.com">
+                                                            <svg style="float:left" width="22" height="22" class="question_tooltip"
+                                                                 viewBox="0 0 18 18" fill="none"
+                                                                 xmlns="https://www.w3.org/2000/svg">
+                                                                <path d="M18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9Z"
+                                                                      fill="#4AC4D3"/>
+                                                                <path d="M8.15976 11.4473H9.92308V13H8.15976V11.4473ZM6 7.57891C6.04734 6.55809 6.43984 5.83456 7.17752 5.40833C7.643 5.13611 8.21499 5 8.89349 5C9.78501 5 10.5247 5.19342 11.1124 5.58026C11.7041 5.96709 12 6.54018 12 7.29953C12 7.76517 11.8718 8.15738 11.6154 8.47616C11.4655 8.66958 11.1775 8.91672 10.7515 9.2176L10.3314 9.5131C10.1026 9.67428 9.95069 9.86232 9.87574 10.0772C9.8284 10.2133 9.80276 10.4247 9.79882 10.7112H8.20118C8.22485 10.1059 8.28797 9.68861 8.39053 9.45937C8.4931 9.22655 8.7574 8.9597 9.18343 8.65883L9.61539 8.35259C9.7574 8.25588 9.87179 8.15021 9.95858 8.03559C10.1164 7.83859 10.1953 7.62189 10.1953 7.38549C10.1953 7.11328 10.1065 6.86613 9.92899 6.64406C9.75542 6.4184 9.4359 6.30557 8.97041 6.30557C8.51282 6.30557 8.18738 6.44347 7.99408 6.71927C7.80473 6.99507 7.71006 7.28162 7.71006 7.57891H6Z"
+                                                                      fill="white"/>
+                                                            </svg>
+                                                         </span>
+                                                        </h5>
                                                         <div class="input_filed">
-                                                            <label>Select the brand you want to target</label>
-                                                            <input type="text" name="description" id="campaign_name"
-                                                                placeholder="example: nike.com" required>
-                                                            <p class="error c_name_erro"></p>
+                                                            <textarea  name="domain" id="domains"placeholder="example: nike.com" rows="5" ></textarea>
+                                                            <p class="error c_domains_error"></p>
                                                         </div>
+                                                        
 
                                                         <!-- Operating System --->
                                                         <h5>Choose Your OS</h5>
@@ -609,7 +637,7 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-
+                                                            <p class="error c_os_radio_error"></p>
 
                                                             <!-------------------->
                                                         </div>
@@ -619,54 +647,16 @@ $yeesshhToken = creatToken();
 
                                                                 <label>Select Your Os</label>
 
-                                                                <select id="browserhow" class="select2" name="opsys[]"
-                                                                        id="opsys" multiple="multiple" autocomplete="off">
-                                                                    <option class="pc__os"
-                                                                            value="1" <?php if (in_array('1', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Chrome
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="2" <?php if (in_array('2', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Microsoft Edge
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="3" <?php if (in_array('3', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Firefox
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="4" <?php if (in_array('4', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Safari
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="5" <?php if (in_array('5', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Opera
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="6" <?php if (in_array('6', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Samsung Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="7" <?php if (in_array('7', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Huawei Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="8" <?php if (in_array('8', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>UC Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="9" <?php if (in_array('9', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Webview
-                                                                    </option>
+                                                                <select id="operatingSystem" class="select2" name="opsys[]"id="opsys" multiple="multiple" autocomplete="off">
+                                                                        <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
+                                                                        <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
+                                                                        <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
+                                                                        <option value="0" class="pc__os" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other PC OS</option>
+                                                                        <option value="2" class="mobile__os disabledDiv" <? if(in_array('2',$opsysarr)){ echo 'selected'; } ?>>Android</option>
+                                                                        <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
+                                                                        <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
                                                                 </select>
+                                                                <p class="error c_os_select_error"></p>
 
 
                                                                 <script>
@@ -697,6 +687,7 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
+                                                            <p class="error c_browser_radio_error"></p>
                                                         </div>
 
                                                         <div class="option_item">
@@ -753,6 +744,8 @@ $yeesshhToken = creatToken();
                                                                     } ?>>Webview
                                                                     </option>
                                                                 </select>
+                                                                <p class="error c_browser_select_error"></p>
+
                                                             </div>
                                                         </div>
                                                         <!-- OS Script -->
@@ -795,7 +788,7 @@ $yeesshhToken = creatToken();
 
                                                                 function handleOSChange(value) {
                                                                     // Operating System
-                                                                    var selectElement = document.getElementById('browserhow');
+                                                                    var selectElement = document.getElementById('operatingSystem');
                                                                     var options = selectElement.options;
 
                                                                     if (selectedOsType == 'all') {
@@ -4051,6 +4044,12 @@ $yeesshhToken = creatToken();
 
         var mobileanddesktop = $("input[name='traffic_from']:checked").val();
 
+        var inputText = document.getElementById('domains').value.trim();
+
+        var domains = inputText.split('\n');
+        
+        var domainRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
 
         if (campaign_name == '') {
             $('.c_name_erro').html('Please enter campaign name')
@@ -4080,35 +4079,80 @@ $yeesshhToken = creatToken();
                 $('.c_traffic_erro').html('Please Select the Type of traffic');
                 return false;
             }
+ 
+            var isValid = domains.every(function (domain) {
+                return domain.trim() !== '' && domainRegex.test(domain.trim());
+            });
+            if (!isValid && inputText != '') {
+                $('.c_domains_error').html('Please enter valid domains. Make sure each domain is on a separate line.');
+                return false;
+            }else{
+                $('.c_domains_error').html('');
+            }
+            
+            if ($("input[name='os']:checked").val() == undefined) {
+                $('.c_os_radio_error').html('Please Choose Operating System/s')
+                console.log("OS Emoty");
 
+                return false;
+            }else if($("input[name='os']:checked").val() == 'selected'){
+                var osSelect = $('#operatingSystem').val();
+
+                if(osSelect.length == 0){
+                    $('.c_os_select_error').html('Please select at least one Operating System/s')
+                    return false;
+                }else{
+                    $('.c_os_select_error').html('')
+
+                }
+                console.log(osSelect);
+            }else{
+                $('.c_os_radio_error').html('')
+            }
+
+            if ($("input[name='bs']:checked").val() == undefined ) {
+                $('.c_browser_radio_error').html('Please choose Browser/s')
+                return false;
+            }else if($("input[name='bs']:checked").val() == 'selected'){
+                var bsSelect = $('#browser').val();
+                if(bsSelect.length == 0){
+                    $('.c_browser_select_error').html('Please select at least one Browser/s')
+                    return false;
+                }else{
+                    $('.c_browser_select_error').html('')
+                }
+                console.log(bsSelect);
+            }else{
+                $('.c_browser_radio_error').html('')
+            }
 
             if (mobileanddesktop == 'desktop') {
 
-
+                if(<?php echo $isVIP; ?> == 1){
+                    $('.campaign_step_three').removeClass('disable');
+                    $('#CampaignThree').addClass('show');
+                    $('#CampaignOne').removeClass('show');
+                }
+                else{
                 $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
                 $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
-
                 $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
-
                 $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-
                 $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
-
+                }
 
             } else {
-
-
-                $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
-
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
-
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
-
-
+                if(<?php echo $isVIP; ?> == 1){
+                    $('.campaign_step_three').removeClass('disable');
+                    $('#CampaignThree').addClass('show');
+                    $('#CampaignOne').removeClass('show');
+                }else{
+                    $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+                }
             }
 
             // checked campaign_category selection
@@ -4375,17 +4419,28 @@ $yeesshhToken = creatToken();
 
     $(".third_step_process_back").click(function () {
 
-        $(".steps_tab li:nth-child(2) img").attr("src", "./wizard-v2/images/Jelly_active.png");
+       
 
-        $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
+        if(<?php echo $isVIP; ?> == 1){
 
-        $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+            $('#CampaignThree').removeClass('show');
+            $('#CampaignOne').addClass('show');
+            //alert("line 4439");
 
-        $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+        }else{
+        
+            $(".steps_tab li:nth-child(2) img").attr("src", "./wizard-v2/images/Jelly_active.png");
 
-        $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-        $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'false');
+            $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
 
+            $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+
+            $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+
+            $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
+            $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'false');   
+
+        }
     });
     $(".third_step_process").click(function () {
 
@@ -4545,9 +4600,29 @@ $yeesshhToken = creatToken();
 
     function finalsubmition() {
 
-        var arr_ck = '<?php echo $_COOKIE['PuTlogged'] ?>';
+        var arr_ck = '<?php  echo $_COOKIE['PuTlogged'] ?>';
         var campaign_name = $("#campaign_name").val();
         var status_after_approval = $("input[name='status_after_approval']:checked").val();
+
+      //  var domainValue = document.querySelector('textarea[name="domain"]').value;
+
+        
+
+        var selectedBrowsers = [];
+        var selectedOs = [];
+
+        var browser = $("#browser").val();
+        var os = $("#operatingSystem").val();
+        
+        
+        selectedBrowsers = $("#browser").val() || [];
+        selectedOs = $("#operatingSystem").val() || [];
+
+        selectedBrowsersString = selectedBrowsers.join(";");
+        selectedOsString = selectedOs.join(";");
+        // alert(selectedBrowsers);
+        // alert(selectedOs);
+
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
 
@@ -4771,19 +4846,27 @@ $yeesshhToken = creatToken();
             return;
         }
 
-
+        var myDsp = "myDsp";
         $.ajax({
 
             cache: false,
-            url: "wizard-v2-create.php",
+            url: "wizard-v2-create-vip.php",
             type: "POST",
             // data:{campaign_name:campaign_name,adulttraf:adulttraf,platformType:platformType,category:category, feedvalue:feedvalue,maxbid:maxbid,country:country,url:campaign_url,device_types:device_types,imp_url:imp_url,total_budget:total_budget,daily_budget:daily_budget},
+            
             data: {
+                <?php if($isVIP == 1) {?>
+                    isVip: <?php echo $isVIP; ?>,
+                    selectedOs: selectedBrowsersString,
+                    selectedBrowsers: selectedOsString,
+                    domain: document.querySelector('textarea[name="domain"]').value,
+                <?php } ?>
+
                 status_after_approval: status_after_approval,
                 campaign_name: campaign_name,
                 adulttraf: adulttraf,
-                platformType: platformType,
-                category: category,
+                platformType: <?php if($isVIP== 1 ){ echo "myDsp";}else{ ?> platformType <?php } ?>,
+                category:<?php if($isVIP == 1 ){ echo '116';}else{ ?> category<?php } ?>,
                 feedvalue: feedvalue,
                 maxbid: maxbid,
                 country: country,
