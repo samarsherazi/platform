@@ -4857,8 +4857,8 @@ $yeesshhToken = creatToken();
             data: {
                 <?php if($isVIP == 1) {?>
                     isVip: <?php echo $isVIP; ?>,
-                    selectedOs: selectedBrowsersString,
-                    selectedBrowsers: selectedOsString,
+                    selectedOs: selectedOsString,
+                    selectedBrowsers: selectedBrowsersString,
                     domain: document.querySelector('textarea[name="domain"]').value,
                 <?php } ?>
 
