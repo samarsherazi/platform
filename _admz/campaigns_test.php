@@ -275,8 +275,8 @@ $activecamp = ($explodeurl[1]);
                 width: auto !important;
             }
 
-            .maincampgnpge table th:nth-child(12),
-            .maincampgnpge table td:nth-child(12) {
+            .maincampgnpge table th:nth-child(13),
+            .maincampgnpge table td:nth-child(13) {
                 min-width: 80px !important;
                 width: auto !important;
             }
@@ -459,22 +459,26 @@ $activecamp = ($explodeurl[1]);
         }
 
         .tabs_active th:nth-child(8) {
-            width: 88px;
+            width: 150px;
         }
 
         .tabs_active th:nth-child(9) {
-            width: 65px;
-        }
-
-        .tabs_active th:nth-child(10) {
             width: 88px;
         }
 
+        .tabs_active th:nth-child(10) {
+            width: 65px;
+        }
+
         .tabs_active th:nth-child(11) {
-            width: 50px;
+            width: 88px;
         }
 
         .tabs_active th:nth-child(12) {
+            width: 50px;
+        }
+
+        .tabs_active th:nth-child(13) {
             width: 75px;
         }
 
@@ -723,6 +727,10 @@ $activecamp = ($explodeurl[1]);
         } */
         .tabs_inactive th:nth-child(6), .tabs_inactive td:nth-child(8) {
             width: 90px;
+        }
+
+        .tabs_inactive th:nth-child(7), .tabs_inactive td:nth-child(7) {
+            width: 110px;
         }
 
         .tabs_inactive th:nth-child(8), .tabs_inactive td:nth-child(8) {
