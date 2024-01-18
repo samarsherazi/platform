@@ -178,11 +178,11 @@ $activecamp = ($explodeurl[1]);
             margin: 0;
         }
 
-        #websites tr td:nth-child(7) {
+        #websites tr td:nth-child(8) {
             position: relative;
         }
 
-        #websites tr td:nth-child(7) span {
+        #websites tr td:nth-child(8) span {
             background: #000;
             display: inline-block;
             position: absolute;
@@ -202,7 +202,7 @@ $activecamp = ($explodeurl[1]);
             z-index: 99;
         }
 
-        #websites tr td:nth-child(7) a:hover + span {
+        #websites tr td:nth-child(8) a:hover + span {
             bottom: 40px;
             opacity: 1;
             visibility: visible;
@@ -269,8 +269,8 @@ $activecamp = ($explodeurl[1]);
 
 
         @media (max-width: 1280px) {
-            .maincampgnpge table th:nth-child(7),
-            .maincampgnpge table td:nth-child(7) {
+            .maincampgnpge table th:nth-child(8),
+            .maincampgnpge table td:nth-child(8) {
                 min-width: 90px !important;
                 width: auto !important;
             }
@@ -450,7 +450,7 @@ $activecamp = ($explodeurl[1]);
             width: 90px;
         }
 
-        .tabs_active th:nth-child(7) {
+        .tabs_active th:nth-child(8) {
             width: 150px;
         }
 
@@ -495,7 +495,7 @@ $activecamp = ($explodeurl[1]);
             vertical-align: middle;
         }
 
-        #websites tr td:nth-child(8) {
+        #websites tr td:nth-child(9) {
             /* width: 100px;
             white-space: nowrap;
             text-overflow: ellipsis;   */
@@ -503,7 +503,7 @@ $activecamp = ($explodeurl[1]);
 
         }
 
-        #websites tr td:nth-child(8) a {
+        #websites tr td:nth-child(9) a {
             display: block;
             overflow: hidden;
 
@@ -717,11 +717,11 @@ $activecamp = ($explodeurl[1]);
             width: 8% !important;
             max-width: 49px !important;
         } */
-        .tabs_inactive th:nth-child(6), .tabs_inactive td:nth-child(7) {
+        .tabs_inactive th:nth-child(6), .tabs_inactive td:nth-child(8) {
             width: 90px;
         }
 
-        .tabs_inactive th:nth-child(7), .tabs_inactive td:nth-child(7) {
+        .tabs_inactive th:nth-child(8), .tabs_inactive td:nth-child(8) {
             width: 150px;
         }
 
@@ -755,7 +755,7 @@ $activecamp = ($explodeurl[1]);
             overflow: hidden;
         } */
 
-        td:nth-child(8) {
+        td:nth-child(9) {
             position: relative;
         }
 
