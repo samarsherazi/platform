@@ -409,10 +409,10 @@ $primaryKey = 'id';
 // parameter represents the DataTables column identifier. In this case simple
 // indexes
 $columns = array(
-    array('db' => 'campaign.id', 'dt' => 0, 'formatter' => function ($d, $row) {
+    array('db' => 'campaigns.id', 'dt' => 0, 'formatter' => function ($d, $row) {
         return '<input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $row["id"] . '"/>';
     },),
-    array('db' => 'campaign.id', 'dt' => 1, 'formatter' => function ($d, $row) {
+    array('db' => 'campaigns.id', 'dt' => 1, 'formatter' => function ($d, $row) {
 
 
         return '<div class="actiontblbtns">
@@ -424,7 +424,7 @@ $columns = array(
 
                     </div>';
     },),
-    array('db' => 'campaign.id', 'dt' => 2, 'formatter' => function ($d, $row) {
+    array('db' => 'campaigns.id', 'dt' => 2, 'formatter' => function ($d, $row) {
         if ($row["status"] == "Active") {
 
             return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
@@ -453,7 +453,7 @@ $columns = array(
     },
 
     ),
-    array('db' => 'campaign.id', 'dt' => 3, 'formatter' => function ($d, $row) {
+    array('db' => 'campaigns.id', 'dt' => 3, 'formatter' => function ($d, $row) {
 
 
         if (($row["status"] != "Denied") && ($row["status"] != "Pending")) {
@@ -485,7 +485,7 @@ $columns = array(
 
     },
     ),
-    array('db' => 'campaign.id', 'dt' => 4),
+    array('db' => 'campaigns.id', 'dt' => 4),
 
     array('db' => 'username', 'dt' => 5, 'formatter' => function ($d, $row) {
         return '<a href="/_admz/users.php?username=' . $row["username"] . '" target=_blank>' . substr($d, 0, 32) . '</a>';
