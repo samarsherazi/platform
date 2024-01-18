@@ -396,15 +396,9 @@ $sear = $_REQUEST['sear'];
 
 
 // DB table to use
-$table = <<<EOT
-    (
-    SELECT 
-      `campaigns.*,`
-      `categories`.`categoryname` AS `campaign_category_name`
-    FROM table `campaigns`
-    LEFT JOIN `categories` ON (`categories`.`id`=`campaigns`.`category`)
-    ) full_data
-EOT;
+$table = 'campaigns';
+
+$joinQuery = " FROM `campaigns` LEFT JOIN `categories` ON `categories`.`id`=`campaigns`.`category`";
 
 // Table's primary key
 $primaryKey = 'id';
@@ -498,7 +492,7 @@ $columns = array(
 
     ),
 
-    array('db' => 'campaign_category_name', 'dt' => 6),
+    array('db' => 'categories.categoryname', 'dt' => 6),
 
     // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
     array('db' => 'title', 'dt' => 7, 'formatter' => function ($d, $row) {
@@ -655,7 +649,7 @@ function utf8ize($mixed)
 // print_r(safe_json_encode($result));exit;
 
 echo safe_json_encode(
-    SSP::simple($_GET, $sql_details, $table, $primaryKey, $columns, $joinQuery = NULL, $extraCondition)
+    SSP::simple($_GET, $sql_details, $table, $primaryKey, $columns, $joinQuery, $extraCondition)
 );
 
 
