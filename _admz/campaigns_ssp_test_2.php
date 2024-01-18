@@ -402,7 +402,7 @@ $table = 'campaigns';
 $joinQuery = " FROM {$table} LEFT JOIN `categories` ON `categories`.`id`={$table}.`category` ";
 
 // Table's primary key
-$primaryKey = 'campaigns.id';
+$primaryKey = 'campaigns`.`id';
 
 // Array of database columns which should be read and sent back to DataTables.
 // The `db` parameter represents the column name in the database, while the `dt`
