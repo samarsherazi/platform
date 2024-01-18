@@ -544,7 +544,7 @@ $columns = array(
     array('db' => 'campaign_budget', 'dt' => 17, 'formatter' => function ($d, $row) {
         return  $row['campaign_budget'];
     }),
-    array('db' => 'categories.id', 'dt' => 18, 'field' => 'category_id', 'as' => 'category_id')
+//    array('db' => 'categories.id', 'dt' => 18, 'field' => 'category_id', 'as' => 'category_id')
 );
 
 // SQL server connection information
