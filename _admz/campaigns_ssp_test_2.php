@@ -409,40 +409,40 @@ $primaryKey = 'campaigns.id';
 // indexes
 $columns = array(
     array('db' => 'campaigns.id', 'dt' => 0, 'formatter' => function ($d, $row) {
-        return '<input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $row["campaigns.id"] . '"/>';
+        return '<input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $row["id"] . '"/>';
     },),
     array('db' => 'campaigns.id', 'dt' => 1, 'formatter' => function ($d, $row) {
 
 
         return '<div class="actiontblbtns">
-                        <a class="btn btn-sm btn-default js-btn-tooltip editbtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Edit" href="account_advertiser_edit_campaign.php?id=' . $row["campaigns.id"] . '"><i class="fa fa-pencil fa-fw"></i></a>
-                        <a  class="btn btn-sm btn-default b10 js-btn-tooltip copybtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Clone"  href="#"><input type="hidden" value="' . $row["campaigns.id"] . '" />  <i class="fa fa-copy fa-fw"></i></a>
-                        <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Shows who and when the campaign was edited" href="/_admz/campaigns_logs.php?cid=' . $row["campaigns.id"] . '"><i class="fa fa-bullseye fa-fw"></i></a>
+                        <a class="btn btn-sm btn-default js-btn-tooltip editbtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Edit" href="account_advertiser_edit_campaign.php?id=' . $row["id"] . '"><i class="fa fa-pencil fa-fw"></i></a>
+                        <a  class="btn btn-sm btn-default b10 js-btn-tooltip copybtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Clone"  href="#"><input type="hidden" value="' . $row["id"] . '" />  <i class="fa fa-copy fa-fw"></i></a>
+                        <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Shows who and when the campaign was edited" href="/_admz/campaigns_logs.php?cid=' . $row["id"] . '"><i class="fa fa-bullseye fa-fw"></i></a>
 
-                        <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Delete" href="/action_campaign_delete.php?id=' . $row["campaigns.id"] . '"><i style="color:#f14444;" class="fa fa-times fa-fw"></i></a>
+                        <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Delete" href="/action_campaign_delete.php?id=' . $row["id"] . '"><i style="color:#f14444;" class="fa fa-times fa-fw"></i></a>
 
                     </div>';
     },),
     array('db' => 'campaigns.id', 'dt' => 2, 'formatter' => function ($d, $row) {
         if ($row["status"] == "Active") {
 
-            return '<select id = "' . $row["campaigns.id"] . '" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
+            return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select status_change"><option  disabled selected >Active</option>
                     <option value="Paused">Paused</option></select>';
 
         } elseif ($row["status"] == "Paused" && $row["previous_status"] != "Out of funds" && $row["previous_status"] != "Denied") {
-            return '<select id = "' . $row["campaigns.id"] . '" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>
+            return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>
                     <option  disabled selected >Paused</option></select>';
 
         } elseif ($row["status"] == "Out of funds" || $row["status"] == "Daily Budget Cap Reached" || $row["status"] == "Daily Impression Cap Reached" || $row["status"] == "Advertiser Budget Reached" || $row["status"] == "Campaign Budget Reached") {
-            return '<select id = "' . $row["campaigns.id"] . '" class="pull-left enable_disable_select status_change"><option disabled selected  >' . $row["status"] . '</option>
+            return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select status_change"><option disabled selected  >' . $row["status"] . '</option>
                     <option value="Paused" >Paused</option></select>';
 
         } elseif ($row["status"] == "Denied" || $row["status"] == "Pending") {
-            return '<select id = "' . $row["campaigns.id"] . '" class="pull-left enable_disable_select status_change"><option value="Active" >Active</option>
+            return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select status_change"><option value="Active" >Active</option>
                     <option disabled selected  value="Paused" >' . $row["status"] . '</option></select>';
 
         } else {
-            return '<select id = "' . $row["campaigns.id"] . '" class="pull-left enable_disable_select">
+            return '<select id = "' . $row["id"] . '" class="pull-left enable_disable_select">
                     <option disabled>Active</option>
                     <option disabled selected>Paused</option></select>';
             // echo $row["status"];
@@ -460,8 +460,8 @@ $columns = array(
             return '
                         <div class="enableanddisbaleswitch">
                             <label class="switch">
-                                <input type="hidden" class="campainname_id" value=' . $row["campaigns.id"] . ' />
-                              <input type="checkbox" class="approve_deny" checked="checked" id = "approve_deny_' . $row["campaigns.id"] . '" >
+                                <input type="hidden" class="campainname_id" value=' . $row["id"] . ' />
+                              <input type="checkbox" class="approve_deny" checked="checked" id = "approve_deny_' . $row["id"] . '" >
                               <span class="slider round"></span>
                             </label>
                         </div>
@@ -472,8 +472,8 @@ $columns = array(
 
             return '<div class="enableanddisbaleswitch">
                             <label class="switch">
-                                <input type="hidden" class="campainname_id" value=' . $row["campaigns.id"] . ' />
-                              <input type="checkbox" class="approve_deny" id = "approve_deny_' . $row["campaigns.id"] . '">
+                                <input type="hidden" class="campainname_id" value=' . $row["id"] . ' />
+                              <input type="checkbox" class="approve_deny" id = "approve_deny_' . $row["id"] . '">
                               <span class="slider round"></span>
                             </label>
                         </div>
@@ -494,9 +494,9 @@ $columns = array(
 
     array('db' => 'categories.categoryname', 'dt' => 6),
 
-    // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["campaigns.id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
+    // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
     array('db' => 'title', 'dt' => 7, 'formatter' => function ($d, $row) {
-        return '<a href="/_admz/account_advertiser_edit_campaign.php?id=' . $row["campaigns.id"] . '" target=_blank>' . $d . '</a><span>' . $d . '</span>';
+        return '<a href="/_admz/account_advertiser_edit_campaign.php?id=' . $row["id"] . '" target=_blank>' . $d . '</a><span>' . $d . '</span>';
     },
 
     ),
