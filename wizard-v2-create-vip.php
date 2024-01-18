@@ -338,22 +338,17 @@ if ($_POST['platformType'] == "myDsp") {
     fwrite($myfile, "------------------ mydsp Campaign start" . date('Y-m-d h:i:s') . "--------------------\n\r");
     fwrite($myfile, "----------------------------------------------------------------------------------\n\r");
 
-    if (isset($_POST['selectedBrowsers'])) {
-        $selectedBrowsers = $_POST['selectedBrowsers'];
-    }
-
-    if (isset($_POST['selectedOs'])) {
-        $selectedOs = $_POST['selectedOs'];
-    }
-
     $isVip = 0;
 
     if ($_POST['isVip'] == 1) {
         $isVip = $_POST['isVip'];
     }
     if (isset($_POST['domain'])) {
-        $vipDomain = $_POST['domain'];
-        $vipDomain = explode($vipDomain, "\n");
+		$domainsArray = explode("\n",$_REQUEST['domain']); 
+		$domainsArray = array_filter($domainsArray, 'trim');
+		$domains = array_map('trim',$domainsArray);
+		$vipDomain = array_unique($domains);
+
     }
 
 
@@ -407,6 +402,18 @@ if ($_POST['platformType'] == "myDsp") {
 
     $opsysarr = explode(";", $opsysarr);
 
+	if (isset($_POST['selectedBrowsers']) && $_POST['selectedBrowsers'] == '') {
+        $selectedBrowsers = $_POST['selectedBrowsers'].";";
+    }else{
+		$selectedBrowsers = '1;2;3;4;5;6;7;8;9;10;';
+	}
+
+    if (isset($_POST['selectedOs']) && $_POST['selectedOs'] == '') {
+        $selectedOs = $_POST['selectedOs'].";";
+    }else{
+		$selectedOs = "28;15;14;0;13;2;27;8;";
+
+	}
 
     foreach ($country as $countryafter) {
         $countrypost .= $countryafter . ";";
@@ -514,7 +521,7 @@ if ($_POST['platformType'] == "myDsp") {
     }
     $abc = mysql_query($camp_sql);
     if (!$abc) {
-        echo mysql_error();
+        echo "Mysql Query Error: ".mysql_error();
         die();
     }
     fwrite($myfile, "SQL \n\r");
