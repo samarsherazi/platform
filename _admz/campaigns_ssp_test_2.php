@@ -492,7 +492,7 @@ $columns = array(
 
     ),
 
-    array('db' => '`categories`.`categoryname`', 'dt' => 6, 'formatter' => function ($d, $row) {
+    array('db' => '`categories`.`categoryname', 'dt' => 6, 'formatter' => function ($d, $row) {
         return $d;
     },),
 
