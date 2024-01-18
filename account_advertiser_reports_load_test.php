@@ -309,7 +309,11 @@ $act = "";
     <thead>
     <tr>
         <?= $extragroup_table; ?>
-        <th data-graph-type="line" class="sum">Campaign ID</th>
+        <?php
+        if ($g == '8') {
+            echo '<th data-graph-type="line" class="sum">Campaign ID</th>';
+        }
+        ?>
         <th data-graph-type="line" class="sum"><?= ucfirst($str_title); ?></th>
         <?php if ($g == '5') { ?>
             <th data-graph-type="line" class="sum">Browser Version</th>
@@ -406,7 +410,9 @@ $act = "";
 
 
         echo '<tr>';
-        echo "<td>$row[$groupForData]</td>";
+        if ($g == '8') {
+            echo "<td>$row[$groupForData]</td>";
+        }
         if ($g == '9') {
             echo '<td>' . $row["publisher"] . '</td>';
         }
@@ -436,7 +442,11 @@ $act = "";
 
     <tfoot>
     <tr>
-        <th></th>
+        <?php
+        if ($g == '8') {
+            echo '<th></th>';
+        }
+        ?>
         <?php if ($g == '9') {
             echo '<th></th>';
         } ?>
