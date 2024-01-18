@@ -754,11 +754,11 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                             $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
                             `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
                             `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
-                            `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`) 
+                            `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`, `user_created`) 
                             VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','Pending','2',
                             '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
                             '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
-                            '".$q["auto_cloaker"]."', 'New','$publishertargeting_all', '$campaign_budget')";
+                            '".$q["auto_cloaker"]."', 'New','$publishertargeting_all', '$campaign_budget', '$user')";
 
                             
                             // echo $camp_sql;
