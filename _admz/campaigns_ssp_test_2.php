@@ -396,9 +396,15 @@ $sear = $_REQUEST['sear'];
 
 
 // DB table to use
-$table = 'campaigns';
-
-$joinQuery = " FROM `campaigns` as `camp` LEFT JOIN `categories` as `categ` ON `categ`.`id`=`camp`.`category`";
+$table = <<<EOT
+    (
+    SELECT 
+      `campaigns.*,`
+      `categories`.`categoryname` AS `campaign_category_name`
+    FROM table `campaigns`
+    LEFT JOIN `categories` ON (`categories`.`id`=`campaigns`.`category`)
+    ) full_data
+EOT;
 
 // Table's primary key
 $primaryKey = 'id';
@@ -492,8 +498,7 @@ $columns = array(
 
     ),
 
-    array('db' => 'categ.categoryname', 'dt' => 6),
-
+    array('db' => 'campaign_category_name', 'dt' => 6),
 
     // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
     array('db' => 'title', 'dt' => 7, 'formatter' => function ($d, $row) {
