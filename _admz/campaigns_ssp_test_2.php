@@ -492,7 +492,7 @@ $columns = array(
 
     ),
 
-    array('db' => '`categ`.`categoryname`', 'dt' => 6),
+    array('db' => 'categ.categoryname', 'dt' => 6),
 
 
     // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
