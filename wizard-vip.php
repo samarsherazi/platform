@@ -890,7 +890,7 @@ $yeesshhToken = creatToken();
                                     <!--CampaignOne End-->
 
                                     <!--Disable campign category section if the user is vip-->
-                                    <?php if ($isMyDSP == 0 && $isCouponCategory == 0) {
+                                    <?php if ($isMyDSP == 0 || $isCouponCategory == 0) {
 
 
                                         ?>
