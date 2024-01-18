@@ -484,7 +484,7 @@ if ($_POST['platformType'] == "myDsp") {
 
         if (!empty($vipDomain)) {
             foreach ($vipDomain as $domainValue) {
-                mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id',$domainValue,'100')");
+                mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");
             }
         } else {
             mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
@@ -542,7 +542,7 @@ if ($_POST['platformType'] == "myDsp") {
 
 	if (!empty($vipDomain)) {
 		foreach ($vipDomain as $domainValue) {
-			mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id',$domainValue,'100')");
+			mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");
 		}
 	} else {
 		mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
