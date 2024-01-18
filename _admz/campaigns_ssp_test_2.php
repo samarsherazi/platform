@@ -412,7 +412,6 @@ $columns = array(
     array('db' => 'campaigns.id', 'dt' => 0, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
         ob_start();
         var_dump($row);
-        ob_get_clean();
         return '<!--' . ob_get_clean() . '--><input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $d . '"/>';
     },),
     array('db' => 'campaigns.id', 'dt' => 1, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
