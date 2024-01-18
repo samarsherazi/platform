@@ -396,9 +396,17 @@ $sear = $_REQUEST['sear'];
 
 
 // DB table to use
-$table = 'campaigns';
+$table = <<<EOT
+ (
+    SELECT 
+      campaigns.*, 
+      categories.categoryname
+    FROM table campaigns
+    LEFT JOIN categories ON categories.id = campaigns.category
+ ) temp
+EOT;
 
-$joinQuery = " FROM `campaigns` LEFT JOIN `categories` ON `categories`.`id`=`campaigns`.`category`";
+$joinQuery = NULL; // " FROM `campaigns` LEFT JOIN `categories` ON `categories`.`id`=`campaigns`.`category`";
 
 // Table's primary key
 $primaryKey = 'id';
