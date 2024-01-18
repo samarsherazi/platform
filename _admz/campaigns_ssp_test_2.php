@@ -410,7 +410,10 @@ $primaryKey = 'campaigns`.`id';
 // indexes
 $columns = array(
     array('db' => 'campaigns.id', 'dt' => 0, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
-        return '<input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $row["id"] . '"/>';
+        ob_start();
+        var_dump($row);
+        ob_get_clean();
+        return '<!--' . ob_get_clean() . '--><input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $d . '"/>';
     },),
     array('db' => 'campaigns.id', 'dt' => 1, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
 
