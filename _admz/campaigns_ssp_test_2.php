@@ -540,6 +540,7 @@ $columns = array(
         return '<div class="deascuns" style="display:none;">' . $d . '</div>';
     },),
     array('db' => 'campaign_budget', 'dt' => 17),
+    array('db' => 'categories.id', 'dt' => 18, 'as' => 'category_id')
 );
 
 // SQL server connection information
