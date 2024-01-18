@@ -410,9 +410,7 @@ $primaryKey = 'campaigns`.`id';
 // indexes
 $columns = array(
     array('db' => 'campaigns.id', 'dt' => 0, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
-        ob_start();
-        var_dump($row);
-        return '<!--' . ob_get_clean() . '--><input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $d . '"/>';
+        return '<input type="checkbox" name="multiselectcheckbox" class="multidelete" value="' . $row['id'] . '"/>';
     },),
     array('db' => 'campaigns.id', 'dt' => 1, 'field' => 'id', 'as' => 'id', 'formatter' => function ($d, $row) {
 
@@ -490,16 +488,18 @@ $columns = array(
     array('db' => 'campaigns.id', 'dt' => 4, 'field' => 'id', 'as' => 'id'),
 
     array('db' => 'username', 'dt' => 5, 'formatter' => function ($d, $row) {
-        return '<a href="/_admz/users.php?username=' . $row["username"] . '" target=_blank>' . substr($d, 0, 32) . '</a>';
+        return '<a href="/_admz/users.php?username=' . $row["username"] . '" target=_blank>' . substr($row["username"], 0, 32) . '</a>';
     },
 
     ),
 
-    array('db' => 'categories.categoryname', 'dt' => 6),
+    array('db' => 'categories.categoryname', 'dt' => 6, 'formatter' => function ($d, $row) {
+        return $row['categoryname'];
+    }),
 
     // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
     array('db' => 'title', 'dt' => 7, 'formatter' => function ($d, $row) {
-        return '<a href="/_admz/account_advertiser_edit_campaign.php?id=' . $row["id"] . '" target=_blank>' . $d . '</a><span>' . $d . '</span>';
+        return '<a href="/_admz/account_advertiser_edit_campaign.php?id=' . $row["id"] . '" target=_blank>' . $row['title'] . '</a><span>' . $row['title'] . '</span>';
     },
 
     ),
@@ -507,41 +507,43 @@ $columns = array(
 
     // array( 'db' => 'url', 'dt' => 7, 'formatter' => function( $d, $row ) { return '<a href="'.$d.'" target=_blank>'.substr($d,0,32).'</a>'; }, ),
     array('db' => 'url', 'dt' => 8, 'formatter' => function ($d, $row) {
-        return '<a class="hurl" href="' . htmlspecialchars_decode($d, ENT_QUOTES) . '" target=_blank>' . htmlspecialchars_decode($d, ENT_QUOTES) . '</a><span>' . htmlspecialchars_decode($d, ENT_QUOTES) . '</span>';
+        return '<a class="hurl" href="' . htmlspecialchars_decode($row['url'], ENT_QUOTES) . '" target=_blank>' . htmlspecialchars_decode($row['url'], ENT_QUOTES) . '</a><span>' . htmlspecialchars_decode($row['url'], ENT_QUOTES) . '</span>';
     },),
 
     array('db' => 'cpm', 'dt' => 9, 'formatter' => function ($d, $row) {
-        return number_format($d, 2);
+        return number_format($row['cpm'], 2);
     },),
 
     array('db' => 'budget', 'dt' => 10, 'formatter' => function ($d, $row) {
         if ($row["campaign_budget"] == '0') {
             return '-';
         } else {
-            return number_format($d, 2);
+            return number_format($row['budget'], 2);
         }
     },
     ),
 
     array('db' => 'imp', 'dt' => 11, 'formatter' => function ($d, $row) {
-        return number_format($d);
+        return number_format($row['imp']);
     },),
     array('db' => 'today_spent', 'dt' => 12, 'formatter' => function ($d, $row) {
-        return number_format($d, 2);
+        return number_format($row['today_spent'], 2);
     },),
     array('db' => 'status', 'dt' => 13, 'formatter' => function ($d, $row) {
-        return " <input type='hidden' class='status_id' value=" . $row['id'] . " /><div class='status'>$d</div>";
+        return " <input type='hidden' class='status_id' value=" . $row['id'] . " /><div class='status'>{$row['status']}</div>";
     }),
     array('db' => 'country', 'dt' => 14, 'formatter' => function ($d, $row) {
-        return '<div class="deascuns" style="display:none;">' . $d . '</div>';
+        return '<div class="deascuns" style="display:none;">' . $row['country'] . '</div>';
     },),
     array('db' => 'daily_limit_cross', 'dt' => 15, 'formatter' => function ($d, $row) {
-        return '<div class="deascuns" style="display:none;">' . $d . '</div>';
+        return '<div class="deascuns" style="display:none;">' . $row['daily_limit_cross'] . '</div>';
     },),
     array('db' => 'advertiser_limit_cross', 'dt' => 16, 'formatter' => function ($d, $row) {
-        return '<div class="deascuns" style="display:none;">' . $d . '</div>';
+        return '<div class="deascuns" style="display:none;">' . $row['advertiser_limit_cross'] . '</div>';
     },),
-    array('db' => 'campaign_budget', 'dt' => 17),
+    array('db' => 'campaign_budget', 'dt' => 17, 'formatter' => function ($d, $row) {
+        return  $row['campaign_budget'];
+    }),
     array('db' => 'categories.id', 'dt' => 18, 'field' => 'category_id', 'as' => 'category_id')
 );
 
