@@ -402,13 +402,13 @@ if ($_POST['platformType'] == "myDsp") {
 
     $opsysarr = explode(";", $opsysarr);
 
-	if (isset($_POST['selectedBrowsers']) && $_POST['selectedBrowsers'] == '') {
+	if (isset($_POST['selectedBrowsers']) && $_POST['selectedBrowsers'] != '') {
         $selectedBrowsers = $_POST['selectedBrowsers'].";";
     }else{
 		$selectedBrowsers = '1;2;3;4;5;6;7;8;9;10;';
 	}
 
-    if (isset($_POST['selectedOs']) && $_POST['selectedOs'] == '') {
+    if (isset($_POST['selectedOs']) && $_POST['selectedOs'] != '') {
         $selectedOs = $_POST['selectedOs'].";";
     }else{
 		$selectedOs = "28;15;14;0;13;2;27;8;";
