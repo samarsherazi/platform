@@ -450,6 +450,10 @@ $activecamp = ($explodeurl[1]);
             width: 90px;
         }
 
+        .tabs_active th:nth-child(7) {
+            width: 110px;
+        }
+
         .tabs_active th:nth-child(8) {
             width: 150px;
         }
