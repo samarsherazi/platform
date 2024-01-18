@@ -398,7 +398,7 @@ $sear = $_REQUEST['sear'];
 // DB table to use
 $table = 'campaigns';
 
-$joinQuery = " FROM `campaigns` LEFT JOIN `categories` ON `categories`.`id`=`campaigns`.`category`";
+$joinQuery = " FROM `campaigns` as `camp` LEFT JOIN `categories` as `categ` ON `categ`.`id`=`camp`.`category`";
 
 // Table's primary key
 $primaryKey = 'id';
@@ -492,7 +492,7 @@ $columns = array(
 
     ),
 
-    array('db' => 'categories.categoryname', 'dt' => 6, 'field' => 'categoryname'),
+    array('db' => '`categ`.`categoryname`', 'dt' => 6),
 
 
     // array( 'db' => 'title', 'dt' => 6, 'formatter' => function( $d, $row ) { return '<a href="../account_advertiser_edit_campaign.php?id='.$row["id"].'" target=_blank>'.substr($d,0,40).'</a>'; },
