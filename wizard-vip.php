@@ -752,6 +752,63 @@ $yeesshhToken = creatToken();
                                                         <script>
                                                             document.addEventListener("DOMContentLoaded", function () {
 
+                                                                var mobileRadio = document.getElementById('traffic_from_m');
+                                                                var desktopRadio = document.getElementById('traffic_from_d');
+
+                                                                
+
+                                                                var operatingSystemSelect = $('#operatingSystem');
+                                                                
+                                                                var browserSelect = $('#browser');
+                                                                
+
+                                         
+                                                                mobileRadio.addEventListener('click', function() {
+                                                              
+                                                                //    / console.log('Mobile radio button clicked');
+                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                        operatingSystemSelect.val(null).trigger('change');
+                                                                    }
+                                                                    if(browserSelect.innerHTML != ''){
+                                                                        browserSelect.val(null).trigger('change');
+                                                                    }        
+
+                                                                    var pcOsElements = document.querySelectorAll('.pc__os');
+                                                                    pcOsElements.forEach(function(element) {
+                                                                        element.disabled = true;
+                                                                    });
+
+                                                                    var mobileOsElements = document.querySelectorAll('.mobile__os');
+                                                                    mobileOsElements.forEach(function(element) {
+                                                                        element.disabled = false;
+                                                                    });
+                                                                   
+                                                                   
+                                                                });
+
+                                                                desktopRadio.addEventListener('click', function() {
+                                                                    
+                                                                   // console.log('Desktop radio button clicked');
+
+                                                                    var mobileOsElements = document.querySelectorAll('.mobile__os');
+                                                                    mobileOsElements.forEach(function(element) {
+                                                                        element.disabled = true;
+                                                                    });
+
+                                                                    var pcOsElements = document.querySelectorAll('.pc__os');
+                                                                    pcOsElements.forEach(function(element) {
+                                                                        element.disabled = false;
+                                                                    });
+                                                                                                                                                                                                    
+                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                        operatingSystemSelect.val(null).trigger('change');
+                                                                    }
+                                                                    if(browserSelect.innerHTML != ''){
+                                                                        browserSelect.val(null).trigger('change');
+                                                                    }           
+                                                                    
+                                                                });
+
 
                                                                 var selectedDevice = '';
                                                                 var selectedOsType = '';
@@ -4044,7 +4101,6 @@ $yeesshhToken = creatToken();
 
         var mobileanddesktop = $("input[name='traffic_from']:checked").val();
 
-        var inputText = document.getElementById('domains').value.trim();
 
         if(document.getElementById('domains')){
             var inputText = document.getElementById('domains').value.trim();
