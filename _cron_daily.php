@@ -10,6 +10,8 @@ mysql_select_db("$db_name")or die("cannot select DB");
 
 mysql_query("TRUNCATE TABLE `blockedip_pub`");
 mysql_query("TRUNCATE TABLE `views_today`");
+mysql_query("TRUNCATE TABLE `views_today_adn`");
+mysql_query("TRUNCATE TABLE `views_check_adn`");
 mysql_query("TRUNCATE TABLE `views_campaigns`");
 mysql_query("TRUNCATE TABLE `views_track`");
 mysql_query("TRUNCATE TABLE `views_proxy`");
