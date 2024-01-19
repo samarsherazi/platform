@@ -4046,7 +4046,12 @@ $yeesshhToken = creatToken();
 
         var inputText = document.getElementById('domains').value.trim();
 
+        if(document.getElementById('domains')){
+            var inputText = document.getElementById('domains').value.trim();
         var domains = inputText.split('\n');
+        }else{
+            var domains = [];
+        }    
         
         var domainRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -4079,6 +4084,8 @@ $yeesshhToken = creatToken();
                 $('.c_traffic_erro').html('Please Select the Type of traffic');
                 return false;
             }
+
+            <?php if($isVIP !==0 ){ ?>
  
             var isValid = domains.every(function (domain) {
                 return domain.trim() !== '' && domainRegex.test(domain.trim());
@@ -4126,6 +4133,7 @@ $yeesshhToken = creatToken();
                 $('.c_browser_radio_error').html('')
             }
 
+            <?php  } ?>
             if (mobileanddesktop == 'desktop') {
 
                 if(<?php echo $isVIP; ?> == 1){
