@@ -574,9 +574,14 @@ $yeesshhToken = creatToken();
                                                     </div>
                                                     <p class="error c_devices_erro"></p>
                                                 </div><!--option_filed-->
+
+                                               
                                                 <div class="option_sec disable trafficwrapper">
+
+                                                 <?php if($isVIP != 1): ?>
                                                     <h5>Type of traffic</h5>
                                                     <div class="d-flex align-items-center">
+
                                                         <div class="option_item" id="mainstream_traffic_wrapper">
                                                             <label class="opt_selt">Mainstream
                                                                 <input type="radio" id="mainstream_traffic"
@@ -593,6 +598,9 @@ $yeesshhToken = creatToken();
                                                             </label>
                                                         </div>
                                                     </div>
+                                                 <?php endif ?>   
+
+
 
                                                     <!-- VIP Coupon Access Fields -->
                                                     <?php  if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
@@ -4699,7 +4707,7 @@ $yeesshhToken = creatToken();
 
                 var checkAdultTraffic = adultcheck.length;
 
-                if (checkAdultTraffic == 1) {
+                    if (checkAdultTraffic == 1 ) {
 
                     var adulttraf = "yes";
 
@@ -4724,6 +4732,9 @@ $yeesshhToken = creatToken();
 
         }
 
+        <?php }else{ ?>
+            var adulttraf = "no";     
+        <?php } ?>    
         var platformType = $('#types').val();
 
         if (platformType == 'myDsp') {
