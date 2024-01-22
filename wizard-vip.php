@@ -567,7 +567,7 @@ $yeesshhToken = creatToken();
                                                                 <input id="traffic_from_d"
                                                                        type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
                                                                        class="coselected dis" name="traffic_from"
-                                                                       value="desktop" checked required>
+                                                                       value="desktop" required>
                                                                 <span class="checkmark"></span>
                                                             </label>
                                                         </div>
