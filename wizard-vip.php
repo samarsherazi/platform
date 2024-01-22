@@ -4715,7 +4715,7 @@ $yeesshhToken = creatToken();
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
 
-        <?php if($isVIP == 1 ){ ?>
+        <?php if($isVIP != 1 ){ ?>
 
         if (adultcheck) {
             var avoid = 'traffic=';
