@@ -627,7 +627,7 @@ $yeesshhToken = creatToken();
                                                         
 
                                                         <!-- Operating System --->
-                                                        <h5>Choose Your OS</h5>
+                                                        <h5>Operating Systems</h5>
 
                                                         <div class="d-flex align-items-center">
                                                             <div class="option_item">
@@ -653,9 +653,6 @@ $yeesshhToken = creatToken();
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedOs" style="display:none">
-
-                                                                <label>Select Your Os</label>
-
                                                                 <select id="operatingSystem" class="select2" name="opsys[]"id="opsys" multiple="multiple" autocomplete="off">
                                                                         <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
                                                                         <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
@@ -666,8 +663,6 @@ $yeesshhToken = creatToken();
                                                                         <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
                                                                 </select>
                                                                 <p class="error c_os_select_error"></p>
-
-
                                                                 <script>
                                                                     $(document).ready(function () {
                                                                         // Initialize Select2 on the multiple select box
@@ -678,7 +673,7 @@ $yeesshhToken = creatToken();
                                                         </div>
                                                         
                                                         <!-- Browser --->
-                                                        <h5>Choose Your Browser</h5>
+                                                        <h5>Browsers</h5>
 
                                                         <div class="d-flex align-items-center">
                                                             <div class="option_item">
@@ -703,9 +698,6 @@ $yeesshhToken = creatToken();
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedBrowser"
                                                                 style="display:none">
-
-                                                                <label>Select Your Browser</label>
-
                                                                 <select id="browser" class="select2" name="opsys[]"
                                                                         id="opsys" multiple="multiple" autocomplete="off">
                                                                     <option class="pc__os"
@@ -755,7 +747,6 @@ $yeesshhToken = creatToken();
                                                                     </option>
                                                                 </select>
                                                                 <p class="error c_browser_select_error"></p>
-
                                                             </div>
                                                         </div>
                                                         <!-- OS Script -->
