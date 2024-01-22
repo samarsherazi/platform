@@ -539,15 +539,15 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Paused
                                                                     <input id="status_after_approval_false"
-                                                                           type="radio" <?= ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
+                                                                           type="radio" <?=  ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
                                                                            class="coselected dis"
-                                                                           name="status_after_approval" value="0"
+                                                                           name="status_after_approval" value="0" checked
                                                                            required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
                                                         </div>
-                                                        <p class="error c_devices_erro"></p>
+                                                       
                                                     </div><!--option_filed-->
                                                 <?php endif; ?> <!--~AutoApprover V2 Disable-->
                                                 <div class="option_sec disable mobileordesktopwrapper">
@@ -567,16 +567,21 @@ $yeesshhToken = creatToken();
                                                                 <input id="traffic_from_d"
                                                                        type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
                                                                        class="coselected dis" name="traffic_from"
-                                                                       value="desktop" required>
+                                                                       value="desktop" checked required>
                                                                 <span class="checkmark"></span>
                                                             </label>
                                                         </div>
                                                     </div>
                                                     <p class="error c_devices_erro"></p>
                                                 </div><!--option_filed-->
+
+                                               
                                                 <div class="option_sec disable trafficwrapper">
+
+                                                 <?php if($isVIP != 1): ?>
                                                     <h5>Type of traffic</h5>
                                                     <div class="d-flex align-items-center">
+
                                                         <div class="option_item" id="mainstream_traffic_wrapper">
                                                             <label class="opt_selt">Mainstream
                                                                 <input type="radio" id="mainstream_traffic"
@@ -593,6 +598,9 @@ $yeesshhToken = creatToken();
                                                             </label>
                                                         </div>
                                                     </div>
+                                                 <?php endif ?>   
+
+
 
                                                     <!-- VIP Coupon Access Fields -->
                                                     <?php  if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
@@ -625,7 +633,7 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All OS
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="osAll" type="radio" name="os" value="all"
+                                                                    <input id="osAll" type="radio" name="os" value="all" checked
                                                                         required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
@@ -637,10 +645,11 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-                                                            <p class="error c_os_radio_error"></p>
+                                                            
 
                                                             <!-------------------->
                                                         </div>
+                                                        <p class="error c_os_radio_error"></p>
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedOs" style="display:none">
@@ -675,7 +684,7 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All Browsers
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="bAll" type="radio" name="bs" value="all"
+                                                                    <input id="bAll" type="radio" name="bs" value="all" checked
                                                                         required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
@@ -687,8 +696,9 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-                                                            <p class="error c_browser_radio_error"></p>
+                                                            
                                                         </div>
+                                                        <p class="error c_browser_radio_error"></p>
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedBrowser"
@@ -751,6 +761,63 @@ $yeesshhToken = creatToken();
                                                         <!-- OS Script -->
                                                         <script>
                                                             document.addEventListener("DOMContentLoaded", function () {
+
+                                                                var mobileRadio = document.getElementById('traffic_from_m');
+                                                                var desktopRadio = document.getElementById('traffic_from_d');
+
+                                                                
+
+                                                                var operatingSystemSelect = $('#operatingSystem');
+                                                                
+                                                                var browserSelect = $('#browser');
+                                                                
+
+                                         
+                                                                mobileRadio.addEventListener('click', function() {
+                                                              
+                                                                //    / console.log('Mobile radio button clicked');
+                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                        operatingSystemSelect.val(null).trigger('change');
+                                                                    }
+                                                                    if(browserSelect.innerHTML != ''){
+                                                                        browserSelect.val(null).trigger('change');
+                                                                    }        
+
+                                                                    var pcOsElements = document.querySelectorAll('.pc__os');
+                                                                    pcOsElements.forEach(function(element) {
+                                                                        element.disabled = true;
+                                                                    });
+
+                                                                    var mobileOsElements = document.querySelectorAll('.mobile__os');
+                                                                    mobileOsElements.forEach(function(element) {
+                                                                        element.disabled = false;
+                                                                    });
+                                                                   
+                                                                   
+                                                                });
+
+                                                                desktopRadio.addEventListener('click', function() {
+                                                                    
+                                                                   // console.log('Desktop radio button clicked');
+
+                                                                    var mobileOsElements = document.querySelectorAll('.mobile__os');
+                                                                    mobileOsElements.forEach(function(element) {
+                                                                        element.disabled = true;
+                                                                    });
+
+                                                                    var pcOsElements = document.querySelectorAll('.pc__os');
+                                                                    pcOsElements.forEach(function(element) {
+                                                                        element.disabled = false;
+                                                                    });
+                                                                                                                                                                                                    
+                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                        operatingSystemSelect.val(null).trigger('change');
+                                                                    }
+                                                                    if(browserSelect.innerHTML != ''){
+                                                                        browserSelect.val(null).trigger('change');
+                                                                    }           
+                                                                    
+                                                                });
 
 
                                                                 var selectedDevice = '';
@@ -4044,9 +4111,13 @@ $yeesshhToken = creatToken();
 
         var mobileanddesktop = $("input[name='traffic_from']:checked").val();
 
-        var inputText = document.getElementById('domains').value.trim();
 
+        if(document.getElementById('domains')){
+            var inputText = document.getElementById('domains').value.trim();
         var domains = inputText.split('\n');
+        }else{
+            var domains = [];
+        }    
         
         var domainRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -4074,16 +4145,29 @@ $yeesshhToken = creatToken();
             }
 
 
+            //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
+            <?php if($isVIP == 0 ){  ?>
+
             if (!$("input[name=traffic]:checked").val()) {
 
                 $('.c_traffic_erro').html('Please Select the Type of traffic');
                 return false;
             }
+
+
+            <?Php } ?>
+
+            <?php if($isVIP == 1 ){ ?>
+
+
  
             var isValid = domains.every(function (domain) {
                 return domain.trim() !== '' && domainRegex.test(domain.trim());
             });
-            if (!isValid && inputText != '') {
+            if (inputText == '') {
+                $('.c_domains_error').html('Please enter domains');
+                return false;
+            }else if(!isValid ){
                 $('.c_domains_error').html('Please enter valid domains. Make sure each domain is on a separate line.');
                 return false;
             }else{
@@ -4126,9 +4210,14 @@ $yeesshhToken = creatToken();
                 $('.c_browser_radio_error').html('')
             }
 
+            <?php  } ?>
+
+            //END OF ONLY VIP USERS FIELDS VALIDATION
+
+            
             if (mobileanddesktop == 'desktop') {
 
-                if(<?php echo $isVIP; ?> == 1){
+                if(<?php  echo $isVIP; ?> == 1){
                     $('.campaign_step_three').removeClass('disable');
                     $('#CampaignThree').addClass('show');
                     $('#CampaignOne').removeClass('show');
@@ -4626,6 +4715,8 @@ $yeesshhToken = creatToken();
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
 
+        <?php if($isVIP != 1 ){ ?>
+
         if (adultcheck) {
             var avoid = 'traffic=';
 
@@ -4635,7 +4726,7 @@ $yeesshhToken = creatToken();
 
                 var checkAdultTraffic = adultcheck.length;
 
-                if (checkAdultTraffic == 1) {
+                    if (checkAdultTraffic == 1 ) {
 
                     var adulttraf = "yes";
 
@@ -4660,6 +4751,9 @@ $yeesshhToken = creatToken();
 
         }
 
+        <?php }else{ ?>
+            var adulttraf = "no";     
+        <?php } ?>    
         var platformType = $('#types').val();
 
         if (platformType == 'myDsp') {
