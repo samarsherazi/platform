@@ -4143,13 +4143,21 @@ $yeesshhToken = creatToken();
             }
 
 
+            //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
+            <?php if($isVIP == 0 ){  ?>
+
             if (!$("input[name=traffic]:checked").val()) {
 
                 $('.c_traffic_erro').html('Please Select the Type of traffic');
                 return false;
             }
 
-            <?php if($isVIP !==0 ){ ?>
+
+            <?Php } ?>
+
+            <?php if($isVIP == 1 ){ ?>
+
+
  
             var isValid = domains.every(function (domain) {
                 return domain.trim() !== '' && domainRegex.test(domain.trim());
