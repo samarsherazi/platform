@@ -4209,9 +4209,13 @@ $yeesshhToken = creatToken();
             }
 
             <?php  } ?>
+
+            //END OF ONLY VIP USERS FIELDS VALIDATION
+
+            
             if (mobileanddesktop == 'desktop') {
 
-                if(<?php echo $isVIP; ?> == 1){
+                if(<?php  echo $isVIP; ?> == 1){
                     $('.campaign_step_three').removeClass('disable');
                     $('#CampaignThree').addClass('show');
                     $('#CampaignOne').removeClass('show');
@@ -4708,6 +4712,8 @@ $yeesshhToken = creatToken();
 
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
+
+        <?php if($isVIP == 1 ){ ?>
 
         if (adultcheck) {
             var avoid = 'traffic=';
