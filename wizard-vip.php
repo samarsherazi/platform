@@ -4154,7 +4154,10 @@ $yeesshhToken = creatToken();
             var isValid = domains.every(function (domain) {
                 return domain.trim() !== '' && domainRegex.test(domain.trim());
             });
-            if (!isValid && inputText != '') {
+            if (inputText == '') {
+                $('.c_domains_error').html('Please enter domains');
+                return false;
+            }else if(!isValid ){
                 $('.c_domains_error').html('Please enter valid domains. Make sure each domain is on a separate line.');
                 return false;
             }else{
