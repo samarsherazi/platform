@@ -645,10 +645,11 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-                                                            <p class="error c_os_radio_error"></p>
+                                                            
 
                                                             <!-------------------->
                                                         </div>
+                                                        <p class="error c_os_radio_error"></p>
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedOs" style="display:none">
@@ -695,8 +696,9 @@ $yeesshhToken = creatToken();
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-                                                            <p class="error c_browser_radio_error"></p>
+                                                            
                                                         </div>
+                                                        <p class="error c_browser_radio_error"></p>
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedBrowser"
