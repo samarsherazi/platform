@@ -539,15 +539,15 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Paused
                                                                     <input id="status_after_approval_false"
-                                                                           type="radio" <?= ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
+                                                                           type="radio" <?=  ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
                                                                            class="coselected dis"
-                                                                           name="status_after_approval" value="0"
+                                                                           name="status_after_approval" value="0" checked
                                                                            required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
                                                         </div>
-                                                        <p class="error c_devices_erro"></p>
+                                                       
                                                     </div><!--option_filed-->
                                                 <?php endif; ?> <!--~AutoApprover V2 Disable-->
                                                 <div class="option_sec disable mobileordesktopwrapper">
@@ -567,7 +567,7 @@ $yeesshhToken = creatToken();
                                                                 <input id="traffic_from_d"
                                                                        type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
                                                                        class="coselected dis" name="traffic_from"
-                                                                       value="desktop" required>
+                                                                       value="desktop" checked required>
                                                                 <span class="checkmark"></span>
                                                             </label>
                                                         </div>
@@ -633,7 +633,7 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All OS
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="osAll" type="radio" name="os" value="all"
+                                                                    <input id="osAll" type="radio" name="os" value="all" checked
                                                                         required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
@@ -684,7 +684,7 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All Browsers
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="bAll" type="radio" name="bs" value="all"
+                                                                    <input id="bAll" type="radio" name="bs" value="all" checked
                                                                         required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
@@ -4715,7 +4715,7 @@ $yeesshhToken = creatToken();
 
         var adultcheck = $('input[name="traffic"]:checked').serialize();
 
-        <?php if($isVIP == 1 ){ ?>
+        <?php if($isVIP != 1 ){ ?>
 
         if (adultcheck) {
             var avoid = 'traffic=';
