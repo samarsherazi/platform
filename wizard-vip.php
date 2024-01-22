@@ -539,7 +539,7 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Paused
                                                                     <input id="status_after_approval_false"
-                                                                           type="radio" <?php  ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
+                                                                           type="radio" <?=  ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
                                                                            class="coselected dis"
                                                                            name="status_after_approval" value="0" checked
                                                                            required>
@@ -565,7 +565,7 @@ $yeesshhToken = creatToken();
                                                         <div class="option_item">
                                                             <label class="opt_selt">Desktop
                                                                 <input id="traffic_from_d"
-                                                                       type="radio" <?php  ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
+                                                                       type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
                                                                        class="coselected dis" name="traffic_from"
                                                                        value="desktop" checked required>
                                                                 <span class="checkmark"></span>
