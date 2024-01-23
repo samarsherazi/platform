@@ -425,7 +425,7 @@ a:hover {text-decoration: none; }
 .full_campaing_list textarea:not(.campaing_url_withoutheight),
 .campaign_step_four .check_items label.opt_selt,
 .campaign_step_four a.yellow_btn{
-	height: 42px !important;
+	height: 42px;
 	line-height: 42px !important;
 	padding: 0 15px;
 	outline: none;
