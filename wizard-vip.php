@@ -246,8 +246,9 @@ $yeesshhToken = creatToken();
             font-family: 'Helvetica';
             font-weight: 900;
         }
-        .full_campaing_list textarea:not(.campaing_url_withoutheight){
-            height: 75px !important;
+        #domains{
+            height: 50px;
+            line-height: 52px !important
         }
         .campaign_form .option_sec h5{
             justify-content: flex-start;
@@ -606,7 +607,7 @@ $yeesshhToken = creatToken();
                                                     <?php  if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
 
                                                         
-                                                        <h5>Select the brand you would like to target
+                                                        <h5 class="mb-2">Select the brand you would like to target
                                                          <span  class="js-btn-tooltip ml-2" data-toggle="tooltip"
                                                           data-placement="top" data-custom-class="tooltip-primary"
                                                           title="If you have multiple domians seprate them by a new line eg: example.com example2.com">
