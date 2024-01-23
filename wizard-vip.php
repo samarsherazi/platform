@@ -756,6 +756,35 @@ $yeesshhToken = creatToken();
                                                                 var mobileRadio = document.getElementById('traffic_from_m');
                                                                 var desktopRadio = document.getElementById('traffic_from_d');
 
+                                                                <?php if($isVIP ==1 ): ?>
+                                                                    //dynamically bind the error message for the Operating system
+                                                                
+                                                                    $('#operatingSystem').on('change', function() {
+                                                                        $selectedValue=$(this).val();
+                                                                            if($selectedValue != ''){
+                                                                                $('.c_os_select_error').html('')
+                                                                            }else{
+                                                                                $('.c_os_select_error').html('Please select at least one Operating System/s')
+                                                                            }
+                                                                                
+                                                                    });
+
+                                                                    //end dynamic binding
+                                                                    //dynamically bind the error message for the BROWSER
+                                                                
+                                                                    $('#browser').on('change', function() {
+                                                                        $selectedValue=$(this).val();
+                                                                            if($selectedValue != ''){
+                                                                                $('.c_browser_select_error').html('')
+                                                                            }else{
+                                                                                $('.c_browser_select_error').html('Please select at least one Browser/s')
+                                                                            }
+                                                                    });
+
+                                                                    //end dynamic binding
+                                                                <?php endif ?>
+                                                                
+
                                                                 
 
                                                                 var operatingSystemSelect = $('#operatingSystem');
