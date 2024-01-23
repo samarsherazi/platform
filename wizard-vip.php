@@ -763,10 +763,8 @@ $yeesshhToken = creatToken();
                                                                         $selectedValue=$(this).val();
                                                                             if($selectedValue != ''){
                                                                                 $('.c_os_select_error').html('')
-                                                                                return false;
                                                                             }else{
                                                                                 $('.c_os_select_error').html('Please select at least one Operating System/s')
-                                                                                return false;
                                                                             }
                                                                                 
                                                                     });
@@ -778,12 +776,9 @@ $yeesshhToken = creatToken();
                                                                         $selectedValue=$(this).val();
                                                                             if($selectedValue != ''){
                                                                                 $('.c_browser_select_error').html('')
-                                                                              //  return false;
                                                                             }else{
                                                                                 $('.c_browser_select_error').html('Please select at least one Browser/s')
-                                                                               // return false;
                                                                             }
-                                                                                
                                                                     });
 
                                                                     //end dynamic binding
