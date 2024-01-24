@@ -24,7 +24,7 @@ if(isset($_POST['dosub'])){
 	if($username=='') { $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Username can not be left blank</div>'; }
 	if(strlen($username)>'129' && $error!='1'){ $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid username</div>'; }
 	if($password=='' && $error!='1') { $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Password can not be left blank</div>'; }
-	if(strlen($password)>'32' && $error!='1'){ $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid password.</div>'; }
+	if(strlen($password)>'37' && $error!='1'){ $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid password.</div>'; }
 	
 	$forceChangePassword = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$username' AND `password`='NEEDSTOBECHANGED'"));
 
