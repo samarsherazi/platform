@@ -75,7 +75,7 @@ class GoogleSheetAutomation
 
     public function __construct()
     {
-        $date = date('Y-m-d', strtotime("-1 days"));
+        $date = !empty($_GET['date']) ? $_GET['date'] : date('Y-m-d', strtotime("-1 days"));
         // Update feed reports tab
         $data = $this->getFeedReportsCSV($date);
         if ($data && !empty($data['rows'])) {
@@ -241,7 +241,7 @@ class GoogleSheetAutomation
             $response = $service->spreadsheets_values->get($this->googleSheetData['spreadsheet_id'], "$tabName!A:A");
             $dates = $response->getValues();
             if (!empty($dates)) {
-                $k = count($dates);
+                $k = count($dates) + 1;
             } else {
                 // First 2 rows need to set headers
                 $k = 3;
@@ -257,6 +257,7 @@ class GoogleSheetAutomation
                 if ($last_date_time->format('Y-m-d') === $data[0]) {
                     // Update row
                     $update_the_row = true;
+                    $k--;
                 }
             }
             // Set blue color if Saturday
@@ -279,8 +280,8 @@ class GoogleSheetAutomation
                             ],),
                             'range' => [
                                 'sheetId' => $this->googleSheetData['sheets']['daily_revenue']['sheet_id'],
-                                'startRowIndex' => $k,
-                                'endRowIndex' => $k + 2,
+                                'startRowIndex' => $k - 1,
+                                'endRowIndex' => $k + 1,
                                 'startColumnIndex' => 0,
                                 'endColumnIndex' => 10,
                             ],
