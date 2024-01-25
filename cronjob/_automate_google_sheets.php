@@ -52,7 +52,7 @@ class GoogleSheetAutomation
      * @var array
      */
     private $googleSheetData = [
-        'credentials_path' => '../credentials/silentium.json',
+        'credentials_path' => '/../credentials/silentium.json',
         'spreadsheet_id' => '1Kqzh9_U9-6y-8jhs-GZgkedvmqb0cHNCaOCPaif_Lxc',
         'sheets' => [
             'feeds_report' => [
@@ -762,7 +762,7 @@ class GoogleSheetAutomation
             require_once __DIR__ . '/vendor/autoload.php';
             // Get client
             $client = new \Google\Client();
-            $client->setAuthConfig('../credentials/silentium.json');
+            $client->setAuthConfig($this->googleSheetData['credentials_path']);
             $client->addScope(\Google\Service\Sheets::SPREADSHEETS);
             // Get sheets service
             $service = new \Google\Service\Sheets($client);
