@@ -52,7 +52,7 @@ class GoogleSheetAutomation
      * @var array
      */
     private $googleSheetData = [
-        'credentials_path' => '/../credentials/silentium.json',
+        'credentials_path' => '../credentials/silentium.json',
         'spreadsheet_id' => '1Kqzh9_U9-6y-8jhs-GZgkedvmqb0cHNCaOCPaif_Lxc',
         'sheets' => [
             'feeds_report' => [
