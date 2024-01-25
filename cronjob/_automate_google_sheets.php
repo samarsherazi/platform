@@ -76,15 +76,60 @@ class GoogleSheetAutomation
     public function __construct()
     {
         $date = !empty($_GET['date']) ? $_GET['date'] : date('Y-m-d', strtotime("-1 days"));
-        // Update feed reports tab
-        $data = $this->getFeedReportsCSV($date);
-        if ($data && !empty($data['rows'])) {
-            $this->insertFeedsReportTabData($data['rows']);
+        // Loop on
+        if (!empty($_GET['end_date'])) {
+            $begin = new \DateTime($date);
+            $end = new \DateTime($_GET['end_date']);
+            $interval = \DateInterval::createFromDateString('1 day');
+            $period = new \DatePeriod($begin, $interval, $end);
+            foreach ($period as $loop_date) {
+                $loop_date_format = $loop_date->format('Y-m-d');
+                $this->runImport($loop_date_format);
+            }
+        } else {
+            $this->runImport($date);
         }
-        // Update daily revenue report
-        $data = $this->getDailyRevenueCSV($date);
-        if ($data && !empty($data['row'])) {
-            $this->insertDailyRevenueTabData($data['row']);
+    }
+
+    /**
+     * Run the imports
+     *
+     * @param $date
+     * @return void
+     */
+    private function runImport($date)
+    {
+        if (!empty($_GET['tabs'])) {
+            $tabsToUpdate = explode(',', $_GET['tabs']);
+        } else {
+            $tabsToUpdate = ['feed_reports', 'daily_revenue', 'discrepancy'];
+        }
+        try {
+            // Update feed reports tab
+            if (in_array('feed_reports', $tabsToUpdate) || in_array('discrepancy', $tabsToUpdate)) {
+                $feeds_report = $this->getFeedReportsCSV($date);
+            }
+            if (in_array('feed_reports', $tabsToUpdate) && $feeds_report && !empty($feeds_report['rows'])) {
+                $this->insertFeedsReportTabData($feeds_report['rows']);
+            }
+            // Update daily revenue report
+            if (in_array('daily_revenue', $tabsToUpdate)) {
+                $daily_revenue = $this->getDailyRevenueCSV($date);
+                if ($daily_revenue && !empty($daily_revenue['row'])) {
+                    $this->insertDailyRevenueTabData($daily_revenue['row']);
+                }
+            }
+            // Update discrepancy of the month
+            if (in_array('discrepancy', $tabsToUpdate) && $feeds_report && !empty($feeds_report['rows'])) {
+                if (date('j', strtotime($date)) == 1) {
+                    $prev_feeds_report = $this->getFeedReportsCSV(date('Y-m-d',
+                        strtotime("-1 days", strtotime($date))));
+                }
+                $this->insertDiscrepancyTabData($date, $feeds_report['rows'],
+                    $prev_feeds_report && !empty($prev_feeds_report['rows']) ? $prev_feeds_report['rows'] : null);
+            }
+        } catch (\Exception $e) {
+            echo $e->getMessage();
         }
     }
 
@@ -137,13 +182,7 @@ class GoogleSheetAutomation
     {
         $tabName = $this->googleSheetData['sheets']['feeds_report']['tab_name'];
         try {
-            require_once __DIR__ . '/vendor/autoload.php';
-            // Get client
-            $client = new \Google\Client();
-            $client->setAuthConfig('../credentials/silentium.json');
-            $client->addScope(\Google\Service\Sheets::SPREADSHEETS);
-            // Get sheets service
-            $service = new \Google\Service\Sheets($client);
+            $service = $this->getGoogleSheetsService();
             // Clear sheet before to update data
             $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A2:D999",
                 new \Google\Service\Sheets\ClearValuesRequest());
@@ -230,13 +269,7 @@ class GoogleSheetAutomation
         }
         $tabName = $this->googleSheetData['sheets']['daily_revenue']['tab_name']; // "'Daily Revenue'";
         try {
-            require_once __DIR__ . '/vendor/autoload.php';
-            // Get client
-            $client = new \Google\Client();
-            $client->setAuthConfig('../credentials/silentium.json');
-            $client->addScope(\Google\Service\Sheets::SPREADSHEETS);
-            // Get sheets service
-            $service = new \Google\Service\Sheets($client);
+            $service = $this->getGoogleSheetsService();
             // Get last row
             $response = $service->spreadsheets_values->get($this->googleSheetData['spreadsheet_id'], "$tabName!A:A");
             $dates = $response->getValues();
@@ -336,6 +369,408 @@ class GoogleSheetAutomation
             echo $e->getMessage();
         }
         return false;
+    }
+
+    /**
+     * Insert data in discrepancy tab
+     *
+     * @param $date
+     * @param $data
+     * @param $prev_data
+     * @return false|\Google\Service\Sheets\BatchUpdateValuesResponse
+     */
+    private function insertDiscrepancyTabData($date, $data, $prev_data = null)
+    {
+        $all_cols = [
+            'D',
+            'E',
+            'F',
+            'G',
+            'H',
+            'I',
+            'J',
+            'K',
+            'L',
+            'M',
+            'N',
+            'O',
+            'P',
+            'Q',
+            'R',
+            'S',
+            'T',
+            'U',
+            'V',
+            'W',
+            'X',
+            'Y',
+            'Z',
+            'AA',
+            'AB',
+            'AC',
+            'AD',
+            'AE',
+            'AF',
+            'AG',
+            'AH',
+            'AI',
+            'AJ',
+            'AK',
+            'AL',
+            'AM',
+            'AN',
+            'AO',
+            'AP',
+            'AQ',
+            'AR',
+            'AS',
+            'AT',
+            'AU',
+            'AV',
+            'AW',
+            'AX',
+            'AY',
+            'AZ',
+            'BA',
+            'BB',
+            'BC',
+            'BD',
+            'BE',
+            'BF',
+            'BG',
+            'BH',
+            'BI',
+            'BJ',
+            'BK',
+            'BL',
+            'BM',
+            'BN',
+            'BO',
+            'BP',
+            'BQ',
+            'BR',
+            'BS',
+            'BT',
+            'BU',
+            'BV',
+            'BW',
+            'BX',
+            'BY',
+            'BZ',
+            'CA',
+            'CB',
+            'CC',
+            'CD',
+            'CE',
+            'CF',
+            'CG',
+            'CH',
+            'CI',
+            'CJ',
+            'CK',
+            'CL',
+            'CM',
+            'CN',
+            'CO',
+            'CP',
+            'CQ',
+            'CR',
+            'CS',
+            'CT',
+            'CU',
+            'CV',
+            'CW',
+            'CX',
+            'CY',
+            'CZ',
+            'DA',
+            'DB',
+            'DC',
+            'DD',
+            'DE',
+            'DF',
+            'DG',
+            'DH',
+            'DI',
+            'DJ',
+            'DK',
+            'DL',
+            'DM',
+            'DN',
+            'DO',
+            'DP',
+            'DQ',
+            'DR',
+            'DS',
+            'DT',
+            'DU',
+            'DV',
+            'DW',
+        ];
+        try {
+            // Get client
+            $service = $this->getGoogleSheetsService();
+            // Get the tab
+            $tabName = "Discrepancy " . strtoupper(date('M y', strtotime($date)));
+            $tabId = 0;
+            // Find tab
+            $tabs = $service->spreadsheets->get($this->googleSheetData['spreadsheet_id'])->getSheets();
+            foreach ($tabs as $tab) {
+                if ($tab->getProperties()->getTitle() === $tabName) {
+                    $tabId = $tab->getProperties()->getSheetId();
+                    break;
+                }
+            }
+            // Create a tab if it doesn't exist
+            $created = false;
+            $duplicated = false;
+            if (!$tabId) {
+                // Name of the tab to duplicate
+                $tabNameToDuplicate = "Discrepancy " . strtoupper(date('M y', strtotime("-1 month", strtotime($date))));
+                // Get properties of the tab to duplicate
+                $spreadsheet = $service->spreadsheets->get($this->googleSheetData['spreadsheet_id']);
+                $sheetProperties = null;
+                foreach ($spreadsheet->getSheets() as $sheet) {
+                    if ($sheet->properties->title == $tabNameToDuplicate) {
+                        $sheetProperties = $sheet->getProperties();
+                        break;
+                    }
+                }
+                if ($sheetProperties) {
+                    // Create a new tab with the same properties
+                    $duplicateRequest = new \Google\Service\Sheets\Request([
+                        'duplicateSheet' => [
+                            'sourceSheetId' => $sheetProperties->sheetId,
+                            'insertSheetIndex' => 0,
+                            'newSheetName' => $tabName,
+                        ]
+                    ]);
+                    $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateSpreadsheetRequest([
+                        'requests' => [$duplicateRequest]
+                    ]);
+                    $response = $service->spreadsheets->batchUpdate($this->googleSheetData['spreadsheet_id'], $batchUpdateRequest);
+                    $tabId = $response->getReplies()[0]->getDuplicateSheet()->getProperties()->getSheetId();
+                    $duplicated = true;
+                    // Clear dates row
+                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A1:DW1",
+                        new \Google\Service\Sheets\ClearValuesRequest());
+                    // Update first row dates
+                    $lastDayOfTheMonth = date('t', strtotime($date));
+                    $newDateFormat = date('m/---/Y', strtotime($date));
+                    $datesOfTheRow = array();
+                    for ($n = 1; $n < $lastDayOfTheMonth; $n++) {
+                        $datesOfTheRow[] = str_replace('---', $n, $newDateFormat);
+                        $datesOfTheRow[] = '';
+                        $datesOfTheRow[] = '';
+                        $datesOfTheRow[] = '';
+                    }
+                    $datesOfTheRow[] = str_replace('---', $lastDayOfTheMonth, $newDateFormat);
+                    $datesRowRange = "$tabName!G1:" . $all_cols[count($datesOfTheRow) + 2] . "1";
+                    $updateValues = new \Google\Service\Sheets\ValueRange([
+                        'range' => $datesRowRange,
+                        'majorDimension' => 'ROWS',
+                        'values' => [$datesOfTheRow],
+                    ]);
+                    $service->spreadsheets_values->update($this->googleSheetData['spreadsheet_id'], $datesRowRange, $updateValues, [
+                        'valueInputOption' => "USER_ENTERED"
+                    ]);
+                    // Clear data
+                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A3:EA999",
+                        new \Google\Service\Sheets\ClearValuesRequest());
+                } else {
+                    // Create new sheet
+                    $requests = [
+                        new \Google\Service\Sheets\Request([
+                            'addSheet' => [
+                                'properties' => [
+                                    'title' => $tabName
+                                ]
+                            ]
+                        ])
+                    ];
+                    $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateSpreadsheetRequest([
+                        'requests' => $requests
+                    ]);
+                    $response = $service->spreadsheets->batchUpdate($this->googleSheetData['spreadsheet_id'],
+                        $batchUpdateRequest);
+                    $replies = $response->getReplies();
+                    if (!empty($replies)) {
+                        $tabId = $replies[0]->getAddSheet()->getProperties()->getSheetId();
+                        $created = true;
+                    }
+                }
+            }
+            // Check tab existence
+            if ($tabId) {
+                // If created new tab then add headers
+                // Helpers
+                $as_discr_cols = [
+                    'F%d',
+                    'J%d',
+                    'N%d',
+                    'R%d',
+                    'V%d',
+                    'Z%d',
+                    'AD%d',
+                    'AH%d',
+                    'AL%d',
+                    'AP%d',
+                    'AT%d',
+                    'AX%d',
+                    'BB%d',
+                    'BF%d',
+                    'BJ%d',
+                    'BN%d',
+                    'BR%d',
+                    'BV%d',
+                    'BZ%d',
+                    'CD%d',
+                    'CH%d',
+                    'CL%d',
+                    'CP%d',
+                    'CT%d',
+                    'CX%d',
+                    'DB%d',
+                    'DF%d',
+                    'DJ%d',
+                    'DN%d',
+                    'DR%d',
+                    'DV%d'
+                ];
+                $per_day_cols = [
+                    'E%d',
+                    'I%d',
+                    'M%d',
+                    'Q%d',
+                    'U%d',
+                    'Y%d',
+                    'AC%d',
+                    'AG%d',
+                    'AK%d',
+                    'AO%d',
+                    'AS%d',
+                    'AW%d',
+                    'BA%d',
+                    'BE%d',
+                    'BI%d',
+                    'BM%d',
+                    'BQ%d',
+                    'BU%d',
+                    'BY%d',
+                    'CC%d',
+                    'CG%d',
+                    'CK%d',
+                    'CO%d',
+                    'CS%d',
+                    'CW%d',
+                    'DA%d',
+                    'DE%d',
+                    'DI%d',
+                    'DM%d',
+                    'DQ%d',
+                    'DU%d'
+                ];
+                $day = (int)date('j', strtotime($date));
+                // First col name index of the day
+                $k = ($day - 1) * 5 - ($day - 1);
+                /**
+                 * Update feeds list
+                 */
+                // Clear feed list before to update
+                $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A3:C999",
+                    new \Google\Service\Sheets\ClearValuesRequest());
+                $range1 = "$tabName!A3:C" . (count($data) + 2);
+                $range2 = "$tabName!$all_cols[$k]3:" . $all_cols[$k + 3] . (count($data) + 2);
+                // Prepare data to import
+                $feedsData = array();
+                $dataOfTheDay = array();
+                foreach ($data as $i => $row) {
+                    if (empty($row[0])) {
+                        continue;
+                    }
+                    if (!$i) {
+                        $this->feeds_report_offer_rem_feed_net = $row[20];
+                    }
+                    // Sheet row number
+                    $j = $i + 3;
+                    // Generate feeds rows data
+                    $as_discr_sheet_cols = str_replace('%d', $j,
+                        implode(',', array_slice($as_discr_cols, 0, $day)));
+                    $per_day_sheet_cols = str_replace('%d', $j, implode(',', array_slice($per_day_cols, 0, $day)));
+                    $feedsData[] = array(
+                        $row[1],
+                        '=AVERAGE(' . $as_discr_sheet_cols . ')',
+                        '=AVERAGE(' . $per_day_sheet_cols . ')'
+                    );
+                    // Only for first day
+                    if ($day === 1 && !empty($prev_data)) {
+                        $l = false;
+                        foreach ($prev_data as $m => $prevDataRow) {
+                            if ($row[1] === $prevDataRow[1]) {
+                                $l = $m;
+                                break;
+                            }
+                        }
+                        if ($l !== false) {
+                            $fourthColData = $row[20] - $prev_data[$l][20];
+                        }
+                    }
+                    // Generate rows of the day
+                    $dataOfTheDay[] = array(
+                        $row[8] / 0.7,
+                        $row[20],
+                        '=(' . $all_cols[$k + 1] . $j . '-' . $all_cols[$k] . $j . ')/' . $all_cols[$k] . $j,
+                        $day > 1 ? '=' . $all_cols[$k + 1] . $j . '-' . $all_cols[($day - 2) * 5 - ($day - 2) + 1] . $j : (isset($fourthColData) ? $fourthColData : ''),
+                    );
+                }
+                // Request body
+                $body = array(
+                    array(
+                        'range' => $range1,
+                        'values' => $feedsData,
+                    ),
+                    array(
+                        'range' => $range2,
+                        'values' => $dataOfTheDay,
+                    ),
+                );
+                // Batch update request
+                $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateValuesRequest([
+                    'valueInputOption' => "USER_ENTERED",
+                    'data' => $body
+                ]);
+                // Send request
+                $result = $service->spreadsheets_values->batchUpdate($this->googleSheetData['spreadsheet_id'],
+                    $batchUpdateRequest);
+                return $result;
+            }
+        } catch (\Exception $e) {
+            echo $e->getMessage();
+        }
+        return false;
+    }
+
+    /**
+     * Get google sheets client service
+     *
+     * @return \Google\Service\Sheets|false
+     * @throws \Google\Exception
+     */
+    private function getGoogleSheetsService()
+    {
+        try {
+            require_once __DIR__ . '/vendor/autoload.php';
+            // Get client
+            $client = new \Google\Client();
+            $client->setAuthConfig('../credentials/silentium.json');
+            $client->addScope(\Google\Service\Sheets::SPREADSHEETS);
+            // Get sheets service
+            $service = new \Google\Service\Sheets($client);
+            return $service;
+        } catch (\Google\Exception $e) {
+            echo $e->getMessage();
+            return false;
+        }
     }
 
     /**
