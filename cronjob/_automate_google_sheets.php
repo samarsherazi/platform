@@ -126,7 +126,7 @@ class GoogleSheetAutomation
                         strtotime("-1 days", strtotime($date))));
                 }
                 $this->insertDiscrepancyTabData($date, $feeds_report['rows'],
-                    $prev_feeds_report && !empty($prev_feeds_report['rows']) ? $prev_feeds_report['rows'] : null);
+                    isset($prev_feeds_report) && !empty($prev_feeds_report['rows']) ? $prev_feeds_report['rows'] : null);
             }
         } catch (\Exception $e) {
             echo $e->getMessage();
