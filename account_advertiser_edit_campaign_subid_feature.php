@@ -1517,7 +1517,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 }
 
                                 $subidnew1 = substr($subb, strpos($subb, '.'));
-                                $subidnew = ltrim($subidnew1, '.');
+                                $subidnew = trim(ltrim($subidnew1, '.'));
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
                             }
@@ -1546,7 +1546,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     mysql_query($updateblacklist);
                                 }
                                 $subidnew1 = substr($subb, strpos($subb, '.'));
-                                $subidnew = ltrim($subidnew1, '.');
+                                $subidnew = trim(ltrim($subidnew1, '.'));
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
                             }
@@ -2279,6 +2279,30 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
+                                <!-- -------------------new buttons----------------  -->
+
+                                <div class="row form-group">
+                                    <div class="col-md-3" align="right">
+                                        <label>Modify campaign Bid Specialization :</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div class="radio radio-inline" style="width:25%">
+                                            <a  class="btn btn-info outline" href="account_advertiser_edit_campaign_targets.php?id=<?php echo $id; ?>">
+                                                Publisher Bid Specialization
+                                            </a>
+                                        </div>
+
+                                        <div class="radio radio-inline" style="width:25%">
+                                            <a class="btn btn-info outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
+                                                Subid Bid Specialization
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                               <!-- ----------------- new buttons end-------------- -->
+                           </div>
 
                                 
                                 
