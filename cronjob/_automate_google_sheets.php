@@ -106,17 +106,15 @@ class GoogleSheetAutomation
         }
         try {
             // Update feed reports tab
-            if (in_array('feed_reports', $tabsToUpdate) || in_array('discrepancy', $tabsToUpdate)) {
-                $feeds_report = $this->getFeedReportsCSV($date);
-            }
+            $feeds_report = $this->getFeedReportsCSV($date);
             if (in_array('feed_reports', $tabsToUpdate) && $feeds_report && !empty($feeds_report['rows'])) {
                 $this->insertFeedsReportTabData($feeds_report['rows']);
             }
             // Update daily revenue report
-            if (in_array('daily_revenue', $tabsToUpdate)) {
+            if (in_array('daily_revenue', $tabsToUpdate) && $feeds_report && !empty($feeds_report['rows'])) {
                 $daily_revenue = $this->getDailyRevenueCSV($date);
                 if ($daily_revenue && !empty($daily_revenue['row'])) {
-                    $this->insertDailyRevenueTabData($daily_revenue['row']);
+                    $this->insertDailyRevenueTabData($date, $feeds_report['rows'], $daily_revenue['row']);
                 }
             }
             // Update discrepancy of the month
@@ -192,7 +190,7 @@ class GoogleSheetAutomation
                 if (empty($row[0])) {
                     continue;
                 }
-                if (!$i) {
+                if ($row[1] === 'Offers') {
                     $this->feeds_report_offer_rem_feed_net = $row[20];
                 }
                 $values[] = array($row[1], $row[8], '=B' . ($i + 2) . '/0.7', $row[20]);
@@ -259,39 +257,36 @@ class GoogleSheetAutomation
     /**
      * Insert data into daily revenue sheet
      *
+     * @param $date
      * @param $data
      * @return false|\Google\Service\Sheets\AppendValuesResponse
      */
-    private function insertDailyRevenueTabData($data)
+    private function insertDailyRevenueTabData($date, $feeds_reports, $data)
     {
         if (empty($data) || empty($data[0])) {
             return false;
         }
-        $tabName = $this->googleSheetData['sheets']['daily_revenue']['tab_name']; // "'Daily Revenue'";
+        $tabName = $this->googleSheetData['sheets']['daily_revenue']['tab_name'];
         try {
             $service = $this->getGoogleSheetsService();
             // Get last row
             $response = $service->spreadsheets_values->get($this->googleSheetData['spreadsheet_id'], "$tabName!A:A");
             $dates = $response->getValues();
+            $update_the_row = false;
             if (!empty($dates)) {
                 $k = count($dates) + 1;
+                // Find the date if already exists
+                $formatOfDate = date('j F', strtotime($date));
+                for ($i = count($dates) - 1; $i >= 0; $i--) {
+                    if ($dates[$i][0] === $formatOfDate) {
+                        $update_the_row = true;
+                        $k = $i + 1;
+                        break;
+                    }
+                }
             } else {
-                // First 2 rows need to set headers
+                // First 2 - headers
                 $k = 3;
-            }
-            // Check last date
-            $update_the_row = false;
-            if (!empty($dates) && count($dates) > 2 && !empty($dates[count($dates) - 1][0])) {
-                $last_date = $dates[count($dates) - 1][0];
-                $last_date_time = \DateTime::createFromFormat('j F', $last_date);
-                if (!$last_date_time) {
-                    $last_date_time = \DateTime::createFromFormat('m/d/Y', $last_date);
-                }
-                if ($last_date_time->format('Y-m-d') === $data[0]) {
-                    // Update row
-                    $update_the_row = true;
-                    $k--;
-                }
             }
             // Set blue color if Saturday
             if (!$update_the_row && date('w', strtotime($data[0])) == 6) {
@@ -323,6 +318,18 @@ class GoogleSheetAutomation
                     ],
                 ]);
                 $service->spreadsheets->batchUpdate($this->googleSheetData['spreadsheet_id'], $formatChangeRequestBody);
+            }
+            // Find offers rem feed net
+            if (!$this->feeds_report_offer_rem_feed_net && !empty($feeds_reports)) {
+                foreach ($feeds_reports as $row) {
+                    if (empty($row[0])) {
+                        continue;
+                    }
+                    if ($row[1] === 'Offers') {
+                        $this->feeds_report_offer_rem_feed_net = $row[20];
+                        break;
+                    }
+                }
             }
             // Prepare data to import
             $values = [
@@ -688,7 +695,7 @@ class GoogleSheetAutomation
                     if (empty($row[0])) {
                         continue;
                     }
-                    if (!$i) {
+                    if ($row[1] === 'Offers') {
                         $this->feeds_report_offer_rem_feed_net = $row[20];
                     }
                     // Sheet row number
