@@ -870,7 +870,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $subidArray=[];
 
                 foreach ($subiddd as $id){
-                    $subidArray = trim(ltrim($id,'.'));
+                    //to remove the spaces inside a subid as well
+                    $elementWithoutspaces = str_replace(' ', '', $id);
+                    //
+                    $subidArray = trim(ltrim($elementWithoutspaces,'.'));
                 }
                 $subidUniqueArray = array_unique($subidArray);                
 
