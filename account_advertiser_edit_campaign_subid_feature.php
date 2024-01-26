@@ -864,9 +864,24 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                        $subid = 'black';        
                     }  
                    
-
+                $duplicateSubids = '0';    
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']);
                 $subiddd = array_filter($subiddd, 'trim');
+                $subidArray=[];
+
+                foreach ($subiddd as $id){
+                    $subidArray = trim(ltrim($id,'.'));
+                }
+                $subidUniqueArray = array_unique($subidArray);                
+
+                if(count($subidUniqueArray) != count($subidArray)){
+                    $duplicateSubids = '1';  
+                }else{
+                    $subiddd = $subidUniqueArray;
+                }
+
+                
+
                  if($subid != 'all' ){
                     foreach($subiddd as $subidcheck){
                      
@@ -1127,7 +1142,14 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     <p>Please add the publishers ID. </p>
                 </div>
                 ';      
-                // }else if(is_null($campaign['budget']) && $budget <1){
+                }else if($duplicateSubids== '1'){
+                    echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Duplicate subids error </p>
+                    </div>
+                    ';      
                 }else if( $campaign['budget'] == '0' && $budget <1 && ($checkbudget == 1)){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
