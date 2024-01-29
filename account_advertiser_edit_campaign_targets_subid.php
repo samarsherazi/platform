@@ -190,7 +190,7 @@ if( ($subidQueryBlackResult)){
 
                     foreach ($pubSubArray as $pubsubid) {
                       $pubsubid = strtolower ( str_replace(" ", "", $pubsubid)); 
-                        $uniqueArray[] = $pubsubid;
+                      $uniqueArray[] = trim($pubsubid);
                     }
                     
                     
