@@ -864,25 +864,25 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                        $subid = 'black';        
                     }  
                    
-                $duplicateSubids = '0';    
+
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']);
                 $subiddd = array_filter($subiddd, 'trim');
-                $subidArray=[];
+                $uniqueSubidArray = [];
 
-                foreach ($subiddd as $id){
-                    //to remove the spaces inside a subid as well
-                    $elementWithoutspaces = str_replace(' ', '', $id);
-                    //
-                    $subidArray = trim(ltrim($elementWithoutspaces,'.'));
+                $duplicateArrayCheck = false;
+
+                foreach($subiddd as $id){
+                    $newId = str_replace(" ","",$id);
+                    $uniqueSubidArray[] = $newId;
                 }
-                $subidUniqueArray = array_unique($subidArray);                
 
-                if(count($subidUniqueArray) != count($subidArray)){
-                    $duplicateSubids = '1';  
+                $checkArray = array_unique($uniqueSubidArray);
+
+                if(count($checkArray) != count($uniqueSubidArray) ){
+                    $duplicateArrayCheck = true;
                 }else{
-                    $subiddd = $subidUniqueArray;
+                    $subiddd = $uniqueSubidArray;
                 }
-
                 
 
                  if($subid != 'all' ){
@@ -1073,7 +1073,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     <p>Enter your campaign title.</p>
                 </div>
                 ';
-                }else if($duplictaesubid == '1'){
+                }else if($duplicateArrayCheck == true){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
