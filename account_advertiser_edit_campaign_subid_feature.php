@@ -2304,7 +2304,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
-                                <!-- -------------------new buttons----------------  -->
+                                <!-- ----------------- Subid Bid Specialization ---------------- -->
                                 <style>
                                     .btn-outline {
                                         background-color: transparent;
@@ -2324,9 +2324,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                     </div>
                                 </div>
-
-
-                               <!-- ----------------- new buttons end-------------- -->
+                               <!-- ----------------- Subid Bid Specialization ---------------- -->
                            </div>
 
                                 
