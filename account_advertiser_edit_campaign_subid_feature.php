@@ -872,7 +872,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 $duplicateArrayCheck = false;
 
                 foreach($subiddd as $subid){
+                    $newId = strtolower(str_replace(" ","",$subid));
                     $newId = str_replace(" ","",$subid);
+                    $newId = trim($newId);
                     $uniqueSubidArray[] = $newId;
                 }
 

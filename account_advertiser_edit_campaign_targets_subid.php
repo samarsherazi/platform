@@ -189,7 +189,7 @@ if( ($subidQueryBlackResult)){
                     $pubSubArray = explode(",",$publishersubidcampaigns);
 
                     foreach ($pubSubArray as $pubsubid) {
-                        $pubsubid = str_replace(" ", "", $pubsubid);  // Remove double quotation marks
+                      $pubsubid = strtolower ( str_replace(" ", "", $pubsubid)); 
                         $uniqueArray[] = $pubsubid;
                     }
                     
