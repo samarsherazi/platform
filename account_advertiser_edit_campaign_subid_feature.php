@@ -2305,20 +2305,20 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 </div>
 
                                 <!-- -------------------new buttons----------------  -->
-
+                                <style>
+                                    .btn-outline {
+                                        background-color: transparent;
+                                        color: #00c0ef;
+                                        border: 1px solid;
+                                    }
+                                </style>
                                 <div class="row form-group">
                                     <div class="col-md-3" align="right">
                                         <label>Modify campaign Bid Specialization :</label>
                                     </div>
                                     <div class="col-md-8">
-                                        <div class="radio radio-inline" style="width:25%">
-                                            <a  class="btn btn-info outline" href="account_advertiser_edit_campaign_targets.php?id=<?php echo $id; ?>">
-                                                Publisher Bid Specialization
-                                            </a>
-                                        </div>
-
-                                        <div class="radio radio-inline" style="width:25%">
-                                            <a class="btn btn-info outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
                                                 Subid Bid Specialization
                                             </a>
                                         </div>
