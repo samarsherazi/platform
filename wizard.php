@@ -4573,14 +4573,15 @@ $yeesshhToken = creatToken();
 
         //     return false;
         // }
-        // Daily budget validation
+        // Daily budget validation (is not a required data)
         const dailyBudget = $('#daily_budget').val();
-        if(!dailyBudget){
-            $('.daily_budget_erro').html('Please add Daily Budget');
-            return false;
-        } else if (isNaN(+dailyBudget)) {
-            $('.daily_budget_erro').html('Please type a valid budget');
-            return false;
+        if (dailyBudget) {
+            if (isNaN(+dailyBudget)) {
+                $('.daily_budget_erro').html('Please type a valid budget');
+                return false;
+            } else {
+                $('.daily_budget_erro').html('');
+            }
         } else {
             $('.daily_budget_erro').html('');
         }
