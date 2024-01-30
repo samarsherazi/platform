@@ -580,25 +580,25 @@ $yeesshhToken = creatToken();
                                                 <div class="option_sec disable trafficwrapper">
 
                                                  <?php if($isVIP != 1): ?>
-                                                    <h5>Type of traffic</h5>
-                                                    <div class="d-flex align-items-center">
-
-                                                        <div class="option_item" id="mainstream_traffic_wrapper">
-                                                            <label class="opt_selt">Mainstream
-                                                                <input type="radio" id="mainstream_traffic"
-                                                                       name="traffic" value="Mainstream" required>
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                        <!--  this class for checkbox if required in future ( checkvalue ) -->
-                                                        <div class="option_item" id="adult_main_wrapper_as">
-                                                            <label class="opt_selt">Adult
-                                                                <input type="radio" value="Adult" name="traffic"
-                                                                       required id="adult_traffice">
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
+                                                     <h5>Type of traffic</h5>
+                                                     <div class="d-flex align-items-center">
+                                                         <div class="option_item" id="mainstream_traffic_wrapper">
+                                                             <label class="opt_selt">Mainstream
+                                                                 <input type="radio" id="mainstream_traffic"
+                                                                        name="traffic" value="Mainstream" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                         <!--  this class for checkbox if required in future ( checkvalue ) -->
+                                                         <div class="option_item" id="adult_main_wrapper_as">
+                                                             <label class="opt_selt">Adult
+                                                                 <input type="radio" id="adult_traffice" name="traffic"
+                                                                        value="Adult" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                     </div>
+                                                     <p class="error c_traffic_erro"></p>
                                                  <?php endif ?>
 
 
@@ -4167,16 +4167,14 @@ $yeesshhToken = creatToken();
 
 
             //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
-            <?php if($isVIP == 0 ){  ?>
-
-                if (!$("input[name=traffic]:checked").val()) {
-
-                    $('.c_traffic_erro').html('Please Select the Type of traffic');
-                    return false;
-                }
-
-
-                <?Php } ?>
+	        <?php if ($isVIP != 1 ) {  ?>
+            if (!$("input[name=traffic]:checked").val()) {
+                $('.c_traffic_erro').html('Please select traffic type');
+                return false;
+            } else {
+                // Error message removing on click of the radio buttons
+            }
+	        <?php } ?>
 
             <?php if($isVIP == 1 ){ ?>
 
