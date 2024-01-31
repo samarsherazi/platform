@@ -1267,6 +1267,11 @@ if($msg == 2){
                                                         echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
                                                         echo '<option value="Paused">Paused</option></select>';
 
+                                                    }else if ($row["status"]=="Pending") {
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                                                        <option disabled>Active</option>
+                                                        <option disabled>Paused</option>';
+                                                        echo '<option disabled selected>Pending</option></select>';
                                                     }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
                                                         echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
                                                         echo '<option  disabled selected >Paused</option></select>';
