@@ -399,6 +399,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         line-height: 14px;
                     }
                 }
+                /*Made categories readonly*/
+                #s2id_category {
+                    pointer-events: none;
+                }
         </style>
         <!--[if lt IE 9]>
                 <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
