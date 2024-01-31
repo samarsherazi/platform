@@ -2359,7 +2359,7 @@ $yeesshhToken = creatToken();
 <!-- Country Select 2 Define --->
 
 <script type="text/javascript">
-
+    var isVIP = <?php echo $isVIP ? 'true' : 'false' ?>;
     var $exampleMulti = $('#country').select2({
 
         placeholder: "Select a Country",
@@ -2498,7 +2498,7 @@ $yeesshhToken = creatToken();
         let maxbiidd = $('#wizardpagecpmcehcke').val();
         let selectedcountry = $(this).val();
         if (maxbiidd > 10) {
-            if (selectedcountry.length > 1) {
+            if (selectedcountry.length > 1 && isVIP) {
                 $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
                 return false;
             } else if (selectedcountry == "") {
@@ -4600,7 +4600,7 @@ $yeesshhToken = creatToken();
             $('.c_cpm_budget_erro').html('');
         }
 
-        if ((maxbid > 10) && (asfsdgd.length > 1)) {
+        if ((maxbid > 10) && (asfsdgd.length > 1) && isVIP) {
             $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
 
             return false;
@@ -4911,7 +4911,7 @@ $yeesshhToken = creatToken();
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
 
-        if ((maxbid > 10) && (country.length > 1)) {
+        if ((maxbid > 10) && (country.length > 1) && isVIP) {
 
             $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
             $('.loader').hide();
@@ -5904,7 +5904,7 @@ $yeesshhToken = creatToken();
         }
 
         if (as > 10) {
-            if ($("#country").val().length > 1) {
+            if ($("#country").val().length > 1 && isVIP) {
                 $("#country").val(null).trigger("change");
                 $('.c_country_erro').text('Please limit your targeting to ONE only country. (error message source: high CPM)');
             }
