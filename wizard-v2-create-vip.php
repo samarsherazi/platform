@@ -486,6 +486,8 @@ if ($_POST['platformType'] == "myDsp") {
             foreach ($vipDomain as $domainValue) {
                 mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");
             }
+            
+            mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','0')");
         } else {
             mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
         }
