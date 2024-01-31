@@ -183,10 +183,29 @@ if( ($subidQueryBlackResult)){
                     $publishersubidcampaigns = htmlspecialchars(strip_tags($_REQUEST['publishersubidcampaigns']),ENT_QUOTES);
                     $publishersubidcampaigns = ltrim(rtrim($publishersubidcampaigns, "}"), "{");
 
+                    $uniqueArray = []; 
+
+                    $pubSubArray = [];
+                    $pubSubArray = explode(",",$publishersubidcampaigns);
+
+                    foreach ($pubSubArray as $pubsubid) {
+                      $pubsubid = strtolower ( str_replace(" ", "", $pubsubid)); 
+                      $uniqueArray[] = trim($pubsubid);
+                    }
+                    
+                    
+                    $checkArray = array_unique($uniqueArray);
+
+                   
     				if($publishersubidcampaigns==""){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Campaigns need to target at least one publisher.</p>
+                        </div>';
+                      }elseif(count($uniqueArray) != count($checkArray)){
+                        echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Duplicate subids not allowed.</p>
                         </div>';
                     }else{
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
