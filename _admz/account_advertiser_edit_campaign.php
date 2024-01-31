@@ -367,6 +367,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         line-height: 14px;
                     }
                 }
+                /*Hide disabled OS options*/
+                .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+                    display: none;
+                }
         </style>
         <!--[if lt IE 9]>
                 <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>

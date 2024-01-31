@@ -253,7 +253,10 @@ $yeesshhToken = creatToken();
         .campaign_form .option_sec h5{
             justify-content: flex-start;
         }
-
+        /*Hide disabled OS options*/
+        .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+            display: none;
+        }
     </style>
 
 </head>
