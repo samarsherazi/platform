@@ -4602,11 +4602,10 @@ $yeesshhToken = creatToken();
             $('.c_cpm_budget_erro').html('');
         }
 
-        if ((maxBid > 10) && (asfsdgd.length > 1) && isVIP) {
-            $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
+        if (asfsdgd.length > 1 && isVIP) {
+            $('.c_country_erro').html('Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
-
 
         $(".steps_tab li:nth-child(4) img").attr("src", "./wizard-v2/images/Jelly_active.png");
 
