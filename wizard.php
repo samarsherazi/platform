@@ -4598,7 +4598,7 @@ $yeesshhToken = creatToken();
         }
         // More than one country check for VIP+COUPON users did already
         if ((maxBid > 10 || isVIP) && selectedCountries.length > 1) {
-            $('.c_country_erro').html('Due to your CPM bid, please limit your targeting to only one country');
+            $('.c_country_erro').html(maxBid > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
             return false;
         }
 
