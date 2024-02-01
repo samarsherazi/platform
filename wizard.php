@@ -2503,7 +2503,7 @@ $yeesshhToken = creatToken();
         let selectedcountry = $(this).val();
         if (maxbiidd > 10) {
             if (selectedcountry.length > 1 && isVIP) {
-                $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
+                $('.c_country_erro').html('Due to your CPM bid, please limit your targeting to only one country');
                 return false;
             } else if (selectedcountry == "") {
                 $('.c_country_erro').html('Please Choose atleast one Country');
@@ -4906,9 +4906,9 @@ $yeesshhToken = creatToken();
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
 
-        if ((maxbid > 10) && (country.length > 1) && isVIP) {
+        if ((maxbid > 10 || isVIP) && (country.length > 1)) {
 
-            $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
+            $('.c_country_erro').html(maxbid > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
             $('.loader').hide();
             $('.full_campaing_list').show();
             $('.success_section').hide();
@@ -5898,11 +5898,9 @@ $yeesshhToken = creatToken();
             $('.c_cpm_budget_erro').html('');
         }
 
-        if (as > 10) {
-            if ($("#country").val().length > 1 && isVIP) {
-                $("#country").val(null).trigger("change");
-                $('.c_country_erro').text('Please limit your targeting to ONE only country. (error message source: high CPM)');
-            }
+        if ((as > 10 || isVIP) && $("#country").val().length > 1) {
+            $("#country").val(null).trigger("change");
+            $('.c_country_erro').text(as > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
         } else {
             $('.c_country_erro').html('');
         }
