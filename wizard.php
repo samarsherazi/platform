@@ -2513,11 +2513,11 @@ $yeesshhToken = creatToken();
         let maxbiidd = $('#wizardpagecpmcehcke').val();
         let selectedcountry = $(this).val();
         if (maxbiidd > 10) {
-            if (selectedcountry.length > 1 && isVIP) {
-                $('.c_country_erro').html('Due to your CPM bid, please limit your targeting to only one country');
+            if (selectedcountry.length > 1) {
+                $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
                 return false;
-            } else if (selectedcountry == "") {
-                $('.c_country_erro').html('Please Choose atleast one Country');
+            } else if (!selectedcountry.length) {
+                $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
                 return false;
             } else {
                 $('.c_country_erro').html('');
@@ -2525,7 +2525,12 @@ $yeesshhToken = creatToken();
         }
         if (maxbiidd <= 10) {
             if (selectedcountry.length >= 1) {
-                $('.c_country_erro').html('');
+                if (selectedcountry.length > 1 && isVIP) {
+                    $('.c_country_erro').html('Please limit your targeting to only one country');
+                    return false;
+                } else {
+                    $('.c_country_erro').html('');
+                }
             }
         }
 
@@ -4609,7 +4614,7 @@ $yeesshhToken = creatToken();
         }
         // More than one country check for VIP+COUPON users did already
         if ((maxBid > 10 || isVIP) && selectedCountries.length > 1) {
-            $('.c_country_erro').html(maxBid > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
+            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
 
@@ -4919,7 +4924,7 @@ $yeesshhToken = creatToken();
 
         if ((maxbid > 10 || isVIP) && (country.length > 1)) {
 
-            $('.c_country_erro').html(maxbid > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
+            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             $('.loader').hide();
             $('.full_campaing_list').show();
             $('.success_section').hide();
@@ -5911,7 +5916,7 @@ $yeesshhToken = creatToken();
 
         if ((as > 10 || isVIP) && $("#country").val().length > 1) {
             $("#country").val(null).trigger("change");
-            $('.c_country_erro').text(as > 10 ? 'Due to your CPM bid, please limit your targeting to only one country' : 'Please limit your targeting to only one country');
+            $('.c_country_erro').text(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
         } else {
             $('.c_country_erro').html('');
         }
