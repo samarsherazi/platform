@@ -253,7 +253,10 @@ $yeesshhToken = creatToken();
         .campaign_form .option_sec h5{
             justify-content: flex-start;
         }
-
+        /*Hide disabled OS options*/
+        .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+            display: none;
+        }
     </style>
 
 </head>
@@ -580,25 +583,25 @@ $yeesshhToken = creatToken();
                                                 <div class="option_sec disable trafficwrapper">
 
                                                  <?php if($isVIP != 1): ?>
-                                                    <h5>Type of traffic</h5>
-                                                    <div class="d-flex align-items-center">
-
-                                                        <div class="option_item" id="mainstream_traffic_wrapper">
-                                                            <label class="opt_selt">Mainstream
-                                                                <input type="radio" id="mainstream_traffic"
-                                                                       name="traffic" value="Mainstream" required>
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                        <!--  this class for checkbox if required in future ( checkvalue ) -->
-                                                        <div class="option_item" id="adult_main_wrapper_as">
-                                                            <label class="opt_selt">Adult
-                                                                <input type="radio" value="Adult" name="traffic"
-                                                                       required id="adult_traffice">
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
+                                                     <h5>Type of traffic</h5>
+                                                     <div class="d-flex align-items-center">
+                                                         <div class="option_item" id="mainstream_traffic_wrapper">
+                                                             <label class="opt_selt">Mainstream
+                                                                 <input type="radio" id="mainstream_traffic"
+                                                                        name="traffic" value="Mainstream" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                         <!--  this class for checkbox if required in future ( checkvalue ) -->
+                                                         <div class="option_item" id="adult_main_wrapper_as">
+                                                             <label class="opt_selt">Adult
+                                                                 <input type="radio" id="adult_traffice" name="traffic"
+                                                                        value="Adult" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                     </div>
+                                                     <p class="error c_traffic_erro"></p>
                                                  <?php endif ?>
 
 
@@ -659,6 +662,7 @@ $yeesshhToken = creatToken();
                                                                         <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
                                                                         <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
                                                                         <option value="0" class="pc__os" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other PC OS</option>
+                                                                        <option value="13" class="mobile__os disabledDiv" <? if(in_array('13',$opsysarr)){ echo 'selected'; } ?>>IOS</option>
                                                                         <option value="2" class="mobile__os disabledDiv" <? if(in_array('2',$opsysarr)){ echo 'selected'; } ?>>Android</option>
                                                                         <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
                                                                         <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
@@ -4167,16 +4171,14 @@ $yeesshhToken = creatToken();
 
 
             //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
-            <?php if($isVIP == 0 ){  ?>
-
-                if (!$("input[name=traffic]:checked").val()) {
-
-                    $('.c_traffic_erro').html('Please Select the Type of traffic');
-                    return false;
-                }
-
-
-                <?Php } ?>
+	        <?php if ($isVIP != 1 ) {  ?>
+            if (!$("input[name=traffic]:checked").val()) {
+                $('.c_traffic_erro').html('Please select traffic type');
+                return false;
+            } else {
+                // Error message removing on click of the radio buttons
+            }
+	        <?php } ?>
 
             <?php if($isVIP == 1 ){ ?>
 
@@ -4573,36 +4575,35 @@ $yeesshhToken = creatToken();
 
         //     return false;
         // }
-
-
-        // var daily_budget = $('#daily_budget').val();
-
-        // if(daily_budget == ''){
-        //     $('.daily_budget_erro').html('Please add Daily Budget');
-
-        //     return false;
-        // }
-
-
-        var maxbid = $('input[name="maxbid"]').val();
-
-
-        if (maxbid == '') {
-
+        // Daily budget validation (is not a required data)
+        const dailyBudget = $('#daily_budget').val();
+        if (dailyBudget) {
+            if (isNaN(+dailyBudget)) {
+                $('.daily_budget_erro').html('Please type a valid budget');
+                return false;
+            } else {
+                $('.daily_budget_erro').html('');
+            }
+        } else {
+            $('.daily_budget_erro').html('');
+        }
+        // CPM validation
+        const maxBid = $('input[name="maxbid"]').val();
+        if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
-
             return false;
-        } else if (maxbid == 0 || maxbid < 0.01) {
+        } else if (isNaN(+maxBid)) {
+            $('.c_cpm_budget_erro').html('Please type a valid CPM');
+            return false;
+        } else if (+maxBid < 0.01) {
             $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
             return false;
-
         } else {
             $('.c_cpm_budget_erro').html('');
         }
 
-        if ((maxbid > 10) && (asfsdgd.length > 1) && isVIP) {
+        if ((maxBid > 10) && (asfsdgd.length > 1) && isVIP) {
             $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
-
             return false;
         }
 
