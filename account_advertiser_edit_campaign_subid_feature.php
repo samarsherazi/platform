@@ -1397,8 +1397,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 </div>';
                     
                     
-                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php.php?msg=success");
-                 // header("Location:account_advertiser_campaigns.php.php?msg=success");
+                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
+                 // header("Location:account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
             
     
