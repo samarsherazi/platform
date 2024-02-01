@@ -30,17 +30,23 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
                     $status_val=" AND `status`!= 'Active'";
                }
             } 
-            if(($_GET['ends'])!="Set Enabled")
+            if(($_GET['ends'])!="Set Status")
             {   $ends=$_GET['ends'];
                 if(!empty($_GET['selectedid']))
                 {
                     $selectedid=$_GET['selectedid'];
-
-                    if( $ends == 'Yes'){
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$selectedid')");
+                    $arIds = explode(',', $selectedid);
+                    // ** Simple Integer validation.
+                    foreach($arIds as $k=>$idItem) {
+                        $tmpId = ($idItem * 1);
+                        if("$tmpId" != "$idItem") unset($arIds[$k]);
                     }
-                    else{
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$selectedid')");
+                    $selectedid = implode("', '", $arIds);
+
+                    if( $ends == 'Active' ) {
+                        $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Paused'");
+                    } else if( $ends == 'Paused' ) {
+                        $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Active'");
                     }
                 }
                 
@@ -128,6 +134,11 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
             echo '<option value="Paused">Paused</option></select>';
 
+        } else if ($row['status'] == 'Pending') {
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                    <option disabled>Active</option>
+                    <option disabled>Paused</option>';
+            echo '<option disabled selected>Pending</option></select>';
         }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
             echo '<option  disabled selected >Paused</option></select>';
@@ -227,8 +238,12 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
 
             if(campain_id == ""){
                 $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
-                
                 $('#selected_id_val').attr("val","");
+                $('#ends').parent().addClass('disabled');
+                $('#ends').attr('disabled', true);
+            } else {
+                $('#ends').parent().removeClass('disabled');
+                $('#ends').attr('disabled', false);
             }
 
 

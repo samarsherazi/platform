@@ -399,6 +399,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         line-height: 14px;
                     }
                 }
+                /*Hide disabled OS options*/
+                .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+                    display: none;
+                }
                 /*Made categories readonly*/
                 #s2id_category {
                     pointer-events: none;
