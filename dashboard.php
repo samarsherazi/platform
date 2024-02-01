@@ -25,7 +25,17 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$u
         //exit;
     }
 //}
+//Get the advertiser_id that will be used in $ Funds link in the common_munue
+$platform_advertiser_id = NULL;
+$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
 
+if (mysql_num_rows($getAdvertiserId) > 0) {
+ 
+    $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
+    $platform_advertiser_id = $getPlatform_id['platform_user_id'];
+}
+
+//
 
 
 $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = ".$q["id"]." and platform_name = 'my.yeesshh'");
