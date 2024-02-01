@@ -253,7 +253,10 @@ $yeesshhToken = creatToken();
         .campaign_form .option_sec h5{
             justify-content: flex-start;
         }
-
+        /*Hide disabled OS options*/
+        .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+            display: none;
+        }
     </style>
 
 </head>
@@ -659,6 +662,7 @@ $yeesshhToken = creatToken();
                                                                         <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
                                                                         <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
                                                                         <option value="0" class="pc__os" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other PC OS</option>
+                                                                        <option value="13" class="mobile__os disabledDiv" <? if(in_array('13',$opsysarr)){ echo 'selected'; } ?>>IOS</option>
                                                                         <option value="2" class="mobile__os disabledDiv" <? if(in_array('2',$opsysarr)){ echo 'selected'; } ?>>Android</option>
                                                                         <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
                                                                         <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
@@ -4571,36 +4575,35 @@ $yeesshhToken = creatToken();
 
         //     return false;
         // }
-
-
-        // var daily_budget = $('#daily_budget').val();
-
-        // if(daily_budget == ''){
-        //     $('.daily_budget_erro').html('Please add Daily Budget');
-
-        //     return false;
-        // }
-
-
-        var maxbid = $('input[name="maxbid"]').val();
-
-
-        if (maxbid == '') {
-
+        // Daily budget validation (is not a required data)
+        const dailyBudget = $('#daily_budget').val();
+        if (dailyBudget) {
+            if (isNaN(+dailyBudget)) {
+                $('.daily_budget_erro').html('Please type a valid budget');
+                return false;
+            } else {
+                $('.daily_budget_erro').html('');
+            }
+        } else {
+            $('.daily_budget_erro').html('');
+        }
+        // CPM validation
+        const maxBid = $('input[name="maxbid"]').val();
+        if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
-
             return false;
-        } else if (maxbid == 0 || maxbid < 0.01) {
+        } else if (isNaN(+maxBid)) {
+            $('.c_cpm_budget_erro').html('Please type a valid CPM');
+            return false;
+        } else if (+maxBid < 0.01) {
             $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
             return false;
-
         } else {
             $('.c_cpm_budget_erro').html('');
         }
 
-        if ((maxbid > 10) && (asfsdgd.length > 1)) {
+        if ((maxBid > 10) && (asfsdgd.length > 1)) {
             $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
-
             return false;
         }
 

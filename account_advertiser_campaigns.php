@@ -1053,14 +1053,14 @@ if($ds){
                           
                           <div class="disabled pull-left">
                               <select id="ends" class="pull-left enable_disable_select_option" disabled>
-                                  <option >Set Enabled</option>
-                                  <option class="select_active_url_option">Yes</option>
-                                  <option class="select_pause_url_option">No</option>
+                                  <option selected>Set Status</option>
+                                  <option>Active</option>
+                                  <option>Paused</option>
                               </select>
                           </div>
-                          <!-- <div class="pull-left">
+                          <div class="pull-left">
                             <h5 id="selected_id_val" style="display:none;"></h5>
-                          </div> -->
+                          </div>
 
 
                         <!--  <a id="b6" class="btn btn-sm btn-default pull-right disabled" style="margin-right:3px;" href=""><i class="fa fa-pause fa-fw"></i> Pause</a>
@@ -1267,6 +1267,11 @@ if($msg == 2){
                                                         echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
                                                         echo '<option value="Paused">Paused</option></select>';
 
+                                                    }else if ($row["status"]=="Pending") {
+                                                        echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select">
+                                                        <option disabled>Active</option>
+                                                        <option disabled>Paused</option>';
+                                                        echo '<option disabled selected>Pending</option></select>';
                                                     }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
                                                         echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
                                                         echo '<option  disabled selected >Paused</option></select>';
@@ -1506,15 +1511,21 @@ if($msg == 2){
     }
 
     function fetchData(){
-            $(".customloader").css("display","block");
-            $("#websites_wrapper").hide();
+        $(".customloader").css("display","block");
+        $("#websites_wrapper").hide();
         var selected_id_val = $('#selected_id_val').attr("val");
         var campaignlist = $('#campaignlist').val();
         var ends = $('#ends').val();
         $.ajax({  
             cache:false,        
             type:"GET",
-            url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val,  
+            url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val,
+            complete: function() {
+                $('#ends').parent().addClass('disabled');
+                $('#ends').attr('disabled', true);
+                $('#ends').val('Set Status');
+                $("#checkall_box").attr('checked', false);
+            },
             success: function(result){
             $(".customloader").hide();
             $("#websites_wrapper").show();
@@ -1591,9 +1602,8 @@ if($msg == 2){
 
 
 
-    $('body').on('change', '#campaignlist,#ends', function(){
+    $('body').on('change', '#campaignlist,#ends', function() {
         fetchData();
-
     })
 
     const currency = function(number){
@@ -1968,10 +1978,6 @@ if($msg == 2){
                 
             });
 
-        var table = $('#websites').dataTable();
-
-         
-            
        $(function() {
       var thHeight = $("table#websites th:first").height();
       // $("table#websites th:first").css
@@ -2198,22 +2204,13 @@ $("#checkall_box").click(function () {
             $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
 
             var total=$('.checkbox_list_wrapper').parent().parent().find('.dm_checkbox_as').attr( 'checked', true ).length;
-
-
-
-
-
-
-
-
             $('.total_number_row_selected').html(total);
 
-        }
+            if (total > 0) { $('#ends').parent().removeClass('disabled'); $('#ends').attr('disabled', false); }
+        } else {
+            $('#ends').parent().addClass('disabled');
+            $('#ends').attr('disabled', true);
 
-        else
-        {   
-
-         
              $('.dm_checkbox_as').each(function(){
                 this.checked = false;
                 $( this ).attr( 'checked', false )
@@ -2275,11 +2272,15 @@ $('.dm_checkbox_as').change(function() {
     $('.total_number_row_selected').html(i);
 
     if(campain_id == ""){
+        $('#ends').parent().addClass('disabled');
+        $('#ends').attr('disabled', true);
 
         console.log('rwe');
         $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
     //    $('.enable_disable_select_option').prop("disabled", true);
-        
+    } else {
+        $('#ends').parent().removeClass('disabled');
+        $('#ends').attr('disabled', false);
     }
     
 
