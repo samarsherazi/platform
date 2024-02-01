@@ -448,7 +448,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if(isset($_POST['dosub'])){
                                 $checkslected = 1;    
                                 $pref = $_SERVER['HTTP_REFERER'];
-                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign.php/i",$pref)){ die(); }
+                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_subid_feature.php/i",$pref)){ die(); }
 
                                  $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
                                 $allow_adult = (int)$_REQUEST['allow_adult'];
