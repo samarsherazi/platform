@@ -1397,8 +1397,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 </div>';
                     
                     
-                    header("Location:https://platform.yeesshh.com/account_advertiser_edit_campaign.php?msg=success");
-                  //header("Location:account_advertiser_edit_campaign.php?msg=success");
+                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php.php?msg=success");
+                 // header("Location:account_advertiser_campaigns.php.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
             
     
@@ -4072,8 +4072,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     <script>
         $(document).ready(function(){
             if($('#modifiedsuccessfully').hasClass('modified')==true){
-                window.location.href = "https://platform.yeesshh.com/account_advertiser_campaign.php"+'?msg=success';
+              window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
 
+          //  window.location.href = "account_advertiser_campaigns"+'?msg=success';
             }
         });
     </script>
