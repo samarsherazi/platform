@@ -4586,7 +4586,7 @@ $yeesshhToken = creatToken();
             $('.daily_budget_erro').html('');
         }
         // CPM validation
-        const maxBid = $('input[name="maxBid"]').val();
+        const maxBid = $('input[name="maxbid"]').val();
         if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
             return false;
