@@ -4555,15 +4555,10 @@ $yeesshhToken = creatToken();
     }
     });
     $(".third_step_process").click(function () {
-
-
-        var asfsdgd = $('#country').val();
-        if (asfsdgd == '') {
-
-            $('.c_country_erro').html('Please Choose atleast one Country');
-
+        const selectedCountries = $('#country').val();
+        if (!selectedCountries.length) {
+            $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
             return false;
-
         } else {
             $('.c_country_erro').html('');
         }
@@ -4601,8 +4596,8 @@ $yeesshhToken = creatToken();
         } else {
             $('.c_cpm_budget_erro').html('');
         }
-
-        if (asfsdgd.length > 1 && isVIP) {
+        // More than one country check for VIP+COUPON users did already
+        if ((maxBid > 10 || isVIP) && selectedCountries.length > 1) {
             $('.c_country_erro').html('Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
