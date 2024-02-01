@@ -442,13 +442,13 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 <div class="box-header with-border">
                                     <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
                                 </div>
-                                <form action="account_advertiser_edit_campaign.php?id=<?=$id;?>" method=post>
+                                <form action="account_advertiser_edit_campaign_subid_feature.php?id=<?=$id;?>" method=post>
                                 <div class="box-body">
                                 <?
                                 if(isset($_POST['dosub'])){
                                 $checkslected = 1;    
                                 $pref = $_SERVER['HTTP_REFERER'];
-                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign.php/i",$pref)){ die(); }
+                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_subid_feature.php/i",$pref)){ die(); }
 
                                  $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
                                 $allow_adult = (int)$_REQUEST['allow_adult'];
@@ -1396,8 +1396,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 <p>You have successfully modified your campaign.</p>
                     //                 </div>';
                     
-                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
                     
+                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
+                 // header("Location:account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
             
     
@@ -4071,7 +4072,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     <script>
         $(document).ready(function(){
             if($('#modifiedsuccessfully').hasClass('modified')==true){
-                window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
+              window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
+
+          //  window.location.href = "account_advertiser_campaigns"+'?msg=success';
             }
         });
     </script>
