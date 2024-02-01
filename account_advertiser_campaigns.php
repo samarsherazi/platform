@@ -1978,10 +1978,6 @@ if($msg == 2){
                 
             });
 
-        var table = $('#websites').dataTable();
-
-         
-            
        $(function() {
       var thHeight = $("table#websites th:first").height();
       // $("table#websites th:first").css
