@@ -42,7 +42,7 @@ $isMyDSP = $q["myDSP"];
 $isCouponCategory = $q['couponCategory'];
 //Get the advertiser_id that will be used in $ Funds link in the common_munue
 $platform_advertiser_id = NULL;
-$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " and platform_name = 'my.yeesshh' LIMIT 1");
+$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
 
 if (mysql_num_rows($getAdvertiserId) > 0) {
  
