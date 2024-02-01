@@ -871,9 +871,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                 $duplicateArrayCheck = false;
 
-                foreach($subiddd as $subid){
-                    $newId = strtolower(str_replace(" ","",$subid));
-                    $newId = str_replace(" ","",$subid);
+                foreach($subiddd as $a){
+                    $newId = strtolower(str_replace(" ","",$a));
+                    $newId = str_replace(" ","",$a);
                     $newId = trim($newId);
                     $uniqueSubidArray[] = $newId;
                 }
@@ -1398,7 +1398,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     
                     
                     header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
-                 // header("Location:account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
             
     
@@ -1523,9 +1522,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         $subiddd = array_filter($subiddd, 'trim');
                            /*  print_r($subiddd);exit;
                               //echo $subid;*/
-
+                              
                         if($subid == 'all'){
-                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");  
+                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");  
                         }elseif($subid == 'white'){
 
                             $subiidArray = array_filter($subiddd, 'trim');
@@ -1557,7 +1556,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             
 
                         }elseif($subid == 'black'){
-
+                            
                             $subiidArray = array_filter($subiddd, 'trim');
                             $subiiid = array_map('trim',$subiidArray);
                             $subiddd = array_unique($subiiid);
@@ -4073,8 +4072,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
         $(document).ready(function(){
             if($('#modifiedsuccessfully').hasClass('modified')==true){
               window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
-
-          //  window.location.href = "account_advertiser_campaigns"+'?msg=success';
             }
         });
     </script>
