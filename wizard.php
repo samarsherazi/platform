@@ -4576,36 +4576,35 @@ $yeesshhToken = creatToken();
 
         //     return false;
         // }
-
-
-        // var daily_budget = $('#daily_budget').val();
-
-        // if(daily_budget == ''){
-        //     $('.daily_budget_erro').html('Please add Daily Budget');
-
-        //     return false;
-        // }
-
-
-        var maxbid = $('input[name="maxbid"]').val();
-
-
-        if (maxbid == '') {
-
+        // Daily budget validation (is not a required data)
+        const dailyBudget = $('#daily_budget').val();
+        if (dailyBudget) {
+            if (isNaN(+dailyBudget)) {
+                $('.daily_budget_erro').html('Please type a valid budget');
+                return false;
+            } else {
+                $('.daily_budget_erro').html('');
+            }
+        } else {
+            $('.daily_budget_erro').html('');
+        }
+        // CPM validation
+        const maxBid = $('input[name="maxbid"]').val();
+        if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
-
             return false;
-        } else if (maxbid == 0 || maxbid < 0.01) {
+        } else if (isNaN(+maxBid)) {
+            $('.c_cpm_budget_erro').html('Please type a valid CPM');
+            return false;
+        } else if (+maxBid < 0.01) {
             $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
             return false;
-
         } else {
             $('.c_cpm_budget_erro').html('');
         }
 
-        if ((maxbid > 10) && (asfsdgd.length > 1)) {
+        if ((maxBid > 10) && (asfsdgd.length > 1)) {
             $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
-
             return false;
         }
 
