@@ -716,27 +716,27 @@ $yeesshhToken = creatToken();
                                                                 style="display:none">
                                                                 <select id="browser" class="select2" name="opsys[]"
                                                                         id="opsys" multiple="multiple" autocomplete="off">
-                                                                    <option class="pc__os mobile__os"
+                                                                    <option class="pc__os"
                                                                             value="1" <?php if (in_array('1', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Chrome
                                                                     </option>
-                                                                    <option class="pc__os mobile__os"
+                                                                    <option class="pc__os"
                                                                             value="2" <?php if (in_array('2', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Microsoft Edge
                                                                     </option>
-                                                                    <option class="pc__os mobile__os"
+                                                                    <option class="pc__os"
                                                                             value="3" <?php if (in_array('3', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Firefox
                                                                     </option>
-                                                                    <option class="pc__os mobile__os"
+                                                                    <option class="pc__os"
                                                                             value="4" <?php if (in_array('4', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Safari
                                                                     </option>
-                                                                    <option class="pc__os mobile__os"
+                                                                    <option class="mobile__os"
                                                                             value="5" <?php if (in_array('5', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Opera
@@ -758,11 +758,6 @@ $yeesshhToken = creatToken();
                                                                     </option>
                                                                     <option class="mobile__os"
                                                                             value="9" <?php if (in_array('9', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>WebView
-                                                                    </option>
-                                                                    <option class="pc__os mobile__os"
-                                                                            value="10" <?php if (in_array('10', $browserarr)) {
                                                                         echo 'selected';
                                                                     } ?>>Webview
                                                                     </option>
