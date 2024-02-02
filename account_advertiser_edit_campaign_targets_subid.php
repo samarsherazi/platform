@@ -164,10 +164,22 @@ if( ($subidQueryBlackResult)){
                     $pubSubArray = [];
                     $pubSubArray = explode(",",$publishersubidcampaigns);
 
+                    //bid adjustment error 
+                    $bidAdjustmentError == false;
+                    //
+
                     foreach ($pubSubArray as $pubsubid) {
                       $pubsubid = strtolower ( str_replace(" ", "", $pubsubid)); 
                       $uniqueArray[] = trim($pubsubid);
+                      $bidVal = explode(":",$pubsubid);
+
+                      if($bidVal[1] > 999){
+                        $bidAdjustmentError = true;
+                        break;
+                      }
                     }
+
+
                     
                     
                     $checkArray = array_unique($uniqueArray);
@@ -182,6 +194,11 @@ if( ($subidQueryBlackResult)){
                         echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Duplicate subids not allowed.</p>
+                        </div>';
+                    }elseif($bidAdjustmentError == true){
+                        echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Bid adjustment value must be less than 1000.</p>
                         </div>';
                     }else{
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
