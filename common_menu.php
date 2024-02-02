@@ -5,8 +5,8 @@
         <div class="menu_midel">                    
             <ul>
                 <li><a
-                <?php if($isVIP == 1): ?>
-                   echo  href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>&p=mydsp" 
+                <?php if($isVipLink == 1): ?>
+                    href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>&p=mydsp" 
                 <?php else: ?>
                     href="https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>" 
                 <?php endif ?>
