@@ -47,27 +47,27 @@ $yeesshhBrowsers = array(
     '1' => array(
         'id' => 1,
         'title' => 'Chrome',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
     '2' => array(
         'id' => 2,
         'title' => 'Microsoft Edge',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
     '3' => array(
         'id' => 3,
         'title' => 'Firefox',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
     '4' => array(
         'id' => 4,
         'title' => 'Safari',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
     '5' => array(
         'id' => 5,
         'title' => 'Opera',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
     '6' => array(
         'id' => 6,
@@ -92,7 +92,7 @@ $yeesshhBrowsers = array(
     '10' => array(
         'id' => 10,
         'title' => 'Other',
-        'classes' => array(),
+        'classes' => array('pc__os', 'mobile__os'),
     ),
 );
 

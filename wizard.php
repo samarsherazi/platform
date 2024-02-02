@@ -780,7 +780,9 @@ $yeesshhToken = creatToken();
 
                                                                     var pcOsElements = document.querySelectorAll('.pc__os');
                                                                     pcOsElements.forEach(function(element) {
-                                                                        element.disabled = true;
+                                                                        if (!element.classList.contains('mobile__os')) {
+                                                                            element.disabled = true;
+                                                                        }
                                                                     });
 
                                                                     var mobileOsElements = document.querySelectorAll('.mobile__os');
@@ -797,7 +799,9 @@ $yeesshhToken = creatToken();
 
                                                                     var mobileOsElements = document.querySelectorAll('.mobile__os');
                                                                     mobileOsElements.forEach(function(element) {
-                                                                        element.disabled = true;
+                                                                        if (!element.classList.contains('pc__os')) {
+                                                                            element.disabled = true;
+                                                                        }
                                                                     });
 
                                                                     var pcOsElements = document.querySelectorAll('.pc__os');
