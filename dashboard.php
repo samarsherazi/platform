@@ -26,6 +26,11 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$u
     }
 //}
 //Get the advertiser_id that will be used in $ Funds link in the common_munue
+
+$isMyDSP = $q["myDSP"];
+$isVipLink = $isMyDSP ;
+
+
 $platform_advertiser_id = NULL;
 $getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
 

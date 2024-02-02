@@ -52,6 +52,7 @@ if (mysql_num_rows($getAdvertiserId) > 0) {
 
 //
 
+$isVipLink = $isMyDSP ;
 
 $isVIP = 0;
 
