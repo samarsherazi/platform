@@ -270,7 +270,7 @@ $yeesshhToken = creatToken();
     </style>
     <script type="text/javascript">
         // OS and browsers
-        var yeesshhOSBrowsers = JSON.parse(<?php echo json_encode($yeesshhOSBrowsers); ?>);
+        window.yeesshhOSBrowsers = JSON.parse(<?php echo json_encode($yeesshhOSBrowsers); ?>);
     </script>
 </head>
 <body>
