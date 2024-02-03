@@ -69,9 +69,9 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
         <nav class="navbar navbar-static-top">
           <div class="container">
           <div class="col-md-12">
-              <!-- <div class="warning" style="padding: 5px 5px 3px 16px;text-align: center;font-weight: 700;background: white;color: #676a71;">
+              <div class="warning" style="padding: 5px 5px 3px 16px;text-align: center;font-weight: 700;background: white;color: #676a71;">
                 <p><i class="fa fa-bullhorn"></i>  Please note our scheduled Network Maintenance time on September 20th, between 8:00PM - 10:00PM EDT.  During this planned maintenance we might experience periodic downtime.</p>
-              </div> -->
+              </div>
 		
             <div class="navbar-header">
 
