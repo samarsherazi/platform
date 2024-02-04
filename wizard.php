@@ -858,7 +858,7 @@ $yeesshhToken = creatToken();
 
                                                                 function enableDisableBrowsersOptions() {
                                                                     if (selectedDevice && selectedBrowserType === 'selected') {
-                                                                        const selectedOs = parseInt(document.getElementById('selectedOs').value);
+                                                                        const selectedOs = parseInt(document.getElementById('operatingSystem').value);
                                                                         if (yeesshhOSBrowsers[selectedOs]) {
                                                                             const options = document.getElementById('browser').options;
                                                                             for (let i = 0; i < options.length; i++) {
