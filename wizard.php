@@ -10,6 +10,7 @@
 require_once 'config.php';
 require_once 'function.php';
 require_once '_admz/helper.php';
+require_once 'os-and-browsers.php';
 
 header('Access-Control-Allow-Origin: *');
 
@@ -270,7 +271,9 @@ $yeesshhToken = creatToken();
             display: none;
         }
     </style>
-
+    <script>
+        window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+    </script>
 </head>
 <body>
 
@@ -669,15 +672,16 @@ $yeesshhToken = creatToken();
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedOs" style="display:none">
-                                                                <select id="operatingSystem" class="select2" name="opsys[]"id="opsys" multiple="multiple" autocomplete="off">
-                                                                        <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
-                                                                        <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
-                                                                        <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
-                                                                        <option value="0" class="pc__os" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other PC OS</option>
-                                                                        <option value="13" class="mobile__os disabledDiv" <? if(in_array('13',$opsysarr)){ echo 'selected'; } ?>>IOS</option>
-                                                                        <option value="2" class="mobile__os disabledDiv" <? if(in_array('2',$opsysarr)){ echo 'selected'; } ?>>Android</option>
-                                                                        <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
-                                                                        <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
+                                                                <select id="operatingSystem" class="select2"
+                                                                        name="opsys[]" multiple="multiple"
+                                                                        autocomplete="off">
+                                                                    <?php foreach ($yeesshhOperatingSystems as $yeesshhOperatingSystem): ?>
+                                                                        <option value="<?php echo $yeesshhOperatingSystem['id']; ?>"
+                                                                                class="<?php echo implode(' ', $yeesshhOperatingSystem['classes']); ?>"
+                                                                            <?php echo in_array($yeesshhOperatingSystem['id'], $opsysarr) ? 'selected' : ''; ?>>
+                                                                            <?php echo $yeesshhOperatingSystem['title']; ?>
+                                                                        </option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <p class="error c_os_select_error"></p>
                                                                 <script>
@@ -716,52 +720,14 @@ $yeesshhToken = creatToken();
                                                             <div class="input_filed" id="selectedBrowser"
                                                                 style="display:none">
                                                                 <select id="browser" class="select2" name="opsys[]"
-                                                                        id="opsys" multiple="multiple" autocomplete="off">
-                                                                    <option class="pc__os"
-                                                                            value="1" <?php if (in_array('1', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Chrome
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="2" <?php if (in_array('2', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Microsoft Edge
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="3" <?php if (in_array('3', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Firefox
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="4" <?php if (in_array('4', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Safari
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="5" <?php if (in_array('5', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Opera
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="6" <?php if (in_array('6', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Samsung Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="7" <?php if (in_array('7', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Huawei Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="8" <?php if (in_array('8', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>UC Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="9" <?php if (in_array('9', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Webview
-                                                                    </option>
+                                                                        multiple="multiple" autocomplete="off">
+                                                                    <?php foreach ($yeesshhBrowsers as $yeesshhBrowser): ?>
+                                                                        <option class="<?php echo implode(' ', $yeesshhBrowser['classes']); ?>"
+                                                                                value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                                        </option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <p class="error c_browser_select_error"></p>
                                                             </div>
@@ -890,21 +856,27 @@ $yeesshhToken = creatToken();
                                                                     handleOSChange();
                                                                 });
 
-                                                                function handleOSChange(value) {
-                                                                    // Operating System
-                                                                    var selectElement = document.getElementById('operatingSystem');
-                                                                    var options = selectElement.options;
-
-                                                                    if (selectedOsType == 'all') {
-                                                                        var selectElement = document.getElementById("selectedOs");
-
-                                                                        selectElement.style.display = "none";
-                                                                    } else if (selectedOsType == 'selected') {
-                                                                        var selectElement = document.getElementById("selectedOs");
-                                                                        selectElement.style.display = "block";
+                                                                function enableDisableBrowsersOptions() {
+                                                                    if (selectedDevice && selectedBrowserType === 'selected') {
+                                                                        const selectedOs = parseInt(document.getElementById('selectedOs').value);
+                                                                        if (yeesshhOSBrowsers[selectedOs]) {
+                                                                            const options = document.getElementById('browser').options;
+                                                                            for (let i = 0; i < options.length; i++) {
+                                                                                // Disable or enable based on the class
+                                                                                const browserId = parseInt(options[i].value);
+                                                                                options[i].disabled = yeesshhOSBrowsers[selectedOs].indexOf(browserId) === -1;
+                                                                            }
+                                                                        }
                                                                     }
-                                                                    enableDisableOptions(options, selectedOsType);
+                                                                }
 
+                                                                function handleOSChange() {
+                                                                    if (selectedOsType === 'all') {
+                                                                        document.getElementById("selectedOs").style.display = "none";
+                                                                    } else if (selectedOsType === 'selected') {
+                                                                        document.getElementById("selectedOs").style.display = "block";
+                                                                    }
+                                                                    enableDisableBrowsersOptions();
                                                                 }
 
                                                                 var bAllRadio = document.getElementById("bAll");
@@ -937,35 +909,27 @@ $yeesshhToken = creatToken();
                                                                     enableDisableOptions(options,selectedBrowserType);
                                                                 }
 
-                                                                function enableDisableOptions(options, selectedType){
-                                                                    if (selectedDevice !== "" && selectedType != "") {
-                                                                        if (selectedDevice == "mobile" && selectedType == "selected") {
-                                                                            for (var i = 0; i < options.length; i++) {
-                                                                                // Check the class of the option
-                                                                                var optionClass = options[i].className;
-
+                                                                function enableDisableOptions(options, selectedType) {
+                                                                    if (selectedDevice && selectedType === "selected") {
+                                                                        if (selectedDevice === "mobile") {
+                                                                            for (let i = 0; i < options.length; i++) {
                                                                                 // Disable or enable based on the class
-                                                                                if (optionClass == 'pc__os') {
+                                                                                if (options[i].classList.contains('pc__os') && !options[i].classList.contains('mobile__os')) {
                                                                                     options[i].disabled = true;
-                                                                                } else if (optionClass == 'mobile__os') {
+                                                                                } else if (options[i].classList.contains('mobile__os')) {
                                                                                     options[i].disabled = false;
                                                                                 }
                                                                             }
-
-                                                                        } else if (selectedDevice == "desktop" && selectedType == "selected") {
-                                                                            for (var i = 0; i < options.length; i++) {
-                                                                                // Check the class of the option
-                                                                                var optionClass = options[i].className;
-
+                                                                        } else if (selectedDevice === "desktop") {
+                                                                            for (let i = 0; i < options.length; i++) {
                                                                                 // Disable or enable based on the class
-                                                                                if (optionClass == 'pc__os') {
-                                                                                    options[i].disabled = false;
-                                                                                } else if (optionClass == 'mobile__os') {
+                                                                                if (options[i].classList.contains('mobile__os') && !options[i].classList.contains('pc__os')) {
                                                                                     options[i].disabled = true;
+                                                                                } else if (options[i].classList.contains('pc__os')) {
+                                                                                    options[i].disabled = false;
                                                                                 }
                                                                             }
                                                                         }
-
                                                                     }
                                                                 }
                                                             });
