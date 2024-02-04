@@ -857,14 +857,20 @@ $yeesshhToken = creatToken();
                                                                 });
 
                                                                 function enableDisableBrowsersOptions() {
+                                                                    console.log('---enableDisableBrowsersOptions---');
+                                                                    console.log({selectedDevice, selectedBrowserType});
                                                                     if (selectedDevice && selectedBrowserType === 'selected') {
                                                                         const selectedOs = parseInt(document.getElementById('operatingSystem').value);
+                                                                        console.log('---yeesshhOSBrowsers[selectedOs]---');
+                                                                        console.log(yeesshhOSBrowsers[selectedOs]);
                                                                         if (yeesshhOSBrowsers[selectedOs]) {
                                                                             const options = document.getElementById('browser').options;
                                                                             for (let i = 0; i < options.length; i++) {
                                                                                 // Disable or enable based on the class
                                                                                 const browserId = parseInt(options[i].value);
                                                                                 options[i].disabled = yeesshhOSBrowsers[selectedOs].indexOf(browserId) === -1;
+                                                                                console.log('---options[i].disabled---')
+                                                                                console.log(options[i].disabled)
                                                                                 if (options[i].disabled) {
                                                                                     options[i].classList.add('disabledDiv');
                                                                                 } else {
