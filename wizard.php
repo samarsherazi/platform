@@ -865,6 +865,11 @@ $yeesshhToken = creatToken();
                                                                                 // Disable or enable based on the class
                                                                                 const browserId = parseInt(options[i].value);
                                                                                 options[i].disabled = yeesshhOSBrowsers[selectedOs].indexOf(browserId) === -1;
+                                                                                if (options[i].disabled) {
+                                                                                    options[i].classList.add('disabledDiv');
+                                                                                } else {
+                                                                                    options[i].classList.remove('disabledDiv');
+                                                                                }
                                                                             }
                                                                         }
                                                                     }
