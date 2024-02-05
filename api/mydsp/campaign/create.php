@@ -49,7 +49,11 @@ if ($data) {
     $total_budget = !empty($total_budget) ? "'$total_budget'" : "NULL";
     $daily_budget = !empty($daily_budget) ? "'$daily_budget'" : "NULL";
 
-    $campaign_budget = 0;
+    if ($total_budget) {
+        $campaign_budget = 1;
+    } else {
+        $campaign_budget = 0;
+    }
 
     $api_key = @$_SERVER['HTTP_API_KEY'];
     if (!$advertiserId) {
@@ -103,7 +107,7 @@ if ($data) {
                     ,'$start_date','$end_date','even','$frequency','$frequencyperiod','$dayparting','$dvpost'
                     ,'$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost'
                     ,'0','$daily_limit', NULL,'$blacklisting_value'
-                    ,'$time:$budget','" . $records->auto_cloaker . "', 'New', '$publishertargeting_all', '0')";
+                    ,'$time:$budget','" . $records->auto_cloaker . "', 'New', '$publishertargeting_all', '$campaign_budget')";
             $connection->query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$records->username','Campaign submission','Your campaign has been successfully submitted. A <b>myDSP</b> agent will review it A.S.A.P.','info','$time','1')");
             $check = $connection->query($camp_sql);
             if (!$check) {
