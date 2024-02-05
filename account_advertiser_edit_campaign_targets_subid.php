@@ -653,7 +653,28 @@ if( ($subidQueryBlackResult)){
                     { field:"PublisherID", headerTemplate:'<center>PublisherID</center>',  editable: isEditable, attributes:{style:"text-align:right;"},editor: categoryDropDownEditor },
                     { field:"PublisherSubID", headerTemplate:'<center>PublisherSubID</center>',  editable: isEditable,attributes:{style:"text-align:right;"} },                    
                     { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
-                    { field: "BidAdjustment", headerTemplate:'<center>Bid Adjustment</center>',template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',attributes:{style:"text-align:right;"}},
+                    { field: "BidAdjustment", 
+                        headerTemplate:'<center>Bid Adjustment</center>',
+                        template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+                        attributes:{
+                            style:"text-align:right;"
+                        },
+                        editor: function(container, options) {
+                            $('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
+                            .appendTo(container)
+                            .kendoNumericTextBox({
+                                format: "n0",
+                                decimals: 0,
+                                min: 0,
+                                max: 999
+                            });
+                        },
+                        validation: {
+                            required: true,
+                            min: 0,
+                            max: 999
+                        }
+                    },
                     { field: "CalculatedBid",
                     editor: function(cont, options) {
                     
