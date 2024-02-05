@@ -103,7 +103,7 @@ if ($data) {
                     ,'$start_date','$end_date','even','$frequency','$frequencyperiod','$dayparting','$dvpost'
                     ,'$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost'
                     ,'0','$daily_limit', NULL,'$blacklisting_value'
-                    ,'$time:$budget','" . $records->auto_cloaker . "', 'New', '$publishertargeting_all', '$campaign_budget')";
+                    ,'$time:$budget','" . $records->auto_cloaker . "', 'New', '$publishertargeting_all', '0')";
             $connection->query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$records->username','Campaign submission','Your campaign has been successfully submitted. A <b>myDSP</b> agent will review it A.S.A.P.','info','$time','1')");
             $check = $connection->query($camp_sql);
             if (!$check) {
