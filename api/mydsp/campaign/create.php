@@ -49,11 +49,7 @@ if ($data) {
     $total_budget = !empty($total_budget) ? "'$total_budget'" : "NULL";
     $daily_budget = !empty($daily_budget) ? "'$daily_budget'" : "NULL";
 
-    if ($total_budget) {
-        $campaign_budget = 1;
-    } else {
-        $campaign_budget = 0;
-    }
+    $campaign_budget = 0;
 
     $api_key = @$_SERVER['HTTP_API_KEY'];
     if (!$advertiserId) {
