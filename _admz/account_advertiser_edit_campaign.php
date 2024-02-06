@@ -467,10 +467,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if($campaign['budget'] == "0"){
                                     $budgetCol = "`budget`= '".htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES)."' , ";
                                     $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
-
                                 } else{
                                     $budgetCol = '';
-                                    $budget = '';
                                 }     
 
                             /* For Campaing Budget New Functionalty by Hari*/
@@ -1345,12 +1343,11 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                $campaign_budget = 0;
                             }else{
                                $campaign_budget = 1;
-                            }
-
+			    }
 
 							 
                             $url = htmlspecialchars_decode($url);
-                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."', `previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."', `previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
                             
                             //mysql_query("INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$id','$user','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','$blockedpost','$status','".$campaign["imp"]."','".$campaign["allowed"]."','".$campaign["today_spent"]."','$daily_limit','".$campaign["cc_blocked"]."','','$adult_content','$allow_adult','".$campaign["backup"]."','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','".$campaign["subids"]."','$publisherstargetingpost','$subidstargetingpost','$daily_budget_limit','$today_impressions','0','$blacklisting_value','".$q["auto_cloaker"]."','".$campaign["last_budget_applied"]."','".$campaign["status"]."','".$campaign["last_user_edit"]."','".$campaign["last_user_ip"]."')");
                             // // print_r($browserpost);
@@ -2746,9 +2743,9 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 </div>
                                         </div>
                                 </div>
-
+                                <?php if($campaign['campaign_budget'] == '1') { ?>
                                 <div class="row form-group">
-                                        <div class="col-md-3 cmntext" align="right">
+                                        <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Total budget :</label>
                                         </div>
                                         <div class="col-md-3">
@@ -2758,38 +2755,8 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 <span class="input-group-addon">USD</span>
                                             </div>
                                         </div>
-                                    </div>
-
-                                <!-- Campaign Budget New functionalty Added by hari -->
-                               <?php if( (($campaign['budget'] == "0") || is_null($campaign['budget'])) && ($campaign['campaign_budget'] == "0") ){ ?>
-                                <!-- 
-                                    <div class="row form-group">
-                                        <div class="col-md-3 cmntext">
-                                        <label style="line-height:16px;">Campaign budget :</label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="input-group" data-toggle="tooltip" title="" data-original-title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
-                                                <span class="input-group-addon">$</span>
-                                                <input type="text" class="form-control" name="budget" id="budget" value="<?php echo $_REQUEST['budget'];?>"autocomplete="off" value="">
-                                                <span class="input-group-addon">USD</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    -->
-                                <?php }else{ ?>
-
-                                    <!-- <div class="row form-group">
-                                    <div class="col-md-3" align=right>
-                                    <label>Remaining budget :</label>
-                                    </div>
-                                    <div class="col-md-8">
-                                        $<?=number_format($campaign[budget],2);?> USD<br>
-                                        <small>To add or retract funds for this campaign access the "Campaigns" section and use the "Add funds" / "Retract funds" options.</small>
-                                    </div>
                                 </div>
-                                     -->
                                 <?php } ?>
-                                
 
                                 <!-- start day parting -->
                                 <div class="row form-group">

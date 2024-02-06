@@ -456,7 +456,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if(isset($_POST['dosub'])){
                                 $checkslected = 1;    
                                 $pref = $_SERVER['HTTP_REFERER'];
-                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign.php/i",$pref)){ die(); }
+				if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign.php/i",$pref)){
+					if(!preg_match("/yeesshh.int\/account_advertiser_edit_campaign.php/i",$pref)) die();
+				}
 
                                  $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
                                 $allow_adult = (int)$_REQUEST['allow_adult'];
@@ -495,10 +497,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if($campaign['budget'] == "0"){
                                     $budgetCol = "`budget`= '".htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES)."' , ";
                                     $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
-
                                 } else{
                                     $budgetCol = '';
-                                    $budget = '';
                                 }     
 
                             /* For Campaing Budget New Functionalty by Hari*/
@@ -893,7 +893,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 }else{
                     $subiddd = $uniqueSubidArray;
                 }
-                
+
 
                  if($subid != 'all' ){
                     foreach($subiddd as $subidcheck){
@@ -1162,7 +1162,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Duplicate subids error </p>
                     </div>
-                    ';      
+                    ';
                 }else if( $campaign['budget'] == '0' && $budget <1 && ($checkbudget == 1)){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
@@ -1403,7 +1403,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 <h4><i class="fa fa-check-square-o"></i> Success!</h4>
                     //                 <p>You have successfully modified your campaign.</p>
                     //                 </div>';
-                    
+
                     
                     header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
@@ -1423,7 +1423,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             }
 
                              $url = htmlspecialchars_decode($url);
-                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
 
                             // print_r($browserpost);
                          
@@ -2862,8 +2862,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                         <input type="text" class="form-control" name="blacklisting_value" id="blacklisting_value" value="<?= $campaign[blacklisting]; ?>" autocomplete="off">
                                                 </div>
                                         </div>
-                                </div>
-                                <!-- <div class="row form-group">
+				</div>
+				<?php if($campaign['campaign_budget'] == '1') { ?>
+                                <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Total budget :</label>
                                         </div>
@@ -2874,37 +2875,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <span class="input-group-addon">USD</span>
                                             </div>
                                         </div>
-                                    </div> -->
-                                <!-- Campaign Budget New functionalty Added by hari -->
-                               <?php if( (($campaign['budget'] == "0") || is_null($campaign['budget'])) && ($campaign['campaign_budget'] == "0") ){ ?>
-                                <!-- 
-                                    <div class="row form-group">
-                                        <div class="col-md-3 cmntext">
-                                        <label style="line-height:16px;">Campaign budget :</label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="input-group" data-toggle="tooltip" title="" data-original-title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
-                                                <span class="input-group-addon">$</span>
-                                                <input type="text" class="form-control" name="budget" id="budget" value="<?php echo $_REQUEST['budget'];?>"autocomplete="off" value="">
-                                                <span class="input-group-addon">USD</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    -->
-                                <?php }else{ ?>
-
-                                    <!-- <div class="row form-group">
-                                    <div class="col-md-3" align=right>
-                                    <label>Remaining budget :</label>
-                                    </div>
-                                    <div class="col-md-8">
-                                        $<?=number_format($campaign[budget],2);?> USD<br>
-                                        <small>To add or retract funds for this campaign access the "Campaigns" section and use the "Add funds" / "Retract funds" options.</small>
-                                    </div> -->
-                                <!-- </div> -->
-                                    
-                                <?php } ?>
-                                
+				</div>
+				<?php } ?>
 
                                 <!-- start day parting -->
                                 <div class="row form-group">
