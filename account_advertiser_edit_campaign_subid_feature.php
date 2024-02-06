@@ -817,15 +817,32 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     $domainsArray = explode("\n",$_REQUEST['domain_targeted']); 
                                     $domainsArray = array_filter($domainsArray, 'trim');
                                     $domains = array_map('trim',$domainsArray);
-                                    $domains = array_unique($domains);
 
+                                    $domainsTrimmed = []; 
+ 
+                                    foreach($domains as $domain){
+                                        $value = str_replace(" ","",$domain);
+                                        $domainsTrimmed [] = $value ;  
+                                    }
+
+                                    $uniqueDomainsTrimmed = array_unique($domainsTrimmed);
+
+                                    $duplicateDomainErrors = '';
+
+                                    if(count($uniqueDomainsTrimmed) != count($domainsTrimmed)){
+
+                                        $duplicateDomainErrors =  "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
+                                        <h4><i class='fa fa-warning'></i> Warning!</h4>
+                                        <p>Duplicate Domains are not allowed</p>
+                                        </div>";
+                                    }
 
                                 // print_r($domains);exit;
 
                                 $domainErrors ='';
                               
                              
-                                foreach ($domains as $key => $value) {  
+                                foreach ($uniqueDomainsTrimmed as $key => $value) {  
 
                                     if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
                                         
@@ -833,6 +850,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             <h4><i class='fa fa-warning'></i> Warning!</h4>
                                             <p> ".$value." is not a valid domain.</p>
                                             </div>";
+
+                                        break;
                                     }
                                 }   
 
@@ -1182,6 +1201,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 } 
                 else if ($domainErrors){
                 echo $domainErrors;
+                }
+                else if ($duplicateDomainErrors){
+                echo $duplicateDomainErrors;
                 }
                 else if($url=='') {
                 echo '
@@ -1599,7 +1621,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         if($domainSelected == 'all'){
                                     mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','*','100')");  
                             }elseif($domainSelected == 'white'){
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','100')");      
                                     }
@@ -1610,7 +1632,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                             }elseif($domainSelected == 'black'){
 
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','0')");      
                                     }

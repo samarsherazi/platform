@@ -110,13 +110,7 @@
 	  <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
 	    <div class="wrapper">
 
-	<? require_once 'account_menu.php'; ?>      
-	      
-	      
-	      
-	      
-	      
-	      
+	<? require_once 'account_menu_19042022.php'; ?>      
 	      
 	      
 	      <!-- Full Width Column -->
@@ -134,31 +128,6 @@
 	          <section class="content">
 	          
 	          <div class="row">
-
-
-	            <div class="col-md-12">
-	            
-	              <div class="box box-danger" style="width:100%;">
-	                <div class="box-header with-border">
-	                  <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Modify campaign Bid Specialization</h3>
-	                </div>
-	                <div class="box-body">
-	                <div class="col-md-3">
-	                <a href="account_advertiser_edit_campaign_targets.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Publisher Bid Specialization</a>
-	                </div>
-	                <div class="col-md-3">
-	                <a href="account_advertiser_edit_campaign_targets_subid.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Subid Bid Specialization</a>
-	                </div>
-	                <div class="col-md-3">
-	                <a href="account_advertiser_edit_campaign_targets_domain.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Domain Bid Specialization</a>
-	                </div>
-	                </div>
-	              </div>
-	            
-	            </div>
-	            
-
-
 
 	            <div class="col-md-12">
 	            
@@ -408,7 +377,7 @@
 	                <!-- Start Publisher Targeting-->
 	                <div class="row form-group">
 	                <div class="col-md-3 cmntext">
-	                <label>Publishers :</label>
+	                <label>Domains :</label>
 	                </div>
 	                <div class="col-md-8">
 	                    
