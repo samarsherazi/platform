@@ -47,12 +47,10 @@ $targetingSetDefault = 50;
 if( ($subidQueryAllResult && !$subidQueryWhiteResult && !$subidQueryBlackResult)  ||  ($subidQueryOther && !$subidQueryWhiteResult && !$subidQueryBlackResult) ) {
     $targetingSetDefault = 50;
     $targetingSet  = 'all';
-    echo 'all' ;
 }
 if(!$subidQueryAllResult && $subidQueryWhiteResult && !$subidQueryBlackResult){
     $targetingSetDefault = 100;
     $targetingSet  = 'white';
-    echo 'white' ;
   // $query = mysql_query($subidQueryWhite);
   //  while ($row = mysql_fetch_array($query)) {
   //       $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
@@ -61,7 +59,6 @@ if(!$subidQueryAllResult && $subidQueryWhiteResult && !$subidQueryBlackResult){
 if( ($subidQueryBlackResult)){
     $targetingSetDefault = 0;
     $targetingSet  = 'black';
-     echo 'black' ;
    // $query = mysql_query($subidQueryBlack);
    // while ($row = mysql_fetch_array($query)) {
    //      $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
@@ -70,110 +67,92 @@ if( ($subidQueryBlackResult)){
 
 // print($targetingSet);exit;
 
-?><!DOCTYPE html>
+?>
+<!DOCTYPE html>
 <html>
-  <head>
+
+<head>
     <meta charset="UTF-8">
     <title>Edit campaign targets - myDSP</title>
     <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
     <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet"
+        type="text/css" />
     <link href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet" type="text/css" />
     <link href="dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css" />
     <link href="dist/css/skins/_all-skins.min.css" rel="stylesheet" type="text/css" />
-	<link rel="icon" type="image/png" href="images/favicon.png">
-	<link href="plugins/select2/select2.css" rel="stylesheet" />
-	<link href="plugins/select2/select2-bootstrap.css" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link href="plugins/select2/select2.css" rel="stylesheet" />
+    <link href="plugins/select2/select2-bootstrap.css" rel="stylesheet" />
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
 
-    <link href="css/select2.css" rel="stylesheet"/>
-    <link href="css/default.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="checkbox.css"/>
+    <link href="css/select2.css" rel="stylesheet" />
+    <link href="css/default.css" rel="stylesheet" />
+    <link rel="stylesheet" href="checkbox.css" />
     <style>
-        .row .col-md-6 div.box{
-            width:125% !important;
-        }
+    .row .col-md-6 div.box {
+        width: 125% !important;
+    }
     </style>
-      
+
     <!--[if lt IE 9]>
         <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
         <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-97850161-1"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-97850161-1"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
 
-  gtag('config', 'UA-97850161-1');
-</script>    
-  </head>
-  <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
-  <body class="skin-red-light layout-top-nav fixed">
-  <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-97850161-1');
+    </script>
+</head>
+<!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
+
+<body class="skin-red-light layout-top-nav fixed">
+    <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
     <div class="wrapper">
 
-<? require_once 'account_menu.php'; ?>      
-      
-      
-      
-      
-      
-      
-      
-      
-      <!-- Full Width Column -->
-      <div class="content-wrapper">
-        <div class="container">
-          <!-- Content Header (Page header) -->
-          <section class="content-header">
-            <h1>
-              Campaign Bid Specialization
-              <small>Modify campaign Bid Specialization.</small>
-            </h1>
-          </section>
-
-          <!-- Main content -->
-          <section class="content">
-          
-          <div class="row">
-
-
-            <div class="col-md-12">
-            
-              <div class="box box-danger" style="width:100%;">
-                <div class="box-header with-border">
-                  <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Modify campaign Bid Specialization</h3>
-                </div>
-                <div class="box-body">
-                <div class="col-md-3">
-                <a href="account_advertiser_edit_campaign_targets.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Publisher Bid Specialization</a>
-                </div>
-                <div class="col-md-3">
-                <a href="account_advertiser_edit_campaign_targets_subid.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Subid Bid Specialization</a>
-                </div>
-                <div class="col-md-3">
-                    <a href="account_advertiser_edit_campaign_targets_domain.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Domain Bid Specialization</a>
-                    </div>
-                    </div>
-                </div>
-              </div>
-            
-            </div>
-            
+        <? require_once 'account_menu_19042022.php'; ?>
 
 
 
-			<div class="col-md-12">
-			
-              <div class="box box-danger">
-                <div class="box-header with-border">
-                  <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign publisher Bid Specialization</h3>
-                </div>
-                <form action="account_advertiser_edit_campaign_targets.php?id=<?=$id;?>" method=post>
-                <div class="box-body">
-                <?
+
+
+
+
+
+        <!-- Full Width Column -->
+        <div class="content-wrapper">
+            <div class="container">
+                <!-- Content Header (Page header) -->
+                <section class="content-header">
+                    <h1>
+                        Campaign Bid Specialization
+                        <small>Modify campaign Bid Specialization.</small>
+                    </h1>
+                </section>
+
+                <!-- Main content -->
+                <section class="content">
+
+                    <div class="row">
+
+                        <div class="col-md-12">
+
+                            <div class="box box-danger">
+                                <div class="box-header with-border">
+                                    <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign publisher
+                                        Bid Specialization</h3>
+                                </div>
+                                <form action="account_advertiser_edit_campaign_targets.php?id=<?=$id;?>" method=post>
+                                    <div class="box-body">
+                                        <?
                 
                 if(isset($_POST['dosub'])){
                     $pref = $_SERVER['HTTP_REFERER'];
@@ -314,41 +293,41 @@ if( ($subidQueryBlackResult)){
                
 
                 
-                ?>                
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Campaign title :</label>
-                </div>
-                <div class="col-md-5">
-                	<?=htmlspecialchars_decode($campaign[title],ENT_QUOTES);?>
-                </div>
-                </div>
-                
-                
-                
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Landing URL :</label>
-                </div>
-                <div class="col-md-8">
-                	<?=htmlspecialchars_decode($campaign[url],ENT_QUOTES);?>
-                </div>
-                </div>
-                
-                
-                <!-- Start CPM -->
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Bid per thousand impressions :</label>
-                </div>
-                <div class="col-md-8">
-                    $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
-                </div>
-                </div>
-                <!-- END CPM -->
+                ?>
+                                        <div class="row form-group">
+                                            <div class="col-md-3 cmntext">
+                                                <label>Campaign title :</label>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <?=htmlspecialchars_decode($campaign[title],ENT_QUOTES);?>
+                                            </div>
+                                        </div>
 
-                <!-- Start Whitelist/Blacklist -->
-<!--
+
+
+                                        <div class="row form-group">
+                                            <div class="col-md-3 cmntext">
+                                                <label>Landing URL :</label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <?=htmlspecialchars_decode($campaign[url],ENT_QUOTES);?>
+                                            </div>
+                                        </div>
+
+
+                                        <!-- Start CPM -->
+                                        <div class="row form-group">
+                                            <div class="col-md-3 cmntext">
+                                                <label>Bid per thousand impressions :</label>
+                                            </div>
+                                            <div class="col-md-8">
+                                                $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
+                                            </div>
+                                        </div>
+                                        <!-- END CPM -->
+
+                                        <!-- Start Whitelist/Blacklist -->
+                                        <!--
                 <div class="row form-group">
                 <div class="col-md-3 cmntext">
                 <label>Targeting type :</label>
@@ -369,59 +348,62 @@ if( ($subidQueryBlackResult)){
                 </div>
                 </div>
 -->
-                <!-- END Whitelist/Blacklist -->
+                                        <!-- END Whitelist/Blacklist -->
 
-                <!-- Start Publisher Targeting-->
-                <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label>Publishers :</label>
-                </div>
-                <div class="col-md-8">
-                    
-                    <div id="mcs" >
-                        <div class="clearfix" style="margin-bottom:5px;"></div>
-                        <?php /* <option value="1" <? if(in_array('1',$connectiontypearr)){ echo 'selected'; } ?>>Wi-Fi</option> */ ?>
-                        <div id="publishers_view"></div>
-                        <input type="hidden" name="publishercampaigns" id="publishercampaigns" value="">
+                                        <!-- Start Publisher Targeting-->
+                                        <div class="row form-group">
+                                            <div class="col-md-3 cmntext">
+                                                <label>Publishers :</label>
+                                            </div>
+                                            <div class="col-md-8">
 
-                    </div>
-                </div>
-                </div>
-                <!-- End Publisher Targeting -->
-                
+                                                <div id="mcs">
+                                                    <div class="clearfix" style="margin-bottom:5px;"></div>
+                                                    <?php /* <option value="1" <? if(in_array('1',$connectiontypearr)){ echo 'selected'; } ?>>Wi-Fi
+                                                    </option> */ ?>
+                                                    <div id="publishers_view"></div>
+                                                    <input type="hidden" name="publishercampaigns"
+                                                        id="publishercampaigns" value="">
 
-                
-				</div>
-				<div class="box-footer" align=right>
-				    <a href="account_advertiser_edit_campaign.php?id=<?=$id?>" class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a>
-					<button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
-				</div>
-				</form>
-              </div>
-			
-			</div>			
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Publisher Targeting -->
 
-          </div><!-- /.row -->
 
-          </section><!-- /.content -->
-        </div><!-- /.container -->
-      </div><!-- /.content-wrapper -->
-      <footer class="main-footer">
-        <div class="container">
-	        Copyright protected &copy; 2015-<?=date("Y");?> <b>Yeesshh Ltd.</b> All rights reserved.
-        </div><!-- /.container -->
-      </footer>
+
+                                    </div>
+                                    <div class="box-footer" align=right>
+                                        <a href="account_advertiser_edit_campaign.php?id=<?=$id?>"
+                                            class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a>
+                                        <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+
+                    </div><!-- /.row -->
+
+                </section><!-- /.content -->
+            </div><!-- /.container -->
+        </div><!-- /.content-wrapper -->
+        <footer class="main-footer">
+            <div class="container">
+                Copyright protected &copy; 2015-<?=date("Y");?> <b>Yeesshh Ltd.</b> All rights reserved.
+            </div><!-- /.container -->
+        </footer>
     </div><!-- ./wrapper -->
 
     <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
     <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
     <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
     <script src='plugins/fastclick/fastclick.min.js'></script>
-    <script src="dist/js/app.min.js" type="text/javascript"></script>	
-	<script src="plugins/select2/select2.min.js"></script>
+    <script src="dist/js/app.min.js" type="text/javascript"></script>
+    <script src="plugins/select2/select2.min.js"></script>
     <script src="plugins/autosize/jquery.autosize.js"></script>
-	<script src="plugins/iCheck/icheck.min.js" type="text/javascript"></script>
-	<link href="plugins/iCheck/all.css" rel="stylesheet" type="text/css" />
+    <script src="plugins/iCheck/icheck.min.js" type="text/javascript"></script>
+    <link href="plugins/iCheck/all.css" rel="stylesheet" type="text/css" />
     <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
@@ -429,253 +411,296 @@ if( ($subidQueryBlackResult)){
     <link rel="stylesheet" href="css/default.min.css" />
     <link rel="stylesheet" href="css/default.mobile.min.css" />
     <script src="js/all.min.js"></script>
+    <script src="https://mydsp.yeesshh.com/js/kendo.all.min.js"></script>
 
     <script>
-	$("select").select2();
-	</script>
-	<script>
-
-    function lscript(url){
-        document.getElementById("imgscript").src=url;
+    $("select").select2();
+    </script>
+    <script>
+    function lscript(url) {
+        document.getElementById("imgscript").src = url;
     }
-    
-    
 
-        function onClick(e) {
 
-            var grid = $("#publishers_view").data("kendoGrid");
-            var row = $(e.target).closest("tr");
+
+    function onClick(e) {
+
+        var grid = $("#publishers_view").data("kendoGrid");
+        var row = $(e.target).closest("tr");
+        var dataItem = grid.dataItem(row);
+        var objectID = dataItem.PublisherID;
+
+        if (row.hasClass("k-state-selected")) {
+            //we are removing a selection and we will need to remove it from the array also
+            //if (arrayPosition != -1) {
+            if (typeof selectedPublisherCampaigns[objectID] != "undefined") {
+                delete selectedPublisherCampaigns[objectID];
+                console.log("437");
+            }
+        } else {
+            //a new selection
+            if (typeof selectedPublisherCampaigns[objectID] == "undefined") {
+                //this id is not in the array so we proceed to add it
+                selectedPublisherCampaigns[objectID] = dataItem.BidAdjustment;
+                console.log("444");
+
+            }
+        }
+
+        //updating the hidden field with the last value of the array
+        document.getElementById('publishercampaigns').value = JSON.stringify(selectedPublisherCampaigns);
+    };
+
+    function onClickAll(e) {
+
+        e = window.event;
+        var checked = $(e.target).context.checked; //detecting whether we have checked all or not
+
+        // Get reference to Grid object
+        var grid = $("#publishers_view").data("kendoGrid");
+
+        grid.tbody.find("tr").each(function() { //looping each visible row
+            var $this = $(this);
+
+            var row = $this.closest("tr");
             var dataItem = grid.dataItem(row);
-            var objectID = dataItem.PublisherID;
+            var arrayPosition = selectedPublisherCampaigns.indexOf(dataItem.ProductID);
 
-            if(row.hasClass("k-state-selected")){
-                //we are removing a selection and we will need to remove it from the array also
-                //if (arrayPosition != -1) {
-                if (typeof selectedPublisherCampaigns[objectID] != "undefined") {
-                    delete selectedPublisherCampaigns[objectID];
-                }
-            }else{
-                //a new selection
-                if (typeof selectedPublisherCampaigns[objectID] == "undefined") {
-                    //this id is not in the array so we proceed to add it
-                   selectedPublisherCampaigns[objectID] = dataItem.BidAdjustment;
-                }
+            if (arrayPosition != -1) {
+                //the ID exists in the array
+                if (checked === false) {
+                    //the user has selected to remove all selections, we proceed to remove this id from the array
+                    selectedPublisherCampaigns.splice(arrayPosition, 1);
+                                    }
+            } else {
+                //the ID does no exist in the array, this is the first time it's being selected
+                if (checked === true) {
+                    //the user has select to add all selections, we proceed to add this id into the array
+                    selectedPublisherCampaigns.push(dataItem.ProductID);
+                    }
             }
 
-            //updating the hidden field with the last value of the array
-            document.getElementById('publishercampaigns').value= JSON.stringify(selectedPublisherCampaigns);
-        };
+        });
 
-        function onClickAll(e) {
+        //updating the hidden field with the last value of the array
+        document.getElementById('publishercampaigns').value = selectedPublisherCampaigns;
 
-            e = window.event; 
-            var checked = $(e.target).context.checked; //detecting whether we have checked all or not
 
-            // Get reference to Grid object
-            var grid = $("#publishers_view").data("kendoGrid");
+    };
 
-            grid.tbody.find("tr").each(function() { //looping each visible row
-                var $this = $(this);
 
-                var row = $this.closest("tr");
-                var dataItem = grid.dataItem(row);
-                var arrayPosition = selectedPublisherCampaigns.indexOf(dataItem.ProductID);
 
-                if (arrayPosition != -1) {
-                    //the ID exists in the array
-                    if(checked === false){
-                        //the user has selected to remove all selections, we proceed to remove this id from the array
-                        selectedPublisherCampaigns.splice(arrayPosition, 1);    
+
+    $('input[type="checkbox"].minimal-red, input[type="radio"].minimal-red').iCheck({
+        checkboxClass: 'icheckbox_minimal-red',
+        radioClass: 'iradio_minimal-red'
+    });
+
+    $(function() {
+        $('input[name="startend"]').daterangepicker({
+            "autoUpdateInput": false,
+            "locale": {
+                "format": "YYYY/MM/DD",
+                "cancelLabel": 'Clear'
+            },
+            //"minDate": "<?=date('Y/m/d');?>",
+            //startDate: "2019/04/01", 
+            //endDate: "2019/04/10"
+        });
+
+        $('input[name="startend"]').on('apply.daterangepicker', function(ev, picker) {
+            $(this).val(picker.startDate.format('YYYY/MM/DD') + ' - ' + picker.endDate.format(
+                'YYYY/MM/DD'));
+        });
+
+        $('input[name="startend"]').on('cancel.daterangepicker', function(ev, picker) {
+            $(this).val('');
+        });
+
+
+    });
+
+
+    $('#devicetype').change(function() { // when one changes
+        $("#devicebrand").prop("disabled", false);
+        $("#dball").attr("disabled", false);
+        $("#dbselected").attr("disabled", false);
+    })
+    //prefilling array containging all current selected publisher_campaigns
+    var selectedPublisherCampaigns = {
+        <?php echo $strArray?>
+    };
+    var campaignCPM = <?php echo$campaign[cpm]?>;
+
+    $(document).ready(function() {
+        $("#publishers_view").kendoGrid({
+            dataSource: {
+                pageSize: 30,
+                transport: {
+                    read:  {
+                        url: "https://mydsp.yeesshh.com/services/campaign_publishers.php?type=campaign_publisher&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                        dataType: "jsonp"
                     }
-                }else{
-                    //the ID does no exist in the array, this is the first time it's being selected
-                    if(checked === true){
-                        //the user has select to add all selections, we proceed to add this id into the array
-                        selectedPublisherCampaigns.push(dataItem.ProductID);
+                },
+                schema: {
+                    model: {
+                        id: "PublisherID",
+                        fields: {
+                            BidAdjustment: {
+                                editable: true,
+                                type: "number",
+                                defaultValue: <?php echo $targetingSetDefault; ?>,
+                                validation: {
+                                    required: true,
+                                    min: 0,
+                                    BidAdjustmentvalidation: function(input) {
+
+                                        <?php if($targetingSet == 'all')  { ?>
+                                        if (input.is("[name='BidAdjustment']") && input.val() < 1) {
+                                            input.attr("data-BidAdjustmentvalidation-msg",
+                                                "Min value is 1");
+                                            return /^[A-Z]/.test(input.val());
+                                        }
+                                        if (input.is("[name='BidAdjustment']") && input.val() ==
+                                            100) {
+                                            input.attr("data-BidAdjustmentvalidation-msg",
+                                                "You can't whitelist subid");
+                                            return /^[A-Z]/.test(input.val());
+                                        }
+                                        <?php }elseif ( $targetingSet == 'white' ){  ?>
+                                        if (input.is("[name='BidAdjustment']") && input.val() < 1) {
+                                            input.attr("data-BidAdjustmentvalidation-msg",
+                                                "Min value is 1");
+                                            return /^[A-Z]/.test(input.val());
+                                        }
+                                        <?php }elseif($targetingSet == 'black'){ ?>
+                                        if (input.is("[name='BidAdjustment']") && input.val() ==
+                                            100) {
+                                            input.attr("data-BidAdjustmentvalidation-msg",
+                                                "You can't whitelist subid");
+                                            return /^[A-Z]/.test(input.val());
+                                        }
+                                        <?php } ?>
+                                        return true;
+                                    }
+                                }
+
+                            },
+                            PublisherID: { type: "number", validation: { min: 1 } },
+                            Enabled: { editable: true,checked:false },
+                            CalculatedBid: {  type: "number",  defaultValue: campaignCPM }
+                        }
+
                     }
                 }
+            },
+            pageable: true,
+            dataBound: function(e) {
 
-            });
+                <?php if($campaign['publishertargeting_all'] == 1)  { ?>
+                //$('.k-checkbox').prop("disabled", true);
 
-            //updating the hidden field with the last value of the array
-            document.getElementById('publishercampaigns').value= selectedPublisherCampaigns;
+                <?php } ?>
 
+                var grid = this;
+                var rows = grid.items();
 
-        };
+                $(rows).each(function(e) {
+                    var row = this;
+                    var dataItem = grid.dataItem(row);
+                    // console.log("dataItem IDDD ---->",dataItem.id)
+                    // console.log("selectedPublisherCampaigns IDDD ---->",selectedPublisherCampaigns)
+                    if (typeof selectedPublisherCampaigns[dataItem.id] != "undefined") {
+                        grid.select(row);
+                    }
 
+                });
 
+            },
+            /**/
+            scrollable: false,
+            persistSelection: true,
+            sortable: true,
+            editable: true,
+            toolbar: [{
+                name: "create",
+                text: "Add new targeting"
+            }, "cancel"],
+            //filterable: true,
+            //change: onChange,
 
-    
-       $('input[type="checkbox"].minimal-red, input[type="radio"].minimal-red').iCheck({
-          checkboxClass: 'icheckbox_minimal-red',
-          radioClass: 'iradio_minimal-red'
-        });
-
-        $(function() {
-          $('input[name="startend"]').daterangepicker({
-                "autoUpdateInput": false,
-                "locale": { 
-                    "format": "YYYY/MM/DD",
-                    "cancelLabel": 'Clear'
-                },
-                //"minDate": "<?=date('Y/m/d');?>",
-                //startDate: "2019/04/01", 
-                //endDate: "2019/04/10"
-            });
-
-          $('input[name="startend"]').on('apply.daterangepicker', function(ev, picker) {
-              $(this).val(picker.startDate.format('YYYY/MM/DD') + ' - ' + picker.endDate.format('YYYY/MM/DD'));
-          });
-
-          $('input[name="startend"]').on('cancel.daterangepicker', function(ev, picker) {
-              $(this).val('');
-          });
-
-          
-        }); 
-
-
-        $('#devicetype').change(function(){ // when one changes
-            $("#devicebrand").prop("disabled", false);
-            $("#dball").attr("disabled", false);
-            $("#dbselected").attr("disabled", false);
-        })
-        //prefilling array containging all current selected publisher_campaigns
-        var selectedPublisherCampaigns = {<?php echo $strArray?>};
-        var campaignCPM = <?php echo$campaign[cpm]?>;
-
-        $(document).ready(function () {
-            $("#publishers_view").kendoGrid({
-                dataSource: {
-                    pageSize: 30,
-                    transport: {
-                        read:  {
-                            url: "https://mydsp.yeesshh.com/services/campaign_publishers.php?type=campaign_publisher&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
-                            dataType: "jsonp"
-                        }
+            /**/
+            columns: [
+                //{  },
+                {
+                    field: "PublisherID",
+                    headerTemplate: '<center>PublisherID</center>',
+                    editable: isEditable,
+                    attributes: {
+                        style: "text-align:right;"
                     },
-                    schema: {
-                        model: {
-                            id: "PublisherID",
-                            fields: {
-                                BidAdjustment: { 
-                                    editable: true, type: "number",  defaultValue: <?php echo $targetingSetDefault; ?>, 
-                                    validation: {
-                                        required: true,
-                                        min : 0
-                                        ,
-                                        BidAdjustmentvalidation: function (input) {
-
-                                            <?php if($targetingSet == 'all')  { ?>    
-                                                if (input.is("[name='BidAdjustment']") && input.val() < 1) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "You can't whitelist subid");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                            <?php }elseif ( $targetingSet == 'white' ){  ?>    
-                                                if (input.is("[name='BidAdjustment']") && input.val() < 1) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                            <?php }elseif($targetingSet == 'black'){ ?>
-                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "You can't whitelist subid");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                            <?php } ?>  
-                                            return true;
-                                        }
-                                    }
-
-                                },
-                                PublisherID: { type: "number", validation: { min: 1 } },
-                                Enabled: { editable: true,checked:false },
-                                CalculatedBid: {  type: "number",  defaultValue: campaignCPM }
-                            }
-
-                        }
+                    editor: categoryDropDownEditor
+                },
+                { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
+                {
+                    field: "BidAdjustment",
+                    headerTemplate: '<center>Bid Adjustment</center>',
+                    template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+                    attributes: {
+                        style: "text-align:right;"
                     }
                 },
-                pageable: true,
-                dataBound: function(e) {
-
-                   <?php if($campaign['publishertargeting_all'] == 1)  { ?>    
-                            $('.k-checkbox').prop("disabled", true);
-
-                    <?php } ?>
-                                            
-                    var grid = this;
-                    var rows = grid.items();
-
-                    $(rows).each(function(e){
-                        var row = this;
-                        var dataItem = grid.dataItem(row);
-                        // console.log("dataItem IDDD ---->",dataItem.id)
-                        // console.log("selectedPublisherCampaigns IDDD ---->",selectedPublisherCampaigns)
-                        if (typeof selectedPublisherCampaigns[dataItem.id] != "undefined") {
-                            grid.select(row);
-                        }
-
-                    });
-                    
-                }, 
-                /**/               
-                scrollable: false,
-                persistSelection: true,
-                sortable: true,
-                editable: true,
-                toolbar: [{ name: "create", text: "Add new targeting" }, "cancel"],
-                //filterable: true,
-                //change: onChange,
-
-/**/
-               columns: [
-                    //{  },
-                     { field:"PublisherID", headerTemplate:'<center>PublisherID</center>',  editable: isEditable, attributes:{style:"text-align:right;"},editor: categoryDropDownEditor },
-                    { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true ,width: "50px",attributes:{style:"text-align:center;"}},
-                    { field: "BidAdjustment", headerTemplate:'<center>Bid Adjustment</center>',template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',attributes:{style:"text-align:right;"}},
-                    { field: "CalculatedBid",
+                {
+                    field: "CalculatedBid",
                     editor: function(cont, options) {
                         $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);
-                    }, headerTemplate:'<center>Calculated Bid</center>',template: '#=kendo.format("{0:c2}", CalculatedBid )#',attributes:{style:"text-align:right;"}}],
-                    /**/
-                save: function(data) {
-                    if (data.values.BidAdjustment) {
-                        var test = data.model.set("CalculatedBid", ((data.values.BidAdjustment * campaignCPM) / 100));
-                   
-                        if (typeof selectedPublisherCampaigns[data.model.get("PublisherID")] != "undefined") {
-                            selectedPublisherCampaigns[data.model.get("PublisherID")] = data.values.BidAdjustment;
-                        }
-                        document.getElementById('publishercampaigns').value= JSON.stringify(selectedPublisherCampaigns);
+                    },
+                    headerTemplate: '<center>Calculated Bid</center>',
+                    template: '#=kendo.format("{0:c2}", CalculatedBid )#',
+                    attributes: {
+                        style: "text-align:right;"
                     }
-                }, 
+                }
+            ],
+            /**/
+            save: function(data) {
+                if (data.values.BidAdjustment) {
+                    var test = data.model.set("CalculatedBid", ((data.values.BidAdjustment *
+                        campaignCPM) / 100));
 
-            });
-            var grid = $("#publishers_view").data("kendoGrid");
-            grid.tbody.on("click", ".k-checkbox", onClick);
-            document.getElementById('publishercampaigns').value='{<?php echo $strArray?>}';
+                    if (typeof selectedPublisherCampaigns[data.model.get("PublisherID")] !=
+                        "undefined") {
+                        selectedPublisherCampaigns[data.model.get("PublisherID")] = data.values
+                            .BidAdjustment;
+                    }
+                    document.getElementById('publishercampaigns').value = JSON.stringify(
+                        selectedPublisherCampaigns);
+                }
+            },
+
         });
+        var grid = $("#publishers_view").data("kendoGrid");
+        grid.tbody.on("click", ".k-checkbox", onClick);
+        document.getElementById('publishercampaigns').value = '{<?php echo $strArray?>}';
+    });
 
 
-     function isEditable(e){
+    function isEditable(e) {
         var dataSource = $("#publishers_view").data("kendoGrid").dataSource;
         // If the id(ProductID) is null, then it is editable.
         return isEmpty(e.PublisherID);
 
-      }
+    }
 
     function isEmpty(obj) {
-        for(var key in obj) {
-            if(obj.hasOwnProperty(key))
+        for (var key in obj) {
+            if (obj.hasOwnProperty(key))
                 return false;
         }
         return true;
     }
 
- 
+
 
     function categoryDropDownEditor(container, options) {
 
@@ -702,5 +727,5 @@ if( ($subidQueryBlackResult)){
 
     </script>
 
-  </body>
+</body>
 </html>
