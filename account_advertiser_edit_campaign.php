@@ -2098,7 +2098,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                             ?>
                                              <input type="hidden" id="techid" name="techid" value="<?php echo $categoryarr[0];?>">
-                                            <select disabled name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
+                                            <select name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
 
 
                                                 <?

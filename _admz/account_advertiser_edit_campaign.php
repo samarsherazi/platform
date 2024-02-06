@@ -2007,7 +2007,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
                                             ?>
                                              <input type="hidden" id="techid" name="techid" value="<?php echo $categoryarr[0];?>">
-                                            <select disabled name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
+                                            <select  name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
 
 
                                                 <?
