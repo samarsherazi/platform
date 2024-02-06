@@ -2901,7 +2901,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         $<?=number_format($campaign[budget],2);?> USD<br>
                                         <small>To add or retract funds for this campaign access the "Campaigns" section and use the "Add funds" / "Retract funds" options.</small>
                                     </div> -->
-                                </div>
+                                <!-- </div> -->
                                     
                                 <?php } ?>
                                 
