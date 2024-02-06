@@ -399,8 +399,13 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         line-height: 14px;
                     }
                 }
-                #s2id_category{
-                        pointer-events: none;
+                /*Hide disabled OS options*/
+                .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+                    display: none;
+                }
+                /*Made categories readonly*/
+                #s2id_category {
+                    pointer-events: none;
                 }
         </style>
         <!--[if lt IE 9]>
@@ -1398,7 +1403,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 <h4><i class="fa fa-check-square-o"></i> Success!</h4>
                     //                 <p>You have successfully modified your campaign.</p>
                     //                 </div>';
-                    
+
                     
                     header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
@@ -1417,11 +1422,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                $campaign_budget = 1;
                             }
 
-                            
-                             
                              $url = htmlspecialchars_decode($url);
-                            
-                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
 
                             // print_r($browserpost);
                          
@@ -1525,9 +1527,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         $subiddd = array_filter($subiddd, 'trim');
                            /*  print_r($subiddd);exit;
                               //echo $subid;*/
-                              
+
                         if($subid == 'all'){
-                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");  
+                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')");  
                         }elseif($subid == 'white'){
 
                             $subiidArray = array_filter($subiddd, 'trim');
@@ -1559,7 +1561,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             
 
                         }elseif($subid == 'black'){
-                            
+
                             $subiidArray = array_filter($subiddd, 'trim');
                             $subiiid = array_map('trim',$subiidArray);
                             $subiddd = array_unique($subiiid);
@@ -2089,7 +2091,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     <div id="cas" >
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
 
-                                            <?php 
+                                            <?php
                                                 // print_r(count($categoryarr));exit;
                                                 $isMultipe = (count($categoryarr) > 1) ? 'multiple' : '';
 
@@ -2139,7 +2141,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <option value='110' <? if(in_array('110',$categoryarr)){ echo 'selected'; } ?>>Training & Education</option>
                                                 <option value='111' <? if(in_array('111',$categoryarr)){ echo 'selected'; } ?>>Adult</option>
                                                 <option value='112' <? if(in_array('112',$categoryarr)){ echo 'selected'; } ?>>Other</option> -->
-                                                <?php 
+                                                <?php
                                                                                 /*
                                                                                 <option value='1' <? if(in_array('1',$categoryarr)){ echo 'selected'; } ?>>Adult</option>
                                                 <option value='2' <? if(in_array('2',$categoryarr)){ echo 'selected'; } ?>>Arts</option>
@@ -2223,7 +2225,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         <div id="pts" <? if(($checkslected == 0 && $campaign['publishertargeting_all'] == 1) || $_REQUEST['pt'] =='all') { echo 'style="display:none;"'; } ?>>
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
                                         <select size="3" class="select2" name="publishers[]" id="publishers" multiple autocomplete=off>
-                                        <?php 
+                                        <?php
 
                                            $ids = join(',', array_map('intval', $categoryarr));
                                     /*        echo "<pre>";
@@ -2265,7 +2267,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 <input type ="hidden" name= "countpub" value = "<?php echo $countpub;?> ">
                                 <!-- End Publisher Type -->
 
-                                <?php 
+                                <?php
                                        
                                 ?>
 
@@ -2293,7 +2295,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: publisherid.subid Enter one entry per line: 
                                                     1011.test " ></i>
                                         </div>
-                                            <?php  
+                                            <?php 
                                                 $dis = 'none';
                                                 if($subidQueryWhiteResult ||  $subidQueryBlackResult || $_REQUEST['st'] == 'selectedexec' || $_REQUEST['st'] == 'selected'){
                                                     $dis = 'block';
@@ -2309,7 +2311,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
-                                <!-- ----------------- Subid Bid Specialization ---------------- -->
+<!-- ----------------- Subid Bid Specialization ---------------- -->
                                 <style>
                                     .btn-outline {
                                         background-color: transparent;
@@ -2342,7 +2344,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     </div>
                                     <div class="col-md-8">
 
-                                        <?php  
+                                        <?php 
                                     if($dv != ''){
                                          $devicetypearr = $dv;
                                     }
@@ -2410,7 +2412,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     
                                     <div class="radio radio-inline" style="width:35%">
                                             
-                                            <?php  
+                                            <?php 
                                             // if((int)$devicetypearr == 2 || $devicetypearr == '2'){
                                             //     $a = array(28,15,14);
                                             // }else{
@@ -2435,7 +2437,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
                                             <select name="opsys[]" id="opsys" multiple autocomplete=off>
                                                 
-                                            <?php  
+                                            <?php 
 
                                             // Desktop & Mobile Condition 
 
@@ -2451,7 +2453,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <option value="27" class="mobile__os disabledDiv" >WebOS</option>
                                                 <option value="8" class="mobile__os disabledDiv">ChromeOS</option>
 
-                                            <?php 
+                                            <?php
 
                                                 } else{
                                                     ?>
@@ -2464,7 +2466,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
                                                 <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
 
-                                            <?php 
+                                            <?php
 
                                                 }
                                                
@@ -2504,7 +2506,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                              <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com 
                                             www.yeesshh.com." ></i> 
                                         </div>
-                                          <?php  
+                                          <?php 
                                             $dis = 'none';
                                             if((!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) ||  (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) ){
                                               $dis = 'block';
@@ -2579,7 +2581,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         <div id="dbs" <? if($campaign[devicebrand]=='0') { echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
                                                <select class="select2" name="devicebrand[]" id="devicebrand" multiple autocomplete=off>
-                                                                 <?php 
+                                                                 <?php
                                                                             $result = mysql_query($dv_sql);
                                                                             $row_devicetype = "";
                                                                             while ($row = mysql_fetch_assoc($result)) {
@@ -2642,7 +2644,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     <label>Browsers :</label>
                                     </div>
                                     <div class="col-md-8">
-                                        <?php 
+                                        <?php
                                            if((int)$devicetypearr == 2 || $devicetypearr == '2'){
                                             $b = array(1,2,3,4,5,6,7,8,9,10);
                                         }else{
@@ -2670,7 +2672,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                       
                                                 <select name="browser[]" id="browser" class="select2" multiple autocomplete=off>
 
-                                                    <?php  
+                                                    <?php 
 
                                                     // Desktop & Mobile Condition 
 
@@ -2703,7 +2705,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                     <option value="9" <? if(in_array('9',$browserarr)){ echo 'selected'; } ?> >Webview</option>
                                                     <option value="10" <? if(in_array('10',$browserarr)){ echo 'selected'; } ?> >Other</option>
 
-                                                    <?php 
+                                                    <?php
 
                                                 }
 
@@ -2733,7 +2735,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 <div class="input-group" data-toggle="tooltip" title="Maximum bid must be equal or above the minimum bid.">
                                                     <span class="input-group-addon">$</span>
 
-                                                    <?php 
+                                                    <?php
                                                     if(isset($_REQUEST['daily_limit'])){
                                                         $dailymax = $_REQUEST['maxbid'];
                                                     }else{
@@ -2750,7 +2752,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 </div>
 
                                     
-                                <?php 
+                                <?php
                                              
                                                 $dailyLimitVal =  $campaign['daily_limit'];
                                                
@@ -3220,7 +3222,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 </form>
             </div>
      </div>
-            <?php 
+            <?php
                         /*
                         <div class="col-md-4">
 
@@ -4074,7 +4076,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     <script>
         $(document).ready(function(){
             if($('#modifiedsuccessfully').hasClass('modified')==true){
-              window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
+                window.location.href = "https://platform.yeesshh.com/account_advertiser_campaigns.php"+'?msg=success';
             }
         });
     </script>
@@ -4082,7 +4084,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     </body>
 </html>
 
-<?php 
+<?php
 
 function getCountArray(){
     return $counArray = array(
