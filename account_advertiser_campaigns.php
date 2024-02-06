@@ -1978,7 +1978,29 @@ if($msg == 2){
                 
             });
 
-       $(function() {
+         var table =  $('#websites').DataTable({
+             "bFilter": true,
+             "bSort": true,
+             "bInfo": false,
+             "bAutoWidth": true,
+             "aaSorting": [],
+             "aoColumnDefs": [{
+                 'bSortable': false,
+                 'aTargets': [0]
+             }, {
+                 'targets': 4 //, // the target for this configuration, 0 it's the first column
+                 // 'render': $.fn.dataTable.render.ellipsis(20)
+             }],
+             "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {
+                 "sType": "currency"
+             },  {"sType": "numeric"}, {}
+             ],
+             language: {
+                 searchPlaceholder: "Search"
+             },
+         }).draw();
+
+         $(function() {
       var thHeight = $("table#websites th:first").height();
       // $("table#websites th:first").css
       $("table#websites th").resizable({
