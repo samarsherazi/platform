@@ -875,6 +875,26 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                 $subiddd = explode("\n",$_REQUEST['publisher_subid']);
                 $subiddd = array_filter($subiddd, 'trim');
+                $uniqueSubidArray = [];
+
+                $duplicateArrayCheck = false;
+
+                foreach($subiddd as $a){
+                    $newId = strtolower(str_replace(" ","",$a));
+                    $newId = str_replace(" ","",$a);
+                    $newId = trim($newId);
+                    $uniqueSubidArray[] = $newId;
+                }
+
+                $checkArray = array_unique($uniqueSubidArray);
+
+                if(count($checkArray) != count($uniqueSubidArray) ){
+                    $duplicateArrayCheck = true;
+                }else{
+                    $subiddd = $uniqueSubidArray;
+                }
+                
+
                  if($subid != 'all' ){
                     foreach($subiddd as $subidcheck){
                      
@@ -1063,7 +1083,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     <p>Enter your campaign title.</p>
                 </div>
                 ';
-                }else if($duplictaesubid == '1'){
+                }else if($duplicateArrayCheck == true){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
                     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -1135,7 +1155,14 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     <p>Please add the publishers ID. </p>
                 </div>
                 ';      
-                // }else if(is_null($campaign['budget']) && $budget <1){
+                }else if($duplicateSubids== '1'){
+                    echo '
+                    <div class="alert alert-warning alert-dismissable">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Duplicate subids error </p>
+                    </div>
+                    ';      
                 }else if( $campaign['budget'] == '0' && $budget <1 && ($checkbudget == 1)){
                 echo '
                 <div class="alert alert-warning alert-dismissable">
@@ -1377,8 +1404,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     //                 <p>You have successfully modified your campaign.</p>
                     //                 </div>';
                     
-                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
                     
+                    header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
                     // echo'<div id="modifiedsuccessfully" class="modified"></div>';
             
     
@@ -1522,7 +1549,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 }
 
                                 $subidnew1 = substr($subb, strpos($subb, '.'));
-                                $subidnew = ltrim($subidnew1, '.');
+                                $subidnew = trim(ltrim($subidnew1, '.'));
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");      
                             }
@@ -1551,7 +1578,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     mysql_query($updateblacklist);
                                 }
                                 $subidnew1 = substr($subb, strpos($subb, '.'));
-                                $subidnew = ltrim($subidnew1, '.');
+                                $subidnew = trim(ltrim($subidnew1, '.'));
 
                                 mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','0')");      
                             }
@@ -2284,6 +2311,28 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
+<!-- ----------------- Subid Bid Specialization ---------------- -->
+                                <style>
+                                    .btn-outline {
+                                        background-color: transparent;
+                                        color: #00c0ef;
+                                        border: 1px solid;
+                                    }
+                                </style>
+                                <div class="row form-group">
+                                    <div class="col-md-3" align="right">
+                                        <label>Modify campaign Bid Specialization :</label>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
+                                                Subid Bid Specialization
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                               <!-- ----------------- Subid Bid Specialization ---------------- -->
+                           </div>
 
                                 
                                 
