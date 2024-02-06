@@ -851,7 +851,6 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             <p> ".$value." is not a valid domain.</p>
                                             </div>";
 
-                                        break;
                                     }
                                 }   
 
