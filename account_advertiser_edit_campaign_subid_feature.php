@@ -817,15 +817,32 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     $domainsArray = explode("\n",$_REQUEST['domain_targeted']); 
                                     $domainsArray = array_filter($domainsArray, 'trim');
                                     $domains = array_map('trim',$domainsArray);
-                                    $domains = array_unique($domains);
 
+                                    $domainsTrimmed = []; 
+ 
+                                    foreach($domains as $domain){
+                                        $value = str_replace(" ","",$domain);
+                                        $domainsTrimmed [] = $value ;  
+                                    }
+
+                                    $uniqueDomainsTrimmed = array_unique($domainsTrimmed);
+
+                                    $duplicateDomainErrors = '';
+
+                                    if(count($uniqueDomainsTrimmed) != count($domainsTrimmed)){
+
+                                        $duplicateDomainErrors =  "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
+                                        <h4><i class='fa fa-warning'></i> Warning!</h4>
+                                        <p>Duplicate Domains are not allowed</p>
+                                        </div>";
+                                    }
 
                                 // print_r($domains);exit;
 
                                 $domainErrors ='';
                               
                              
-                                foreach ($domains as $key => $value) {  
+                                foreach ($uniqueDomainsTrimmed as $key => $value) {  
 
                                     if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
                                         
@@ -833,6 +850,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             <h4><i class='fa fa-warning'></i> Warning!</h4>
                                             <p> ".$value." is not a valid domain.</p>
                                             </div>";
+
                                     }
                                 }   
 
@@ -1182,6 +1200,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 } 
                 else if ($domainErrors){
                 echo $domainErrors;
+                }
+                else if ($duplicateDomainErrors){
+                echo $duplicateDomainErrors;
                 }
                 else if($url=='') {
                 echo '
@@ -1599,7 +1620,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         if($domainSelected == 'all'){
                                     mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','*','100')");  
                             }elseif($domainSelected == 'white'){
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','100')");      
                                     }
@@ -1610,7 +1631,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                             }elseif($domainSelected == 'black'){
 
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','0')");      
                                     }
@@ -2311,6 +2332,45 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
+
+                                <!--  DOMAIN TARGETING CODE STARTS HERE  -->
+
+                                <div class="row form-group mobile_doain_targeting_visible">
+                                        <div class="col-md-3" align=right>
+                                            <label>Domain targeting :</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                             <div class="radio radio-inline" style="width:35%">
+                                            <input id=dtall type="radio" name="dt" value="all" style="float:left;" <?php  if($domainQueryAllResult && !$domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryOtherResult ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='none';"/>
+                                            <label for=dtall style="font-weight:400; margin-right:10px;">
+                                              All Domain's
+                                            </label>
+                                        </div>
+                                             
+                                        <div class="radio radio-inline radio-success" style="width:60%;">
+                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <?php  if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
+                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php  /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
+                                              Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            </label>
+                                            <input id=dtselectedexc type="radio" name="dt" value="selectedexec" style="float:left;" <?php  if(($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
+                                            <label for=dtselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php  /* title="Publisher targeting increases the minimum bid by $0.30 USD" */?> >
+                                              Blacklist Domain's
+                                            </label>
+                                             <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com 
+                                            www.yeesshh.com." ></i> 
+                                        </div>
+                                          <?php  
+                                            $dis = 'none';
+                                            if((!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) ||  (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) ){
+                                              $dis = 'block';
+                                            }
+                                          ?>
+                                            <textarea id="dts" name="domain_targeted" style="width:100%; display: <?php  echo $dis; ?>;" data-toggle="tooltip" title="Format: One domain per line (Press Enter to add new domain.)"><?php   print_r( $textAresDomains);  ?></textarea>
+                                        </div>
+                                    </div>
+
+                                <!--  DOMAIN TARGETING END  -->   
+
 <!-- ----------------- Subid Bid Specialization ---------------- -->
                                 <style>
                                     .btn-outline {
@@ -2323,16 +2383,33 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     <div class="col-md-3" align="right">
                                         <label>Modify campaign Bid Specialization :</label>
                                     </div>
-                                    <div class="col-md-8">
+                                    <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets.php?id=<?php  echo $id; ?>">
+                                                Publisher Specialization
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php  echo $id; ?>">
                                                 Subid Bid Specialization
                                             </a>
                                         </div>
                                     </div>
+
+                                    <div class="col-md-2">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_domain.php?id=<?php  echo $id; ?>">
+                                                Domain Bid Specialization
+                                            </a>
                                 </div>
-                               <!-- ----------------- Subid Bid Specialization ---------------- -->
                            </div>
+                                </div>
+                            </div>    
+                           <!-- ----------------- Subid Bid Specialization ---------------- -->
+                           
 
                                 
                                 
