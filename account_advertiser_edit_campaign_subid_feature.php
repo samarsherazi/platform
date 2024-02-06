@@ -398,9 +398,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                     .radio label {
                         line-height: 14px;
                     }
-                    #s2id_category {
+                }
+                #s2id_category{
                         pointer-events: none;
-                    }
                 }
         </style>
         <!--[if lt IE 9]>
