@@ -36,7 +36,7 @@
                 options[i].disabled = browsersIds.indexOf(browserId) === -1;
                 if (options[i].disabled) {
                     options[i].classList.add('disabledDiv');
-                    options[i].selected = false;
+                    options[i].removeAttribute('selected');
                 } else {
                     options[i].classList.remove('disabledDiv');
                 }
