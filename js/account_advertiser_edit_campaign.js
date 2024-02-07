@@ -41,6 +41,8 @@
                     options[i].classList.remove('disabledDiv');
                 }
             }
+            // Trigger to update list of items
+            $('#browser').trigger('change.select2');
         }
     }
 });
