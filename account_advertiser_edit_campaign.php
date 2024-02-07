@@ -4,6 +4,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 ob_start();
 require_once 'config.php';
+require_once 'os-and-browsers.php';
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
 $user = base64_decode($_COOKIE['PuTlogged']);
@@ -419,7 +420,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     gtag('js', new Date());
 
     gtag('config', 'UA-97850161-1');
-</script>    
+</script>
+<script>
+    window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+</script>
     </head>
     <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
     <body class="skin-red-light layout-top-nav fixed">
@@ -2445,7 +2449,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                             ?>
                                                 <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
-                                                <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
+                                                <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS</option>
                                                 <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
                                                  <option value="0" class="mobile__os disabledDiv">Other OS</option>
                                                 <option value="13" class="mobile__os disabledDiv">iOS</option>
@@ -2458,7 +2462,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 } else{
                                                     ?>
                                                 <option value="28" class="pc__os" >Windows</option>
-                                                <option value="15" class="pc__os" >Mac OS<z/option>
+                                                <option value="15" class="pc__os" >Mac OS</option>
                                                 <option value="14" class="pc__os" >Linux</option>
                                                     <option value="0" class="mobile__os disabledDiv" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other OS</option>
                                                 <option value="13" class="mobile__os disabledDiv" <? if(in_array('13',$opsysarr)){ echo 'selected'; } ?>>iOS</option>
@@ -2671,47 +2675,21 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                       
                                                 <select name="browser[]" id="browser" class="select2" multiple autocomplete=off>
-
-                                                    <?php 
-
-                                                    // Desktop & Mobile Condition 
-
-                                                        if($devicetypearr == 2){
-
-                                                    ?>
-
-
-                                                    <option value="1" <? if(in_array('1',$browserarr)){ echo 'selected'; } ?> >Chrome</option>
-                                                    <option value="2" <? if(in_array('2',$browserarr)){ echo 'selected'; } ?> >Microsoft Edge</option>
-                                                    <option value="3" <? if(in_array('3',$browserarr)){ echo 'selected'; } ?>>Firefox</option>
-                                                    <option value="4" <? if(in_array('4',$browserarr)){ echo 'selected'; } ?> >Safari</option>
-                                                    <option value="5"  <? if(in_array('5',$browserarr)){ echo 'selected'; } ?>>Opera</option>
-                                                    <option value="6"  <? if(in_array('6',$browserarr)){ echo 'selected'; } ?> >Samsung Browser</option>
-                                                    <option value="7"  <? if(in_array('7',$browserarr)){ echo 'selected'; } ?> >Huawei Browser</option>
-                                                    <option value="8"  <? if(in_array('8',$browserarr)){ echo 'selected'; } ?> >UC Browser</option>
-                                                    <option value="9" <? if(in_array('9',$browserarr)){ echo 'selected'; } ?> >Webview</option>
-                                                    <option value="10" <? if(in_array('10',$browserarr)){ echo 'selected'; } ?>  >Other</option>
-
-                                                <?php } else {
-                                                    ?>
-                                                    <option value="1"  <? if(in_array('1',$browserarr)){ echo 'selected'; } ?> >Chrome</option>
-                                                    <option value="2" <? if(in_array('2',$browserarr)){ echo 'selected'; } ?> >Microsoft Edge</option>
-                                                    <option value="3" <? if(in_array('3',$browserarr)){ echo 'selected'; } ?> >Firefox</option>
-                                                    <option value="4" <? if(in_array('4',$browserarr)){ echo 'selected'; } ?> >Safari</option>
-                                                    <option value="5" <? if(in_array('5',$browserarr)){ echo 'selected'; } ?> >Opera</option>
-                                                    <option value="6" <? if(in_array('6',$browserarr)){ echo 'selected'; } ?> >Samsung Browser</option>
-                                                    <option value="7" <? if(in_array('7',$browserarr)){ echo 'selected'; } ?> >Huawei Browser</option>
-                                                    <option value="8" <? if(in_array('8',$browserarr)){ echo 'selected'; } ?> >UC Browser</option>
-                                                    <option value="9" <? if(in_array('9',$browserarr)){ echo 'selected'; } ?> >Webview</option>
-                                                    <option value="10" <? if(in_array('10',$browserarr)){ echo 'selected'; } ?> >Other</option>
-
-                                                    <?php
-
-                                                }
-
-                                                ?>
-                                                    
-
+                                                    <?php foreach ($yeesshhBrowsers as $yeesshhBrowser):
+                                                        // Filter for mobile/desktop devices
+                                                        $classes = $yeesshhBrowser['classes'];
+                                                        if ($devicetypearr == 2 || $devicetypearr == 4) {
+                                                            if (!in_array($devicetypearr == 2 ? 'pc__os' : 'mobile__os', $yeesshhBrowser['classes'])) {
+                                                                $classes[] = 'disabledDiv';
+                                                            }
+                                                        }
+                                                        ?>
+                                                        <option class="<?php echo implode(' ', $classes); ?>"
+                                                                value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                        </option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                             </div>
                                     </div>
@@ -4052,7 +4030,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
             }
         });
     </script>
-
+    <script src="js/account_advertiser_edit_campaign.js"></script>
     </body>
 </html>
 
