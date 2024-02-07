@@ -1,6 +1,14 @@
 ;jQuery(document).ready(function($) {
+    $('[name="br"]').on('change', function (e) {
+        checkAndFilterBrowserOptions();
+    });
+
     $('#opsys').on('change', function (e) {
         // $('#operatingSystem').select2('data')
+        checkAndFilterBrowserOptions();
+    });
+
+    function checkAndFilterBrowserOptions() {
         const OSes = $('#opsys').select2('data').map(d => parseInt(d.id));
         // Get all allowed browsers IDs
         const tmpBrowsersIds = [];
@@ -12,7 +20,7 @@
         const browsersIds = tmpBrowsersIds.filter((v, i) => tmpBrowsersIds.indexOf(v) === i);
         // Filter browsers based on selected OS
         filterBrowsersOptions(browsersIds);
-    });
+    }
 
     /**
      * Enable disable browsers options
@@ -28,6 +36,7 @@
                 options[i].disabled = browsersIds.indexOf(browserId) === -1;
                 if (options[i].disabled) {
                     options[i].classList.add('disabledDiv');
+                    options[i].selected = false;
                 } else {
                     options[i].classList.remove('disabledDiv');
                 }
