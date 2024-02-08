@@ -3779,124 +3779,109 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
               }
 
 
-              $('.device_type_selection').on('change', function() {
-    Fnon.Ask.Success('<b>You are trying to change the Device type ?</b> <br>If you processed It will remove the current data of OS and Browsers</br>  ','Yeesshh','Yes','No',(result)=>{
-        // console.log('result is: ',result);
-        if (result == true) {
-     
-         
-            if(this.value == 4){
-                $('#browser') .find ("option[value=4]").removeClass( "pc__os disabledDiv" ).addClass( "mobile__os" );
-                $('#browser') .find ("option[value=1]").removeClass( "pc__os disabledDiv" ).addClass( "mobile__os" );
-              
-                if($(this).is(':checked')){
-                $('#opsys').each(function(){
-                $(this).select2("val", "");
-            });
-            if($(this).is(':checked')){
-                $('.mobile__os').prop('disabled',false);
-            $("#opsys").find('.mobile__os').each(function() {
-                    $('.pc__os').prop('disabled',true);
-                    $(".pc__os").trigger("change");
-                });
-                $('#brall').trigger('click');
-            }
-            $('#browser').each(function(){
-                $(this).select2("val", "");
-            });
-            $('#osselected').trigger('click');
-            $('#brselected').trigger('click');
-            $('#osselected').prop('checked', false); // Unchecks it
-            $("#oss").css("display", "none");
-             $('#brselected').prop('checked', false); // Unchecks it
-            $("#brs").css("display", "none");
-            $('.mobile__os').prop('disabled',false);
-        } 
-              
-            
+           $('.device_type_selection').on('change', function () {
+               Fnon.Ask.Success('<b>You are trying to change the Device type ?</b> <br>If you processed It will remove the current data of OS and Browsers</br>  ', 'Yeesshh', 'Yes', 'No', (result) => {
+                   // console.log('result is: ',result);
+                   if (result == true) {
+                       if (this.value == 4) {
+                           $('#browser').find("option[value=4]").removeClass("disabledDiv");
+                           $('#browser').find("option[value=1]").removeClass("disabledDiv");
+                           if ($(this).is(':checked')) {
+                               $('#opsys').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               if ($(this).is(':checked')) {
+                                   $('.mobile__os').prop('disabled', false);
+                                   $("#opsys").find('.mobile__os').each(function () {
+                                       $('.pc__os').prop('disabled', true);
+                                       $(".pc__os").trigger("change");
+                                   });
+                                   $('#brall').trigger('click');
+                               }
+                               $('#browser').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               $('#osselected').trigger('click');
+                               $('#brselected').trigger('click');
+                               $('#osselected').prop('checked', false); // Unchecks it
+                               $("#oss").css("display", "none");
+                               $('#brselected').prop('checked', false); // Unchecks it
+                               $("#brs").css("display", "none");
+                               $('.mobile__os').prop('disabled', false);
+                           }
 
-              // aDD AND Remove Classes  
-            $('.mobile__brands__row').addClass('disabledDiv');
-            $('.mobile__carrier_row').addClass('disabledDiv');
-            $('.mobile__connection_row').removeClass('disabledDiv');
-            // $('.mobile_doain_targeting_visible').addClass('disabledDiv');
-            $('.mobile__os').removeClass('disabledDiv');
-            var asdad = $('#country').val();
-        var sad = 0
-        if(asdad){
-             sad  = Object.keys(asdad).length;  
-        }
-        if(sad > 1) {
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/");
-        }
-        else{
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/?changeBid=volumes-and-bids-mobile&country="+asdad);
-        }
+                           // aDD AND Remove Classes
+                           $('.mobile__brands__row').addClass('disabledDiv');
+                           $('.mobile__carrier_row').addClass('disabledDiv');
+                           $('.mobile__connection_row').removeClass('disabledDiv');
+                           // $('.mobile_doain_targeting_visible').addClass('disabledDiv');
+                           $('.mobile__os').removeClass('disabledDiv');
+                           var asdad = $('#country').val();
+                           var sad = 0
+                           if (asdad) {
+                               sad = Object.keys(asdad).length;
+                           }
+                           if (sad > 1) {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/");
+                           } else {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/?changeBid=volumes-and-bids-mobile&country=" + asdad);
+                           }
 
-       
-        $('.pc__os').addClass('disabledDiv');
-            }else{
-                $('#browser').find ("option[value=4]").removeClass( "mobile__os disabledDiv" ).addClass( "pc__os" );
-                $('#browser').find ("option[value=1]").removeClass( "mobile__os disabledDiv" ).addClass( "pc__os" );
-                if($(this).is(':checked')){
-                    $('#opsys').each(function(){
-                        $(this).select2("val", "");
-                        // console.log($(this).val());
-                    });
-                    if($(this).is(':checked')){
-                        $('.pc__os').prop('disabled',false);
-                    $("#opsys").find('.pc__os').each(function() {
-                        // $(".pc__os").each(function() {
-                            $('.mobile__os').prop('disabled',true);
-                            $(".mobile__os").trigger("change");
-                        });
-                    }
-                    $('#browser').each(function(){
-                        $(this).select2("val", "");
-                    });
-                    $('#osselected').trigger('click');
-                    $('#brselected').trigger('click');
-                    $('.pc__os').prop('disabled',false);
-                    $('#osselected').prop('checked', false); // Unchecks it
-                    $("#oss").css("display", "none");
-                        $('#brselected').prop('checked', false); // Unchecks it
-                    $("#brs").css("display", "none");
-                }   
-                $('.mobile__brands__row').addClass('disabledDiv');
-                    $('.mobile__carrier_row').addClass('disabledDiv');
-                    $('.mobile__connection_row').addClass('disabledDiv');
-                $('.mobile_doain_targeting_visible ').removeClass('disabledDiv');                   
-                $('.mobile__operating_stytaas_row').removeClass('disabledDiv');
-                $('.mobile__os').addClass('disabledDiv');
-                $('.pc__os').removeClass('disabledDiv'); 
+                           $('.pc__os').addClass('disabledDiv');
+                       } else {
+                           $('#browser').find("option[value=4]").removeClass("disabledDiv");
+                           $('#browser').find("option[value=1]").removeClass("disabledDiv");
+                           if ($(this).is(':checked')) {
+                               $('#opsys').each(function () {
+                                   $(this).select2("val", "");
+                                   // console.log($(this).val());
+                               });
+                               if ($(this).is(':checked')) {
+                                   $('.pc__os').prop('disabled', false);
+                                   $("#opsys").find('.pc__os').each(function () {
+                                       // $(".pc__os").each(function() {
+                                       $('.mobile__os').prop('disabled', true);
+                                       $(".mobile__os").trigger("change");
+                                   });
+                               }
+                               $('#browser').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               $('#osselected').trigger('click');
+                               $('#brselected').trigger('click');
+                               $('.pc__os').prop('disabled', false);
+                               $('#osselected').prop('checked', false); // Unchecks it
+                               $("#oss").css("display", "none");
+                               $('#brselected').prop('checked', false); // Unchecks it
+                               $("#brs").css("display", "none");
+                           }
+                           $('.mobile__brands__row').addClass('disabledDiv');
+                           $('.mobile__carrier_row').addClass('disabledDiv');
+                           $('.mobile__connection_row').addClass('disabledDiv');
+                           $('.mobile_doain_targeting_visible ').removeClass('disabledDiv');
+                           $('.mobile__operating_stytaas_row').removeClass('disabledDiv');
+                           $('.mobile__os').addClass('disabledDiv');
+                           $('.pc__os').removeClass('disabledDiv');
 
-                          var asdad = $('#country').val();
-        var sad = 0
-        if(asdad){
-             sad  = Object.keys(asdad).length;  
-        }
-       
-                         
+                           var asdad = $('#country').val();
+                           var sad = 0
+                           if (asdad) {
+                               sad = Object.keys(asdad).length;
+                           }
 
-        if(sad > 1) {
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/");
-        }
-        else{
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/?changeBid=volumes-and-bids-desktop&country="+asdad);
-        }
-        
-            }
-
-          
-            
-        } else {
-             ($("input[name='dv']:checked").val() == 4) ? jQuery("input[value='2']").prop( "checked", true ) :  jQuery("input[value='4']").prop( "checked", true ); 
-        }
-    });
-       
-            });
-          
-
+                           if (sad > 1) {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/");
+                           } else {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/?changeBid=volumes-and-bids-desktop&country=" + asdad);
+                           }
+                       }
+                       // Dispatch to know that device type changed
+                       window.dispatchEvent(new Event('yeesshhCampaignDeviceChanged'));
+                   } else {
+                       ($("input[name='dv']:checked").val() == 4) ? jQuery("input[value='2']").prop("checked", true) : jQuery("input[value='4']").prop("checked", true);
+                   }
+               });
+           });
        })
    </script>
 

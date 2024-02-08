@@ -1,37 +1,13 @@
 ;jQuery(document).ready(function($) {
+    window.addEventListener('yeesshhCampaignDeviceChanged', function (e) {
+        $('[name="os"][value="all"]').prop('checked', true);
+        updateBasedOnDevice($('[name="dv"]:checked').val());
+    });
+
     $('[name="os"]').on('change', function(e) {
-        const $osType = $('[name="os"]:checked'), $device = $('[name="dv"]:checked');
-        if ($device.val()) {
-            if ($device.val() === '2') { // Desktop
-                // Disable/deselect all mobile OSes
-                $('#opsys option.mobile__os:not(.pc__os)').addClass('disabledDiv').prop('disabled', true).prop('selected', false);
-                if ($osType.val() === 'all') {
-                    // Select all desktop OSes
-                    $('#opsys option.pc__os').removeClass('disabledDiv').prop('disabled', false).prop('selected', true);
-                    // Toggle browsers type
-                    $('[name="br"][value="all"]').prop('checked', true);
-                    $('#brs').hide();
-                } else if ($osType.val() === 'selected') {
-                    // Make all desktop OSes selectable
-                    $('#opsys option.pc__os').removeClass('disabledDiv').prop('disabled', false);
-                }
-            } else if ($device.val() === '4') { // Mobile
-                // Disable/deselect all mobile OSes
-                $('#opsys option.pc__os:not(.mobile__os)').addClass('disabledDiv').prop('disabled', true).prop('selected', false);
-                if ($osType.val() === 'all') {
-                    // Select all mobile OSes
-                    $('#opsys option.mobile__os').removeClass('disabledDiv').prop('disabled', false).prop('selected', true);
-                    // Toggle browsers type
-                    $('[name="br"][value="all"]').prop('checked', true);
-                    $('#brs').hide();
-                } else if ($osType.val() === 'selected') {
-                    // Make all mobile OSes selectable
-                    $('#opsys option.mobile__os').removeClass('disabledDiv').prop('disabled', false);
-                }
-            }
-            // Trigger to update on UI
-            $('#opsys').trigger('change.select2');
-            checkAndFilterBrowserOptions();
+        const deviceType = $('[name="dv"]:checked').val();
+        if (deviceType) {
+            updateBasedOnDevice(deviceType);
         } else {
             // Select all OS
             $('#opsys option').removeClass('disabledDiv').prop('disabled', false).prop('selected', true);
@@ -51,6 +27,44 @@
     $('[name="br"]').on('change', function (e) {
         checkAndFilterBrowserOptions();
     });
+
+    function updateBasedOnDevice(deviceType) {
+        let osType = $('[name="os"]:checked').val();
+        if (!osType) {
+            $('[name="os"][value="all"]').prop('checked', true);
+            osType = 'all';
+        }
+        if (deviceType === '2') { // Desktop
+            // Disable/deselect all mobile OSes
+            $('#opsys option.mobile__os:not(.pc__os)').addClass('disabledDiv').prop('disabled', true).prop('selected', false);
+            if (osType === 'all') {
+                // Select all desktop OSes
+                $('#opsys option.pc__os').removeClass('disabledDiv').prop('disabled', false).prop('selected', true);
+                // Toggle browsers type
+                $('[name="br"][value="all"]').prop('checked', true);
+                $('#brs').hide();
+            } else if (osType === 'selected') {
+                // Make all desktop OSes selectable
+                $('#opsys option.pc__os').removeClass('disabledDiv').prop('disabled', false);
+            }
+        } else if (deviceType === '4') { // Mobile
+            // Disable/deselect all mobile OSes
+            $('#opsys option.pc__os:not(.mobile__os)').addClass('disabledDiv').prop('disabled', true).prop('selected', false);
+            if (osType === 'all') {
+                // Select all mobile OSes
+                $('#opsys option.mobile__os').removeClass('disabledDiv').prop('disabled', false).prop('selected', true);
+                // Toggle browsers type
+                $('[name="br"][value="all"]').prop('checked', true);
+                $('#brs').hide();
+            } else if (osType === 'selected') {
+                // Make all mobile OSes selectable
+                $('#opsys option.mobile__os').removeClass('disabledDiv').prop('disabled', false);
+            }
+        }
+        // Trigger to update on UI
+        $('#opsys').trigger('change.select2');
+        checkAndFilterBrowserOptions();
+    }
 
     function checkAndFilterBrowserOptions() {
         const OSes = $('#opsys').select2('data').map(d => parseInt(d.id));
