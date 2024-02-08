@@ -1,0 +1,37 @@
+;jQuery(document).ready(function($) {
+    $('#operatingSystem').on('change', function (e) {
+        // $('#operatingSystem').select2('data')
+        const OSes = $('#operatingSystem').val().map(id => parseInt(id));
+        // Get all allowed browsers IDs
+        const tmpBrowsersIds = [];
+        for (const osId of OSes) {
+            if (yeesshhOSBrowsers[osId]) {
+                tmpBrowsersIds.push(...yeesshhOSBrowsers[osId]);
+            }
+        }
+        const browsersIds = tmpBrowsersIds.filter((v, i) => tmpBrowsersIds.indexOf(v) === i);
+        // Filter browsers based on selected OS
+        filterBrowsersOptions(browsersIds);
+    });
+
+    /**
+     * Enable disable browsers options
+     *
+     * @param browsersIds
+     */
+    function filterBrowsersOptions(browsersIds) {
+        if (selectedDevice && selectedBrowserType === 'selected') {
+            const options = document.getElementById('browser').options;
+            for (let i = 0; i < options.length; i++) {
+                // Disable or enable based on the class
+                const browserId = parseInt(options[i].value);
+                options[i].disabled = browsersIds.indexOf(browserId) === -1;
+                if (options[i].disabled) {
+                    options[i].classList.add('disabledDiv');
+                } else {
+                    options[i].classList.remove('disabledDiv');
+                }
+            }
+        }
+    }
+});

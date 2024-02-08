@@ -4,7 +4,14 @@
         </a>
         <div class="menu_midel">                    
             <ul>
-                <li class="disable"><a href="#" class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Funds">
+                <li><a
+                <?php if($isVipLink == 1): ?>
+                    href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>&p=mydsp" 
+                <?php else: ?>
+                    href="https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>" 
+                <?php endif ?>
+
+                class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Funds">
                     <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="https://www.w3.org/2000/svg">
                         <path d="M7.25 1V23.9167" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M12.4583 5.1665H4.64583C3.6789 5.1665 2.75157 5.55062 2.06784 6.23434C1.38411 6.91807 1 7.8454 1 8.81234C1 9.77927 1.38411 10.7066 2.06784 11.3903C2.75157 12.0741 3.6789 12.4582 4.64583 12.4582H9.85417C10.8211 12.4582 11.7484 12.8423 12.4322 13.526C13.1159 14.2097 13.5 15.1371 13.5 16.104C13.5 17.0709 13.1159 17.9983 12.4322 18.682C11.7484 19.3657 10.8211 19.7498 9.85417 19.7498H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

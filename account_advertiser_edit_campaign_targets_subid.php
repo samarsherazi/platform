@@ -118,7 +118,7 @@ if( ($subidQueryBlackResult)){
   <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
     <div class="wrapper">
 
-<? require_once 'account_menu.php'; ?>      
+<? require_once 'account_menu_19042022.php'; ?>      
       
       
       
@@ -143,30 +143,6 @@ if( ($subidQueryBlackResult)){
           
           <div class="row">
 
-
-                <div class="col-md-12">
-            
-              <div class="box box-danger" style="width:100%;">
-                <div class="box-header with-border">
-                  <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Modify campaign  Bid Specialization</h3>
-                </div>
-                    <div class="box-body">
-                        <div class="col-md-3">
-                        <a href="account_advertiser_edit_campaign_targets.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Publisher Bid Specialization</a>
-                        </div>
-                        <div class="col-md-3">
-                        <a href="account_advertiser_edit_campaign_targets_subid.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Subid Bid Specialization</a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="account_advertiser_edit_campaign_targets_domain.php?id=<?=$id?>" class="btn btn-lg btn-block btn-danger">Domain Bid Specialization</a>
-                        </div>                    
-                    </div>
-                </div>
-              </div>
-            
-
-
-
 			<div class="col-md-12">
 			
               <div class="box box-danger">
@@ -183,10 +159,46 @@ if( ($subidQueryBlackResult)){
                     $publishersubidcampaigns = htmlspecialchars(strip_tags($_REQUEST['publishersubidcampaigns']),ENT_QUOTES);
                     $publishersubidcampaigns = ltrim(rtrim($publishersubidcampaigns, "}"), "{");
 
+                    $uniqueArray = []; 
+
+                    $pubSubArray = [];
+                    $pubSubArray = explode(",",$publishersubidcampaigns);
+
+                    //bid adjustment error 
+                    $bidAdjustmentError == false;
+                    //
+
+                    foreach ($pubSubArray as $pubsubid) {
+                      $pubsubid = strtolower ( str_replace(" ", "", $pubsubid)); 
+                      $uniqueArray[] = trim($pubsubid);
+                      $bidVal = explode(":",$pubsubid);
+
+                      if($bidVal[1] > 999){
+                        $bidAdjustmentError = true;
+                        break;
+                      }
+                    }
+
+
+                    
+                    
+                    $checkArray = array_unique($uniqueArray);
+
+                   
     				if($publishersubidcampaigns==""){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Campaigns need to target at least one publisher.</p>
+                        </div>';
+                      }elseif(count($uniqueArray) != count($checkArray)){
+                        echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Duplicate subids not allowed.</p>
+                        </div>';
+                    }elseif($bidAdjustmentError == true){
+                        echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                        <p>Bid adjustment value must be less than 1000.</p>
                         </div>';
                     }else{
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
@@ -658,7 +670,28 @@ if( ($subidQueryBlackResult)){
                     { field:"PublisherID", headerTemplate:'<center>PublisherID</center>',  editable: isEditable, attributes:{style:"text-align:right;"},editor: categoryDropDownEditor },
                     { field:"PublisherSubID", headerTemplate:'<center>PublisherSubID</center>',  editable: isEditable,attributes:{style:"text-align:right;"} },                    
                     { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
-                    { field: "BidAdjustment", headerTemplate:'<center>Bid Adjustment</center>',template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',attributes:{style:"text-align:right;"}},
+                    { field: "BidAdjustment", 
+                        headerTemplate:'<center>Bid Adjustment</center>',
+                        template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+                        attributes:{
+                            style:"text-align:right;"
+                        },
+                        editor: function(container, options) {
+                            $('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
+                            .appendTo(container)
+                            .kendoNumericTextBox({
+                                format: "n0",
+                                decimals: 0,
+                                min: 0,
+                                max: 999
+                            });
+                        },
+                        validation: {
+                            required: true,
+                            min: 0,
+                            max: 999
+                        }
+                    },
                     { field: "CalculatedBid",
                     editor: function(cont, options) {
                     

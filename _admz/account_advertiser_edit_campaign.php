@@ -1,5 +1,6 @@
 <?
 require_once '../config.php';
+require_once '../os-and-browsers.php';
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
 $user = base64_decode($_COOKIE['PuTlogged']);
@@ -367,6 +368,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         line-height: 14px;
                     }
                 }
+                /*Hide disabled OS options*/
+                .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+                    display: none;
+                }
         </style>
         <!--[if lt IE 9]>
                 <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
@@ -379,7 +384,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
     gtag('js', new Date());
 
     gtag('config', 'UA-97850161-1');
-</script>    
+</script>
+<script>
+    window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+</script>
     </head>
     <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
     <body class="skin-red-light layout-top-nav fixed">
@@ -463,10 +471,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if($campaign['budget'] == "0"){
                                     $budgetCol = "`budget`= '".htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES)."' , ";
                                     $budget = htmlspecialchars(strip_tags($_REQUEST['budget']),ENT_QUOTES);
-
                                 } else{
                                     $budgetCol = '';
-                                    $budget = '';
                                 }     
 
                             /* For Campaing Budget New Functionalty by Hari*/
@@ -1341,13 +1347,11 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                $campaign_budget = 0;
                             }else{
                                $campaign_budget = 1;
-                            }
-
+			    }
 
 							 
-                             $url = htmlspecialchars_decode($url);
-                            
-                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."',`campaign_budget`='$campaign_budget' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                            $url = htmlspecialchars_decode($url);
+                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."', `previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
                             
                             //mysql_query("INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$id','$user','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','$blockedpost','$status','".$campaign["imp"]."','".$campaign["allowed"]."','".$campaign["today_spent"]."','$daily_limit','".$campaign["cc_blocked"]."','','$adult_content','$allow_adult','".$campaign["backup"]."','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','".$campaign["subids"]."','$publisherstargetingpost','$subidstargetingpost','$daily_budget_limit','$today_impressions','0','$blacklisting_value','".$q["auto_cloaker"]."','".$campaign["last_budget_applied"]."','".$campaign["status"]."','".$campaign["last_user_edit"]."','".$campaign["last_user_ip"]."')");
                             // // print_r($browserpost);
@@ -2004,7 +2008,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
                                             ?>
                                              <input type="hidden" id="techid" name="techid" value="<?php echo $categoryarr[0];?>">
-                                            <select name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
+                                            <select  name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
 
 
                                                 <?
@@ -2324,7 +2328,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 
                                             ?>
                                                 <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
-                                                <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
+                                                <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS</option>
                                                 <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
                                                  <option value="0" class="mobile__os disabledDiv">Other OS</option>
                                                 <option value="13" class="mobile__os disabledDiv">iOS</option>
@@ -2337,7 +2341,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 } else{
                                                     ?>
                                                 <option value="28" class="pc__os" >Windows</option>
-                                                <option value="15" class="pc__os" >Mac OS<z/option>
+                                                <option value="15" class="pc__os" >Mac OS</option>
                                                 <option value="14" class="pc__os" >Linux</option>
                                                     <option value="0" class="mobile__os disabledDiv" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other OS</option>
                                                 <option value="13" class="mobile__os disabledDiv" <? if(in_array('13',$opsysarr)){ echo 'selected'; } ?>>iOS</option>
@@ -2546,51 +2550,22 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                             
                                         <div id="brs" <? if(array_diff($b,$browserarr)){ echo''; }else{ echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
-
-
-                                      
                                                 <select name="browser[]" id="browser" class="select2" multiple autocomplete=off>
-
-                                                    <?php 
-
-                                                    // Desktop & Mobile Condition 
-
-                                                        if($devicetypearr == 2){
-
-                                                    ?>
-
-
-                                                    <option value="1" <? if(in_array('1',$browserarr)){ echo 'selected'; } ?> >Chrome</option>
-                                                    <option value="2" <? if(in_array('2',$browserarr)){ echo 'selected'; } ?> >Microsoft Edge</option>
-                                                    <option value="3" <? if(in_array('3',$browserarr)){ echo 'selected'; } ?>>Firefox</option>
-                                                    <option value="4" <? if(in_array('4',$browserarr)){ echo 'selected'; } ?> >Safari</option>
-                                                    <option value="5"  <? if(in_array('5',$browserarr)){ echo 'selected'; } ?>>Opera</option>
-                                                    <option value="6"  <? if(in_array('6',$browserarr)){ echo 'selected'; } ?> >Samsung Browser</option>
-                                                    <option value="7"  <? if(in_array('7',$browserarr)){ echo 'selected'; } ?> >Huawei Browser</option>
-                                                    <option value="8"  <? if(in_array('8',$browserarr)){ echo 'selected'; } ?> >UC Browser</option>
-                                                    <option value="9" <? if(in_array('9',$browserarr)){ echo 'selected'; } ?> >Webview</option>
-                                                    <option value="10" <? if(in_array('10',$browserarr)){ echo 'selected'; } ?>  >Other</option>
-
-                                                <?php } else {
-                                                    ?>
-                                                    <option value="1"  <? if(in_array('1',$browserarr)){ echo 'selected'; } ?> >Chrome</option>
-                                                    <option value="2" <? if(in_array('2',$browserarr)){ echo 'selected'; } ?> >Microsoft Edge</option>
-                                                    <option value="3" <? if(in_array('3',$browserarr)){ echo 'selected'; } ?> >Firefox</option>
-                                                    <option value="4" <? if(in_array('4',$browserarr)){ echo 'selected'; } ?> >Safari</option>
-                                                    <option value="5" <? if(in_array('5',$browserarr)){ echo 'selected'; } ?> >Opera</option>
-                                                    <option value="6" <? if(in_array('6',$browserarr)){ echo 'selected'; } ?> >Samsung Browser</option>
-                                                    <option value="7" <? if(in_array('7',$browserarr)){ echo 'selected'; } ?> >Huawei Browser</option>
-                                                    <option value="8" <? if(in_array('8',$browserarr)){ echo 'selected'; } ?> >UC Browser</option>
-                                                    <option value="9" <? if(in_array('9',$browserarr)){ echo 'selected'; } ?> >Webview</option>
-                                                    <option value="10" <? if(in_array('10',$browserarr)){ echo 'selected'; } ?> >Other</option>
-
-                                                    <?php
-
-                                                }
-
-                                                ?>
-                                                    
-
+                                                    <?php foreach ($yeesshhBrowsers as $yeesshhBrowser):
+                                                        // Filter for mobile/desktop devices
+                                                        $classes = $yeesshhBrowser['classes'];
+                                                        if ($devicetypearr == 2 || $devicetypearr == 4) {
+                                                            if (!in_array($devicetypearr == 2 ? 'pc__os' : 'mobile__os', $yeesshhBrowser['classes'])) {
+                                                                $classes[] = 'disabledDiv';
+                                                            }
+                                                        }
+                                                        ?>
+                                                        <option class="<?php echo implode(' ', $classes); ?>"
+                                                                value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                        </option>
+                                                    <?php endforeach; ?>
                                                 </select>
                                             </div>
                                     </div>
@@ -2743,9 +2718,9 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 </div>
                                         </div>
                                 </div>
-
+                                <?php if($campaign['campaign_budget'] == '1') { ?>
                                 <div class="row form-group">
-                                        <div class="col-md-3 cmntext" align="right">
+                                        <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Total budget :</label>
                                         </div>
                                         <div class="col-md-3">
@@ -2755,38 +2730,8 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 <span class="input-group-addon">USD</span>
                                             </div>
                                         </div>
-                                    </div>
-
-                                <!-- Campaign Budget New functionalty Added by hari -->
-                               <?php if( (($campaign['budget'] == "0") || is_null($campaign['budget'])) && ($campaign['campaign_budget'] == "0") ){ ?>
-                                <!-- 
-                                    <div class="row form-group">
-                                        <div class="col-md-3 cmntext">
-                                        <label style="line-height:16px;">Campaign budget :</label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <div class="input-group" data-toggle="tooltip" title="" data-original-title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
-                                                <span class="input-group-addon">$</span>
-                                                <input type="text" class="form-control" name="budget" id="budget" value="<?php echo $_REQUEST['budget'];?>"autocomplete="off" value="">
-                                                <span class="input-group-addon">USD</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    -->
-                                <?php }else{ ?>
-
-                                    <!-- <div class="row form-group">
-                                    <div class="col-md-3" align=right>
-                                    <label>Remaining budget :</label>
-                                    </div>
-                                    <div class="col-md-8">
-                                        $<?=number_format($campaign[budget],2);?> USD<br>
-                                        <small>To add or retract funds for this campaign access the "Campaigns" section and use the "Add funds" / "Retract funds" options.</small>
-                                    </div>
                                 </div>
-                                     -->
                                 <?php } ?>
-                                
 
                                 <!-- start day parting -->
                                 <div class="row form-group">
@@ -3727,124 +3672,109 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
               }
 
 
-              $('.device_type_selection').on('change', function() {
-    Fnon.Ask.Success('<b>You are trying to change the Device type ?</b> <br>If you processed It will remove the current data of OS and Browsers</br>  ','Yeesshh','Yes','No',(result)=>{
-        // console.log('result is: ',result);
-        if (result == true) {
-     
-         
-            if(this.value == 4){
-                $('#browser') .find ("option[value=4]").removeClass( "pc__os disabledDiv" ).addClass( "mobile__os" );
-                $('#browser') .find ("option[value=1]").removeClass( "pc__os disabledDiv" ).addClass( "mobile__os" );
-              
-                if($(this).is(':checked')){
-                $('#opsys').each(function(){
-                $(this).select2("val", "");
-            });
-            if($(this).is(':checked')){
-                $('.mobile__os').prop('disabled',false);
-            $("#opsys").find('.mobile__os').each(function() {
-                    $('.pc__os').prop('disabled',true);
-                    $(".pc__os").trigger("change");
-                });
-                $('#brall').trigger('click');
-            }
-            $('#browser').each(function(){
-                $(this).select2("val", "");
-            });
-            $('#osselected').trigger('click');
-            $('#brselected').trigger('click');
-            $('#osselected').prop('checked', false); // Unchecks it
-            $("#oss").css("display", "none");
-             $('#brselected').prop('checked', false); // Unchecks it
-            $("#brs").css("display", "none");
-            $('.mobile__os').prop('disabled',false);
-        } 
-              
-            
+           $('.device_type_selection').on('change', function () {
+               Fnon.Ask.Success('<b>You are trying to change the Device type ?</b> <br>If you processed It will remove the current data of OS and Browsers</br>  ', 'Yeesshh', 'Yes', 'No', (result) => {
+                   // console.log('result is: ',result);
+                   if (result == true) {
+                       if (this.value == 4) {
+                           $('#browser').find("option[value=4]").removeClass("disabledDiv");
+                           $('#browser').find("option[value=1]").removeClass("disabledDiv");
+                           if ($(this).is(':checked')) {
+                               $('#opsys').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               if ($(this).is(':checked')) {
+                                   $('.mobile__os').prop('disabled', false);
+                                   $("#opsys").find('.mobile__os').each(function () {
+                                       $('.pc__os').prop('disabled', true);
+                                       $(".pc__os").trigger("change");
+                                   });
+                                   $('#brall').trigger('click');
+                               }
+                               $('#browser').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               $('#osselected').trigger('click');
+                               $('#brselected').trigger('click');
+                               $('#osselected').prop('checked', false); // Unchecks it
+                               $("#oss").css("display", "none");
+                               $('#brselected').prop('checked', false); // Unchecks it
+                               $("#brs").css("display", "none");
+                               $('.mobile__os').prop('disabled', false);
+                           }
 
-              // aDD AND Remove Classes  
-            $('.mobile__brands__row').addClass('disabledDiv');
-            $('.mobile__carrier_row').addClass('disabledDiv');
-            $('.mobile__connection_row').removeClass('disabledDiv');
-            // $('.mobile_doain_targeting_visible').addClass('disabledDiv');
-            $('.mobile__os').removeClass('disabledDiv');
-            var asdad = $('#country').val();
-        var sad = 0
-        if(asdad){
-             sad  = Object.keys(asdad).length;  
-        }
-        if(sad > 1) {
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/");
-        }
-        else{
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/?changeBid=volumes-and-bids-mobile&country="+asdad);
-        }
+                           // aDD AND Remove Classes
+                           $('.mobile__brands__row').addClass('disabledDiv');
+                           $('.mobile__carrier_row').addClass('disabledDiv');
+                           $('.mobile__connection_row').removeClass('disabledDiv');
+                           // $('.mobile_doain_targeting_visible').addClass('disabledDiv');
+                           $('.mobile__os').removeClass('disabledDiv');
+                           var asdad = $('#country').val();
+                           var sad = 0
+                           if (asdad) {
+                               sad = Object.keys(asdad).length;
+                           }
+                           if (sad > 1) {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/");
+                           } else {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-mobile/?changeBid=volumes-and-bids-mobile&country=" + asdad);
+                           }
 
-       
-        $('.pc__os').addClass('disabledDiv');
-            }else{
-                $('#browser').find ("option[value=4]").removeClass( "mobile__os disabledDiv" ).addClass( "pc__os" );
-                $('#browser').find ("option[value=1]").removeClass( "mobile__os disabledDiv" ).addClass( "pc__os" );
-                if($(this).is(':checked')){
-                    $('#opsys').each(function(){
-                        $(this).select2("val", "");
-                        // console.log($(this).val());
-                    });
-                    if($(this).is(':checked')){
-                        $('.pc__os').prop('disabled',false);
-                    $("#opsys").find('.pc__os').each(function() {
-                        // $(".pc__os").each(function() {
-                            $('.mobile__os').prop('disabled',true);
-                            $(".mobile__os").trigger("change");
-                        });
-                    }
-                    $('#browser').each(function(){
-                        $(this).select2("val", "");
-                    });
-                    $('#osselected').trigger('click');
-                    $('#brselected').trigger('click');
-                    $('.pc__os').prop('disabled',false);
-                    $('#osselected').prop('checked', false); // Unchecks it
-                    $("#oss").css("display", "none");
-                        $('#brselected').prop('checked', false); // Unchecks it
-                    $("#brs").css("display", "none");
-                }   
-                $('.mobile__brands__row').addClass('disabledDiv');
-                    $('.mobile__carrier_row').addClass('disabledDiv');
-                    $('.mobile__connection_row').addClass('disabledDiv');
-                // $('.mobile_doain_targeting_visible ').removeClass('disabledDiv');                   
-                $('.mobile__operating_stytaas_row').removeClass('disabledDiv');
-                $('.mobile__os').addClass('disabledDiv');
-                $('.pc__os').removeClass('disabledDiv'); 
+                           $('.pc__os').addClass('disabledDiv');
+                       } else {
+                           $('#browser').find("option[value=4]").removeClass("disabledDiv");
+                           $('#browser').find("option[value=1]").removeClass("disabledDiv");
+                           if ($(this).is(':checked')) {
+                               $('#opsys').each(function () {
+                                   $(this).select2("val", "");
+                                   // console.log($(this).val());
+                               });
+                               if ($(this).is(':checked')) {
+                                   $('.pc__os').prop('disabled', false);
+                                   $("#opsys").find('.pc__os').each(function () {
+                                       // $(".pc__os").each(function() {
+                                       $('.mobile__os').prop('disabled', true);
+                                       $(".mobile__os").trigger("change");
+                                   });
+                               }
+                               $('#browser').each(function () {
+                                   $(this).select2("val", "");
+                               });
+                               $('#osselected').trigger('click');
+                               $('#brselected').trigger('click');
+                               $('.pc__os').prop('disabled', false);
+                               $('#osselected').prop('checked', false); // Unchecks it
+                               $("#oss").css("display", "none");
+                               $('#brselected').prop('checked', false); // Unchecks it
+                               $("#brs").css("display", "none");
+                           }
+                           $('.mobile__brands__row').addClass('disabledDiv');
+                           $('.mobile__carrier_row').addClass('disabledDiv');
+                           $('.mobile__connection_row').addClass('disabledDiv');
+                           // $('.mobile_doain_targeting_visible ').removeClass('disabledDiv');
+                           $('.mobile__operating_stytaas_row').removeClass('disabledDiv');
+                           $('.mobile__os').addClass('disabledDiv');
+                           $('.pc__os').removeClass('disabledDiv');
 
-                          var asdad = $('#country').val();
-        var sad = 0
-        if(asdad){
-             sad  = Object.keys(asdad).length;  
-        }
-       
-                         
+                           var asdad = $('#country').val();
+                           var sad = 0
+                           if (asdad) {
+                               sad = Object.keys(asdad).length;
+                           }
 
-        if(sad > 1) {
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/");
-        }
-        else{
-            $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/?changeBid=volumes-and-bids-desktop&country="+asdad);
-        }
-        
-            }
-
-          
-            
-        } else {
-             ($("input[name='dv']:checked").val() == 4) ? jQuery("input[value='2']").prop( "checked", true ) :  jQuery("input[value='4']").prop( "checked", true ); 
-        }
-    });
-       
-            });
-          
-
+                           if (sad > 1) {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/");
+                           } else {
+                               $(".recomen_mobile_desktop_link").attr("href", "https://yeesshh.com/volumes-and-bids-desktop/?changeBid=volumes-and-bids-desktop&country=" + asdad);
+                           }
+                       }
+                       // Dispatch to know that device type changed
+                       window.dispatchEvent(new Event('yeesshhCampaignDeviceChanged'));
+                   } else {
+                       ($("input[name='dv']:checked").val() == 4) ? jQuery("input[value='2']").prop("checked", true) : jQuery("input[value='4']").prop("checked", true);
+                   }
+               });
+           });
        })
    </script>
 
@@ -3971,7 +3901,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
 }
        });
     </script>
-
+    <script src="../js/account_advertiser_edit_campaign.js"></script>
     </body>
 </html>
 

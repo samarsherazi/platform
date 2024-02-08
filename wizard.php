@@ -10,6 +10,7 @@
 require_once 'config.php';
 require_once 'function.php';
 require_once '_admz/helper.php';
+require_once 'os-and-browsers.php';
 
 header('Access-Control-Allow-Origin: *');
 
@@ -40,7 +41,19 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$use
 
 $isMyDSP = $q["myDSP"];
 $isCouponCategory = $q['couponCategory'];
+//Get the advertiser_id that will be used in $ Funds link in the common_munue
+$platform_advertiser_id = NULL;
+$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
 
+if (mysql_num_rows($getAdvertiserId) > 0) {
+ 
+    $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
+    $platform_advertiser_id = $getPlatform_id['platform_user_id'];
+}
+
+//
+
+$isVipLink = $isMyDSP ;
 
 $isVIP = 0;
 
@@ -253,9 +266,15 @@ $yeesshhToken = creatToken();
         .campaign_form .option_sec h5{
             justify-content: flex-start;
         }
-
+        /*Hide disabled OS options*/
+        .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
+            display: none;
+        }
     </style>
-
+    <script>
+        window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+    </script>
+    <script src="js/wizard.js"></script>
 </head>
 <body>
 
@@ -580,25 +599,25 @@ $yeesshhToken = creatToken();
                                                 <div class="option_sec disable trafficwrapper">
 
                                                  <?php if($isVIP != 1): ?>
-                                                    <h5>Type of traffic</h5>
-                                                    <div class="d-flex align-items-center">
-
-                                                        <div class="option_item" id="mainstream_traffic_wrapper">
-                                                            <label class="opt_selt">Mainstream
-                                                                <input type="radio" id="mainstream_traffic"
-                                                                       name="traffic" value="Mainstream" required>
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                        <!--  this class for checkbox if required in future ( checkvalue ) -->
-                                                        <div class="option_item" id="adult_main_wrapper_as">
-                                                            <label class="opt_selt">Adult
-                                                                <input type="radio" value="Adult" name="traffic"
-                                                                       required id="adult_traffice">
-                                                                <span class="checkmark"></span>
-                                                            </label>
-                                                        </div>
-                                                    </div>
+                                                     <h5>Type of traffic</h5>
+                                                     <div class="d-flex align-items-center">
+                                                         <div class="option_item" id="mainstream_traffic_wrapper">
+                                                             <label class="opt_selt">Mainstream
+                                                                 <input type="radio" id="mainstream_traffic"
+                                                                        name="traffic" value="Mainstream" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                         <!--  this class for checkbox if required in future ( checkvalue ) -->
+                                                         <div class="option_item" id="adult_main_wrapper_as">
+                                                             <label class="opt_selt">Adult
+                                                                 <input type="radio" id="adult_traffice" name="traffic"
+                                                                        value="Adult" required/>
+                                                                 <span class="checkmark"></span>
+                                                             </label>
+                                                         </div>
+                                                     </div>
+                                                     <p class="error c_traffic_erro"></p>
                                                  <?php endif ?>
 
 
@@ -654,14 +673,16 @@ $yeesshhToken = creatToken();
 
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedOs" style="display:none">
-                                                                <select id="operatingSystem" class="select2" name="opsys[]"id="opsys" multiple="multiple" autocomplete="off">
-                                                                        <option value="28" class="pc__os" <? if(in_array('28',$opsysarr)){ echo 'selected'; } ?>>Windows</option>
-                                                                        <option value="15" class="pc__os" <? if(in_array('15',$opsysarr)){ echo 'selected'; } ?>>Mac OS<z/option>
-                                                                        <option value="14" class="pc__os" <? if(in_array('14',$opsysarr)){ echo 'selected'; } ?>>Linux</option>
-                                                                        <option value="0" class="pc__os" <? if(in_array('0',$opsysarr)){ echo 'selected'; } ?>>Other PC OS</option>
-                                                                        <option value="2" class="mobile__os disabledDiv" <? if(in_array('2',$opsysarr)){ echo 'selected'; } ?>>Android</option>
-                                                                        <option value="27" class="mobile__os disabledDiv" <? if(in_array('27',$opsysarr)){ echo 'selected'; } ?>>WebOS</option>
-                                                                        <option value="8" class="mobile__os disabledDiv" <? if(in_array('8',$opsysarr)){ echo 'selected'; } ?>>ChromeOS</option>
+                                                                <select id="operatingSystem" class="select2"
+                                                                        name="opsys[]" multiple="multiple"
+                                                                        autocomplete="off">
+                                                                    <?php foreach ($yeesshhOperatingSystems as $yeesshhOperatingSystem): ?>
+                                                                        <option value="<?php echo $yeesshhOperatingSystem['id']; ?>"
+                                                                                class="<?php echo implode(' ', $yeesshhOperatingSystem['classes']); ?>"
+                                                                            <?php echo in_array($yeesshhOperatingSystem['id'], $opsysarr) ? 'selected' : ''; ?>>
+                                                                            <?php echo $yeesshhOperatingSystem['title']; ?>
+                                                                        </option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <p class="error c_os_select_error"></p>
                                                                 <script>
@@ -700,52 +721,14 @@ $yeesshhToken = creatToken();
                                                             <div class="input_filed" id="selectedBrowser"
                                                                 style="display:none">
                                                                 <select id="browser" class="select2" name="opsys[]"
-                                                                        id="opsys" multiple="multiple" autocomplete="off">
-                                                                    <option class="pc__os"
-                                                                            value="1" <?php if (in_array('1', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Chrome
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="2" <?php if (in_array('2', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Microsoft Edge
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="3" <?php if (in_array('3', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Firefox
-                                                                    </option>
-                                                                    <option class="pc__os"
-                                                                            value="4" <?php if (in_array('4', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Safari
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="5" <?php if (in_array('5', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Opera
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="6" <?php if (in_array('6', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Samsung Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="7" <?php if (in_array('7', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Huawei Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="8" <?php if (in_array('8', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>UC Browser
-                                                                    </option>
-                                                                    <option class="mobile__os"
-                                                                            value="9" <?php if (in_array('9', $browserarr)) {
-                                                                        echo 'selected';
-                                                                    } ?>>Webview
-                                                                    </option>
+                                                                        multiple="multiple" autocomplete="off">
+                                                                    <?php foreach ($yeesshhBrowsers as $yeesshhBrowser): ?>
+                                                                        <option class="<?php echo implode(' ', $yeesshhBrowser['classes']); ?>"
+                                                                                value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                                        </option>
+                                                                    <?php endforeach; ?>
                                                                 </select>
                                                                 <p class="error c_browser_select_error"></p>
                                                             </div>
@@ -841,9 +824,9 @@ $yeesshhToken = creatToken();
                                                                 });
 
 
-                                                                var selectedDevice = '';
-                                                                var selectedOsType = '';
-                                                                var selectedBrowserType = '';
+                                                                window.selectedDevice = '';
+                                                                window.selectedOsType = '';
+                                                                window.selectedBrowserType = '';
 
 
                                                                 var deviceMobile = document.getElementById("traffic_from_m");
@@ -921,35 +904,27 @@ $yeesshhToken = creatToken();
                                                                     enableDisableOptions(options,selectedBrowserType);
                                                                 }
 
-                                                                function enableDisableOptions(options, selectedType){
-                                                                    if (selectedDevice !== "" && selectedType != "") {
-                                                                        if (selectedDevice == "mobile" && selectedType == "selected") {
-                                                                            for (var i = 0; i < options.length; i++) {
-                                                                                // Check the class of the option
-                                                                                var optionClass = options[i].className;
-
+                                                                function enableDisableOptions(options, selectedType) {
+                                                                    if (selectedDevice && selectedType === "selected") {
+                                                                        if (selectedDevice === "mobile") {
+                                                                            for (let i = 0; i < options.length; i++) {
                                                                                 // Disable or enable based on the class
-                                                                                if (optionClass == 'pc__os') {
+                                                                                if (options[i].classList.contains('pc__os') && !options[i].classList.contains('mobile__os')) {
                                                                                     options[i].disabled = true;
-                                                                                } else if (optionClass == 'mobile__os') {
+                                                                                } else if (options[i].classList.contains('mobile__os')) {
                                                                                     options[i].disabled = false;
                                                                                 }
                                                                             }
-
-                                                                        } else if (selectedDevice == "desktop" && selectedType == "selected") {
-                                                                            for (var i = 0; i < options.length; i++) {
-                                                                                // Check the class of the option
-                                                                                var optionClass = options[i].className;
-
+                                                                        } else if (selectedDevice === "desktop") {
+                                                                            for (let i = 0; i < options.length; i++) {
                                                                                 // Disable or enable based on the class
-                                                                                if (optionClass == 'pc__os') {
-                                                                                    options[i].disabled = false;
-                                                                                } else if (optionClass == 'mobile__os') {
+                                                                                if (options[i].classList.contains('mobile__os') && !options[i].classList.contains('pc__os')) {
                                                                                     options[i].disabled = true;
+                                                                                } else if (options[i].classList.contains('pc__os')) {
+                                                                                    options[i].disabled = false;
                                                                                 }
                                                                             }
                                                                         }
-
                                                                     }
                                                                 }
                                                             });
@@ -2359,7 +2334,7 @@ $yeesshhToken = creatToken();
 <!-- Country Select 2 Define --->
 
 <script type="text/javascript">
-
+    var isVIP = <?php echo $isVIP ? 'true' : 'false' ?>;
     var $exampleMulti = $('#country').select2({
 
         placeholder: "Select a Country",
@@ -2499,10 +2474,10 @@ $yeesshhToken = creatToken();
         let selectedcountry = $(this).val();
         if (maxbiidd > 10) {
             if (selectedcountry.length > 1) {
-                $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
+                $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
                 return false;
-            } else if (selectedcountry == "") {
-                $('.c_country_erro').html('Please Choose atleast one Country');
+            } else if (!selectedcountry.length) {
+                $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
                 return false;
             } else {
                 $('.c_country_erro').html('');
@@ -2510,7 +2485,12 @@ $yeesshhToken = creatToken();
         }
         if (maxbiidd <= 10) {
             if (selectedcountry.length >= 1) {
-                $('.c_country_erro').html('');
+                if (selectedcountry.length > 1 && isVIP) {
+                    $('.c_country_erro').html('Please limit your targeting to only one country');
+                    return false;
+                } else {
+                    $('.c_country_erro').html('');
+                }
             }
         }
 
@@ -4167,16 +4147,14 @@ $yeesshhToken = creatToken();
 
 
             //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
-            <?php if($isVIP == 0 ){  ?>
-
-                if (!$("input[name=traffic]:checked").val()) {
-
-                    $('.c_traffic_erro').html('Please Select the Type of traffic');
-                    return false;
-                }
-
-
-                <?Php } ?>
+	        <?php if ($isVIP != 1 ) {  ?>
+            if (!$("input[name=traffic]:checked").val()) {
+                $('.c_traffic_erro').html('Please select traffic type');
+                return false;
+            } else {
+                // Error message removing on click of the radio buttons
+            }
+	        <?php } ?>
 
             <?php if($isVIP == 1 ){ ?>
 
@@ -4553,15 +4531,10 @@ $yeesshhToken = creatToken();
     }
     });
     $(".third_step_process").click(function () {
-
-
-        var asfsdgd = $('#country').val();
-        if (asfsdgd == '') {
-
-            $('.c_country_erro').html('Please Choose atleast one Country');
-
+        const selectedCountries = $('#country').val();
+        if (!selectedCountries.length) {
+            $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
             return false;
-
         } else {
             $('.c_country_erro').html('');
         }
@@ -4573,39 +4546,37 @@ $yeesshhToken = creatToken();
 
         //     return false;
         // }
-
-
-        // var daily_budget = $('#daily_budget').val();
-
-        // if(daily_budget == ''){
-        //     $('.daily_budget_erro').html('Please add Daily Budget');
-
-        //     return false;
-        // }
-
-
-        var maxbid = $('input[name="maxbid"]').val();
-
-
-        if (maxbid == '') {
-
+        // Daily budget validation (is not a required data)
+        const dailyBudget = $('#daily_budget').val();
+        if (dailyBudget) {
+            if (isNaN(+dailyBudget)) {
+                $('.daily_budget_erro').html('Please type a valid budget');
+                return false;
+            } else {
+                $('.daily_budget_erro').html('');
+            }
+        } else {
+            $('.daily_budget_erro').html('');
+        }
+        // CPM validation
+        const maxBid = $('input[name="maxbid"]').val();
+        if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
-
             return false;
-        } else if (maxbid == 0 || maxbid < 0.01) {
+        } else if (isNaN(+maxBid)) {
+            $('.c_cpm_budget_erro').html('Please type a valid CPM');
+            return false;
+        } else if (+maxBid < 0.01) {
             $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
             return false;
-
         } else {
             $('.c_cpm_budget_erro').html('');
         }
-
-        if ((maxbid > 10) && (asfsdgd.length > 1)) {
-            $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
-
+        // More than one country check for VIP+COUPON users did already
+        if ((maxBid > 10 || isVIP) && selectedCountries.length > 1) {
+            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
-
 
         $(".steps_tab li:nth-child(4) img").attr("src", "./wizard-v2/images/Jelly_active.png");
 
@@ -4911,9 +4882,9 @@ $yeesshhToken = creatToken();
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
 
-        if ((maxbid > 10) && (country.length > 1)) {
+        if ((maxbid > 10 || isVIP) && (country.length > 1)) {
 
-            $('.c_country_erro').html('Please limit your targeting to ONE only country. (error message source: high CPM)');
+            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             $('.loader').hide();
             $('.full_campaing_list').show();
             $('.success_section').hide();
@@ -5903,11 +5874,9 @@ $yeesshhToken = creatToken();
             $('.c_cpm_budget_erro').html('');
         }
 
-        if (as > 10) {
-            if ($("#country").val().length > 1) {
-                $("#country").val(null).trigger("change");
-                $('.c_country_erro').text('Please limit your targeting to ONE only country. (error message source: high CPM)');
-            }
+        if ((as > 10 || isVIP) && $("#country").val().length > 1) {
+            $("#country").val(null).trigger("change");
+            $('.c_country_erro').text(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
         } else {
             $('.c_country_erro').html('');
         }

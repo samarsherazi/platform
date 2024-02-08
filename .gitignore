@@ -6,3 +6,7 @@ etl/
 
 # Disable .csv files from logs folder
 logs/*.csv
+
+.idea
+cookies.txt
+camp_data.txt

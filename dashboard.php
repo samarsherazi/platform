@@ -25,7 +25,22 @@ $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$u
         //exit;
     }
 //}
+//Get the advertiser_id that will be used in $ Funds link in the common_munue
 
+$isMyDSP = $q["myDSP"];
+$isVipLink = $isMyDSP ;
+
+
+$platform_advertiser_id = NULL;
+$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
+
+if (mysql_num_rows($getAdvertiserId) > 0) {
+ 
+    $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
+    $platform_advertiser_id = $getPlatform_id['platform_user_id'];
+}
+
+//
 
 
 $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = ".$q["id"]." and platform_name = 'my.yeesshh'");
@@ -854,13 +869,13 @@ button#premium {
                                 </div>
                                 <div class="col-md-6">
                                    <div class="platformbtns d-flex justify-content-end">
-                               <div class="platformcmnbtn platformcmnbtn1">
-                                        
-                                          <button class="directlogin" plattype="MYDSP" rel='tooltip' data-html="true" data-original-title="" idattr = '<?php echo $q[id];?>' data-toggle="tooltip" data-placement="top" title="Add funds to myDSP premium pops" >Pop Premium</button>
-                                          <!-- <div class="platformtnlbl"><span class="platformbud">($ <span id="totbal"></span>)</span></div> -->
-                                          <div class="platformtnlbl"><span class="platformbud">$ <span id="totbal"></span></span></div>
-                                          
-                                      </div>
+
+                                        <?php if ($q["myDSP"]=="1" /* && $YessshhCampaigns != "" */) { ?>
+                                        <div class="platformcmnbtn platformcmnbtn1">
+                                            <button class="directlogin" plattype="MYDSP" rel='tooltip' data-html="true" data-original-title="" idattr = '<?php echo $q[id];?>' data-toggle="tooltip" data-placement="top" title="Add funds to myDSP premium pops" >Pop Premium</button>
+                                            <div class="platformtnlbl"><span class="platformbud">$ <span id="totbal"></span></span></div>
+                                        </div>
+                                       <?php } ?>
 
                                       <div class="platformcmnbtn platformcmnbtn2">
                                                      
