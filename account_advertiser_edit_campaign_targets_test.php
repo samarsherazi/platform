@@ -156,9 +156,14 @@ $targetingSetDefault = 50;
                                 </div>
                                 <form action="account_advertiser_edit_campaign_targets_test.php?id=<?php echo $id;?>" method=post>
                                     <div class="box-body">
-                                        <?
+                                        <?php 
                 
                 if(isset($_POST['dosub'])){
+
+                    
+                    mysql_query("delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' ;");
+
+
                     $pref = $_SERVER['HTTP_REFERER'];
                     if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets_test.php/i",$pref)){ die(); }
                     $publishercampaigns = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
