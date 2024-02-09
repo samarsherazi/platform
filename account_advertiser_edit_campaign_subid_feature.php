@@ -2385,7 +2385,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets.php?id=<?php  echo $id; ?>">
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_test.php?id=<?php  echo $id; ?>">
                                                 Publisher Specialization
                                             </a>
                                         </div>
