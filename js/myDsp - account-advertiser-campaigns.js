@@ -107,14 +107,12 @@ function clickOnSelectAll( valueChecked ) {
 
 function refreshPaginatorEvents() {
     $('#websites').on( 'page.dt', function () {
-        console.log('Event Fired. ' + table.page());
         setTimeout( function () { refreshRowEvents(); }, 1000 );
     } );
 }
 
 function refreshRowEvents() {
     $('.dm_checkbox_as.not-event-yet').change(function() {
-        console.log('Event Fired 2. ' + table.page());
         $(this).removeClass('not-event-yet');
         $("#checkall_box").prop('checked', false)
         refreshSelectedIdsFromRows(table.page());
