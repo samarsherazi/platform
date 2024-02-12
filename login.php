@@ -1,15 +1,13 @@
-<? 
+<?
 session_start();
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-if(isset($_COOKIE['PuTlogged'])){ header('location:https://platform.yeesshh.com/dashboard.php'); die(); }
+require_once 'config.php';
+require_once 'function.php';
+if(isset($_COOKIE['PuTlogged'])){ header('location: dashboard.php'); die(); }
+
 if(isset($_POST['dosub'])){
 
 	$docref = $_SERVER['HTTP_REFERER'];
-	if(!(preg_match("/popeyeads.net/i",$docref) || preg_match("/yeesshh.com/i",$docref))){ die(); }
-	require_once 'config.php';
-	require_once 'function.php';
+	if(!(preg_match("/{$yeesshhDomainOnly}/i",$docref) || preg_match("/{$popEyeAdsDomainOnly}/i",$docref))){ header('location: /404.php'); die(); }
 
 	$country = $_SERVER['GEOIP_COUNTRY_CODE'];
 	if($country=='MA'){ die("Access for users from Morocco has been temporarily restricted due to multiple abuses"); }
@@ -25,58 +23,20 @@ if(isset($_POST['dosub'])){
 	if(strlen($username)>'129' && $error!='1'){ $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid username</div>'; }
 	if($password=='' && $error!='1') { $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Password can not be left blank</div>'; }
 	if(strlen($password)>'37' && $error!='1'){ $error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Invalid password.</div>'; }
-	
-	$forceChangePassword = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$username' AND `password`='NEEDSTOBECHANGED'"));
 
-	if(!empty($forceChangePassword)){
-
-
+    $query = sprintf("SELECT * FROM `users` WHERE `username`='%s'", mysql_real_escape_string($username));
+    $user_details = $test = mysql_fetch_assoc(mysql_query($query));
+    if (!$user_details || ($user_details['password'] != "NEEDSTOBECHANGED" && $user_details['password'] != $password)) {
+        $error='1';
+        $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> User not found, Message support for Help</div>';
+    } else if ($user_details['password'] == "NEEDSTOBECHANGED") {
 		$usernames = base64_encode($username);
-
-
-		$rtime = time()+86400; 
-		setcookie("PuTChangePass",$usernames,$rtime,"/",".yeesshh.com");
+		$rtime = time()+86400;
+		setcookie("PuTChangePass",$usernames,$rtime,"/",".{$yeesshhDomainOnly}");
 		header('location:change_password.php');
 		exit();
-	}
-
-	$query = "SELECT * FROM `users` WHERE `username`='$username'";
-
-
-	$user_details = mysql_fetch_assoc(mysql_query($query));
-	$mydsp_val=$user_details['myDSP'];
-	
-
-	if($user_details['password'] == "NEEDSTOBECHANGED"){
-		$error='1'; $mes = '<div class="alert alert-success"><h4><i class="fa fa-warning"></i> Note!</h4> Please enter NEEDSTOBECHANGED as password to login.</div>';
-	}else{
-		
-		$query = "SELECT * FROM `users` WHERE `username`=? AND `password`=?";
-		$mysqli = new mysqli("192.168.0.3","pads_popeyeads_web","p0p3y3ads","popeyeads_web_db");
-
-		// Check connection
-		if ($mysqli -> connect_errno) {
-		  echo "Failed to connect to MySQL: " . $mysqli -> connect_error;
-		  exit();
-		}
-
-		$stmt = $mysqli->prepare($query);
-		$stmt->bind_param("ss", $username, $password);
-
-		$stmt->execute();
-
-		$result = $stmt->get_result();
-		$test = $result->fetch_assoc();
-
-		if($test=='') { 
-			$error='1'; $mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> User not found, Message support for Help</div>'; 
-		}
-
-		$mysqli -> close();
-
-
-
-	}
+    }
+    $mydsp_val=$user_details['myDSP'];
 
     ///   get Eurrkkka and yeeessh Campaigns //
     function hitCurl($url){
@@ -139,6 +99,9 @@ if(isset($_POST['dosub'])){
 		setcookie("PUTemail",$test['email'],time()+2592000,"/",".yeesshh.com");
 		setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
 		setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
+        $oCookie = new SecureCookie();
+//        $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
+        $oCookie->create( 'platsPlogged', [$username], $rtime );
 		$ip = $_SERVER['REMOTE_ADDR'];
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
 
@@ -169,13 +132,8 @@ if(isset($_POST['dosub'])){
 	}
 }
 
-
-
-
-
 $page_title = 'Platform Yeessshh';
 $page_description = 'Log into your mydsp.yeesshh.com account.';
-require_once 'config.php';
 if(isset($_REQUEST['r']) && $_REQUEST['r']!=''){ $r=$_REQUEST['r']; $rtime = time()+86400; setcookie("ref",$r,$rtime,"/",".popundertotal.com"); }
 //$uri = $_SERVER['REQUEST_URI']; $uri = explode("/",$uri); $uri = $uri[2]=='' ? $uri[1] : $uri[2]; $uri=explode("?",$uri); $uri=$uri[0]; $uri = str_replace(".php","",$uri);
 ?>

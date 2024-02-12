@@ -1,17 +1,5 @@
 <?
-error_reporting(0);
-date_default_timezone_set('America/Los_Angeles');
-header('X-Frame-Options: DENY');
-
-
-$ho="192.168.0.3"; $ur="pads_popeyeads_web"; $ps="p0p3y3ads"; $db_name="popeyeads_web_db";
-//mysql_connect("$ho", "$ur", "$ps") or die('<div style="text-align:center;font-family:Tahoma;font-size:10pt;"><b>Maintenance</b><br>We are currently undergoing a scheduled server maintenance.<br><br><strong>This does not affect adserving and your campaigns will continue to receive impressions</strong><br><br>We will be back very soon.</div>'); 
-
-mysql_connect("$ho", "$ur", "$ps") or header("location: https://www.yeesshh.com/mydsp-maintenance/"); 
-
-
-mysql_select_db("$db_name")or die("cannot select DB");
-
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/config.php';
 
 function email_is_valid($email) {
 return preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i',$email);
