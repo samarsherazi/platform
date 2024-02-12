@@ -11,11 +11,25 @@ if($q["id"]=='') { header('location: logout.php'); die(); }
 //if($_SERVER['REMOTE_ADDR']!=$q["ip"]) { header('location: logout.php'); die(); }
 if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
 
+$username = $user;      // ** TODO: Delete.
 ?>
                  
 
 
-            <?php 
+            <?php
+
+            $arSelectedIds = [];
+            if(!empty($_GET['selectedid']))
+            {
+                $selectedid=$_GET['selectedid'];
+                $arIds = explode(',', $selectedid);
+                // ** Simple Integer validation.
+                foreach($arIds as $k=>$idItem) {
+                    $tmpId = ($idItem * 1);
+                    if("$tmpId" != "$idItem") continue;
+                    $arSelectedIds[] = $idItem;
+                }
+            }
 
             if(!empty($_GET['campaignlist']))
             {
@@ -32,21 +46,13 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
             } 
             if(($_GET['ends'])!="Set Status")
             {   $ends=$_GET['ends'];
-                if(!empty($_GET['selectedid']))
+                if(!empty($arSelectedIds))
                 {
-                    $selectedid=$_GET['selectedid'];
-                    $arIds = explode(',', $selectedid);
-                    // ** Simple Integer validation.
-                    foreach($arIds as $k=>$idItem) {
-                        $tmpId = ($idItem * 1);
-                        if("$tmpId" != "$idItem") unset($arIds[$k]);
-                    }
-                    $selectedid = implode("', '", $arIds);
-
+                    $selectedid = implode("', '", $arSelectedIds);
                     if( $ends == 'Active' ) {
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Paused'");
+                        $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Paused' and `username` = '{$username}'");
                     } else if( $ends == 'Paused' ) {
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Active'");
+                        $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Active' and `username` = '{$username}'");
                     }
                 }
                 
@@ -93,8 +99,11 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
 
             if($row["id"]>0)
             {
-                echo '<tr id ="idrow_' . $row["id"] . '">
-                <td class="checkbox_list_wrapper"><input type="checkbox" id="dmn" name="dmn" class="dm_checkbox_as"  value="'.$row["id"].'|||'.$actions.'"></td>
+                $statusChecked = in_array($row['id'], $arSelectedIds) ? 'checked' : '';
+                $rowClassStatus = ($statusChecked == 'checked') ? 'selected' : '' ;
+
+                echo '<tr id ="idrow_' . $row["id"] . '" class="' . $rowClassStatus . '">
+                <td class="checkbox_list_wrapper"><input type="checkbox" id="dmn" name="dmn" class="dm_checkbox_as not-event-yet"  value="'.$row["id"].'|||'.$actions.'" data-id="' . $row["id"] . '" ' . $statusChecked . '></td>
                 <td style="    text-align: center;" id="cmpid_'. $row["id"] .'">
                     <div class="actiontblbtns">
                         <a class="btn btn-sm btn-default js-btn-tooltip editbtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Edit" href="account_advertiser_edit_campaign.php?id='.$row["id"].'"><i class="fa fa-pencil fa-fw"></i></a>
@@ -107,20 +116,6 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
                         <a class="btn btn-sm btn-default js-btn-tooltip deletebtn delwithicon" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" id="'.$row["id"].'" title="Delete"  href="action_campaign_delete.php?id='.$row["id"].'"><i style="color:#f14444;" class="fa fa-times fa-fw"></i></a>
 
                         ';
-
-//  if($budgetval == 'No limit'){
-//                         echo '<a id="b3idrow_' . $row["id"] . '" class="btn btn-sm btn-default disabled" name="adfunds" style="color: grey !important;
-//     border-color: grey !important;"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
-//                     <a id="b4idrow_' . $row["id"] . '" class="btn btn-sm btn-default disabled" name="rtfunds"  style="color: grey !important;
-//     border-color: grey !important;"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
-//                     } else {
-//                         echo '<a id="b3idrow_' . $row["id"] . '" class="btn btn-sm btn-default" name="adfunds" style="color: #00a65a !important;
-//     border-color: #00a65a !important;"><i class="fa fa-plus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Add Funds" width="18px"></i></a>
-//                     <a id="b4idrow_' . $row["id"] . '" class="btn btn-sm btn-default" name="rtfunds"  style="color: #f39c12 !important;
-//     border-color: #f39c12 !important;"><i class="fa fa-minus fa-fw" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Retract Funds" width="18px"></i></a>';
-
-//                     }
-
 
                 echo '    
 
@@ -188,69 +183,7 @@ if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout
     <script src="plugins/datatables/dataTables.bootstrap.min.js" type="text/javascript"></script>
     <script src="//cdn.datatables.net/plug-ins/1.10.24/dataRender/ellipsis.js" type="text/javascript"></script>
     <script type="text/javascript" src="fnon.min.js"></script>
-    <script>
-        
-        $(window).load(function(){
-            $('.dm_checkbox_as').each(function(){
-                this.checked = false;
-                $( this ).attr( 'checked', false );
-            });
-        })
-        $('.dm_checkbox_as').change(function() {
 
-
-            var campain_id = [];
-            var i = 0;
-
-                    $("#websites tbody").find(".dm_checkbox_as").each(function(){
-                        if ($(this).prop('checked')==true){ 
-                            
-                            var id = $(this).val();
-
-                            var arr = id.split('|||');
-                            
-                            campain_id[i++] = arr[0];
-
-
-                        }
-                    });
-
-                    $('#selected_id_val').attr("val",campain_id);
-
-            $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
-            
-            $('.enable_disable_select_option').prop("disabled", false);
-
-            // $('.enable_disable_select_option').on('change', function() {
-                        
-            //             var selectenabledisbale = $(this).find(":selected").val() ;
-
-            //             if( selectenabledisbale == 'Yes'){
-            //                 location.href = 'action_activate_array_campaign.php?id='+campain_id;
-            //             }
-            //             else{
-            //                 location.href = 'action_pause_array_campaign.php?id='+campain_id;
-            //             }
-            //         });
-
-
-            $('.total_number_row_selected').html(i);
-
-            if(campain_id == ""){
-                $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
-                $('#selected_id_val').attr("val","");
-                $('#ends').parent().addClass('disabled');
-                $('#ends').attr('disabled', true);
-            } else {
-                $('#ends').parent().removeClass('disabled');
-                $('#ends').attr('disabled', false);
-            }
-
-
-
-
-        });
-    </script>
     <script type="text/javascript">
 
 $('.view_columns_button_all').on('change', function() {

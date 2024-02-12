@@ -1182,8 +1182,8 @@ if($msg == 2){
             //$a = mysql_query("SELECT * FROM `campaigns` WHERE `username`='$user' AND `status` != 'Pending' AND `status` != 'Denied' ORDER BY `id` DESC");
             $a = mysql_query("SELECT * FROM `campaigns` WHERE `username`='$user' AND `status` != 'Denied' ORDER BY `id` DESC");
 
-            while($row=mysql_fetch_array($a)){
-            
+            while($row=mysql_fetch_array($a) && false){
+
             if($row["status"]=='Pending') { $status='<span class="badge">Pending</span>'; }
             if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='0') { $status='<span class="badge">Out of funds</span>'; }
                         if($row["status"]=='Out of funds' && $row["daily_limit_cross"]=='1' ) { $status='<span class="badge bg-yellow">Daily Limit Reached</span>'; }
@@ -1509,98 +1509,6 @@ if($msg == 2){
         }
 
     }
-
-    function fetchData(){
-        $(".customloader").css("display","block");
-        $("#websites_wrapper").hide();
-        var selected_id_val = $('#selected_id_val').attr("val");
-        var campaignlist = $('#campaignlist').val();
-        var ends = $('#ends').val();
-        $.ajax({  
-            cache:false,        
-            type:"GET",
-            url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val,
-            complete: function() {
-                $('#ends').parent().addClass('disabled');
-                $('#ends').attr('disabled', true);
-                $('#ends').val('Set Status');
-                $("#checkall_box").attr('checked', false);
-            },
-            success: function(result){
-            $(".customloader").hide();
-            $("#websites_wrapper").show();
-                    $('#websites').DataTable().destroy();
-                    $('#websites').find('tbody').empty();
-                    $('#websites').find('tbody').append(result);
-                statusChange();
-                    table =  $('#websites').DataTable({
-
-                        "bFilter": true,
-                        "bSort": true,
-                        "bInfo": false,
-                        "bAutoWidth": true,
-                        "aaSorting": [],
-                        "aoColumnDefs": [{
-                            'bSortable': false,
-                            'aTargets': [0]
-                        }, {
-                            'targets': 4 //, // the target for this configuration, 0 it's the first column
-                            // 'render': $.fn.dataTable.render.ellipsis(20)
-                        }],
-                        "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {
-                            "sType": "currency"
-                        },  {"sType": "numeric"}, {}
-                           ],
-                        language: {
-                            searchPlaceholder: "Search"
-                        },
-                    }).draw(); 
-                statusChange();
-                    
-                    // if (data11.msg == 'Campaign_start') {
-                    //     Fnon.Hint.Success(
-                    //         '<b> Congratulations !</b> Your Campaign Is Sucessfully activate', {
-                    //             position: 'center-top',
-                    //             callback: function() {
-                    //                 $("#" + cid1 + ".active_pause").attr("disabled", false);
-                    //             }
-                    //         });
-                    //    $("#" + cid1 + ".active_pause").prop("checked", true);
-                    //    $("#" + cid1 + ".statuss").text("Active");
-
-                    // } else if (data11.msg == 'Campaign_stop') {
-
-                    //     Fnon.Hint.Danger(
-                    //         '<b> Sorry !</b> you do not have enough funds to activate your campaign', {
-                    //             position: 'center-top',
-                    //             animation: 'slide-left',
-                    //             spacing: '30px',
-                    //             callback: function() {
-                    //                 $("#" + cid1 + ".active_pause").attr("disabled", false);
-                    //             }
-                    //         });
-
-                    //    $("#" + cid1 + ".active_pause").prop("checked", false);
-                    // } else {
-                    //     Fnon.Hint.Danger(
-                    //         '<b> Congratulations !</b> Your Campaign Is Sucessfully pause', {
-                    //             position: 'center-top',
-                    //             callback: function() {
-                    //                 $("#" + cid1 + ".active_pause").attr("disabled", false);
-                    //             }
-                    //         }
-                    //     );
-                    //     $("#" + cid1 + ".active_pause").prop("checked", false);
-                    //     $("#" + cid1 + ".statuss").text("Paused");
-
-                    // }
-
-                }
-            });
-        ;
-    }
-
-
 
     $('body').on('change', '#campaignlist,#ends', function() {
         fetchData();
@@ -1978,28 +1886,6 @@ if($msg == 2){
                 
             });
 
-         var table =  $('#websites').DataTable({
-             "bFilter": true,
-             "bSort": true,
-             "bInfo": false,
-             "bAutoWidth": true,
-             "aaSorting": [],
-             "aoColumnDefs": [{
-                 'bSortable': false,
-                 'aTargets': [0]
-             }, {
-                 'targets': 4 //, // the target for this configuration, 0 it's the first column
-                 // 'render': $.fn.dataTable.render.ellipsis(20)
-             }],
-             "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {
-                 "sType": "currency"
-             },  {"sType": "numeric"}, {}
-             ],
-             language: {
-                 searchPlaceholder: "Search"
-             },
-         }).draw();
-
          $(function() {
       var thHeight = $("table#websites th:first").height();
       // $("table#websites th:first").css
@@ -2187,133 +2073,6 @@ function deletefunctionn(event){
     });
 }
 
-
-
-
-$("#checkall_box").click(function () {
-
-
-    var campain_id = [];
-
-    i = 0;
-
-    if(this.checked){
-
-
-
-            $('.dm_checkbox_as').each(function(){
-                this.checked = true;
-                $( this ).attr( 'checked', true );
-
-                var id = $(this).val();
-
-                var arr = id.split('|||');
-                
-                campain_id[i++] = arr[0];
-
-           
-
-            });
-
-               
-            $('#selected_id_val').attr("val",campain_id);
-           
-
-            //$('.enable_disable_select_option').prop("disabled", false);
-
-            
-
-            $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
-
-            var total=$('.checkbox_list_wrapper').parent().parent().find('.dm_checkbox_as').attr( 'checked', true ).length;
-            $('.total_number_row_selected').html(total);
-
-            if (total > 0) { $('#ends').parent().removeClass('disabled'); $('#ends').attr('disabled', false); }
-        } else {
-            $('#ends').parent().addClass('disabled');
-            $('#ends').attr('disabled', true);
-
-             $('.dm_checkbox_as').each(function(){
-                this.checked = false;
-                $( this ).attr( 'checked', false )
-
-            });
-
-            $('#selected_id_val').attr("val","");
-
-            //$('.enable_disable_select_option').attr("disabled", true);
-
-            console.log('adsa');
-
-            $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
-
-                var total=$('.checkbox_list_wrapper').parent().parent().find('.dm_checkbox_as').attr( 'checked', true ).length;
-
-                $('.total_number_row_selected').html('0');
-
-              
-          
-
-        }
-
-   
-
- });
-
-
-$('.dm_checkbox_as').change(function() {
-    
-
-   
-
-    var campain_id = [];
-    var i = 0;
-
-            $("#websites tbody").find(".dm_checkbox_as").each(function(){
-                if ($(this).prop('checked')==true){ 
-                    
-                    var id = $(this).val();
-
-                    var arr = id.split('|||');
-                    
-                    campain_id[i++] = arr[0];
-
-
-                }
-            });
-
-    
-    $('#selected_id_val').attr("val",campain_id);
-
-    $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+campain_id+"");
-       
-   // $('.enable_disable_select_option').prop("disabled", false);
-
-
-
-    $('.total_number_row_selected').html(i);
-
-    if(campain_id == ""){
-        $('#ends').parent().addClass('disabled');
-        $('#ends').attr('disabled', true);
-
-        console.log('rwe');
-        $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
-    //    $('.enable_disable_select_option').prop("disabled", true);
-    } else {
-        $('#ends').parent().removeClass('disabled');
-        $('#ends').attr('disabled', false);
-    }
-    
-
-   
-
-});
-
-
- 
-
-
     </script>
 
 
@@ -2351,51 +2110,22 @@ $('.dm_checkbox_as').change(function() {
 
 
     $('.view_button_onclick').on('click', function() {
-
-       var names = []; 
-
+       var names = [];
        var i = 0;
-        
         $('.view_columns_button_inner_div_checkbox').each(function(){
-
-               
-
-            if ($(this).prop('checked')==false){ 
-
+            if ($(this).prop('checked')==false){
                 var hidevalue = $(this).val();
-
-
                 names[i] = hidevalue;
-
                 i++;
-
                 $('#websites').find('.'+hidevalue).hide();
-
-            }
-            else{
+            } else{
                 var hidevalue = $(this).val();
-
-
-                    
-
-                    
-
-
                 $('#websites').find('.'+hidevalue).show();
-
-               
-
             }
-
-            
-
         });
         
         localStorage.setItem("names", JSON.stringify(names));
-
     });
-
-
 
 </script>
 
@@ -2569,5 +2299,8 @@ $( document ).ready(function() {
     </div>
   </div>
 </div>
+
+  <!-- JS -->
+  <script type="text/javascript" src="/js/myDsp - account-advertiser-campaigns.js"></script>
   </body>
 </html>
