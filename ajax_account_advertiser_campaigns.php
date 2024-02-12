@@ -43,20 +43,37 @@ $username = $user;      // ** TODO: Delete.
                else{
                     $status_val=" AND `status`!= 'Active'";
                }
-            } 
+            }
+
+            $idListToUpdate = false;
+            $newStatus = false;
+            // ** Bulk Update
             if(($_GET['ends'])!="Set Status")
-            {   $ends=$_GET['ends'];
+            {
+                $newStatus = $_GET['ends'];
                 if(!empty($arSelectedIds))
                 {
-                    $selectedid = implode("', '", $arSelectedIds);
-                    if( $ends == 'Active' ) {
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Paused' and `username` = '{$username}'");
-                    } else if( $ends == 'Paused' ) {
-                        $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$selectedid') and `status`='Active' and `username` = '{$username}'");
-                    }
+                    $idListToUpdate = implode("', '", $arSelectedIds);
                 }
-                
             }
+            // ** Row Update. If it's defined, use it instead bulk update.
+            $onlyOneId = $_GET['onlyOneId'];
+            if (!$onlyOneId || $onlyOneId == 'undefined') $onlyOneId = 0;
+            $forceAction = $_GET['forceAction'];
+            if (!$forceAction || $forceAction == 'undefined') $forceAction = false;
+            if ($onlyOneId) {
+                $idListToUpdate = $onlyOneId;
+                $newStatus = $forceAction;
+            }
+
+            if ( $idListToUpdate ) {
+                if( $newStatus == 'Active' ) {
+                    $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status`='Paused' and `username` = '{$username}'");
+                } else if( $newStatus == 'Paused' ) {
+                    $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status`='Active' and `username` = '{$username}'");
+                }
+            }
+
             //$a = mysql_query("SELECT * FROM `campaigns` WHERE `username`='$user' AND `status` != 'Pending' AND `status` != 'Denied' ORDER BY `id` DESC");
             $a = mysql_query("SELECT * FROM `campaigns` WHERE `username`='$user'$status_val ORDER BY `id` DESC");
             while($row=mysql_fetch_array($a)){
@@ -123,7 +140,7 @@ $username = $user;      // ** TODO: Delete.
                 </td>
                 <td class="campainname_id">'.$row["id"].'</td>'
         ;
-        echo ' <td class="statuss" id = "'.$row["id"].'">';
+        echo ' <td class="statuss" id = "'.$row["id"].'" data-id="'.$row["id"].'">';
         if($row["status"]=="Active"){
 
             echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';

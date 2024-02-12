@@ -8,7 +8,7 @@
     fetchData();
 })();
 
-function fetchData(){
+function fetchData( onlyOneId, forceAction ){
     $(".customloader").css("display","block");
     $("#websites_wrapper").hide();
     var selected_id_val = $('#selected_id_val').attr("val");
@@ -20,8 +20,8 @@ function fetchData(){
     $.ajax({
         cache:false,
         type:"GET",
-        url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val,
-        error: function (jqXHR, textStatus, errorThrown) {
+        url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val+"&onlyOneId="+onlyOneId+"&forceAction="+forceAction,
+        error: function(jqXHR, textStatus, errorThrown) {
             $('#ends').parent().addClass('disabled');
             $('#ends').attr('disabled', true);
             $('#ends').val('Set Status');
@@ -35,7 +35,6 @@ function fetchData(){
             $('#websites').DataTable().destroy();
             $('#websites').find('tbody').empty();
             $('#websites').find('tbody').append(result);
-            statusChange();
             table =  $('#websites').DataTable({
                 "bFilter": true,
                 "bSort": true,
@@ -57,7 +56,6 @@ function fetchData(){
                     searchPlaceholder: "Search"
                 },
             }).draw();
-            statusChange();
             refreshSelectedIdsFromRows(currentPage);
             refreshPaginatorEvents();
             refreshRowEvents();
@@ -119,5 +117,29 @@ function refreshRowEvents() {
         $(this).removeClass('not-event-yet');
         $("#checkall_box").prop('checked', false)
         refreshSelectedIdsFromRows(table.page());
+    });
+
+    $('.campaign-row select.status_change').on('change', function () {
+        var selectedValue = $(this).val();
+        var campaignId = $(this).parent().data("id");
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'Do you want to set the value to '+selectedValue,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, Change to '+selectedValue
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetchData( campaignId, selectedValue );
+            } else if (
+                /* Read more about handling dismissals below */
+                result.dismiss === Swal.DismissReason.cancel
+            ) {
+                // ** Error
+            }
+        });
     });
 }
