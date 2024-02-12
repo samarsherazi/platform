@@ -102,7 +102,7 @@ $username = $user;      // ** TODO: Delete.
                 $statusChecked = in_array($row['id'], $arSelectedIds) ? 'checked' : '';
                 $rowClassStatus = ($statusChecked == 'checked') ? 'selected' : '' ;
 
-                echo '<tr id ="idrow_' . $row["id"] . '" class="' . $rowClassStatus . '">
+                echo '<tr id ="idrow_' . $row["id"] . '" class="campaign-row ' . $rowClassStatus . '">
                 <td class="checkbox_list_wrapper"><input type="checkbox" id="dmn" name="dmn" class="dm_checkbox_as not-event-yet"  value="'.$row["id"].'|||'.$actions.'" data-id="' . $row["id"] . '" ' . $statusChecked . '></td>
                 <td style="    text-align: center;" id="cmpid_'. $row["id"] .'">
                     <div class="actiontblbtns">
