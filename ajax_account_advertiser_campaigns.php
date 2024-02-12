@@ -12,6 +12,7 @@ if($q["id"]=='') { header('location: logout.php'); die(); }
 if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
 
 $username = $user;      // ** TODO: Delete.
+$user_details = $q;     // ** TODO: Delete.
 ?>
                  
 
@@ -67,10 +68,11 @@ $username = $user;      // ** TODO: Delete.
             }
 
             if ( $idListToUpdate ) {
-                if( $newStatus == 'Active' ) {
+                if( $newStatus == 'Active' && $user_details['money'] > 0) {
                     $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status`='Paused' and `username` = '{$username}'");
                 } else if( $newStatus == 'Paused' ) {
-                    $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status`='Active' and `username` = '{$username}'");
+                    if ($user_details['money'] > 0) $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status` in ('Active', 'Advertiser Budget Reached', 'Out of funds', 'No Funds') and `username` = '{$username}'");
+                    else $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status` = 'Active' and `username` = '{$username}'");
                 }
             }
 
