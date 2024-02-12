@@ -21,11 +21,13 @@ function fetchData(){
         cache:false,
         type:"GET",
         url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val,
-        complete: function() {
+        error: function (jqXHR, textStatus, errorThrown) {
             $('#ends').parent().addClass('disabled');
             $('#ends').attr('disabled', true);
             $('#ends').val('Set Status');
             $("#checkall_box").attr('checked', false);
+            $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
+            $('.total_number_row_selected').html(0);
         },
         success: function(result){
             $(".customloader").hide();
@@ -59,6 +61,7 @@ function fetchData(){
             refreshSelectedIdsFromRows(currentPage);
             refreshPaginatorEvents();
             refreshRowEvents();
+            $('#ends').val('Set Status');
         }
     });
 
