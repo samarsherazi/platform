@@ -4,6 +4,7 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 ob_start();
 require_once 'config.php';
+require_once 'os-and-browsers.php';
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
 $user = base64_decode($_COOKIE['PuTlogged']);
@@ -420,6 +421,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
     gtag('config', 'UA-97850161-1');
 </script>    
+<script>
+    window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+</script>
     </head>
     <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
     <body class="skin-red-light layout-top-nav fixed">
@@ -456,7 +460,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 if(isset($_POST['dosub'])){
                                 $checkslected = 1;    
                                 $pref = $_SERVER['HTTP_REFERER'];
-                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_subid_feature.php/i",$pref)){ die(); }
+                                if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign.php/i",$pref)){
+                                    if(!preg_match("/yeesshh.int\/account_advertiser_edit_campaign.php/i",$pref)) die();
+                                }
 
                                  $title = htmlspecialchars(strip_tags($_REQUEST['title']),ENT_QUOTES);
                                 $allow_adult = (int)$_REQUEST['allow_adult'];
@@ -1444,7 +1450,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                             }
 
                              $url = htmlspecialchars_decode($url);
-                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."'  WHERE `id`='$id'";
+                             $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."' ,`previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
 
                             // print_r($browserpost);
                          
@@ -2385,7 +2391,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_test.php?id=<?php  echo $id; ?>">
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets.php?id=<?php  echo $id; ?>">
                                                 Publisher Specialization
                                             </a>
                                         </div>

@@ -27,43 +27,47 @@ $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`=
 $cat = rtrim(str_replace(";",",",$campaign['category']),',');
 
 
-$subidQueryAll ="SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id`= '*'  AND `bid_adjustment`= '100'";
-$subidQueryAllResult = mysql_fetch_assoc(mysql_query($subidQueryAll));
-$subidQueryWhite = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment`= '100'";
-$subidQueryWhiteResult = mysql_fetch_assoc(mysql_query($subidQueryWhite));
-$subidQueryBlack = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment`= '0'";
-
-$subidQueryBlackResult = mysql_fetch_assoc(mysql_query($subidQueryBlack));
-
-$subidQueryOther = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment` != '100' AND  `bid_adjustment` != '0'";
-
-$subidQueryTon = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND  `bid_adjustment` = '100'";
-
-$subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));
-
-
-$targetingSet  = 'all';
 $targetingSetDefault = 50;
-if( ($subidQueryAllResult && !$subidQueryWhiteResult && !$subidQueryBlackResult)  ||  ($subidQueryOther && !$subidQueryWhiteResult && !$subidQueryBlackResult) ) {
-    $targetingSetDefault = 50;
-    $targetingSet  = 'all';
-}
-if(!$subidQueryAllResult && $subidQueryWhiteResult && !$subidQueryBlackResult){
-    $targetingSetDefault = 100;
-    $targetingSet  = 'white';
-  // $query = mysql_query($subidQueryWhite);
-  //  while ($row = mysql_fetch_array($query)) {
-  //       $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
-  //   }
-}
-if( ($subidQueryBlackResult)){
-    $targetingSetDefault = 0;
-    $targetingSet  = 'black';
-   // $query = mysql_query($subidQueryBlack);
-   // while ($row = mysql_fetch_array($query)) {
-   //      $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
-   //  }
-}
+
+
+
+// $subidQueryAll ="SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id`= '*'  AND `bid_adjustment`= '100'";
+// $subidQueryAllResult = mysql_fetch_assoc(mysql_query($subidQueryAll));
+// $subidQueryWhite = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment`= '100'";
+// $subidQueryWhiteResult = mysql_fetch_assoc(mysql_query($subidQueryWhite));
+// $subidQueryBlack = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment`= '0'";
+
+// $subidQueryBlackResult = mysql_fetch_assoc(mysql_query($subidQueryBlack));
+
+// $subidQueryOther = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND `bid_adjustment` != '100' AND  `bid_adjustment` != '0'";
+
+// $subidQueryTon = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND  `bid_adjustment` = '100'";
+
+// $subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));
+
+
+// $targetingSet  = 'all';
+// $targetingSetDefault = 50;
+// if( ($subidQueryAllResult && !$subidQueryWhiteResult && !$subidQueryBlackResult)  ||  ($subidQueryOther && !$subidQueryWhiteResult && !$subidQueryBlackResult) ) {
+//     $targetingSetDefault = 50;
+//     $targetingSet  = 'all';
+// }
+// if(!$subidQueryAllResult && $subidQueryWhiteResult && !$subidQueryBlackResult){
+    
+//     $targetingSet  = 'white';
+//   // $query = mysql_query($subidQueryWhite);
+//   //  while ($row = mysql_fetch_array($query)) {
+//   //       $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
+//   //   }
+// }
+// if( ($subidQueryBlackResult)){
+//     $targetingSetDefault = 0;
+//     $targetingSet  = 'black';
+//    // $query = mysql_query($subidQueryBlack);
+//    // while ($row = mysql_fetch_array($query)) {
+//    //      $textAresSubids .=  $row['publisher_id'].'.'.$row['publisher_subid']; 
+//    //  }
+// }
 
 // print($targetingSet);exit;
 
@@ -152,9 +156,14 @@ if( ($subidQueryBlackResult)){
                                 </div>
                                 <form action="account_advertiser_edit_campaign_targets.php?id=<?=$id;?>" method=post>
                                     <div class="box-body">
-                                        <?
+                                        <?php 
                 
                 if(isset($_POST['dosub'])){
+
+                    
+                    mysql_query("delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' ;");
+
+
                     $pref = $_SERVER['HTTP_REFERER'];
                     if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets.php/i",$pref)){ die(); }
                     $publishercampaigns = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
@@ -176,7 +185,7 @@ if( ($subidQueryBlackResult)){
                         $time = time();
 
                         //first we delete all the previous mappings
-                        $camp_sql = "delete from campaign_publisher WHERE `campaign_id`='$id';";
+                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' ;";
                         mysql_query($camp_sql);
 
                         /*
@@ -194,7 +203,7 @@ if( ($subidQueryBlackResult)){
                                             
                             if($eachPublisher[0] >0){
                                 $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
-                                $pub_camp_sql = "insert into campaign_publisher (campaign_id, publisher_id, bid_adjustment) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.");"; 
+                                $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, bid_adjustment,publisher_subid) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.",'*');"; 
 
                                 // print_r($pub_camp_sql);exit;
                                 if($bid_adjustment == 100){
@@ -206,12 +215,12 @@ if( ($subidQueryBlackResult)){
                             }
                         }
 
-                        $subidQueryTon = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND  `bid_adjustment` = '100'";
+                        // $subidQueryTon = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND  `bid_adjustment` = '100'";
 
-                        $subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));  
+                        // $subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));  
 
 
-                        mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$id','*','0')"); 
+                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`bid_adjustment`,`publisher_subid`) VALUES('$id','*','0','*')"); 
 
                         // if(!$subidQueryTonResult){
                         //     //mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$id','*','100')"); 
@@ -267,7 +276,7 @@ if( ($subidQueryBlackResult)){
                 //get campaign publishers
                 $strArray = "";
 
-                $campaign_publisher = "SELECT * FROM campaign_publisher where campaign_id = {$id} AND publisher_id != '*' ";
+                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' ";
                 $result = mysql_query($campaign_publisher);
 
                 while ($row = mysql_fetch_assoc($result)) {
