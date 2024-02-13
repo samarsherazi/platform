@@ -1278,8 +1278,7 @@ $yeesshhToken = creatToken();
                                                         <div class="cpm_group d-flex align-items-center">
                                                             <input type="text" id="wizardpagecpmcehcke" name="maxbid"
                                                                    value="<?= ($row1['cpm']) ? $row1['cpm'] : ''; ?>">
-                                                            <a href="#" class="yellow_btn bg_yellow recomended_button">Recommended
-                                                                1$</a>
+                                                            <a href="#" class="yellow_btn bg_yellow recomended_button">Recommended <?php echo $isVIP ? 0.01 : 1; ?>$</a>
 
 
                                                         </div>
@@ -2472,7 +2471,7 @@ $yeesshhToken = creatToken();
         /* Remove Limit Error message */
         let maxbiidd = $('#wizardpagecpmcehcke').val();
         let selectedcountry = $(this).val();
-        if ((!yeesshhIsVIP && maxbiidd > 10) || (yeesshhIsVIP && maxbiidd > 0.01)) {
+        if (!yeesshhIsVIP && maxbiidd > 10) {
             if (selectedcountry.length > 1) {
                 $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
                 return false;
@@ -2483,7 +2482,7 @@ $yeesshhToken = creatToken();
                 $('.c_country_erro').html('');
             }
         }
-        if ((!yeesshhIsVIP && maxbiidd <= 10) || (yeesshhIsVIP && maxbiidd <= 0.01)) {
+        if (!yeesshhIsVIP && maxbiidd <= 10) {
             if (selectedcountry.length >= 1) {
                 if (selectedcountry.length > 1 && yeesshhIsVIP) {
                     $('.c_country_erro').html('Please limit your targeting to only one country');
@@ -4558,22 +4557,23 @@ $yeesshhToken = creatToken();
         } else {
             $('.daily_budget_erro').html('');
         }
-        // CPM validation
+        // CPM/CPC validation
+        const cpm$cpcName = yeesshhIsVIP ? 'CPC' : 'CPM';
         const maxBid = $('input[name="maxbid"]').val();
         if (!maxBid) {
             $('.c_cpm_budget_erro').html('Please add Bid Amount');
             return false;
         } else if (isNaN(+maxBid)) {
-            $('.c_cpm_budget_erro').html('Please type a valid CPM');
+            $('.c_cpm_budget_erro').html('Please type a valid ' + cpm$cpcName);
             return false;
         } else if (+maxBid < 0.01) {
-            $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
+            $('.c_cpm_budget_erro').html('Minimum ' + cpm$cpcName + ' is $0.01');
             return false;
         } else {
             $('.c_cpm_budget_erro').html('');
         }
         // More than one country check for VIP+COUPON users did already
-        if (((!yeesshhIsVIP && maxBid > 10) || (yeesshhIsVIP && maxBid > 0.01) || yeesshhIsVIP) && selectedCountries.length > 1) {
+        if (((!yeesshhIsVIP && maxBid > 10) || yeesshhIsVIP) && selectedCountries.length > 1) {
             $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
@@ -4785,6 +4785,7 @@ $yeesshhToken = creatToken();
 
         var maxbid = $("input[name='maxbid']").val();
 
+        const cpm$cpcName = yeesshhIsVIP ? 'CPC' : 'CPM';
 
         if (platformType != 'eurreka') {
 
@@ -4794,7 +4795,7 @@ $yeesshhToken = creatToken();
 
                 return false;
             } else if (maxbid == 0 || maxbid < 0.01) {
-                $('.c_cpm_budget_erro').html('Minimum CPM is $0.01');
+                $('.c_cpm_budget_erro').html('Minimum ' + cpm$cpcName + ' is $0.01');
                 $('.full_campaing_list').show();
                 $('.success_section').hide();
                 $('#CampaignFour').removeClass('show');
@@ -4882,7 +4883,7 @@ $yeesshhToken = creatToken();
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
 
-        if (((!yeesshhIsVIP && maxbid > 10) && (yeesshhIsVIP && maxbid > 0.01) || yeesshhIsVIP) && (country.length > 1)) {
+        if (((!yeesshhIsVIP && maxbid > 10) || yeesshhIsVIP) && (country.length > 1)) {
 
             $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             $('.loader').hide();
@@ -4969,7 +4970,7 @@ $yeesshhToken = creatToken();
 
 
             if (result['platform'] == 'error') {
-                $('.c_cpm_budget_erro').html("CPM must be at least 0.01");
+                $('.c_cpm_budget_erro').html(cpm$cpcName + " must be at least 0.01");
                 $('.loader').hide();
                 $('.full_campaing_list').show();
                 $('.success_section').hide();
