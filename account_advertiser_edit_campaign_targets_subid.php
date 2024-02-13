@@ -98,6 +98,14 @@ if( ($subidQueryBlackResult)){
         .row .col-md-6 div.box{
             width:125% !important;
         }
+        html .k-edit-cell .k-tooltip,html .k-grid-edit-row .k-tooltip {
+            width: auto;
+            position: fixed;
+            min-width: 150px;
+        }
+        .k-numeric-wrap .k-i-warning{
+            right: unset !important;
+        }
     </style>
     <!--[if lt IE 9]>
         <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
@@ -674,13 +682,13 @@ if( ($subidQueryBlackResult)){
                             .kendoNumericTextBox({
                                 format: "n0",
                                 decimals: 0,
-                                min: 0,
+                                min: 1,
                                 max: 999
                             });
                         },
                         validation: {
                             required: true,
-                            min: 0,
+                            min: 1,
                             max: 999
                         }
                     },

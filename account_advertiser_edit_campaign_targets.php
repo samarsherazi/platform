@@ -561,7 +561,7 @@ $targetingSetDefault = 50;
                                 defaultValue: <?php echo $targetingSetDefault; ?>,
                                 validation: {
                                     required: true,
-                                    min: 0,
+                                    min: 1,
                                     BidAdjustmentvalidation: function(input) {
 
                                         if (input.is("[name='BidAdjustment']") && input.val() < 1) {
@@ -636,17 +636,13 @@ $targetingSetDefault = 50;
                     editor: categoryDropDownEditor
                 },
                 { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
-                {
-                    field: "BidAdjustment",
-                    headerTemplate: '<center>Bid Adjustment</center>',
-                    template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
-                    attributes: {
-                        style: "text-align:right;"
-                    }
-                },
-                {
-                    field: "CalculatedBid",
-							editor: function(container, options) {
+                { field: "BidAdjustment", 
+                        headerTemplate:'<center>Bid Adjustment</center>',
+                        template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+                        attributes:{
+                            style:"text-align:right;"
+                        },
+                        editor: function(container, options) {
                             $('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
                             .appendTo(container)
                             .kendoNumericTextBox({
@@ -658,7 +654,7 @@ $targetingSetDefault = 50;
                         },
                         validation: {
                             required: true,
-                            min: 0,
+                            min: 1,
                             max: 999
                         }
                     },
