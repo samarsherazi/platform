@@ -6,6 +6,8 @@ require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_valu
 $q = $user_details; // ** Todo: delete;
 $user = $username;  // ** Todo: delete;
 
+//if($p[id]=='') { header('location: account_just_registered.php'); die(); }
+
 $textAresSubids = '';
 $id=(int)$_REQUEST['id'];
 

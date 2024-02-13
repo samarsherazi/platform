@@ -1,19 +1,13 @@
-<?
-/*ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);*/
-
+<?php
 require_once 'config.php';
 require_once 'function.php';
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if($q[id]=='') { header('location: logout.php'); die(); }
-if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: logout.php'); die(); }
-if($q[status]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_valudation.php';
+
+$q = $user_details; // ** Todo: delete;
+$user = $username;  // ** Todo: delete;
+
+//if($p[id]=='') { header('location: account_just_registered.php'); die(); }
+
 function isEU($countrycode) {
     $eu_countrycodes = array(
         'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL',
@@ -207,9 +201,9 @@ footer.main-footer {
                 <div class="box-body">
                 <?
                   if(!isset($_POST['dosub'])){
-                      $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($q['id']);
+                      $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($user_details['id']);
                       $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
-                      mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json', `hs_id` = '$checkCreateUpdateHubspotAccount->vid' WHERE `mydsp_user_id`='$q[id]'");
+                      mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json', `hs_id` = '$checkCreateUpdateHubspotAccount->vid' WHERE `mydsp_user_id`='$user_details[id]'");
                   }
                 if(isset($_POST['dosub'])){
 
@@ -249,11 +243,11 @@ footer.main-footer {
 				$time = time();
 				mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Profile changes','Your profile information on myDSP has been successfully updated.','info','$time','1')");
 
-                $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($q['id']);
+                $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($user_details['id']);
                 $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
-                mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json' WHERE `mydsp_user_id`='$q[id]'");
+                mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json' WHERE `mydsp_user_id`='$user_details[id]'");
 
-                    if($q['id']){
+                    if($user_details['id']){
                       $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
                        $data['name'] = $user;
                        $data['address_street'] = $address;
@@ -281,12 +275,12 @@ footer.main-footer {
 
                       $file = fopen('signle_signin.log', 'a');
 
-                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($q[email]),array());              
+                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($user_details[email]),array());
                       if($findUserYesshh->status == "OK"){
                         $yesshhID = key((array)$findUserYesshh->response);
                       }
 
-                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($q[email]),array());
+                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($user_details[email]),array());
                       if($findUserEurreekkaa->status == "OK"){
                         $eurreekkaaID = key((array)$findUserEurreekkaa->response);
                       }
@@ -958,7 +952,7 @@ footer.main-footer {
                 <h4><i class="fa fa-warning"></i> Warning!</h4>
                 <p>You have to retype the new password.</p>
                 </div>';
-                } else if($opass!=$q[password]){
+                } else if($opass!=$user_details[password]){
                 echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                 <h4><i class="fa fa-warning"></i> Warning!</h4>
                 <p>Incorrect old password.</p>
@@ -979,10 +973,10 @@ footer.main-footer {
               } else {
               
 
-                    if($q['id']){
-                      $data['name'] = $q['username'];
-                      $data['email'] = $q['email'];
-                      $data['login'] = $q['username'];
+                    if($user_details['id']){
+                      $data['name'] = $user_details['username'];
+                      $data['email'] = $user_details['email'];
+                      $data['login'] = $user_details['username'];
                       // $data['type'] = "DIRECT";
                       $data['read_only'] = false;
                       $data['password'] = $npass;
@@ -996,12 +990,12 @@ footer.main-footer {
 
                       $file = fopen('logs/signle_signin.log', 'a');
 
-                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($q[email]),array());              
+                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($user_details[email]),array());
                       if($findUserYesshh->status == "OK"){
                         $yesshhID = key((array)$findUserYesshh->response);
                       }
 
-                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($q[email]),array());
+                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($user_details[email]),array());
                       if($findUserEurreekkaa->status == "OK"){
                         $eurreekkaaID = key((array)$findUserEurreekkaa->response);
                       }
@@ -1047,7 +1041,7 @@ footer.main-footer {
                     }
 
                     if(!$validationError){
-                        $user_id = $q['id'];
+                        $user_id = $user_details['id'];
                         if(isset($user_id)){
                             $deleteeurrekka = mysql_query("delete FROM  `eurreka_outh_tokens` WHERE `user_id`='$user_id' ");
                             $deleteyeesshh = mysql_query("delete FROM  `yessh_outh_tokens` WHERE `user_id`='$user_id' ");
