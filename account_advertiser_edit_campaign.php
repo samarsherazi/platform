@@ -2724,7 +2724,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             }
                                             if ($maxbidToShow && $maxbidToShow < 0.01) {
                                                 // Showing normal readable number (to not show something like this `1.0E-5`)
-                                                $maxbidToShow = rtrim(number_format($maxbidToShow, 20), 0);
+                                                $maxbidToShow = rtrim(number_format($maxbidToShow, 9), 0);
                                             }
                                             ?>
                                             <input type="text" class="form-control" name="maxbid"

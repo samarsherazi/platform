@@ -2609,7 +2609,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                             }
                                             if ($maxbidToShow && $maxbidToShow < 0.01) {
                                                 // Showing normal readable number (to not show something like this `1.0E-5`)
-                                                $maxbidToShow = rtrim(number_format($maxbidToShow, 20), 0);
+                                                $maxbidToShow = rtrim(number_format($maxbidToShow, 9), 0);
                                             }
                                             ?>
                                             <input type="text" class="form-control" name="maxbid"
