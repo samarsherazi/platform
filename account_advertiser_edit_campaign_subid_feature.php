@@ -74,11 +74,11 @@ exit;*/
 if($campaign[id]==''){ die(); }
 
 
-$subidQueryAll ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id`= '*' AND  `publisher_subid`= '*' AND `bid_adjustment`= '100'";
+$subidQueryAll ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id` = '$id' AND `publisher_id`!='*'";
 $subidQueryAllResult = mysql_fetch_assoc(mysql_query($subidQueryAll));
-$subidQueryWhite = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND  `publisher_subid` != '*' AND `bid_adjustment`= '100'";
+$subidQueryWhite = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id'AND `publisher_id`!='*' AND `bid_adjustment`!= '0'";
 $subidQueryWhiteResult = mysql_fetch_assoc(mysql_query($subidQueryWhite));
-$subidQueryBlack = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_subid` != '*' AND `bid_adjustment`= '0'";
+$subidQueryBlack = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id`!='*' AND `bid_adjustment`= '0'";
 $subidQueryBlackResult = mysql_fetch_assoc(mysql_query($subidQueryBlack));
 
 $subidQueryOther = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND `bid_adjustment` != '100' AND  `bid_adjustment` != '0'";
