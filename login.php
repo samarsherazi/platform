@@ -94,11 +94,14 @@ if(isset($_POST['dosub'])){
 		if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
 		setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
 		setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
+		setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
 		setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
 		setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
+		setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
 		setcookie("PUTemail",$test['email'],time()+2592000,"/",".yeesshh.com");
-		setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
-		setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
+        setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
+        setcookie("PUTemail",$test['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
+        setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
         $oCookie = new SecureCookie();
 //        $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
         $oCookie->create( 'platsPlogged', [$username], $rtime );
@@ -110,18 +113,18 @@ if(isset($_POST['dosub'])){
 	    $test = mysql_num_rows(mysql_query($query));
 
 	    if($test == '0' && $YessshhCampaigns == "" && @$user_details["usertype"]!='admin'){
-  			header("Location: https://platform.yeesshh.com/wizard.php", true, 307 ); // 307 is temporary redirect
+  			header("Location: /wizard.php", true, 307 ); // 307 is temporary redirect
 
 		}else{
 			if($mydsp_val=="1" || @$user_details["usertype"]=='admin')
 			{
-				header("Location: https://platform.yeesshh.com/dashboard.php", true, 307 ); // 307 is temporary redirect
+				header("Location: /dashboard.php", true, 307 ); // 307 is temporary redirect
 				exit;
 			}
 			else
 			{
 				$platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
-				$finaslurl = "https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
+				$finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
 
 					header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
 					exit;
