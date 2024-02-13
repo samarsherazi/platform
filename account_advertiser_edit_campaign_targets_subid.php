@@ -104,7 +104,7 @@ if( ($subidQueryBlackResult)){
             min-width: 150px;
         }
         .k-numeric-wrap .k-i-warning{
-            right: unset;
+            right: unset !important;
         }
     </style>
     <!--[if lt IE 9]>
