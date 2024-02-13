@@ -2348,7 +2348,7 @@ $yeesshhToken = creatToken();
 
         $("#country").val(null).trigger("change")
         $('input[name="maxbid"]').val('');
-        $('.recomended_button').html('Recommended 1$');
+        $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
     });
 
     $(document.body).on("change", "#country", function () {
@@ -2423,11 +2423,11 @@ $yeesshhToken = creatToken();
 
                     if ((max != "-Infinity") && (country.length > 0)) {
 
-                        var result = 'Recommended ' + max + '$';
+                        var result = 'Recommended ' + (yeesshhIsVIP ? max / 1000 : max) + '$';
 
                         $('.recomended_button').html(result);
                     } else {
-                        $('.recomended_button').html('Recommended 1$');
+                        $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
                     }
 
                 }
@@ -2456,10 +2456,10 @@ $yeesshhToken = creatToken();
                     let numberArray = amountvalue.map(Number)
                     var max = Math.max.apply(Math, numberArray);
                     if ((max != "-Infinity") && (country.length > 0)) {
-                        var result = 'Recommended ' + max + '$';
+                        var result = 'Recommended ' + (yeesshhIsVIP ? max / 1000 : max) + '$';
                         $('.recomended_button').html(result);
                     } else {
-                        $('.recomended_button').html('Recommended 1$');
+                        $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
                     }
 
                 }
@@ -5818,10 +5818,9 @@ $yeesshhToken = creatToken();
             var url1 = "desktop_2days.php";
 
             if (types == 'myDsp') {
-                $('.recomended_button').html('Recommended 2$');
                 var url = "mobile_2days_data_for_Premium_pops.php";
                 var url1 = "desktop_2days__for_Premium_pops.php";
-                $('.recomended_button').html('Recommended 2$');
+                $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.02 : 2) + '$');
             }
 
             $('#mobile_table table').DataTable().destroy();
