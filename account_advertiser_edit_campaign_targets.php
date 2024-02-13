@@ -561,7 +561,7 @@ $targetingSetDefault = 50;
                                 defaultValue: <?php echo $targetingSetDefault; ?>,
                                 validation: {
                                     required: true,
-                                    min: 0,
+                                    min: 1,
                                     BidAdjustmentvalidation: function(input) {
 
                                         if (input.is("[name='BidAdjustment']") && input.val() < 1) {
@@ -648,13 +648,13 @@ $targetingSetDefault = 50;
                             .kendoNumericTextBox({
                                 format: "n0",
                                 decimals: 0,
-                                min: 0,
+                                min: 1,
                                 max: 999
                             });
                         },
                         validation: {
                             required: true,
-                            min: 0,
+                            min: 1,
                             max: 999
                         }
                     },

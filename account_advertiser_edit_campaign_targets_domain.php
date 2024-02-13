@@ -575,7 +575,7 @@
 	                                    editable: true, type: "number",  defaultValue: <?php echo $targetingSetDefault; ?>, 
 	                                    validation: {
 	                                        required: true,
-	                                        min : 0
+	                                        min : 1
 	                                        ,
 	                                        BidAdjustmentvalidation: function (input) {
 	                                            
@@ -707,13 +707,13 @@
 								.kendoNumericTextBox({
 									format: "n0",
 									decimals: 0,
-									min: 0,
+									min: 1,
 									max: 999
 								});
 							},
 							validation: {
 								required: true,
-								min: 0,
+								min: 1,
 								max: 999
 							}
 						},
