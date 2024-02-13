@@ -426,10 +426,16 @@ if ($_POST['platformType'] == "myDsp") {
 
     }
 
-    if ($maxbid < 0.01) {
-        echo json_encode(array("Error ! CPM should be more than 0.01", "platform" => 'error'));
-
-        exit;
+    if ($isVip) {
+        if ($maxbid < 10) { // Because sent bid*1000
+            echo json_encode(array("Error ! CPC should be more than 0.01", "platform" => 'error'));
+            exit;
+        }
+    } else {
+        if ($maxbid < 0.01) {
+            echo json_encode(array("Error ! CPM should be more than 0.01", "platform" => 'error'));
+            exit;
+        }
     }
 
 
