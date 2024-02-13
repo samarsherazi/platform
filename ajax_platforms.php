@@ -206,15 +206,15 @@
 
             $platform_name = ($value['platform'] == "dsp") ? "Mydsp" : (($value['platform'] == "yes") ? "Yessshh" : "Eurekka");
 
-            $platform_url = ($value['platform'] == "dsp") ? "https://platform.yeesshh.com/account_advertiser_campaigns.php" : (($value['platform'] == "yes") ? "https://dsp.yeesshh.com/advertiser/campaigns" : "https://push.eureekkaa.com/advertiser/campaigns");
+            $platform_url = ($value['platform'] == "dsp") ? "/account_advertiser_campaigns.php" : (($value['platform'] == "yes") ? "https://dsp.yeesshh.com/advertiser/campaigns" : "https://push.eureekkaa.com/advertiser/campaigns");
 
 
             if ($value['platform'] == "yes") {
-                $newredirect = "https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=" . $platform_url;
+                $newredirect = "/redirects_login.php?type=yeesshh&redirectUrl=" . $platform_url;
             } else if ($value['platform'] == "dsp") {
                 $newredirect = $platform_url;
             } else {
-                $newredirect = "https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl=" . $platform_url;
+                $newredirect = "/redirects_login.php?type=eurreka&redirectUrl=" . $platform_url;
             }
             ?>
 
@@ -227,10 +227,10 @@
                     data-platform="<?php echo $value['platform']; ?>">
 
                     <?php if ($value['platform'] == "yes") { ?><a  class="customtooltip" href="<?php echo $newredirect; ?>"
-                                                                   target="_blank"><span class="tooltip_dsp">view all campaigns on DSP</span><?php echo $value['platform_image']; ?>
+                                                                   target="dsp_window"><span class="tooltip_dsp">view all campaigns on DSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else if ($value['platform'] == "dsp") { ?> <a class="customtooltip"
                                                                                   href="<?php echo $newredirect; ?>"
-                                                                                  target="_blank"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
+                                                                                  target="platform_window"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else { ?> <a href="<?php echo $newredirect; ?>" class="customtooltip"
                                                  target="_blank"><span
                                 class="tooltip_dsp">view all campaigns on Eureekkaa</span><?php echo $value['platform_image']; ?>
@@ -253,7 +253,7 @@
                     <td class="camapign_row actBtns nametab">
 
                         <a target="_blank" class="btn yeesshhYellowBtn11"
-                           href="https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"><i
+                           href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
                         <a class="btn btn-sm " data-toggle="tooltip" data-placement="top"
@@ -262,7 +262,7 @@
                                     class="fa fa-copy fa-fw"></i></a>
 
                         <a target="_blank" class="btn yeesshhBlueBtn11 img_manage"
-                           href="https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $statUrl; ?>"><i
+                           href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $statUrl; ?>"><i
                                     class="fa fa-bar-chart" width="18px"></i></a>
 
 
@@ -304,13 +304,13 @@
                     <td class="camapign_row actBtns nametab">
 
                         <a target="_blank" class="btn yeesshhYellowBtn11"
-                           href="https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"><i
+                           href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
                         <a class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
                            title="Clone" href="/wizard.php?id=<?php echo $value['id'] ?>&platform=eureka"><i
                                     class="fa fa-copy fa-fw"></i></a>
                         <a target="_blank" class="btn yeesshhBlueBtn11 img_manage"
-                           href="https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl=<?php echo $statUrl; ?>"><i
+                           href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $statUrl; ?>"><i
                                     class="fa fa-bar-chart" width="18px"></i></a>
 
 
@@ -332,7 +332,7 @@
                     <td class="camapign_row nametab321" title="<?php echo $value['name']; ?>"
                         data-id="<?php echo $value['id']; ?>" data-platform="<?php echo $value['platform']; ?>"
                         style="cursor:pointer;"><a
-                                href="https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"
+                                href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"
                                 target="_blank" style="text-decoration: underline;"> <?php
                             //  echo substr($value['name'], 0,18);
                             echo $value['name'];
@@ -369,7 +369,7 @@
 
                     <td class="camapign_row" title="<?php echo $value['name']; ?>" data-id="<?php echo $value['id']; ?>"
                         data-platform="<?php echo $value['platform']; ?>" style="cursor:pointer;"><a
-                                href="https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"
+                                href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"
                                 target="_blank"
                                 style="text-decoration: underline;"><?php echo substr($value['name'], 0, 18); ?></a></td>
 

@@ -857,7 +857,7 @@ button#premium {
                                       <a href="https://platform.yeesshh.com/wizard.php" class="pull-right btn btn-danger" target="_blank"><i class="fa fa-plus fa-fw"></i> Add a new campaign</a>
                                   </div> -->
                                   <div class="button_left_side" style="display: inline-block;">
-                                      <a href="https://platform.yeesshh.com/wizard.php" class="pull-right btn btn-danger"> New campaign</a>
+                                      <a href="/wizard.php" class="pull-right btn btn-danger"> New campaign</a>
                                       <!-- <a href="#" class="pull-right btn btn-danger" id="ncamp"> New campaign</a> -->
                                   </div>
                                   <div style="display: inline-block;">
@@ -1196,7 +1196,7 @@ button#premium {
 
           <?php
             $platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
-            $finaslurl = "https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl; 
+            $finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
           ?>
 
            var statsUrl = "https://dsp.yeesshh.com/advertiser/reports/cpc-reports/campaign="+id+"/date?date="+"<?php echo $threeMonthsDate; ?>"+"_"+"<?php echo $currentDate;?>";
@@ -1207,7 +1207,7 @@ button#premium {
         }else if(platform == "eureka"){
           <?php
             $platrurl = urlencode("https://push.eureekkaa.com/advertiser/campaigns");
-            $finaslurl = "https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl=".$platrurl; ;
+            $finaslurl = "/redirects_login.php?type=eurreka&redirectUrl=".$platrurl; ;
           ?>
           var statsUrl = "https://push.eureekkaa.com/advertiser/reports/cpc-reports/campaign="+id+"/date?date="+"<?php echo $threeMonthsDate; ?>"+"_"+"<?php echo $currentDate;?>";
           var finlurl = "https://platform.yeesshh.com/redirects_login.php?type=eurreka&redirectUrl="+encodeURIComponent(statsUrl);    
