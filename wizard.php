@@ -2423,7 +2423,7 @@ $yeesshhToken = creatToken();
 
                     if ((max != "-Infinity") && (country.length > 0)) {
 
-                        var result = 'Recommended ' + (yeesshhIsVIP ? max / 1000 : max) + '$';
+                        var result = 'Recommended ' + (yeesshhIsVIP ? Math.max(0.01, max / 1000) : max) + '$';
 
                         $('.recomended_button').html(result);
                     } else {
@@ -2456,7 +2456,7 @@ $yeesshhToken = creatToken();
                     let numberArray = amountvalue.map(Number)
                     var max = Math.max.apply(Math, numberArray);
                     if ((max != "-Infinity") && (country.length > 0)) {
-                        var result = 'Recommended ' + (yeesshhIsVIP ? max / 1000 : max) + '$';
+                        var result = 'Recommended ' + (yeesshhIsVIP ? Math.max(0.01, max / 1000) : max) + '$';
                         $('.recomended_button').html(result);
                     } else {
                         $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
