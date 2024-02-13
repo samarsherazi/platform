@@ -227,10 +227,10 @@
                     data-platform="<?php echo $value['platform']; ?>">
 
                     <?php if ($value['platform'] == "yes") { ?><a  class="customtooltip" href="<?php echo $newredirect; ?>"
-                                                                   target="_blank"><span class="tooltip_dsp">view all campaigns on DSP</span><?php echo $value['platform_image']; ?>
+                                                                   target="dsp_window"><span class="tooltip_dsp">view all campaigns on DSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else if ($value['platform'] == "dsp") { ?> <a class="customtooltip"
                                                                                   href="<?php echo $newredirect; ?>"
-                                                                                  target="_blank"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
+                                                                                  target="platform_window"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else { ?> <a href="<?php echo $newredirect; ?>" class="customtooltip"
                                                  target="_blank"><span
                                 class="tooltip_dsp">view all campaigns on Eureekkaa</span><?php echo $value['platform_image']; ?>

@@ -103,7 +103,7 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                 
                   <li><a href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo($q[id]); ?>&p=mydsp" target=_blank>Add Funds</a></li>
                   
-                  <li><a href="https://platform.yeesshh.com/dashboard.php" target="_blank" class="yesshbdash">YEESSHH Dashboard</a></li>
+                  <li><a href="/dashboard.php" target="platform_window" class="yesshbdash">YEESSHH Dashboard</a></li>
                 
 
               </ul>
