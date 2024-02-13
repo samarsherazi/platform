@@ -460,6 +460,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 $adult_content = (int)$_REQUEST['adult_content'];
                                 $minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']),ENT_QUOTES);
                                 $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
+                                    // Check to save a correct value for coupon categories
+                                    if ($maxbid && in_array(116, $categoryarr)) {
+                                        $maxbid *= 1000;
+                                    }
 
                                 $daily_limit =  (int) htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
 
@@ -2690,7 +2694,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                 <div class="row form-group">
                                             <div class="col-md-3" align=right>
-                                            <label style="line-height:16px;">Bid per thousand impressions :</label>
+                                            <label style="line-height:16px;"><?php
+                                                // Checking for coupon category
+                                                echo in_array(116, $categoryarr) ? "Cost Per Click" : "Bid per thousand impressions"
+                                                ?> :</label>
                                             </div>
                                             <!--
                                             <div class="col-md-3">
@@ -2700,21 +2707,32 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                 </div>
                                             </div>
                                             -->
-                                            <div class="col-md-3">
-                                                <div class="input-group" data-toggle="tooltip" title="Maximum bid must be equal or above the minimum bid.">
-                                                    <span class="input-group-addon">$</span>
-
-                                                    <?php
-                                                    if(isset($_REQUEST['daily_limit'])){
-                                                        $dailymax = $_REQUEST['maxbid'];
-                                                    }else{
-                                                        $dailymax =  $campaign[cpm];
-                                                    }
-
-                                                    ?>
-                                        <input type="text" class="form-control" name="maxbid" id="maxbid" value="<?=$dailymax;?>" autocomplete="off" ><span class="input-group-addon">USD</span>
+                                    <div class="col-md-3">
+                                        <div class="input-group" data-toggle="tooltip"
+                                             title="Maximum bid must be equal or above the minimum bid.">
+                                            <span class="input-group-addon">$</span>
+                                            <?php
+                                            if (isset($_REQUEST['daily_limit'])) {
+                                                $dailymax = $_REQUEST['maxbid'];
+                                                $maxbidToShow = $dailymax;
+                                            } else {
+                                                $dailymax = $campaign[cpm];
+                                                $maxbidToShow = $dailymax;
+                                                if ($maxbidToShow && in_array(116, $categoryarr)) {
+                                                    $maxbidToShow = $dailymax / 1000;
+                                                }
+                                            }
+                                            if ($maxbidToShow && $maxbidToShow < 0.01) {
+                                                // Showing normal readable number (to not show something like this `1.0E-5`)
+                                                $maxbidToShow = rtrim(number_format($maxbidToShow, 20), 0);
+                                            }
+                                            ?>
+                                            <input type="text" class="form-control" name="maxbid"
+                                                   id="maxbid" value="<?= $maxbidToShow; ?>"
+                                                   autocomplete="off"/>
+                                            <span class="input-group-addon">USD</span>
                                         </div>
-                                                    </div>
+                                    </div>
                                             <div class="clicklink plr15">
                                                     <i class="fa fa-info-circle fa-fw"></i><a target="_blank" class="recomen_mobile_desktop_link" href="https://www.yeesshh.com/volumes-and-bids-desktop/?country=all&changeBid=volumes-and-bids-desktop">click here to see recommended bid</a>
                                             </div>
