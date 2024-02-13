@@ -1,7 +1,10 @@
 <?php
 
-if ($_SERVER['SERVER_NAME'] == 'platform.yeesshh.int') $serverEnvironment = 'local';
-else if ($_SERVER['SERVER_NAME'] == 'staging.platform.yeesshh.com') $serverEnvironment = 'staging';
+$serverName = $_SERVER['SERVER_NAME'];
+if(preg_match("/popeyeads.net/i",$serverName)){ header('location: /404.php'); die(); }
+
+if (substr($serverName, -4) == '.int') $serverEnvironment = 'local';
+else if (substr($serverName, 0, 8)  == 'staging.') $serverEnvironment = 'staging';
 else $serverEnvironment = 'prod';
 
 defined('_SERVER_ENVIRONMENT') or define('_SERVER_ENVIRONMENT', $serverEnvironment);
