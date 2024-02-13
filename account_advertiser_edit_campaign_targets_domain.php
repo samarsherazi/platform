@@ -575,7 +575,7 @@
 	                                    editable: true, type: "number",  defaultValue: <?php echo $targetingSetDefault; ?>, 
 	                                    validation: {
 	                                        required: true,
-	                                        min : 0
+	                                        min : 1
 	                                        ,
 	                                        BidAdjustmentvalidation: function (input) {
 	                                            
@@ -695,24 +695,28 @@
 	                     { field:"ID", headerTemplate:'<center>ID</center>',  editable: false, hidden:true, attributes:{style:"text-align:right;"} },
 	                     { field:"DomainID", headerTemplate:'<center>Domain </center>',  editable: isEditable, attributes:{style:"text-align:right;"} },
 	                    { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true ,width: "50px",attributes:{style:"text-align:center;"}},
-	                    { field: "BidAdjustment", headerTemplate:'<center>Bid Adjustment</center>',template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',attributes:{style:"text-align:right;"}},
-	                    { field: "CalculatedBid",
+	                    { field: "BidAdjustment", 
+							headerTemplate:'<center>Bid Adjustment</center>',
+							template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+							attributes:{
+								style:"text-align:right;"
+							},
 							editor: function(container, options) {
-                            $('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
-                            .appendTo(container)
-							.kendoNumericTextBox({
-                                format: "n0",
-                                decimals: 0,
-                                min: 1,
-                                max: 999
-                            });
-                        },
-                        validation: {
-                            required: true,
-                            min: 1,
-                            max: 999
-                        }
-                    },
+								$('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
+								.appendTo(container)
+								.kendoNumericTextBox({
+									format: "n0",
+									decimals: 0,
+									min: 1,
+									max: 999
+								});
+							},
+							validation: {
+								required: true,
+								min: 1,
+								max: 999
+							}
+						},
 	                    { field: "CalculatedBid",
 	                    editor: function(cont, options) {
 	                        $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);
