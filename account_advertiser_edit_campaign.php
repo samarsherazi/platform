@@ -460,6 +460,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 $adult_content = (int)$_REQUEST['adult_content'];
                                 $minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']),ENT_QUOTES);
                                 $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
+                                    // Check to save a correct value for coupon categories
+                                    if ($maxbid && in_array(116, $categoryarr)) {
+                                        $maxbid *= 1000;
+                                    }
 
                                 $daily_limit =  (int) htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
 
@@ -2690,7 +2694,10 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                                 <div class="row form-group">
                                             <div class="col-md-3" align=right>
-                                            <label style="line-height:16px;">Bid per thousand impressions :</label>
+                                            <label style="line-height:16px;"><?php
+                                                // Checking for coupon category
+                                                echo in_array(116, $categoryarr) ? "Cost Per Click" : "Bid per thousand impressions"
+                                                ?> :</label>
                                             </div>
                                             <!--
                                             <div class="col-md-3">
@@ -2710,9 +2717,22 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                                     }else{
                                                         $dailymax =  $campaign[cpm];
                                                     }
-
+                                                    if ($dailymax && in_array(116, $categoryarr)) {
+                                                        ?>
+                                                        <input type="text" class="form-control" name="maxbid"
+                                                               id="maxbid"
+                                                               value="<?php echo rtrim(number_format($dailymax / 1000, 20), 0); ?>"
+                                                               autocomplete="off"/>
+                                                        <?php
+                                                    } else {
+                                                        ?>
+                                                        <input type="text" class="form-control" name="maxbid"
+                                                               id="maxbid" value="<?= $dailymax; ?>"
+                                                               autocomplete="off"/>
+                                                        <?php
+                                                    }
                                                     ?>
-                                        <input type="text" class="form-control" name="maxbid" id="maxbid" value="<?=$dailymax;?>" autocomplete="off" ><span class="input-group-addon">USD</span>
+                                        <span class="input-group-addon">USD</span>
                                         </div>
                                                     </div>
                                             <div class="clicklink plr15">

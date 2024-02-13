@@ -273,6 +273,7 @@ $yeesshhToken = creatToken();
     </style>
     <script>
         window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+        window.yeesshhIsVIP = <?php echo $isVIP ? 'true' : 'false' ?>;
     </script>
     <script src="js/wizard.js"></script>
 </head>
@@ -1259,11 +1260,11 @@ $yeesshhToken = creatToken();
                                                         <p class="error daily_budget_erro"></p>
                                                     </div>
                                                     <div class="input_filed cpm-field">
-                                                        <label>CPM In $
+                                                        <label><?php echo $isVIP ? 'CPC' : 'CPM'; ?> In $
                                                             <span class="js-btn-tooltip" data-toggle="tooltip"
                                                                   data-placement="top"
                                                                   data-custom-class="tooltip-primary"
-                                                                  title="cost per thousand impressions/clicks">
+                                                                  title="cost per <?php echo $isVIP ? 'click' : 'thousand impressions/clicks'; ?>">
                                                                         <svg width="18" height="18" viewBox="0 0 18 18"
                                                                              fill="none"
                                                                              xmlns="https://www.w3.org/2000/svg">
@@ -2334,7 +2335,6 @@ $yeesshhToken = creatToken();
 <!-- Country Select 2 Define --->
 
 <script type="text/javascript">
-    var isVIP = <?php echo $isVIP ? 'true' : 'false' ?>;
     var $exampleMulti = $('#country').select2({
 
         placeholder: "Select a Country",
@@ -2472,20 +2472,20 @@ $yeesshhToken = creatToken();
         /* Remove Limit Error message */
         let maxbiidd = $('#wizardpagecpmcehcke').val();
         let selectedcountry = $(this).val();
-        if (maxbiidd > 10) {
+        if ((!yeesshhIsVIP && maxbiidd > 10) || (yeesshhIsVIP && maxbiidd > 0.01)) {
             if (selectedcountry.length > 1) {
-                $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
+                $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
                 return false;
             } else if (!selectedcountry.length) {
-                $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
+                $('.c_country_erro').html(yeesshhIsVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
                 return false;
             } else {
                 $('.c_country_erro').html('');
             }
         }
-        if (maxbiidd <= 10) {
+        if ((!yeesshhIsVIP && maxbiidd <= 10) || (yeesshhIsVIP && maxbiidd <= 0.01)) {
             if (selectedcountry.length >= 1) {
-                if (selectedcountry.length > 1 && isVIP) {
+                if (selectedcountry.length > 1 && yeesshhIsVIP) {
                     $('.c_country_erro').html('Please limit your targeting to only one country');
                     return false;
                 } else {
@@ -4533,7 +4533,7 @@ $yeesshhToken = creatToken();
     $(".third_step_process").click(function () {
         const selectedCountries = $('#country').val();
         if (!selectedCountries.length) {
-            $('.c_country_erro').html(isVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
+            $('.c_country_erro').html(yeesshhIsVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
             return false;
         } else {
             $('.c_country_erro').html('');
@@ -4573,8 +4573,8 @@ $yeesshhToken = creatToken();
             $('.c_cpm_budget_erro').html('');
         }
         // More than one country check for VIP+COUPON users did already
-        if ((maxBid > 10 || isVIP) && selectedCountries.length > 1) {
-            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
+        if (((!yeesshhIsVIP && maxBid > 10) || (yeesshhIsVIP && maxBid > 0.01) || yeesshhIsVIP) && selectedCountries.length > 1) {
+            $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
 
@@ -4882,9 +4882,9 @@ $yeesshhToken = creatToken();
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
 
-        if ((maxbid > 10 || isVIP) && (country.length > 1)) {
+        if (((!yeesshhIsVIP && maxbid > 10) && (yeesshhIsVIP && maxbid > 0.01) || yeesshhIsVIP) && (country.length > 1)) {
 
-            $('.c_country_erro').html(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
+            $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             $('.loader').hide();
             $('.full_campaing_list').show();
             $('.success_section').hide();
@@ -4954,7 +4954,7 @@ $yeesshhToken = creatToken();
                 platformType: <?php if($isVIP== 1 ){ echo "myDsp";}else{ ?> platformType <?php } ?>,
             category:<?php if($isVIP == 1 ){ echo '116';}else{ ?> category<?php } ?>,
             feedvalue: feedvalue,
-                maxbid: maxbid,
+                maxbid: yeesshhIsVIP ? maxbid * 1000 : maxbid,
                 country: country,
                 url: campaign_url,
                 device_types: device_types,
@@ -5866,23 +5866,6 @@ $yeesshhToken = creatToken();
 </script>
 
 <script type="text/javascript">
-    jQuery('#wizardpagecpmcehcke').on("input", function () {
-
-        var as = parseFloat(jQuery(this).val());
-
-        if (as != "") {
-            $('.c_cpm_budget_erro').html('');
-        }
-
-        if ((as > 10 || isVIP) && $("#country").val().length > 1) {
-            $("#country").val(null).trigger("change");
-            $('.c_country_erro').text(isVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
-        } else {
-            $('.c_country_erro').html('');
-        }
-    })
-
-
     jQuery(document).ready(function () {
         $.ajax({
             cache: false,
