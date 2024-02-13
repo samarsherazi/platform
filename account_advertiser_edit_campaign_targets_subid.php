@@ -560,36 +560,28 @@ if( ($subidQueryBlackResult)){
                                     editable: true, type: "number",  defaultValue: <?php echo $targetingSetDefault; ?>, 
                                     validation: {
                                         required: true,
-                                        min : 0
-                                        ,
+                                    min: 1,
                                         BidAdjustmentvalidation: function (input) {
                                             
-                                            <?php if($targetingSet == 'all')  { ?>    
                                                 if (input.is("[name='BidAdjustment']") && input.val() < 1) {
                                                     input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
                                                     return /^[A-Z]/.test(input.val());
                                                 }
-                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
+                                                if (input.is("[name='BidAdjustment']") && input.val() > 999) {
+                                                    input.attr("data-BidAdjustmentvalidation-msg", "Max value is 999");
                                                     return /^[A-Z]/.test(input.val());
                                                 }
-                                            <?php }elseif ( $targetingSet == 'white' ){  ?>    
-                                                if (input.is("[name='BidAdjustment']") && input.val() < 1) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                            <?php }elseif($targetingSet == 'black'){ ?>
-                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-                                                    input.attr("data-BidAdjustmentvalidation-msg", "You can't whitelist subid");
-                                                    return /^[A-Z]/.test(input.val());
-                                                }
-                                            <?php } ?>  
+                                            
                                             return true;
                                         }
                                     }
 
                                 },
-                                PublisherID: { type: "number", validation: { min: 1 } },
+                                PublisherID: { type: "number",  validation: {
+                                    required: true,
+                                    min: 0,
+                                   
+                                }},
                                 PublisherSubID: { type: "string", validation : { required : true } },
                                 Enabled: { type: "boolean" },
                                 CalculatedBid: {  type: "number",  defaultValue: campaignCPM }

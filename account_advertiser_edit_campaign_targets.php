@@ -564,32 +564,17 @@ $targetingSetDefault = 50;
                                     min: 0,
                                     BidAdjustmentvalidation: function(input) {
 
-                                        <?php if($targetingSet == 'all')  { ?>
                                         if (input.is("[name='BidAdjustment']") && input.val() < 1) {
                                             input.attr("data-BidAdjustmentvalidation-msg",
                                                 "Min value is 1");
                                             return /^[A-Z]/.test(input.val());
-                                        }
-                                        if (input.is("[name='BidAdjustment']") && input.val() ==
-                                            100) {
+                                        }else if (input.is("[name='BidAdjustment']") && input.val() > 999) {
                                             input.attr("data-BidAdjustmentvalidation-msg",
-                                                "You can't whitelist subid");
+                                                "Max value is 999");
                                             return /^[A-Z]/.test(input.val());
                                         }
-                                        <?php }elseif ( $targetingSet == 'white' ){  ?>
-                                        if (input.is("[name='BidAdjustment']") && input.val() < 1) {
-                                            input.attr("data-BidAdjustmentvalidation-msg",
-                                                "Min value is 1");
-                                            return /^[A-Z]/.test(input.val());
-                                        }
-                                        <?php }elseif($targetingSet == 'black'){ ?>
-                                        if (input.is("[name='BidAdjustment']") && input.val() ==
-                                            100) {
-                                            input.attr("data-BidAdjustmentvalidation-msg",
-                                                "You can't whitelist subid");
-                                            return /^[A-Z]/.test(input.val());
-                                        }
-                                        <?php } ?>
+                                        
+                                       
                                         return true;
                                     }
                                 }
@@ -661,16 +646,28 @@ $targetingSetDefault = 50;
                 },
                 {
                     field: "CalculatedBid",
-                    editor: function(cont, options) {
-                        $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);
+							editor: function(container, options) {
+                            $('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
+                            .appendTo(container)
+                            .kendoNumericTextBox({
+                                format: "n0",
+                                decimals: 0,
+                                min: 1,
+                                max: 999
+                            });
+                        },
+                        validation: {
+                            required: true,
+                            min: 0,
+                            max: 999
+                        }
                     },
-                    headerTemplate: '<center>Calculated Bid</center>',
-                    template: '#=kendo.format("{0:c2}", CalculatedBid )#',
-                    attributes: {
-                        style: "text-align:right;"
-                    }
-                }
-            ],
+                    { field: "CalculatedBid",
+                    editor: function(cont, options) {
+                    
+                        $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);
+                    }, headerTemplate:'<center>Calculated Bid</center>',template: '#=kendo.format("{0:c2}", CalculatedBid )#',attributes:{style:"text-align:right;"}}],
+                    /**/
             /**/
             save: function(data) {
                 if (data.values.BidAdjustment) {
