@@ -575,30 +575,19 @@
 	                                    editable: true, type: "number",  defaultValue: <?php echo $targetingSetDefault; ?>, 
 	                                    validation: {
 	                                        required: true,
-	                                        min : 0
+	                                        min : 1
 	                                        ,
 	                                        BidAdjustmentvalidation: function (input) {
 	                                            
-	                                            <?php if($targetingSet == 'all')  { ?>    
 	                                                if (input.is("[name='BidAdjustment']") && input.val() < 1) {
 	                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
 	                                                    return /^[A-Z]/.test(input.val());
 	                                                }
-	                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-	                                                    input.attr("data-BidAdjustmentvalidation-msg", "You can't whitelist subid");
+													if (input.is("[name='BidAdjustment']") && input.val() > 999) {
+	                                                    input.attr("data-BidAdjustmentvalidation-msg", "Max value is 999");
 	                                                    return /^[A-Z]/.test(input.val());
 	                                                }
-	                                            <?php }elseif ( $targetingSet == 'white' ){  ?>    
-	                                                if (input.is("[name='BidAdjustment']") && input.val() < 1) {
-	                                                    input.attr("data-BidAdjustmentvalidation-msg", "Min value is 1");
-	                                                    return /^[A-Z]/.test(input.val());
-	                                                }
-	                                            <?php }elseif($targetingSet == 'black'){ ?>
-	                                                if (input.is("[name='BidAdjustment']") && input.val() == 100) {
-	                                                    input.attr("data-BidAdjustmentvalidation-msg", "You can't whitelist subid");
-	                                                    return /^[A-Z]/.test(input.val());
-	                                                }
-	                                            <?php } ?>  
+	                                            
 	                                            return true;
 	                                        }
 	                                    }
@@ -706,7 +695,28 @@
 	                     { field:"ID", headerTemplate:'<center>ID</center>',  editable: false, hidden:true, attributes:{style:"text-align:right;"} },
 	                     { field:"DomainID", headerTemplate:'<center>Domain </center>',  editable: isEditable, attributes:{style:"text-align:right;"} },
 	                    { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true ,width: "50px",attributes:{style:"text-align:center;"}},
-	                    { field: "BidAdjustment", headerTemplate:'<center>Bid Adjustment</center>',template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',attributes:{style:"text-align:right;"}},
+	                    { field: "BidAdjustment", 
+							headerTemplate:'<center>Bid Adjustment</center>',
+							template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
+							attributes:{
+								style:"text-align:right;"
+							},
+							editor: function(container, options) {
+								$('<input class="k-input k-textbox" name="' + options.field + '" data-bind="value:' + options.field + '">')
+								.appendTo(container)
+								.kendoNumericTextBox({
+									format: "n0",
+									decimals: 0,
+									min: 1,
+									max: 999
+								});
+							},
+							validation: {
+								required: true,
+								min: 1,
+								max: 999
+							}
+						},
 	                    { field: "CalculatedBid",
 	                    editor: function(cont, options) {
 	                        $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);

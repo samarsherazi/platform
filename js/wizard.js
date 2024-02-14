@@ -1,4 +1,7 @@
 ;jQuery(document).ready(function($) {
+    /**
+     * On OS change
+     */
     $('#operatingSystem').on('change', function (e) {
         // $('#operatingSystem').select2('data')
         const OSes = $('#operatingSystem').val().map(id => parseInt(id));
@@ -34,4 +37,21 @@
             }
         }
     }
+
+    /**
+     * On CPM/CPC (for VIP+COUPON users) change
+     */
+    $('#wizardpagecpmcehcke').on("input", function () {
+        const $this = $(this), $country = $("#country"), cpm$cpc = parseFloat($this.val());
+        if (cpm$cpc) {
+            $('.c_cpm_budget_erro').html('');
+        }
+
+        if (((!yeesshhIsVIP && cpm$cpc > 10) || (yeesshhIsVIP && cpm$cpc > 0.01) || yeesshhIsVIP) && $country.val().length > 1) {
+            $country.val(null).trigger("change");
+            $('.c_country_erro').text(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
+        } else {
+            $('.c_country_erro').html('');
+        }
+    });
 });
