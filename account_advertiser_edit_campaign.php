@@ -1,28 +1,22 @@
 <?
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 require_once 'os-and-browsers.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: delete;
 $user = $username;  // ** Todo: delete;
 
-//if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-
 $textAresSubids = '';
 $id=(int)$_REQUEST['id'];
+if($id<'1'){ echo "Unknown campaign, unable to edit it"; die(); }
 
-if($id<'1'){ 
-    echo "Unknown campaign, unable to edit it";
-
-    die(); }
-   
-  
 $extra_condition = "";
 if($user_details['usertype']!='admin'){$extra_condition = " AND `username`='$username' ";}
 
 $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id' $extra_condition "));
+if(!$campaign){ echo "Unknown campaign, unable to edit it"; die(); }
 
-$adv = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$campaign[username]' LIMIT 1"));
+$adv = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='{$campaign['username']}' LIMIT 1"));
 
 if($campaign[blacklisting]){ $blacklistingYes = "checked"; $blacklistingNo = "";}else{ $blacklistingNo = "checked";  $blacklistingYes = ""; }
 
@@ -2074,21 +2068,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 <label>Category of the campaign :</label>
                                 </div>
                                 <div class="col-md-8">
-                                    
-                                    <!-- <div class="radio radio-inline" style="width:35%">
-                                        <input id="caall" type="radio" name="ca" value="all" style="float:left;" <? if($campaign[category]=='0') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('cas').style.display='none';decrminbid(0.30);"/>
-                                        <label for="caall" style="font-weight:400; margin-right:10px;">
-                                            All categories
-                                        </label>
-                                        </div>
-                                         
-                                    <div class="radio radio-inline radio-success" style="width:50%">
-                                        <input id="caselected" type="radio" name="ca" value="selected" style="float:left;" <? if($campaign[category]!='0') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('cas').style.display='';incrminbid(0.30);"/>
-                                        <label for="caselected" style="font-weight:400;margin-left:10px;" data-toggle="tooltip" title="Category targeting increases the minimum bid by $0.40 USD">
-                                            Selected categories
-                                        </label>
-                                        </div> -->
-                                        
+
                                     <div id="cas" >
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
 
@@ -2100,96 +2080,20 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             ?>
                                              <input type="hidden" id="techid" name="techid" value="<?php echo $categoryarr[0];?>">
                                             <select name="category[]" id="category" <?php echo $isMultipe; ?>  autocomplete=off>
-
-
-                                                <?
-                                                if ($categoryarr[0] != '109') {
-                                                    while ($categoryRow = mysql_fetch_assoc($catquery)) {
-                                                        if ($categoryRow[category_id] == '115') {
-                                                            continue;
-                                                        }
-                                                        if ($q['couponCategory'] == 0 && $categoryRow[category_id] == 116) {
-                                                        } else {
-                                                            ?>
+                                                <?php if ($categoryarr[0] != '109') {
+                                                    while ($categoryRow = mysql_fetch_assoc($catquery)) { ?>
                                                             <option value='<? echo $categoryRow[category_id]; ?>'
-                                                                <? if (in_array($categoryRow[category_id], $categoryarr)) {
-                                                                        echo 'selected';
-                                                                    }
-                                                                ?>
+                                                                <?php if (in_array($categoryRow[category_id], $categoryarr)) { echo 'selected'; } ?>
                                                             >
-                                                                <? echo $categoryRow[categoryname]; ?></option>
-                                                        <? }
+                                                                <? echo $categoryRow[categoryname]; ?>
+                                                            </option>
+                                                        <?
                                                     }
                                                 } else { ?>
-
-                                                    <option value='<? echo $categoryarr[0]; ?>'
-                                                    >Tech and support
-                                                    </option>
-                                                    <?
-                                                }
-
-                                                ?>
-                                                <!-- <option value='100' <? if(in_array('100',$categoryarr)){ echo 'selected'; } ?>>Business&Finance</option>
-                                                <option value='101' <? if(in_array('101',$categoryarr)){ echo 'selected'; } ?>>Dating</option>
-                                                <option value='102' <? if(in_array('102',$categoryarr)){ echo 'selected'; } ?>>Downloads&Installs</option>
-                                                <option value='103' <? if(in_array('103',$categoryarr)){ echo 'selected'; } ?>>Ecommerce</option>
-                                                <option value='104' <? if(in_array('104',$categoryarr)){ echo 'selected'; } ?>>Freebies&Contests</option>
-                                                <option value='105' <? if(in_array('105',$categoryarr)){ echo 'selected'; } ?>>Gambling</option>
-                                                <option value='106' <? if(in_array('106',$categoryarr)){ echo 'selected'; } ?>>Hobbies&Interests</option>
-                                                <option value='107' <? if(in_array('107',$categoryarr)){ echo 'selected'; } ?>>Insurance</option>
-                                                <option value='108' <? if(in_array('108',$categoryarr)){ echo 'selected'; } ?>>Gaming</option>
-                                                <option value='109' <? if(in_array('109',$categoryarr)){ echo 'selected'; } ?>>Tech Support</option>
-                                                <option value='110' <? if(in_array('110',$categoryarr)){ echo 'selected'; } ?>>Training & Education</option>
-                                                <option value='111' <? if(in_array('111',$categoryarr)){ echo 'selected'; } ?>>Adult</option>
-                                                <option value='112' <? if(in_array('112',$categoryarr)){ echo 'selected'; } ?>>Other</option> -->
-                                                <?php
-                                                                                /*
-                                                                                <option value='1' <? if(in_array('1',$categoryarr)){ echo 'selected'; } ?>>Adult</option>
-                                                <option value='2' <? if(in_array('2',$categoryarr)){ echo 'selected'; } ?>>Arts</option>
-                                                <option value='3' <? if(in_array('3',$categoryarr)){ echo 'selected'; } ?>>Automotive/Auto</option>
-                                                <option value='4' <? if(in_array('4',$categoryarr)){ echo 'selected'; } ?>>Blog/Chat/Forum</option>
-                                                <option value='5' <? if(in_array('5',$categoryarr)){ echo 'selected'; } ?>>Business/Finance</option>
-                                                <option value='7' <? if(in_array('7',$categoryarr)){ echo 'selected'; } ?>>Childrens</option>
-                                                <option value='8' <? if(in_array('8',$categoryarr)){ echo 'selected'; } ?>>Classifieds</option>
-                                                <option value='6' <? if(in_array('6',$categoryarr)){ echo 'selected'; } ?>>Computers</option>
-                                                <option value='9' <? if(in_array('9',$categoryarr)){ echo 'selected'; } ?>>Dating</option>
-                                                <option value='10' <? if(in_array('10',$categoryarr)){ echo 'selected'; } ?>>Diet/Fitness</option>
-                                                <option value='15' <? if(in_array('15',$categoryarr)){ echo 'selected'; } ?>>Downloads</option>
-                                                <option value='11' <? if(in_array('11',$categoryarr)){ echo 'selected'; } ?>>Education</option>
-                                                <option value='12' <? if(in_array('12',$categoryarr)){ echo 'selected'; } ?>>Entertainment</option>
-                                                <option value='13' <? if(in_array('13',$categoryarr)){ echo 'selected'; } ?>>Family</option>
-                                                <option value='14' <? if(in_array('14',$categoryarr)){ echo 'selected'; } ?>>Flowers/Greetings</option>
-                                                <option value='41' <? if(in_array('41',$categoryarr)){ echo 'selected'; } ?>>Gambling/Casino</option>
-                                                <option value='16' <? if(in_array('16',$categoryarr)){ echo 'selected'; } ?>>Games</option>
-                                                <option value='17' <? if(in_array('17',$categoryarr)){ echo 'selected'; } ?>>Health</option>
-                                                <option value='18' <? if(in_array('18',$categoryarr)){ echo 'selected'; } ?>>Hobbies/Leisure/Special Interests</option>
-                                                <option value='19' <? if(in_array('19',$categoryarr)){ echo 'selected'; } ?>>Home/Gardening</option>
-                                                <option value='20' <? if(in_array('20',$categoryarr)){ echo 'selected'; } ?>>Image Sharing/Hosting</option>
-                                                <option value='21' <? if(in_array('21',$categoryarr)){ echo 'selected'; } ?>>IT/Webmasters</option>
-                                                <option value='22' <? if(in_array('22',$categoryarr)){ echo 'selected'; } ?>>Men</option>
-                                                <option value='23' <? if(in_array('23',$categoryarr)){ echo 'selected'; } ?>>Movies</option>
-                                                <option value='24' <? if(in_array('24',$categoryarr)){ echo 'selected'; } ?>>Music</option>
-                                                <option value='25' <? if(in_array('25',$categoryarr)){ echo 'selected'; } ?>>News</option>
-                                                <option value='40' <? if(in_array('40',$categoryarr)){ echo 'selected'; } ?>>Other</option>
-                                                <option value='26' <? if(in_array('26',$categoryarr)){ echo 'selected'; } ?>>Pets</option>
-                                                <option value='27' <? if(in_array('27',$categoryarr)){ echo 'selected'; } ?>>Real Estate</option>
-                                                <option value='28' <? if(in_array('28',$categoryarr)){ echo 'selected'; } ?>>Religion/Spirituality</option>
-                                                <option value='29' <? if(in_array('29',$categoryarr)){ echo 'selected'; } ?>>Restaurants/Food</option>
-                                                <option value='30' <? if(in_array('30',$categoryarr)){ echo 'selected'; } ?>>Science/Technology</option>
-                                                <option value='31' <? if(in_array('31',$categoryarr)){ echo 'selected'; } ?>>Search</option>
-                                                <option value='32' <? if(in_array('32',$categoryarr)){ echo 'selected'; } ?>>Shopping</option>
-                                                <option value='33' <? if(in_array('33',$categoryarr)){ echo 'selected'; } ?>>Social Networking</option>
-                                                <option value='34' <? if(in_array('34',$categoryarr)){ echo 'selected'; } ?>>Sports</option>
-                                                <option value='35' <? if(in_array('35',$categoryarr)){ echo 'selected'; } ?>>Streaming/Video</option>
-                                                <option value='36' <? if(in_array('36',$categoryarr)){ echo 'selected'; } ?>>Style/Fashion</option>
-                                                <option value='37' <? if(in_array('37',$categoryarr)){ echo 'selected'; } ?>>Television</option>
-                                                <option value='38' <? if(in_array('38',$categoryarr)){ echo 'selected'; } ?>>Travel</option>
-                                                <option value='39' <? if(in_array('39',$categoryarr)){ echo 'selected'; } ?>>Women</option>
-                                                                */
-                                                                ?>
+                                                    <option value='<?php echo $categoryarr[0]; ?>'>Tech and support</option>
+                                         <?php  } ?>
                                         </select>
-
-                                        <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Publisher selection is based on the category selection" ></i> 
+                                        <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Publisher selection is based on the category selection" ></i>
                                     </div>
                                 </div>
                                 </div>
