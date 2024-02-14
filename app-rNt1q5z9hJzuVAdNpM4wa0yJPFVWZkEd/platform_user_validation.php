@@ -1,9 +1,14 @@
 <?php
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: /logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: /logout.php'); die(); }
+if (!isset($cookieNameToCheck)) $cookieNameToCheck = 'platsPlogged';
+if ($cookieNameToCheck == 'platsPlogged') {
+    if(!(isset($_COOKIE['PuTlogged']))){ header('location: /logout.php'); die(); }
+    if($_COOKIE['PuTlogged']==''){ header('location: /logout.php'); die(); }
+} else if ($cookieNameToCheck == 'PuTChangePass') {
+    // ** Nothing.
+}
 
 $oCookie = new SecureCookie();
-$arCookieValues = $oCookie->get('platsPlogged');
+$arCookieValues = $oCookie->get($cookieNameToCheck);
 if (!$arCookieValues) { header('location: /logout.php'); die(); }
 $username = $arCookieValues[0];
 

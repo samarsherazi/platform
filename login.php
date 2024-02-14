@@ -35,8 +35,9 @@ if(isset($_POST['dosub'])){
     } else if ($user_details['password'] == "NEEDSTOBECHANGED") {
 		$usernames = base64_encode($username);
 		$rtime = time()+86400;
-		setcookie("PuTChangePass",$usernames,$rtime,"/",".{$yeesshhDomainOnly}");
-		header('location:change_password.php');
+        $oCookie = new SecureCookie();
+        $oCookie->create( 'PuTChangePass', [$username], $rtime );
+		header('location: /change_password.php');
 		exit();
     }
     $mydsp_val=$user_details['myDSP'];
