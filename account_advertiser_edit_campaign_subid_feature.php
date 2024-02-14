@@ -2221,21 +2221,39 @@ $duplicateDomainErrors = '';
                                 echo $checkslected;*/
                                 ?>
                                 </div>
+                                <?php 
+                                    $ids = join(',', array_map('intval', $categoryarr));
+                                    $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
+                                    $countpub = 0;
+                                        
+                                    $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
+                                    $publishers= mysql_query($sql_pubs); 
+                                    
+                                    $publishersarr = array();
+                                    while ($row = mysql_fetch_assoc($publishers)) {
+                                        if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
+                                            $publishersarr[] =  $row['publisher_id'];
+                                        }
+                                        if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
+                                            $publishersarr[] =  $row['publisher_id'];
+                                        }  
+                                    }
+                                ?>
                                 <div class="col-md-8">
                                         
                                         <div class="radio radio-inline" style="width:35%">
-                                        <input id=ptall type="radio" name="pt" value="all" style="float:left;" <? if(($campaign['publishertargeting_all'] == 1) || $_REQUEST['pt']=='all') { echo 'checked'; }  ?> autocomplete=off onchange="document.getElementById('pts').style.display='none';decrminbid(0.30);"/>
+                                        <input id=ptall type="radio" name="pt" value="all" style="float:left;" <? if(empty($publishersarr) || $campaign['publishertargeting_all'] == 1 || $_REQUEST['pt']=='all') { echo 'checked'; }  ?> autocomplete=off onchange="document.getElementById('pts').style.display='none';decrminbid(0.30);"/>
                                         <label for=ptall style="font-weight:400; margin-right:10px;">
                                             All publishers
                                         </label>
                                         </div>
                                          
                                         <div class="radio radio-inline radio-success" style="width:60%;">
-                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                             Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         </label>
-                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='0' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip">
                                             Blacklist publishers
                                         </label>
@@ -2245,31 +2263,6 @@ $duplicateDomainErrors = '';
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
                                         <select size="3" class="select2" name="publishers[]" id="publishers" multiple autocomplete=off>
                                         <?php
-
-                                           $ids = join(',', array_map('intval', $categoryarr));
-                                    /*        echo "<pre>";
-                                            print_r($ids);*/
-                                          /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
-                                            $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
-                                            //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
-                                                $countpub = 0;
-
-                                              
-                                                
-                                            $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
-                                            $publishers= mysql_query($sql_pubs); 
-                                            $publishersarr = array();
-                                            while ($row = mysql_fetch_assoc($publishers)) {
-                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
-                                                    $publishersarr[] =  $row['publisher_id'];
-                                                }
-                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
-                                                    $publishersarr[] =  $row['publisher_id'];
-                                                }  
-                                            }
-
-
-                                         
                                             while ($row = mysql_fetch_assoc($result)) {
                                                 if($row["publiser_id"] > 0 ){ 
                                                     echo '<option value="'.$row["publiser_id"].'"';
@@ -3996,6 +3989,12 @@ var dtSelectedExcRadio = document.getElementById('dtselectedexc');
 if (dtSelectedRadio.checked || dtSelectedExcRadio.checked) {
  document.getElementById('dts').style.display=''
   }
+  var ptSelectedRadio = document.getElementById('ptselected');
+var ptSelectedExcRadio = document.getElementById('ptselectedexc');
+if (ptSelectedRadio.checked || ptSelectedExcRadio.checked) {
+    document.getElementById('pts').style.display='';incrminbid(0.30);
+  }
+  
 
 
     var devicetyp = '<?php  echo ($devicetypearr==2)?$devicetypearr:''; ?>'; 
