@@ -1,19 +1,12 @@
 <?
-/*ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);*/
-
 require_once 'config.php';
 require_once 'function.php';
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if($q[id]=='') { header('location: logout.php'); die(); }
-if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: logout.php'); die(); }
-if($q[status]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php'); die(); }
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$q = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
 function isEU($countrycode) {
     $eu_countrycodes = array(
         'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'EL',

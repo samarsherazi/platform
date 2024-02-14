@@ -7,7 +7,7 @@ if(stripos($_SERVER["REQUEST_URI"], "/conversion/") !== false){
 }
 
 if(!isset($_COOKIE['PuTlogged'])) {
-    header ("Location: login.php");
+    header ("Location: /login.php");
 }else{
-	header ("Location: dashboard.php");
+	header ("Location: /dashboard.php");
 }

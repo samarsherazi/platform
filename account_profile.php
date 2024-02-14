@@ -1,12 +1,11 @@
 <?php
 require_once 'config.php';
 require_once 'function.php';
-require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_valudation.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-$q = $user_details; // ** Todo: delete;
-$user = $username;  // ** Todo: delete;
-
-//if($p[id]=='') { header('location: account_just_registered.php'); die(); }
+$q = $user_details; // ** Todo: remove;
+$q = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
 function isEU($countrycode) {
     $eu_countrycodes = array(
