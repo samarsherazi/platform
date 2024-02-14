@@ -74,11 +74,11 @@ exit;*/
 if($campaign[id]==''){ die(); }
 
 
-$subidQueryAll ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id` = '$id' AND `publisher_id`!='*'";
+$subidQueryAll ="SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id`= '*' AND  `publisher_subid`= '*' AND `bid_adjustment`= '100'";
 $subidQueryAllResult = mysql_fetch_assoc(mysql_query($subidQueryAll));
-$subidQueryWhite = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id'AND `publisher_id`!='*' AND `bid_adjustment`!= '0'";
+$subidQueryWhite = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND  `publisher_subid` != '*' AND `bid_adjustment`= '100'";
 $subidQueryWhiteResult = mysql_fetch_assoc(mysql_query($subidQueryWhite));
-$subidQueryBlack = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id`!='*' AND `bid_adjustment`= '0'";
+$subidQueryBlack = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_subid` != '*' AND `bid_adjustment`= '0'";
 $subidQueryBlackResult = mysql_fetch_assoc(mysql_query($subidQueryBlack));
 
 $subidQueryOther = "SELECT * FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND `bid_adjustment` != '100' AND  `bid_adjustment` != '0'";
@@ -2346,8 +2346,8 @@ $duplicateDomainErrors = '';
                                         </div>
                                              
                                         <div class="radio radio-inline radio-success" style="width:60%;">
-                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <?php  if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php  /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
+                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <?php   if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked';  } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
+                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php   /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                               Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                             </label>
                                             <input id=dtselectedexc type="radio" name="dt" value="selectedexec" style="float:left;" <?php  if(($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
@@ -2555,42 +2555,7 @@ $duplicateDomainErrors = '';
                                
                                 
                                         
-                                <!--  DOMAIN TARGETING CODE STARTS HERE  -->
-
-                                    <div class="row form-group mobile_doain_targeting_visible">
-                                        <div class="col-md-3" align=right>
-                                            <label>Domain targeting :</label>
-                                        </div>
-                                        <div class="col-md-8">
-                                             <div class="radio radio-inline" style="width:35%">
-                                            <input id=dtall type="radio" name="dt" value="all" style="float:left;" <? if($domainQueryAllResult && !$domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryOtherResult ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='none';"/>
-                                            <label for=dtall style="font-weight:400; margin-right:10px;">
-                                              All Domain's
-                                            </label>
-                                        </div>
-                                             
-                                        <div class="radio radio-inline radio-success" style="width:60%;">
-                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <? if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
-                                              Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                            </label>
-                                            <input id=dtselectedexc type="radio" name="dt" value="selectedexec" style="float:left;" <? if(($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD" */?> >
-                                              Blacklist Domain's
-                                            </label>
-                                             <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com 
-                                            www.yeesshh.com." ></i> 
-                                        </div>
-                                          <?php 
-                                            $dis = 'none';
-                                            if((!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) ||  (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) ){
-                                              $dis = 'block';
-                                            }
-                                          ?>
-                                            <textarea id="dts" name="domain_targeted" style="width:100%; display: <?php echo $dis; ?>;" data-toggle="tooltip" title="Format: One domain per line (Press Enter to add new domain.)"><?php  print_r( $textAresDomains);  ?></textarea>
-                                        </div>
-                                    </div>
-
+                               
 
                               
                                 
@@ -4025,7 +3990,15 @@ $duplicateDomainErrors = '';
 <script>
 
 
-    var devicetyp = '<?php echo ($devicetypearr==2)?$devicetypearr:''; ?>'; 
+                                          
+var dtSelectedRadio = document.getElementById('dtselected');
+var dtSelectedExcRadio = document.getElementById('dtselectedexc');
+if (dtSelectedRadio.checked || dtSelectedExcRadio.checked) {
+ document.getElementById('dts').style.display=''
+  }
+
+
+    var devicetyp = '<?php  echo ($devicetypearr==2)?$devicetypearr:''; ?>'; 
     $(document).ready(function(){
         if(devicetyp){
             $('#dvall').trigger('click');
