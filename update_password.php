@@ -1,15 +1,26 @@
 <? 
 session_start();
-require_once '_admz/config.php';
-require_once 'function.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
 //update password //
 if(isset($_GET['token'])){
-	$getUserid = mysql_fetch_assoc(mysql_query("SELECT * FROM `password_change` WHERE `token`= '$_GET[token]'"));
+    $expirationDate = date("Y-m-d H:i:s", (time() - 86400));
+    $query = "UPDATE `password_change` set status = 2 WHERE `Created_at` < '{$expirationDate}' and `status` = 1";
+    mysql_query($query);
+    $query = sprintf("SELECT * FROM `password_change` WHERE `token`= '%s' and `status` = 1", mysql_real_escape_string($_GET[token]));
+	$getUserid = mysql_fetch_assoc(mysql_query($query));
 	if(!$getUserid){
        echo "Invalid Token.";
        exit;
 	}
 	if(isset($_POST['dosub'])){
+	    $newpass = $_POST['password'];
+	    $confirmPass = $_POST['confirm_password'];
+	    if ($newpass != $confirmPass ) {
+            echo "Invalid Password.";
+	        die();
+        }
+
 		//require_once 'config.php';
 		
 		/*$docref = $_SERVER['HTTP_REFERER'];
@@ -17,10 +28,9 @@ if(isset($_GET['token'])){
 		*/
 	    /*echo "SELECT * FROM `password_change` WHERE `token`= '$_GET[token]'";
 	     exit;*/
-        
 
 		$user_id = $getUserid['user_id'];
-		$newpass = $_POST['confirm_password'] ;
+		$newpass = $_POST['confirm_password'];
 		$getUserid = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `id`= $user_id")); 
 
 		$user_email = $getUserid['email'];
@@ -54,6 +64,7 @@ if(isset($_GET['token'])){
 		}
 
 		if($user_id && !isset($validationError)){
+		    $newpass = mysql_real_escape_string($newpass);
 			$updateUserPassword = mysql_query("UPDATE `users` SET `password`= '$newpass' WHERE `id`= $user_id");
 			if($updateUserPassword){
 				$passwordUpdateStatus = mysql_query("UPDATE `password_change` SET `status`= 0 WHERE `token`= '$_GET[token]'");
@@ -66,7 +77,7 @@ if(isset($_GET['token'])){
 					$mes = '<div class="alert alert-success"><h4><i class="fa fa-check-square-o"></i> Success!</h4> Password updated successfully.</div>';
 					$_SESSION['updatepassw'] = $mes;
 					// echo $_SESSION['updatepassw'];
-					header("Location: https://platform.yeesshh.com/login.php");
+					header("Location: /login.php");
 				}else{
 					$mes = '<div class="alert alert-success"><h4><i class="fa fa-check-square-o"></i> Failed1!</h4> Something went wrong.Please try aagain.</div>';
 				}
