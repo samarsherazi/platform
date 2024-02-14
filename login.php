@@ -5,6 +5,9 @@ require_once 'function.php';
 if(isset($_COOKIE['PuTlogged'])){ header('location: dashboard.php'); die(); }
 
 if(isset($_POST['dosub'])){
+    // Unset all session variables and destroy the session
+    $_SESSION = array();
+    session_destroy();
 
 	$docref = $_SERVER['HTTP_REFERER'];
 	if(!(preg_match("/{$yeesshhDomainOnly}/i",$docref) || preg_match("/{$popEyeAdsDomainOnly}/i",$docref))){ header('location: /404.php'); die(); }

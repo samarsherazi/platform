@@ -12,5 +12,9 @@ setcookie('platsPlogged',"",time()-7200,"/",".yeesshh.com");
 setcookie('platsPlogged',"",time()-7200,"/",".yeesshh.int");
 setcookie('platsPlogged',"",time()-7200,"/");
 
+// Unset all session variables and destroy the session
+$_SESSION = array();
+session_destroy();
+
 header('location: index.php');
 ?>
