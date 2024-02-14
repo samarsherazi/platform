@@ -1,11 +1,8 @@
 <?
 if (isset($_POST['dosub'])) {
-	$docref = $_SERVER['HTTP_REFERER'];
-	if (!(preg_match("/popeyeads.net/i", $docref) || preg_match("/yeesshh.com/i", $docref))) {
-		die();
-	}
-	require_once 'config.php';
-	require_once 'function.php';
+    require_once __DIR__ . '/config.php';
+    require_once __DIR__ . '/function.php';
+
 	$email = htmlspecialchars($_REQUEST['email'], ENT_QUOTES);
 
 	if ($email == '') {

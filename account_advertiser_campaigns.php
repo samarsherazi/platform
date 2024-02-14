@@ -1,9 +1,10 @@
 <?
 require_once 'config.php';
-require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_valudation.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-$q = $user_details; // ** Todo: delete;
-$user = $username;  // ** Todo: delete;
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
 $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = ".$q["id"]." and platform_name = 'my.yeesshh'");
 if(mysql_num_rows($getAdvertiserId) > 0){

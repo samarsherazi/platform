@@ -1,8 +1,8 @@
 <?
 session_start();
-require_once 'config.php';
-require_once 'function.php';
-if(isset($_COOKIE['PuTlogged'])){ header('location: dashboard.php'); die(); }
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+if(isset($_COOKIE['PuTlogged'])){ header('location: /dashboard.php'); die(); }
 
 if(isset($_POST['dosub'])){
     // Unset all session variables and destroy the session
@@ -35,8 +35,9 @@ if(isset($_POST['dosub'])){
     } else if ($user_details['password'] == "NEEDSTOBECHANGED") {
 		$usernames = base64_encode($username);
 		$rtime = time()+86400;
-		setcookie("PuTChangePass",$usernames,$rtime,"/",".{$yeesshhDomainOnly}");
-		header('location:change_password.php');
+        $oCookie = new SecureCookie();
+        $oCookie->create( 'PuTChangePass', [$username], $rtime );
+		header('location: /change_password.php');
 		exit();
     }
     $mydsp_val=$user_details['myDSP'];

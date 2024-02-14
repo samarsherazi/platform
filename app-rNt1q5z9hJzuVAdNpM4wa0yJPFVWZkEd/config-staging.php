@@ -3,13 +3,21 @@ error_reporting(0);
 
 $cookieSecretKey = '2v1XpALOJ3EiUa3RCI9ubDtCEZspwnzr';
 
-$dbHost="localhost";
-$dbUser="c2_mydsp_stage";
-$dbPassword="xsizSKY#k3U4";
-$dbName="c2_mydsp_stage";
-
 $yeesshhDomain = 'staging.www.yeesshh.com';
 $platformYeesshhSubDomain = 'staging.platform.yeesshh.com';
 $myDspYeesshhDomain = 'staging.mydsp.yeesshh.com';
 $yeesshhDomainOnly = 'yeesshh.com';
 $popEyeAdsDomainOnly = 'popeyeads.net';
+
+// SQL server connection information
+$sql_details = [
+    'user' => 'c2_mydsp_stage',
+    'pass' => 'xsizSKY#k3U4',
+    'db'   => 'c2_mydsp_stage',
+    'host' => "localhost"
+];
+
+$dbHost = $sql_details['host'];
+$dbUser = $sql_details['user'];
+$dbPassword = $sql_details['pass'];
+$dbName = $sql_details['db'];

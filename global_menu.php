@@ -40,7 +40,7 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
               </div>
           <div class="menu_box_res">
             <div class="navbar-header">
-          <a class="navbar-brand" href="https://platform.yeesshh.com/dashboard.php" style="padding:5px 0px 0px 16px;"><img src="images/logo1.png" alt="myDSP" style="height:40px;"></a>
+          <a class="navbar-brand" href="/dashboard.php" style="padding:5px 0px 0px 16px;"><img src="images/logo1.png" alt="myDSP" style="height:40px;"></a>
               <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
                 <i class="fa fa-bars"></i>
               </button>
@@ -74,14 +74,14 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                       <!-- Menu Footer-->
                       <li class="user-footer">
                         <div class="pull-left">
-                          <a href="https://mydsp.yeesshh.com/account_profile.php" class="btn btn-default btn-flat">Profile</a>
+                          <a href="/account_profile.php" class="btn btn-default btn-flat">Profile</a>
                           <? /* if($q[username]=='tgves'){ */ ?>
                           <? if($q["usertype"]=='admin'){ ?>
-                          <a href="https://mydsp.yeesshh.com/_admz/" class="btn btn-default btn-flat">Admin</a>
+                          <a href="/_admz/" class="btn btn-default btn-flat">Admin</a>
                           <? } ?>
                         </div>
                         <div class="pull-right">
-                          <a href="https://platform.yeesshh.com/logout.php" class="btn btn-default btn-flat">Sign out</a>
+                          <a href="/logout.php" class="btn btn-default btn-flat">Sign out</a>
                         </div>
                       </li>
                     </ul>

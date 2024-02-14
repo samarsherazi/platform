@@ -1,39 +1,41 @@
 <?
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/config.php';
 
-function email_is_valid($email) {
-return preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i',$email);
+if(!function_exists( "email_is_valid" )) {
+    function email_is_valid($email) {
+        return preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i', $email);
+    }
 }
+if(!function_exists( "trim_text" )) {
+    function trim_text($input, $width) {
+        if (empty($input)) return $input;
 
+        if (strlen($input) <= $width) {
+            return $input;
+        }
 
-function trim_text($input, $width) {
-            if(empty($input)) return $input ;
-            
-            if (strlen($input) <= $width) {
-                return $input;
+        $output = substr($input, 0, $width);
+
+        //normals words are seldom more than 30 chars
+        $pos = 0;
+        $found = false;
+
+        for ($i = $width; $i >= 0; $i--) {
+            if (ctype_space($output[$i])) {
+                $found = true;
+                break;
             }
-            
-            $output = substr($input,0,$width);
-            
-            //normals words are seldom more than 30 chars
-            $pos = 0 ;
-            $found = false ;
-            
-            for($i = $width ; $i >= 0 ; $i--) {
-                 if(ctype_space($output[$i])) {
-                    $found = true ;
-                    break ;
-                 }
-                 $pos++ ;
-            }
-            
-            if($found && ($pos > 0)) {
-                $output = substr($output,0,($width-$pos));
-                $output = rtrim($output) ;
-            }
-            
-            $output .= '...' ;
-            return $output;
+            $pos++;
+        }
+
+        if ($found && ($pos > 0)) {
+            $output = substr($output, 0, ($width - $pos));
+            $output = rtrim($output);
+        }
+
+        $output .= '...';
+        return $output;
+    }
 }
             
 
@@ -508,5 +510,11 @@ $country["EH"]="Western Sahara";
 $country["YE"]="Yemen";
 $country["ZM"]="Zambia";
 $country["ZW"]="Zimbabwe";
+if(!function_exists( "get_country" )) {
+    function get_country($i) {
+        global $country;
+        if (isset($country[$i])) return $country[$i];
+    }
+}
 
 ?>
