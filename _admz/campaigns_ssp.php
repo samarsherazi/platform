@@ -1,41 +1,13 @@
 <?
-function email_is_valid($email)
-{
-    return preg_match('/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i', $email);
-}
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../os-and-browsers.php';
+require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
-function trim_text($input, $width)
-{
-    if (empty($input)) return $input;
-
-    if (strlen($input) <= $width) {
-        return $input;
-    }
-
-    $output = substr($input, 0, $width);
-
-    //normals words are seldom more than 30 chars
-    $pos = 0;
-    $found = false;
-
-    for ($i = $width; $i >= 0; $i--) {
-        if (ctype_space($output[$i])) {
-            $found = true;
-            break;
-        }
-        $pos++;
-    }
-
-    if ($found && ($pos > 0)) {
-        $output = substr($output, 0, ($width - $pos));
-        $output = rtrim($output);
-    }
-
-    $output .= '...';
-    return $output;
-}
-
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
 
 function get_operatingsystem($i)
 {
@@ -546,17 +518,6 @@ $columns = array(
     }),
 //    array('db' => 'categories.id', 'dt' => 18, 'field' => 'category_id', 'as' => 'category_id')
 );
-
-// SQL server connection information
-$sql_details = array(
-    'user' => 'pads_popeyeads_web',
-    'pass' => 'p0p3y3ads',
-    'db' => 'popeyeads_web_db',
-    'host' => '192.168.0.3'
-);
-
-//print(json_encode($stat));exit;Pau
-
 
 if ($stat == 'Active') {
     $extraCondition = " (`status`='Active')";
