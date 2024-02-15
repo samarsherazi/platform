@@ -8,6 +8,15 @@
     fetchData();
 })();
 
+function refreshAllEvents(currentPage) {
+    setTimeout(function(){
+        refreshSelectedIdsFromRows(currentPage);
+        refreshPaginatorEvents();
+        refreshRowEvents();
+        $('#ends').val('Set Status');
+    }, 0);
+}
+
 function fetchData( onlyOneId, forceAction ){
     $(".customloader").css("display","block");
     $("#websites_wrapper").hide();
@@ -36,14 +45,10 @@ function fetchData( onlyOneId, forceAction ){
             $('#websites').find('tbody').empty();
             $('#websites').find('tbody').append(result);
             table =  $('#websites')
-                .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
-                    setTimeout(function(){
-                        refreshSelectedIdsFromRows(currentPage);
-                        refreshPaginatorEvents();
-                        refreshRowEvents();
-                        $('#ends').val('Set Status');
-                    }, 0);
-                }).DataTable({
+                // .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
+                //     refreshAllEvents(currentPage);
+                // })
+                .DataTable({
                 "bFilter": true,
                 "bSort": true,
                 "bInfo": false,
@@ -65,6 +70,12 @@ function fetchData( onlyOneId, forceAction ){
                 },
             }).draw();
 
+            // refreshAllEvents(currentPage);
+
+            refreshSelectedIdsFromRows(currentPage);
+            refreshPaginatorEvents();
+            refreshRowEvents();
+            $('#ends').val('Set Status');
         }
     });
 
