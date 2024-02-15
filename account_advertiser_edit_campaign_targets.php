@@ -159,11 +159,6 @@ $targetingSetDefault = 50;
                                         <?php 
                 
                 if(isset($_POST['dosub'])){
-
-                    
-                    mysql_query("delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' ;");
-
-
                     $pref = $_SERVER['HTTP_REFERER'];
                     if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets.php/i",$pref)){ die(); }
                     $publishercampaigns = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
@@ -188,15 +183,15 @@ $targetingSetDefault = 50;
 
     				if($publishercampaigns==""){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Campaigns need to target at least one publisher.</p></div>';
-                    }elseif($bidExceedError == true){      
-                        echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
                     }else{
                         $publishercampaigns = explode(",", $publishercampaigns); 
                         $pub_camp_sql = "";
                         $time = time();
-
+                        if($bidExceedError == true){      
+                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
+                        }
                         //first we delete all the previous mappings
-                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' ;";
+                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' AND bid_adjustment != '100' AND bid_adjustment != '0' ";
                         mysql_query($camp_sql);
 
                         /*
@@ -209,20 +204,16 @@ $targetingSetDefault = 50;
                         // echo $_REQUEST['publishersubidcampaigns'];
                         //now we remap
                         foreach ($publishercampaigns as $eachPubCampaign) {
+
                             $eachPublisher = explode(":", $eachPubCampaign); 
                              $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);    
+                            $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
+
+                            if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
                                             
-                            if($eachPublisher[0] >0){
-                                $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
                                 $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, bid_adjustment,publisher_subid) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.",'*');"; 
-
-                                // print_r($pub_camp_sql);exit;
-                                if($bid_adjustment == 100){
-
-                                }
-
-                                //echo "sql: $pub_camp_sql";                            
                                 mysql_query($pub_camp_sql);
+
                             }
                         }
 

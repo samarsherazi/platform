@@ -2135,13 +2135,13 @@ $duplicateDomainErrors = '';
                                     $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
                                     $publishers= mysql_query($sql_pubs); 
                                     
-                                    $publishersarr = array();
+                                    $publishersarrs = array();
                                     while ($row = mysql_fetch_assoc($publishers)) {
                                         if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
-                                            $publishersarr[] =  $row['publisher_id'];
+                                            $publishersarrs[] =  $row['publisher_id'];
                                         }
                                         if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
-                                            $publishersarr[] =  $row['publisher_id'];
+                                            $publishersarrs[] =  $row['publisher_id'];
                                         }  
                                     }
                                 ?>
