@@ -8,15 +8,6 @@
     fetchData();
 })();
 
-function refreshAllEvents(currentPage) {
-    setTimeout(function(){
-        refreshSelectedIdsFromRows(currentPage);
-        refreshPaginatorEvents();
-        refreshRowEvents();
-        $('#ends').val('Set Status');
-    }, 0);
-}
-
 function fetchData( onlyOneId, forceAction ){
     $(".customloader").css("display","block");
     $("#websites_wrapper").hide();
@@ -45,9 +36,15 @@ function fetchData( onlyOneId, forceAction ){
             $('#websites').find('tbody').empty();
             $('#websites').find('tbody').append(result);
             table =  $('#websites')
-                // .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
-                //     refreshAllEvents(currentPage);
-                // })
+                .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function(){refreshRowEvents();}, 0);
+                })
+                .on( 'search.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function(){refreshRowEvents();}, 0);
+                })
+                .on( 'page.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function(){refreshRowEvents();}, 0);
+                })
                 .DataTable({
                 "bFilter": true,
                 "bSort": true,
@@ -74,7 +71,7 @@ function fetchData( onlyOneId, forceAction ){
 
             refreshSelectedIdsFromRows(currentPage);
             refreshPaginatorEvents();
-            refreshRowEvents();
+            // refreshRowEvents();
             $('#ends').val('Set Status');
         }
     });
@@ -129,33 +126,38 @@ function refreshPaginatorEvents() {
 }
 
 function refreshRowEvents() {
-    $('.dm_checkbox_as.not-event-yet').change(function() {
+    $( '.dm_checkbox_as.not-event-yet' ).each( function() {
         $(this).removeClass('not-event-yet');
-        $("#checkall_box").prop('checked', false)
-        refreshSelectedIdsFromRows(table.page());
+        $(this).change(function() {
+            $("#checkall_box").prop('checked', false)
+            refreshSelectedIdsFromRows(table.page());
+        });
     });
 
-    $('.campaign-row select.status_change').on('change', function () {
-        var selectedValue = $(this).val();
-        var campaignId = $(this).parent().data("id");
+    $( '.campaign-row select.status_change.not-event-yet' ).each( function() {
+        $(this).removeClass('not-event-yet');
+        $(this).on('change', function () {
+            var selectedValue = $(this).val();
+            var campaignId = $(this).parent().data("id");
 
-        Swal.fire({
-            title: 'Are you sure?',
-            text: 'Do you want to set the value to '+selectedValue,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, Change to '+selectedValue
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetchData( campaignId, selectedValue );
-            } else if (
-                /* Read more about handling dismissals below */
-                result.dismiss === Swal.DismissReason.cancel
-            ) {
-                // ** Error
-            }
+            Swal.fire({
+                title: 'Are you sure?',
+                text: 'Do you want to set the value to '+selectedValue,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, Change to '+selectedValue
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetchData( campaignId, selectedValue );
+                } else if (
+                    /* Read more about handling dismissals below */
+                    result.dismiss === Swal.DismissReason.cancel
+                ) {
+                    // ** Error
+                }
+            });
         });
     });
 }
