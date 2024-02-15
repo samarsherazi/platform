@@ -177,9 +177,12 @@ $targetingSetDefault = 50;
                     }
 
                     $bidExceedError = false;
-                    $eachPublisher = explode(":", $publishercampaigns);
-                    if($eachPublisher[1] == '100'){
+                    $eachPublisher = explode(",", $publishercampaigns);
+                    foreach ($eachPublisher as $key => $value){
+                        $value = explode(":", $value);
+                        if($value[1] == '100'){
                      $bidExceedError = true;
+                        }
                     }
 
 
