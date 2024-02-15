@@ -181,7 +181,7 @@ if( ($subidQueryBlackResult)){
                       $uniqueArray[] = trim($pubsubid);
                       $bidVal = explode(":",$pubsubid);
 
-                      if($bidVal[1] > 999){
+                      if($bidVal[1] == 100){
                         $bidAdjustmentError = true;
                         break;
                       }
@@ -206,7 +206,7 @@ if( ($subidQueryBlackResult)){
                     }elseif($bidAdjustmentError == true){
                         echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
-                        <p>Bid adjustment value must be less than 1000.</p>
+                        <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
                     }else{
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
