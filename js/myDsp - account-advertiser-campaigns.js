@@ -35,7 +35,15 @@ function fetchData( onlyOneId, forceAction ){
             $('#websites').DataTable().destroy();
             $('#websites').find('tbody').empty();
             $('#websites').find('tbody').append(result);
-            table =  $('#websites').DataTable({
+            table =  $('#websites')
+                .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function(){
+                        refreshSelectedIdsFromRows(currentPage);
+                        refreshPaginatorEvents();
+                        refreshRowEvents();
+                        $('#ends').val('Set Status');
+                    }, 0);
+                }).DataTable({
                 "bFilter": true,
                 "bSort": true,
                 "bInfo": false,
@@ -56,10 +64,7 @@ function fetchData( onlyOneId, forceAction ){
                     searchPlaceholder: "Search"
                 },
             }).draw();
-            refreshSelectedIdsFromRows(currentPage);
-            refreshPaginatorEvents();
-            refreshRowEvents();
-            $('#ends').val('Set Status');
+
         }
     });
 
