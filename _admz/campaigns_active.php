@@ -1,21 +1,12 @@
 <?
-require_once 'config.php';
-if(!(isset($_COOKIE['PuTlogged']))){ die(); }
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-if($_COOKIE['PuTlogged']==''){ die(); }
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
-$user = base64_decode($_COOKIE['PuTlogged']);
-
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-
-
-if($q[id]=='') { die(); }
-if($p[id]=='') { die(); }
-
-if($_SERVER['REMOTE_ADDR']!=$q[ip] && $q[usertype]!='admin') { die(); }
-if($q[status]=='Banned') { die(); }
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
 $ref = $_SERVER['HTTP_REFERER'];
 
 $cid = (int)$_REQUEST['id'];

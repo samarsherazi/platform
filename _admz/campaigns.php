@@ -1174,6 +1174,86 @@ $activecamp = ($explodeurl[1]);
 
 <script>
 
+    function refreshRowEvents() {
+        statusChange();
+
+        $('body').on('change', '.active_pause.event-not-assigned', function () {
+
+            var id = $(this).parent().find(".active_pause_campaign_id").val();
+
+            if (($("#" + id + "").parents('tr').find('.status').text() == "Denied") || ($("#" + id + "").parents('tr').find('.status').text() == "Pending")) {
+                $("#" + id + "").parents('tr').find('.active_pause').removeAttr("checked");
+                return false;
+            }
+
+            var checked = $(this).is(':checked');
+            $(this).removeAttr('checked');
+            if (checked == true) {
+
+                console.log('I am active');
+                $.ajax({
+                    url: "/_admz/campaigns_active.php?id=" + id,
+                    type: "post",
+                    dataType: "json",
+                    success: function (data) {
+                        console.log(data.msg);
+                        if (data.msg == 'Campaign_stop') {
+                            var ggg = $("#" + id + "").prop("checked", false);
+                            Fnon.Hint.Danger(
+                                '<b> Insufficient funds </b> Campaign cannot be activated', {
+                                    position: 'center-top',
+                                    animation: 'slide-left',
+                                    spacing: '30px',
+                                });
+                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activated',});
+                        } else {
+                            var ggg = $("#" + id + "").prop("checked", true);
+                            $("#" + id + "").parents('tr').remove();
+                            Fnon.Hint.Success(
+                                '<b> Congratulations !</b> Campaign activate successfully', {
+                                    position: 'center-top',
+                                    animation: 'slide-left',
+                                    spacing: '30px',
+                                });
+                            location.reload(); // Set the first parameter to null to reload all data
+                            // Fnon.Hint.Success('status',{title:'Campaign activate successfully',});
+                            // setTimeout(function() { window.location=window.location;},2000);
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.log(textStatus, errorThrown);
+                    }
+                });
+
+            } else {
+
+                console.log('I am pause');
+                $.ajax({
+                    url: "/_admz/campaigns_pause.php?id=" + id,
+                    type: "post",
+                    success: function (response) {
+                        $("#" + id + "").parents('tr').remove();
+                        Fnon.Hint.Danger(
+                            '<b> Status !</b> Campaign deactivate successfully', {
+                                position: 'center-top',
+                                animation: 'slide-left',
+                                spacing: '30px',
+                            });
+                        location.reload(); // Set the first parameter to null to reload all data
+                        // Fnon.Hint.Danger('Status',{title:'Campaign deactivate successfully',});
+                        // setTimeout(function() { window.location=window.location;},2000);
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        console.log(textStatus, errorThrown);
+                    }
+                });
+            }
+
+        });
+
+        $('body').find('.active_pause.event-not-assigned').removeClass("event-not-assigned");
+    };
+
     var table = $('#websites').dataTable({
         "bPaginate": true,
         "sPaginationType": "full_numbers",
@@ -1192,6 +1272,10 @@ $activecamp = ($explodeurl[1]);
         "serverSide": true,
         "ajax": "campaigns_ssp.php?stat=<?=$stat;?>&&advertiser=<?=$aid;?>&&sear=<?=$sear;?>",
     });
+
+    table.on( 'draw.dt', function () {
+        refreshRowEvents();
+    } );
 
     $("select").select2();
     $('body').on('hidden.bs.modal', '.modal', function () {
@@ -1230,7 +1314,7 @@ $activecamp = ($explodeurl[1]);
     var searchQuery = <?php echo json_encode($searchQuery); ?>;
 
 
-    var dataTable = $('#websites').DataTable();
+    // var dataTable = $('#websites').DataTable();
 
     if (searchQuery != 'empty') {
         dataTable.search(searchQuery).draw();
@@ -1307,81 +1391,8 @@ $activecamp = ($explodeurl[1]);
 
     });
 
-    $(document).ready(function () {
-
-        $('body').on('change', '.active_pause', function () {
-
-            var id = $(this).parent().find(".active_pause_campaign_id").val();
-
-            if (($("#" + id + "").parents('tr').find('.status').text() == "Denied") || ($("#" + id + "").parents('tr').find('.status').text() == "Pending")) {
-                $("#" + id + "").parents('tr').find('.active_pause').removeAttr("checked");
-                return false;
-            }
-
-            var checked = $(this).is(':checked');
-            $(this).removeAttr('checked');
-            if (checked == true) {
-
-                console.log('I am active');
-                $.ajax({
-                    url: "/_admz/campaigns_active.php?id=" + id,
-                    type: "post",
-                    dataType: "json",
-                    success: function (data) {
-                        console.log(data.msg);
-                        if (data.msg == 'Campaign_stop') {
-                            var ggg = $("#" + id + "").prop("checked", false);
-                            Fnon.Hint.Danger(
-                                '<b> Insufficient funds </b> Campaign cannot be activated', {
-                                    position: 'center-top',
-                                    animation: 'slide-left',
-                                    spacing: '30px',
-                                });
-                            // Fnon.Hint.Danger('Insufficient funds ',{title:'Campaign cannot be activated',});
-                        } else {
-                            var ggg = $("#" + id + "").prop("checked", true);
-                            $("#" + id + "").parents('tr').remove();
-                            Fnon.Hint.Success(
-                                '<b> Congratulations !</b> Campaign activate successfully', {
-                                    position: 'center-top',
-                                    animation: 'slide-left',
-                                    spacing: '30px',
-                                });
-                            location.reload(); // Set the first parameter to null to reload all data
-                            // Fnon.Hint.Success('status',{title:'Campaign activate successfully',});
-                            // setTimeout(function() { window.location=window.location;},2000);
-                        }
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.log(textStatus, errorThrown);
-                    }
-                });
-
-            } else {
-
-                console.log('I am pause');
-                $.ajax({
-                    url: "/_admz/campaigns_pause.php?id=" + id,
-                    type: "post",
-                    success: function (response) {
-                        $("#" + id + "").parents('tr').remove();
-                        Fnon.Hint.Danger(
-                            '<b> Status !</b> Campaign deactivate successfully', {
-                                position: 'center-top',
-                                animation: 'slide-left',
-                                spacing: '30px',
-                            });
-                        location.reload(); // Set the first parameter to null to reload all data
-                        // Fnon.Hint.Danger('Status',{title:'Campaign deactivate successfully',});
-                        // setTimeout(function() { window.location=window.location;},2000);
-                    },
-                    error: function (jqXHR, textStatus, errorThrown) {
-                        console.log(textStatus, errorThrown);
-                    }
-                });
-            }
-
-        });
+    $(document).ready( function () {
+        refreshRowEvents();
     });
 
     $(document).ready(function () {
@@ -1543,11 +1554,10 @@ $activecamp = ($explodeurl[1]);
 </script>
 <script type="text/javascript">
 
-    setTimeout(statusChange, 1000);
-
+    // setTimeout(statusChange, 1000);
 
     function statusChange() {
-        var elements = document.getElementsByClassName("status_change");
+        var elements = document.getElementsByClassName("event-not-assigned");
 
         for (var i = 0; i < elements.length; i++) {
             elements[i].addEventListener("change", function () {

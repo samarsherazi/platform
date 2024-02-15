@@ -1,16 +1,14 @@
 <?
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../function.php';
+require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-	require_once 'config.php';
-	require_once '../function.php';
-	if(!(isset($_COOKIE['PuTlogged']))){ die(); }
-	if($_COOKIE['PuTlogged']==''){ die(); }
-	$user = base64_decode($_COOKIE['PuTlogged']);
-	$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-	$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-	if($q[id]=='') { die(); }
-	if($p[id]=='') { die(); }
-	if($_SERVER['REMOTE_ADDR']!=$q[ip] && $q[usertype]!='admin') { die(); }
-	if($q[status]=='Banned') { die(); }
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
+
 	$ref = $_SERVER['HTTP_REFERER'];
 
 	$cid = (int)$_REQUEST['id'];
