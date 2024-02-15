@@ -176,9 +176,17 @@ $targetingSetDefault = 50;
                         $publishersAll[] = $row['id'];
                     }
 
+                    $bidExceedError = false;
+                    $eachPublisher = explode(":", $publishercampaigns);
+                    if($eachPublisher[1] == '100'){
+                     $bidExceedError = true;
+                    }
+
 
     				if($publishercampaigns==""){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Campaigns need to target at least one publisher.</p></div>';
+                    }elseif($bidExceedError == true){      
+                        echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
                     }else{
                         $publishercampaigns = explode(",", $publishercampaigns); 
                         $pub_camp_sql = "";
