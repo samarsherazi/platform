@@ -1314,7 +1314,7 @@ $activecamp = ($explodeurl[1]);
     var searchQuery = <?php echo json_encode($searchQuery); ?>;
 
 
-    // var dataTable = $('#websites').DataTable();
+    var dataTable = $('#websites').DataTable();
 
     if (searchQuery != 'empty') {
         dataTable.search(searchQuery).draw();
