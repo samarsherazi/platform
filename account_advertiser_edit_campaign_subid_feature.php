@@ -2135,13 +2135,13 @@ $duplicateDomainErrors = '';
                                     $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
                                     $publishers= mysql_query($sql_pubs); 
                                     
-                                    $publishersarr = array();
+                                    $publishersarrs = array();
                                     while ($row = mysql_fetch_assoc($publishers)) {
                                         if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
-                                            $publishersarr[] =  $row['publisher_id'];
+                                            $publishersarrs[] =  $row['publisher_id'];
                                         }
                                         if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
-                                            $publishersarr[] =  $row['publisher_id'];
+                                            $publishersarrs[] =  $row['publisher_id'];
                                         }  
                                     }
                                 ?>
@@ -2159,7 +2159,7 @@ $duplicateDomainErrors = '';
                                         <label for=ptselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                             Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         </label>
-                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip">
                                             Blacklist publishers
                                         </label>
@@ -2172,7 +2172,7 @@ $duplicateDomainErrors = '';
                                             while ($row = mysql_fetch_assoc($result)) {
                                                 if($row["publiser_id"] > 0 ){ 
                                                     echo '<option value="'.$row["publiser_id"].'"';
-                                                    if(in_array($row["publiser_id"],$publishersarr)){ echo 'selected'; } 
+                                                    if(in_array($row["publiser_id"],$publishersarrs)){ echo 'selected'; } 
                                                     echo '>'.$row["publiser_id"].'</option>';
                                                 }
                                                      $countpub++;
