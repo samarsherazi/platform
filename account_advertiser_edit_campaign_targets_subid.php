@@ -203,18 +203,19 @@ if( ($subidQueryBlackResult)){
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Duplicate subids not allowed.</p>
                         </div>';
-                    }elseif($bidAdjustmentError == true){
+                    }else{
+                        if($bidAdjustmentError == true){
                         echo  '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
-                    }else{
+                        }
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
                         $pub_camp_sql = "";
                         $time = time();
 
                         //first we delete all the previous mappings
-                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id';";
+                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND bid_adjustment != '100' AND bid_adjustment != '0' ";
                         mysql_query($camp_sql);
 
 
@@ -230,16 +231,15 @@ if( ($subidQueryBlackResult)){
                         // echo $_REQUEST['publishersubidcampaigns'];
                         //now we remap
                         foreach ($publishersubidcampaigns as $eachPubCampaign) {
+
                             $eachPublisher = explode(":", $eachPubCampaign); 
                             $eachList = explode("@", str_replace('&quot;', '', $eachPublisher[0]));                             
-                            if($eachList[0] >0 && $eachList[1]!=""){
                                 $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
+
+                            if($eachList[0] >0 && $eachList[1]!="" && $bid_adjustment !=100){
+                                
                                 $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, publisher_subid, bid_adjustment) values ($id, ".$eachList[0].", '".$eachList[1]."', ".$bid_adjustment.");"; 
-                                if($bid_adjustment == 100){
 
-                                }
-
-                                //echo "sql: $pub_camp_sql";                            
                                 mysql_query($pub_camp_sql);
                             }
                         }

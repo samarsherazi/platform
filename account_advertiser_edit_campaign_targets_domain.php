@@ -189,15 +189,15 @@
 
 	                    if($publishercampaigns==""){
 	                        echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Campaigns need to target at least one publisher.</p></div>';
-	                    }elseif($bidExceedError == true){
-							echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
 	                    }else{
-	                        
+	                        if($bidExceedError == true){
+								echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
+							}
 	                        $pub_camp_sql = "";
 	                        $time = time();
 
 	                        // first we delete all the previous mappings
-	                        $camp_sql = "delete from campaign_domains WHERE `campaign_id`='$id';";
+	                        $camp_sql = "delete from campaign_domains WHERE `campaign_id`='$id' AND bid_adjustment != '100' AND bid_adjustment != '0' ";
 	                        mysql_query($camp_sql);
 
 	                        //now we update the targting type
@@ -213,25 +213,15 @@
 	                     	// print_r($domainArr);exit;
 
 							foreach ($domainArr as $key => $value) {
-							
-
-
-
 
 	                             $value[0] =  str_replace('&quot;', '', $value[0]);    
 	                            
+								 $bid_adjustment = $subidtargetingpost == '0' ? 0 : $value[1];
 
+	                            if($value[0] && $bid_adjustment != 100 ){
 
-	                            if($value[0]){
-	                                $bid_adjustment = $subidtargetingpost == '0' ? 0 : $value[1];
 	                                $pub_camp_sql = "insert into campaign_domains (campaign_id, domain, bid_adjustment) values ($id, '".$value[0]."', ".$bid_adjustment.");"; 
 
-	                                  // print_r($pub_camp_sql);exit;
-	                                if($bid_adjustment == 100){
-
-	                                }
-
-	                                //echo "sql: $pub_camp_sql";                            
 	                                mysql_query($pub_camp_sql);
 	                            }
 	                        }
