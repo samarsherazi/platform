@@ -1,36 +1,13 @@
-<?
-if (!(isset($_COOKIE['PuTlogged']))) {
-    header('location: logout.php');
-    die();
-}
-if ($_COOKIE['PuTlogged'] == '') {
-    header('location: logout.php');
-    die();
-}
-$user = base64_decode($_COOKIE['PuTlogged']);
-require_once 'config.php';
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if ($q[id] == '') {
-    header('location: logout.php');
-    die();
-}
-if (($q[usertype] != 'admin') && ($q[usertype] != 'account_manager')) {
-    header('location: ../logout.php');
-    die();
-}
-if ($p[id] == '') {
-    header('location: account_just_registered.php');
-    die();
-}
-if ($_SERVER['REMOTE_ADDR'] != $q[ip] && $q[usertype] != 'admin') {
-    header('location: logout.php');
-    die();
-}
-if ($q[status] == 'Banned') {
-    header('location: logout.php');
-    die();
-}
+<?php
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../os-and-browsers.php';
+require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
 
 ?><!DOCTYPE html>
 <html>
@@ -440,9 +417,6 @@ if ($q[status] == 'Banned') {
     $("#myform").submit(function (e) {
 
         e.preventDefault();
-        if (getCookie("PuTlogged") == "") {
-            location = "/logout.php"
-        }
 
         $("#loader").html('<div align=center><img style="margin:50px;" src=images/loading2.gif></div>');
 
