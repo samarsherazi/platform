@@ -1176,7 +1176,6 @@ $activecamp = ($explodeurl[1]);
 
     function refreshRowEvents() {
         statusChange();
-        console.log('refreshRowEvents event');
 
         $('body').on('change', '.active_pause.event-not-assigned', function () {
 
@@ -1275,7 +1274,6 @@ $activecamp = ($explodeurl[1]);
     });
 
     table.on( 'draw.dt', function () {
-        console.log('refreshRowEvents triggered.');
         refreshRowEvents();
     } );
 
