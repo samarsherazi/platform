@@ -26,7 +26,7 @@ $strJSON = "";
 // $pubs_sql = "SELECT p.*, cp.bid_adjustment FROM `publishers` p left JOIN campaign_publisher cp on p.id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`status`='active'";
 
 if($type == 'campaign_publisher'){
-	$pubs_sql = "SELECT * from campaign_publisher_subids where campaign_id = {$id}  AND  publisher_id != '*' AND  publisher_subid = '*' ";
+	$pubs_sql = "SELECT * from campaign_publisher_subids where campaign_id = {$id}  AND  publisher_id != '*' AND  publisher_subid = '*' AND bid_adjustment != '0' AND bid_adjustment != '100' ";
 	$result = mysql_query($pubs_sql);
 
 	while ($row = mysql_fetch_assoc($result)) {
@@ -59,7 +59,7 @@ if($type == 'campaign_publisher'){
 	}
 }else {
 
-	$pubs_sql = "SELECT p.*, cp.bid_adjustment FROM `publishers` p left JOIN campaign_publisher_subids cp on p.id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`status`='active'";
+	$pubs_sql = "SELECT p.*, cp.bid_adjustment FROM `publishers` p left JOIN campaign_publisher_subids cp on p.id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`status`='active' AND bid_adjustment != '0' AND bid_adjustment != '100'";
 	$result = mysql_query($pubs_sql);
 
 	while ($row = mysql_fetch_assoc($result)) {
