@@ -281,7 +281,7 @@ $targetingSetDefault = 50;
                 //get campaign publishers
                 $strArray = "";
 
-                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' ";
+                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' AND bid_adjustment!='0' AND bid_adjustment!='100' ";
                 $result = mysql_query($campaign_publisher);
 
                 while ($row = mysql_fetch_assoc($result)) {

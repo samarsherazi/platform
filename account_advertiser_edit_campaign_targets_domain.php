@@ -289,7 +289,7 @@
 	                //get campaign publishers
 	                $strArray = "";
 
-	                $campaign_domain = "SELECT * FROM campaign_domains where campaign_id = {$id} AND domain != '*' ";
+	                $campaign_domain = "SELECT * FROM campaign_domains where campaign_id = {$id} AND domain != '*' AND bid_adjustment!='0' AND bid_adjustment!='100'";
 	                $result = mysql_query($campaign_domain);
 
 	                while ($row = mysql_fetch_assoc($result)) {
