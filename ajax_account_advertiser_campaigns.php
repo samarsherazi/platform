@@ -134,7 +134,7 @@ require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_vali
         echo ' <td class="statuss" id = "'.$row["id"].'" data-id="'.$row["id"].'">';
         if($row["status"]=="Active"){
 
-            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option  disabled selected  value="Active" >Active</option>';
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change not-event-yet"><option  disabled selected  value="Active" >Active</option>';
             echo '<option value="Paused">Paused</option></select>';
 
         } else if ($row['status'] == 'Pending') {
@@ -143,11 +143,11 @@ require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_vali
                     <option disabled>Paused</option>';
             echo '<option disabled selected>Pending</option></select>';
         }elseif($row["status"]=="Paused" && $row["previous_status"]!="Out of funds" && $row["previous_status"]!="Denied" ){
-            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option value="Active">Active</option>';
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change not-event-yet"><option value="Active">Active</option>';
             echo '<option  disabled selected >Paused</option></select>';
 
         }elseif($row["status"]=="Out of funds" ||$row["status"]=="Daily Budget Cap Reached" ||$row["status"]=="Daily Impression Cap Reached" ||$row["status"]=="Advertiser Budget Reached" || $row["status"]=="Campaign Budget Reached"  ){
-            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change"><option disabled selected  >'.$row["status"].'</option>';
+            echo '<select id = "'.$row["id"].'" class="pull-left enable_disable_select status_change not-event-yet"><option disabled selected  >'.$row["status"].'</option>';
             echo '<option value="Paused" >Paused</option></select>';
 
         }else{

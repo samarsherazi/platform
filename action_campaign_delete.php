@@ -1,27 +1,11 @@
 <?
-
 require_once 'config.php';
-if(!(isset($_COOKIE['PuTlogged']))){ 
-	die(); 
-}
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-if($_COOKIE['PuTlogged']==''){ 
-	die(); 
-}
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
-
-
-$user = base64_decode($_COOKIE['PuTlogged']);
-
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-
-if($q[id]=='') { die(); }
-if($p[id]=='') { die(); }
-
-//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { die(); }
-
-if($q[status]=='Banned') { die(); }
 $ref = $_SERVER['HTTP_REFERER'];
 
 $cid = (int)$_REQUEST['id'];
@@ -95,9 +79,14 @@ $last_user_ip = $f[last_user_ip];
 $migration_done = $f[migration_done];
 $campaign_budget = $f[campaign_budget];
 $last_updated = $f[last_updated];
+$campaign_budget = $f['campaign_budget'];
+$last_user_approved = $f['last_user_approved'];
+$last_user_denied = $f['last_user_denied'];
+$user_created = $f['user_created'];
 
 
-mysql_query("INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$campaign_id','$username','$title','$url','$country','$category','$browser','$os','$origin','$keyword','$cpm','$budget','$blocked','$status','$imp','$allowed','$today_spent','$daily_limit','$cc_blocked','$domain_targeted','$adult_content','$allow_adult','$backup','$start_date','$end_date','$delivery_speed','$frequency_value','$frequency_interval','$dayparting','$devices','$devicebrand','$connectiontype','$mobilecarrier','$subids','$publishertargeting','$subidtargeting','$daily_budget_limit','$today_impressions','$synched','$blacklisting','$cloaking','$last_budget_applied','$previous_status','$last_user_edit','$last_user_ip')");
+$query = "INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`, `campaign_budget`, `last_user_approved`, `last_user_denied`, `user_created`) VALUES ('$campaign_id','$username','$title','$url','$country','$category','$browser','$os','$origin','$keyword','$cpm','$budget','$blocked','$status','$imp','$allowed','$today_spent','$daily_limit','$cc_blocked','$domain_targeted','$adult_content','$allow_adult','$backup','$start_date','$end_date','$delivery_speed','$frequency_value','$frequency_interval','$dayparting','$devices','$devicebrand','$connectiontype','$mobilecarrier','$subids','$publishertargeting','$subidtargeting','$daily_budget_limit','$today_impressions','$synched','$blacklisting','$cloaking','$last_budget_applied','$previous_status','$last_user_edit','$last_user_ip', '{$campaign_budget}', '{$last_user_approved}', '{last_user_denied}', '{$user_created}')";
+$r = mysql_query($query);
 //echo "INSERT INTO `audit_campaigns`(`campaign_id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$campaign_id','$username','$title','$url','$country','$category','$browser','$os','$origin','$keyword','$cpm','$budget','$blocked','$status','$imp','$allowed','$today_spent','$daily_limit','$cc_blocked','$domain_targeted','$adult_content','$allow_adult','$backup','$start_date','$end_date','$delivery_speed','$frequency_value','$frequency_interval','$dayparting','$devices','$devicebrand','$connectiontype','$mobilecarrier','$subids','$publishertargeting','$subidtargeting','$daily_budget_limit','$today_impressions','$synched','$blacklisting','$cloaking','$last_budget_applied','$previous_status','$last_user_edit','$last_user_ip')";
 mysql_query("DELETE FROM `campaigns` WHERE `id`='$cid' AND `username`='{$q[username]}'");
 header('location: '.$ref.'');
