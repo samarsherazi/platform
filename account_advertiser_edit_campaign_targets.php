@@ -189,7 +189,9 @@ $targetingSetDefault = 50;
                         $time = time();
                         if($bidExceedError == true){      
                             echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
-                        }
+                        }else{
+
+                        
                         //first we delete all the previous mappings
                         $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' AND bid_adjustment != '100' AND bid_adjustment != '0' ";
                         mysql_query($camp_sql);
@@ -242,6 +244,7 @@ $targetingSetDefault = 50;
                         echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
 
                     }
+                    }
     				
                 }
 
@@ -278,7 +281,7 @@ $targetingSetDefault = 50;
                 //get campaign publishers
                 $strArray = "";
 
-                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' ";
+                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' AND bid_adjustment!='0' AND bid_adjustment!='100' ";
                 $result = mysql_query($campaign_publisher);
 
                 while ($row = mysql_fetch_assoc($result)) {

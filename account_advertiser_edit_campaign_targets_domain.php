@@ -193,6 +193,7 @@
 	                        if($bidExceedError == true){
 								echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
 							}
+							else{
 	                        $pub_camp_sql = "";
 	                        $time = time();
 
@@ -250,7 +251,7 @@
 	                        mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign targeting','Your campaign targetings have been successfully modified.','success','$time','1')");
 
 	                        echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
-
+							}	
 	                    }
 	                    
 	                }
@@ -288,7 +289,7 @@
 	                //get campaign publishers
 	                $strArray = "";
 
-	                $campaign_domain = "SELECT * FROM campaign_domains where campaign_id = {$id} AND domain != '*' ";
+	                $campaign_domain = "SELECT * FROM campaign_domains where campaign_id = {$id} AND domain != '*' AND bid_adjustment!='0' AND bid_adjustment!='100'";
 	                $result = mysql_query($campaign_domain);
 
 	                while ($row = mysql_fetch_assoc($result)) {
