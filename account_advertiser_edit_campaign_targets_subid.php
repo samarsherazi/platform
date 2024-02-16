@@ -209,7 +209,7 @@ if( ($subidQueryBlackResult)){
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
-                        }
+                        }else{
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
                         $pub_camp_sql = "";
                         $time = time();
@@ -265,7 +265,7 @@ if( ($subidQueryBlackResult)){
                         echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
 
                     }
-    				
+                    }
                 }
 
                  if($q[usertype] == 'admin'){
