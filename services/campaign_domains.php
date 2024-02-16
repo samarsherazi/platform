@@ -21,7 +21,7 @@ if($bid<'0'){ die(); }
 
 $strJSON = "";
 
-$pubs_sql = "SELECT * from campaign_domains where campaign_id = {$id}  AND  domain != '*' ";
+$pubs_sql = "SELECT * from campaign_domains where campaign_id = {$id}  AND  domain != '*'  AND bid_adjustment != '0' AND bid_adjustment != '100'";
 $result = mysql_query($pubs_sql);
 
 	while ($row = mysql_fetch_assoc($result)) {
