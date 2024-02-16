@@ -1,10 +1,10 @@
-<?
+<?php
 require_once 'config.php';
 require_once 'function.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
-$q = $user_profile; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
 function isEU($countrycode) {
@@ -31,7 +31,6 @@ $check = isEU(strtoupper($p['country']));
 	<link rel="icon" type="image/png" href="images/favicon.png">
 	<link href="http://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/css/select2.css" rel="stylesheet" />
 	<link href="css/select2.css" rel="stylesheet"/>
-    <link href="wizard-v2/css/custom-test-10102022.css" rel="stylesheet" />
     <!--[if lt IE 9]>
         <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
         <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
@@ -47,12 +46,42 @@ $check = isEU(strtoupper($p['country']));
 </script>
 <!-- Global site tag (gtag.js) - Google Analytics -->     
       <style>
-.navbar-custom-text{
-  margin: 0 0 20px; 
-  padding: 20px;   
-  background: #fff;  
-  font-size: 12px;
-  line-height: 16px;
+      @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
+      body,h1,h2,h3,h4,h5,h6,p,div{
+        font-family: 'Open Sans', sans-serif;
+      }
+      .navbar-custom-text {
+        margin: 0 0 20px;
+        padding: 20px;
+        background: #fff;
+        font-size: 14px;
+        line-height: 24px;
+      }
+
+.pagefulwdhlyout .container {
+    width: 100%;
+    padding: 0 25px;
+}
+.pagefulwdhlyout .container > section {
+    padding: 0;
+}
+.pagefulwdhlyout .content-header {
+    border-bottom: 1px solid #e7eaec;
+    border-top: 1px solid #e7eaec;
+    background: #fff;
+    padding: 20px 25px;
+    margin-bottom: 20px;
+}
+.pagefulwdhlyout .content-header h1{
+    margin: 0;
+    font-size: 24px;
+}
+.main-header .container > .col-md-12 {
+    padding: 0;
+}
+footer.main-footer {
+    padding-left: 0;
+    padding-right: 0;
 }
 
 @media (max-width: 992px){
@@ -62,20 +91,53 @@ $check = isEU(strtoupper($p['country']));
   }
 
 }
+@media (max-width: 991px){
+
+  .navbar-collapse.pull-left{
+    float: left !important; 
+  }
+  .menu_box_res {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  }
+
+}
 
 @media (max-width: 767px){
 
   .navbar-custom-text{
     margin: 0 0 20px;     
   }
-  .fixed .content-wrapper{
-    padding-top: 60px;
+  .navbar-nav>.user-menu .user-image {
+      margin-top: 0px;
   }
-
+  .fixed .content-wrapper{
+    padding-top: 55px;
+  }
+  .box-body .row.form-group .col-md-4 + .col-md-4 + .col-md-4 {
+      margin-top: 10px;
+  }
+  .pagefulwdhlyout .container {
+      padding: 0 10px;
+  }
+  .pagefulwdhlyout .content-header {
+      padding: 20px 10px;
+  }
+  .navbar-header a.navbar-brand {
+      padding-left: 0 !important;
+  }  
 }
 
+@media (max-width: 575px){
+  .warning {
+      font-size: 13px;
+  }
+  .warning p {
+      margin: 0;
+  }
+}
 @media (max-width: 480px){
-
   .navbar-custom-text {    
       font-size: 10px;
       line-height: 16px;
@@ -87,9 +149,8 @@ $check = isEU(strtoupper($p['country']));
   </head>
 
   <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
-  <body class="skin-red-light layout-top-nav fixed">
+  <body class="skin-red-light layout-top-nav fixed pagefulwdhlyout">
   <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
-  <? //require_once 'common_menu.php'; ?>
     <div class="wrapper">
 
 <?// require_once 'account_menu.php'; ?>      
@@ -97,37 +158,35 @@ $check = isEU(strtoupper($p['country']));
   <? require_once 'global_menu.php'  ;?>  
       
       
+      
+      
+      
+      
       <!-- Full Width Column -->
       <div class="content-wrapper">
+        <section class="content-header">                      
+          <h1>
+            Profile information
+            <!-- <small>Information must be real and accurate</small> -->
+          </h1>
+        </section>
         <div class="container">
-            <div class="row account_over_view" style="display:none;"></div>
-            <div class="row referal_data" style="display:none;"></div>
-            <div class="row leave_a_ticket" style="display:none;"></div>
-            <div class="row tracking" style="display:none;"> </div>
-            <div class="row profile" style="display:none;"> </div>
-            <div id="full_campaing_list">
+
+
           <!-- Content Header (Page header) -->
-          <section class="content-header">
-                    <?php  if($check){ ?>
-            <div class="row">
-              <div class="col-md-12 topmdcol desktopV">
-                  <div class="navbar-custom-text">Save VAT!
-              As you registered as a European community member, we need your VAT registration number (individual or company) in order to charge you without tax. You can enter it <a href="https://share.hsforms.com/1a7eGOYjzTwKFGqfFPRPqUw2nk9q" target="_BLANK">here</a>, register from a different country, or leave this for later, where you will be able to edit your references at the time of doing a payment.
-                </div>  
-              </div>
-            </div>
-        <?php } ?>            
-            <h1>
-              Profile information
-              <small>Information must be real and accurate</small>
-            </h1>
-          </section>
-
-          <div class="profile_data">
-
+          
 
           <!-- Main content -->
           <section class="content">
+          <?php  if($check){ ?>
+          <div class="row">
+            <div class="col-md-12 topmdcol desktopV">
+                <div class="navbar-custom-text">Save VAT!
+            As you registered as a European community member, we need your VAT registration number (individual or company) in order to charge you without tax. You can enter it <a href="https://share.hsforms.com/1a7eGOYjzTwKFGqfFPRPqUw2nk9q" target="_BLANK">here</a>, register from a different country, or leave this for later, where you will be able to edit your references at the time of doing a payment.
+              </div>  
+            </div>
+          </div>
+          <?php } ?>
 
           <div class="row">
 
@@ -137,176 +196,184 @@ $check = isEU(strtoupper($p['country']));
                 <div class="box-header with-border">
                   <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Update profile info</h3>
                 </div>
-                <form class="profile_change_form" method="post">
-                <input type="hidden" name="profile_data" class="form-control" value = "Profile">
+                <form action="account_profile.php" method=post>
                 <div class="box-body">
-                <div id ="Show_profile_error_message"></div>
                 <?
-                 if(!empty($_POST)){
-                  $profile_data = $_POST['profile_data'];
-if (!empty($profile_data) || $profile_data  == 'profile_data') {
-  $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($q['id']);
-  $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
-  mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json', `hs_id` = '$checkCreateUpdateHubspotAccount->vid' WHERE `mydsp_user_id`='$q[id]'");
-  $f_name = htmlspecialchars($_REQUEST['f_name'],ENT_QUOTES);
-  $l_name = htmlspecialchars($_REQUEST['l_name'],ENT_QUOTES);
-  $address = htmlspecialchars($_REQUEST['address'],ENT_QUOTES);
-  $city = htmlspecialchars($_REQUEST['city'],ENT_QUOTES);
-  $state = htmlspecialchars($_REQUEST['state'],ENT_QUOTES);
-  $zip = htmlspecialchars($_REQUEST['zip'],ENT_QUOTES);
-  $country = htmlspecialchars($_REQUEST['country'],ENT_QUOTES);
-  $phone = htmlspecialchars($_REQUEST['phone'],ENT_QUOTES);
-  $im_type = htmlspecialchars($_REQUEST['im_type'],ENT_QUOTES);
-  $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
-  if($f_name=='' || $l_name=='' || $address=='' || $city=='' || $state=='' || $zip=='' || $country=='' || $phone=='' || $im_type=='' || $im_id==''){
-    echo '<div class="alert alert-warning alert-dismissable" id = "profile_error_message"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>All fields are mandatory.</p>
-    </div>';
-    } else {
-    echo '<div class="alert alert-success alert-dismissable" id = "profile_error_message"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-check-square-o"></i> Success!</h4>
-    <p>Your profile information has been updated.</p>
-    </div>';
-    mysql_query("UPDATE `users_profile` SET `f_name`='$f_name', `l_name`='$l_name', `address`='$address', `city`='$city', `state`='$state', `zip`='$zip', `country`='$country', `phone`='$phone', `im_type`='$im_type', `im_id`='$im_id' WHERE `username`='$user'");
-$time = time();
-mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Profile changes','Your profile information on myDSP has been successfully updated.','info','$time','1')");
+                  if(!isset($_POST['dosub'])){
+                      $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($user_details['id']);
+                      $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
+                      mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json', `hs_id` = '$checkCreateUpdateHubspotAccount->vid' WHERE `mydsp_user_id`='$user_details[id]'");
+                  }
+                if(isset($_POST['dosub'])){
 
-    $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($q['id']);
-    $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
-    mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json' WHERE `mydsp_user_id`='$q[id]'");
+                $f_name = htmlspecialchars($_REQUEST['f_name'],ENT_QUOTES);
+                $l_name = htmlspecialchars($_REQUEST['l_name'],ENT_QUOTES);
+                $address = htmlspecialchars($_REQUEST['address'],ENT_QUOTES);
+                $city = htmlspecialchars($_REQUEST['city'],ENT_QUOTES);
+                $state = htmlspecialchars($_REQUEST['state'],ENT_QUOTES);
+                $zip = htmlspecialchars($_REQUEST['zip'],ENT_QUOTES);
+                $country = htmlspecialchars($_REQUEST['country'],ENT_QUOTES);
+                $phone = htmlspecialchars($_REQUEST['phone'],ENT_QUOTES);
+                $im_type = htmlspecialchars($_REQUEST['im_type'],ENT_QUOTES);
+                $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
+                $phoneRegex = '/^\+?[0-9]+(?:[\s.-][0-9]+)*$/';
+                
+                if($f_name=='' || $l_name=='' || $address=='' || $city=='' || $state=='' || $zip=='' || $country=='' || $phone=='' || $im_type=='' || $im_id==''){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>All fields are mandatory.</p>
+                </div>';
+                
+                } else {
+                  if(!preg_match($phoneRegex,$phone)){
+                    echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                    <h4><i class="fa fa-warning"></i> Warning!</h4>
+                    <p>Provide a valid phone number</p>
+                    </div>';
 
-        if($q['id']){
-          $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
-           $data['name'] = $user;
-           $data['address_street'] = $address;
-           $data['address_city'] = $city;
-           $data['address_state'] = $state;
-           $data['address_zip'] = $zip;
-           $data['address_country'] = $country;
-           $data['phone'] = $phone;
+                  }else{
+                echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p>Your profile information has been updated.</p>
+                    </div>';
+					mysql_query("UPDATE `users_profile` SET `f_name`='$f_name', `l_name`='$l_name', `address`='$address', `city`='$city', `state`='$state', `zip`='$zip', `country`='$country', `phone`='$phone', `im_type`='$im_type', `im_id`='$im_id' WHERE `username`='$user'");
+				}
+                
+				$time = time();
+				mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Profile changes','Your profile information on myDSP has been successfully updated.','info','$time','1')");
 
-           if($im_type == 'Skype'){
-            $data['skype_id'] = $im_id;
-           }elseif($im_type == 'MSN'){
-            $data['msn_id'] = $im_id;
-           }elseif($im_type == 'Yahoo'){
-            $data['yahoo_id'] = $im_id;
-           }elseif($im_type == 'Icq'){
-            $data['icq_id'] = $im_id;
-           }elseif($im_type == 'AIM'){
-            $data['aim_id'] = $im_id;
-           }
-           
-           
-          $yeesshhToken  =  creatToken();
-          $eurreekkaaToken  =  creatTokenEurreekka();
+                $checkCreateUpdateHubspotAccount = checkCreateUpdateHubspotAccount($user_details['id']);
+                $c_u_json = json_encode($checkCreateUpdateHubspotAccount);
+                mysql_query("UPDATE `user_platform_mapping` SET `hs_response` = '$c_u_json' WHERE `mydsp_user_id`='$user_details[id]'");
 
-          $file = fopen('signle_signin.log', 'a');
+                    if($user_details['id']){
+                      $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
+                       $data['name'] = $user;
+                       $data['address_street'] = $address;
+                       $data['address_city'] = $city;
+                       $data['address_state'] = $state;
+                       $data['address_zip'] = $zip;
+                       $data['address_country'] = $country;
+                       $data['phone'] = $phone;
 
-          $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($q[email]),array());              
-          if($findUserYesshh->status == "OK"){
-            $yesshhID = key((array)$findUserYesshh->response);
-          }
+                       if($im_type == 'Skype'){
+                        $data['skype_id'] = $im_id;
+                       }elseif($im_type == 'MSN'){
+                        $data['msn_id'] = $im_id;
+                       }elseif($im_type == 'Yahoo'){
+                        $data['yahoo_id'] = $im_id;
+                       }elseif($im_type == 'Icq'){
+                        $data['icq_id'] = $im_id;
+                       }elseif($im_type == 'AIM'){
+                        $data['aim_id'] = $im_id;
+                       }
+                       
+                       
+                      $yeesshhToken  =  creatToken();
+                      $eurreekkaaToken  =  creatTokenEurreekka();
 
-          $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($q[email]),array());
-          if($findUserEurreekkaa->status == "OK"){
-            $eurreekkaaID = key((array)$findUserEurreekkaa->response);
-          }
+                      $file = fopen('signle_signin.log', 'a');
 
+                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($user_details[email]),array());
+                      if($findUserYesshh->status == "OK"){
+                        $yesshhID = key((array)$findUserYesshh->response);
+                      }
 
-          if($yesshhID){
-            $userYesshh = httpPut("https://login.yeesshh.com/admin/api/Advertiser/$yesshhID?token=$yeesshhToken",$data);     
-            $yesshhID = $userYesshh->response->updated[0]; 
-            if($yesshhID){
-              fwrite($file, "/n/n/n  ________________ ".date('Y-m-d h:i:s')."_________________YEEESSSHHHH_UPDATE__________________ /n");
-              fwrite($file, "_________________INPUT_STARTS_________________ /n");
-              fwrite($file, print_r($data,1));
-              fwrite($file, "_________________INPUT_ENDS__________________ /n");
-              fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
-              fwrite($file, print_r($userYesshh,1));
-            }
-            
-          }
-          if($eurreekkaaID){
-            $usereurreekkaa = httpPut("https://login.eureekkaa.com/admin/api/Advertiser/$eurreekkaaID?token=$eurreekkaaToken",$data);
-            $eurreekkaaID = $usereurreekkaa->response->updated[0];
-            if($eurreekkaaID){
-              fwrite($file, " ________________ ".date('Y-m-d h:i:s')."_________________EUURREEKKAA_UPDATE__________________ /n");
-              fwrite($file, "_________________INPUT_STARTS_________________ /n");
-              fwrite($file, print_r($data,1));
-              fwrite($file, "_________________INPUT_ENDS__________________ /n");
-              fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
-              fwrite($file, print_r($usereurreekkaa,1));
-            }
-          }
+                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($user_details[email]),array());
+                      if($findUserEurreekkaa->status == "OK"){
+                        $eurreekkaaID = key((array)$findUserEurreekkaa->response);
+                      }
+ 
 
-          fclose($file);
+                      if($yesshhID){
+                        $userYesshh = httpPut("https://login.yeesshh.com/admin/api/Advertiser/$yesshhID?token=$yeesshhToken",$data);     
+                        $yesshhID = $userYesshh->response->updated[0]; 
+                        if($yesshhID){
+                          fwrite($file, "/n/n/n  ________________ ".date('Y-m-d h:i:s')."_________________YEEESSSHHHH_UPDATE__________________ /n");
+                          fwrite($file, "_________________INPUT_STARTS_________________ /n");
+                          fwrite($file, print_r($data,1));
+                          fwrite($file, "_________________INPUT_ENDS__________________ /n");
+                          fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
+                          fwrite($file, print_r($userYesshh,1));
+                        }
+                        
+                      }
 
-        }
+                      if($eurreekkaaID){
+                        $usereurreekkaa = httpPut("https://login.eureekkaa.com/admin/api/Advertiser/$eurreekkaaID?token=$eurreekkaaToken",$data);
+                        $eurreekkaaID = $usereurreekkaa->response->updated[0];
+                        if($eurreekkaaID){
+                          fwrite($file, " ________________ ".date('Y-m-d h:i:s')."_________________EUURREEKKAA_UPDATE__________________ /n");
+                          fwrite($file, "_________________INPUT_STARTS_________________ /n");
+                          fwrite($file, print_r($data,1));
+                          fwrite($file, "_________________INPUT_ENDS__________________ /n");
+                          fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
+                          fwrite($file, print_r($usereurreekkaa,1));
+                        }
+                      }
 
-    }
+                      fclose($file);
 
-  
-} 
+                    }
 
-
-                 }
+                }
+                
+                }
                 ?>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>Full name :</label>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <input type="text" name="f_name" class="form-control" placeholder="First name" value="<?=($_REQUEST['f_name']!=''?$_REQUEST['f_name']:$p[f_name]);?>">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <input type="text" name="l_name" class="form-control" placeholder="Last name" value="<?=($_REQUEST['l_name']!=''?$_REQUEST['l_name']:$p[l_name]);?>">
                 </div>
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>Street address :</label>
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-4">
                 <input type="text" name="address" class="form-control" placeholder="Street address" value="<?=($_REQUEST['address']!=''?$_REQUEST['address']:$p[address]);?>">
                 </div>
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>City :</label>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <input type="text" name="city" class="form-control" placeholder="City" value="<?=($_REQUEST['city']!=''?$_REQUEST['city']:$p[city]);?>">
                 </div>
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>State :</label>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <input type="text" name="state" class="form-control" placeholder="State" value="<?=($_REQUEST['state']!=''?$_REQUEST['state']:$p[state]);?>">
                 </div>
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>ZIP / Postal code :</label>
                 </div>
-                <div class="col-md-2">
+                <div class="col-md-4">
                 <input type="text" name="zip" class="form-control" placeholder="ZIP" value="<?=($_REQUEST['zip']!=''?$_REQUEST['zip']:$p[zip]);?>">
                 </div>
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>Country :</label>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <select name="country" id="country" class="form-control">
 
                           <option value="af" <?php if($p['country'] == "af"){ echo "selected"; }?> >Afghanistan</option>
@@ -808,7 +875,7 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>Phone number :</label>
                 </div>
                 <div class="col-md-4">
@@ -817,10 +884,10 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
                 </div>
                 
                 <div class="row form-group">
-                <div class="col-md-3 cmntext">
+                <div class="col-md-4 cmntext">
                 <label>IM :</label>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <select name="im_type" class="form-control select2">
                 <option <? if($_REQUEST['im_type']=='Telegram'){ echo 'selected'; } if($_REQUEST['im_type']=='' && $p[im_type]=='Telegram'){ echo 'selected'; } ?> value="Telegram">Telegram</option>
                 <option <? if($_REQUEST['im_type']=='Wechat'){ echo 'selected'; } if($_REQUEST['im_type']=='' && $p[im_type]=='Wechat'){ echo 'selected'; } ?> value="Wechat">Wechat</option>
@@ -836,14 +903,14 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
 
                 </select>                
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4">
                 <input type="text" name="im_id" class="form-control" placeholder="IM contact" value="<?=($_REQUEST['im_id']!=''?$_REQUEST['im_id']:$p[im_id]);?>">
                 </div>
                 </div>
                 
 				</div>
 				<div class="box-footer" align=right>
-        <button type="submit" name="dosub" class="btn btn-danger Change_profile_data">Save changes</button>
+					<button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
 				</div>
 				</form>
               </div>
@@ -856,118 +923,148 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
                   <h3 class="box-title"><i class="fa fa-lock fa-fw"></i> Change your password</h3>
                 </div>
                 <div class="box-body">
-                <div id ="Show_profile_error_message2"></div>
                 <?
-if(!empty($_POST)){
-  $password_hidden_value = $_POST['password_hidden_value'];
-  if (!empty($password_hidden_value || $password_hidden_value == 'password_former')) {
-    $opass = htmlspecialchars($_REQUEST['opass'],ENT_QUOTES);
-    $npass = htmlspecialchars($_REQUEST['npass'],ENT_QUOTES);
-    $npass2 = htmlspecialchars($_REQUEST['npass2'],ENT_QUOTES);
-    
-    if($opass==''){
-    echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>Old password can not be blank.</p>
-    </div>';
-    } else if($npass==''){
-    echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>New password can not be blank.</p>
-    </div>';
-    } else if($npass2==''){
-    echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>You have to retype the new password.</p>
-    </div>';
-    } else if($opass!=$q[password]){
-    echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>Incorrect old password.</p>
-    </div>';
-    } else if($npass!=$npass2){
-    echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-warning"></i> Warning!</h4>
-    <p>New password does not match.</p>
-    </div>';
-    } else {
-    echo '<div class="alert alert-success alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-    <h4><i class="fa fa-check-square-o"></i> Success!</h4>
-    <p>Your password has been updated.</p>
-    </div>';
-    mysql_query("UPDATE `users` SET `password`='$npass' WHERE `username`='$user'");
-$time = time();
-mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Password change','The password of your myDSP account has been changed.','warning','$time','1')");
+                if(isset($_POST['dosub2'])){
 
-        if($q['id']){
-          $data['name'] = $q['username'];
-          $data['email'] = $q['email'];
-          $data['login'] = $q['username'];
-          $data['type'] = "DIRECT";
-          $data['read_only'] = false;
-          $data['password'] = $npass;
-          $data['password_repeat'] = $npass2; 
-                              
-        
-          $yeesshhToken  =  creatToken();
-          $eurreekkaaToken  =  creatTokenEurreekka();
+                $opass = htmlspecialchars($_REQUEST['opass'],ENT_QUOTES);
+                $npass = htmlspecialchars($_REQUEST['npass'],ENT_QUOTES);
+                $npass2 = htmlspecialchars($_REQUEST['npass2'],ENT_QUOTES);
 
-          $file = fopen('logs/signle_signin.log', 'a');
+                $uppercase = preg_match('@[A-Z]@', $npass);
+                $lowercase = preg_match('@[a-z]@', $npass);
+                $number    = preg_match('@[0-9]@', $npass);
+                $specialChars = preg_match('@[^\w]@', $npass);
 
-          $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($q[email]),array());              
-          if($findUserYesshh->status == "OK"){
-            $yesshhID = key((array)$findUserYesshh->response);
-          }
+                
+                if($opass==''){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Old password can not be blank.</p>
+                </div>';
+                } else if($npass==''){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>New password can not be blank.</p>
+                </div>';
+                } else if($npass2==''){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>You have to retype the new password.</p>
+                </div>';
+                } else if($opass!=$user_details[password]){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>Incorrect old password.</p>
+                </div>';
+                } else if($npass!=$npass2){
+                echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-warning"></i> Warning!</h4>
+                <p>New password does not match.</p>
+                </div>';
+                }else if(!$uppercase || !$lowercase || !$number || !$specialChars || strlen($npass) < 8 ) {
 
-          $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($q[email]),array());
-          if($findUserEurreekkaa->status == "OK"){
-            $eurreekkaaID = key((array)$findUserEurreekkaa->response);
-          }
-
-
-          if($yesshhID){
-            $userYesshh = httpPut("https://login.yeesshh.com/admin/api/Advertiser/$yesshhID?token=$yeesshhToken",$data);    
-            $yesshhID = $userYesshh->response->updated[0]; 
-            if($yesshhID){
-              fwrite($file, "/n/n/n  ________________ ".date('Y-m-d h:i:s')."_________________YEEESSSHHHH_UPDATE__________________ /n");
-              fwrite($file, "_________________INPUT_STARTS_________________ /n");
-              fwrite($file, print_r($data,1));
-              fwrite($file, "_________________INPUT_ENDS__________________ /n");
-              fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
-              fwrite($file, print_r($userYesshh,1));
-            }
-            
-          }
-
-          if($eurreekkaaID){
-            $usereurreekkaa = httpPut("https://login.eureekkaa.com/admin/api/Advertiser/$eurreekkaaID?token=$eurreekkaaToken",$data);
-            $eurreekkaaID = $usereurreekkaa->response->updated[0];
-            if($eurreekkaaID){
-              fwrite($file, " ________________ ".date('Y-m-d h:i:s')."_________________EUURREEKKAA_UPDATE__________________ /n");
-              fwrite($file, "_________________INPUT_STARTS_________________ /n");
-              fwrite($file, print_r($data,1));
-              fwrite($file, "_________________INPUT_ENDS__________________ /n");
-              fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
-              fwrite($file, print_r($usereurreekkaa,1));
-            }
-          }
-
-          fclose($file);
-        }
-    }
-  } 
-  
-
-
-
-};
-
-
-?>
+                  echo '<div class="alert alert-warning alert-dismissable">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">
+                    &times;
+                    </button>
+                    <h4><i class="fa fa-warning"></i> Error!</h4> Password should be at least 8 characters in length and should include at least one upper case letter, one number, and one special character.</div>'; 
+      
+              } else {
               
 
-              <form name="password_change_form"  class="password_change_form" method="post">
-          <input type="hidden" name="password_hidden_value" value ="password_former">
+                    if($user_details['id']){
+                      $data['name'] = $user_details['username'];
+                      $data['email'] = $user_details['email'];
+                      $data['login'] = $user_details['username'];
+                      // $data['type'] = "DIRECT";
+                      $data['read_only'] = false;
+                      $data['password'] = $npass;
+                      $data['password_repeat'] = $npass2; 
+
+                       $validationError = '';
+                                          
+                    
+                      $yeesshhToken  =  creatToken();
+                      $eurreekkaaToken  =  creatTokenEurreekka();
+
+                      $file = fopen('logs/signle_signin.log', 'a');
+
+                      $findUserYesshh = httpGet("https://login.yeesshh.com/admin/api/Advertiser?token=$yeesshhToken&filters=search:".urlencode($user_details[email]),array());
+                      if($findUserYesshh->status == "OK"){
+                        $yesshhID = key((array)$findUserYesshh->response);
+                      }
+
+                      $findUserEurreekkaa = httpGet("https://login.eureekkaa.com/admin/api/Advertiser?token=$eurreekkaaToken&filters=search:".urlencode($user_details[email]),array());
+                      if($findUserEurreekkaa->status == "OK"){
+                        $eurreekkaaID = key((array)$findUserEurreekkaa->response);
+                      }
+ 
+
+                      if($yesshhID){
+                        $userYesshh = httpPut("https://login.yeesshh.com/admin/api/Advertiser/$yesshhID?token=$yeesshhToken",$data);    
+
+                         if($userYesshh->status == 'Error'){
+                          $validationError = $userYesshh->message;   
+                        }else{
+                          $yesshhID = $userYesshh->response->updated[0]; 
+                          if($yesshhID){
+                            fwrite($file, "/n/n/n  ________________ ".date('Y-m-d h:i:s')."_________________YEEESSSHHHH_UPDATE__________________ /n");
+                            fwrite($file, "_________________INPUT_STARTS_________________ /n");
+                            fwrite($file, print_r($data,1));
+                            fwrite($file, "_________________INPUT_ENDS__________________ /n");
+                            fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
+                            fwrite($file, print_r($userYesshh,1));
+                          }
+                        }
+                      }
+
+                      if($eurreekkaaID){
+                        $usereurreekkaa = httpPut("https://login.eureekkaa.com/admin/api/Advertiser/$eurreekkaaID?token=$eurreekkaaToken",$data);
+
+                        if($usereurreekkaa->status == 'Error'){
+                          $validationError = $usereurreekkaa->message;   
+                        }else{
+                          $eurreekkaaID = $usereurreekkaa->response->updated[0];
+                          if($eurreekkaaID){
+                            fwrite($file, " ________________ ".date('Y-m-d h:i:s')."_________________EUURREEKKAA_UPDATE__________________ /n");
+                            fwrite($file, "_________________INPUT_STARTS_________________ /n");
+                            fwrite($file, print_r($data,1));
+                            fwrite($file, "_________________INPUT_ENDS__________________ /n");
+                            fwrite($file, "_________________RESPONSE_STARTS__________________ /n");
+                            fwrite($file, print_r($usereurreekkaa,1));
+                          }
+                        }
+                      }
+
+                      fclose($file);
+                    }
+
+                    if(!$validationError){
+                        $user_id = $user_details['id'];
+                        if(isset($user_id)){
+                            $deleteeurrekka = mysql_query("delete FROM  `eurreka_outh_tokens` WHERE `user_id`='$user_id' ");
+                            $deleteyeesshh = mysql_query("delete FROM  `yessh_outh_tokens` WHERE `user_id`='$user_id' ");
+                        }
+
+                        echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p>Your password has been updated.</p>
+                </div>';
+                        mysql_query("UPDATE `users` SET `password`='$npass' WHERE `username`='$user'");
+                        $time = time();
+                        mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Password change','The password of your myDSP account has been changed.','warning','$time','1')");
+                    }else{
+                             echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                      <h4><i class="fa fa-warning"></i> Warning!</h4>
+                      <p>'.$validationError.'</p>
+                      </div>';
+                    }
+                }
+                
+                }
+                ?>
+
+					<form method=post action="account_profile.php">
 		                <div class="row form-group">
 		                <div class="col-md-12">
 							<input type="password" class="form-control" placeholder="Old password" name="opass">
@@ -985,7 +1082,7 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
 						</div>
 		                <div class="row form-group">
 		                <div class="col-md-12" align=right>
-                    <button type="submit" name="dosub2" class="btn btn-danger submit_passowrd">Save password</button>
+							<button type="submit" name="dosub2" class="btn btn-danger">Save password</button>
 						</div>
 						</div>
 					</form>
@@ -1000,9 +1097,8 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
 
 
           </section><!-- /.content -->
-          </div><!-- /.content-wrapper -->
         </div><!-- /.container -->
-        </div><!-- ./wrapper -->
+
       </div><!-- /.content-wrapper -->
       <footer class="main-footer">
         <div class="container">
@@ -1012,16 +1108,11 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
     </div><!-- ./wrapper -->
 
     <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
-    <script type="text/javascript" src="wizard-v2/js/popper.min.js"></script>
-    <script type="text/javascript" src="wizard-v2/js/bootstrap.min.js"></script>
     <script src="bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
     <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
     <script src='plugins/fastclick/fastclick.min.js'></script>
     <script src="dist/js/app.min.js" type="text/javascript"></script>	
 	<script src="http://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/select2.min.js"></script>
-    <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/v2.js"></script>
-    <script type="text/javascript" src="https://platform.yeesshh.com/common_menu_migrationfile.js"></script>
-    <script type="text/javascript" src="wizard-v2/js/custom.js"></script>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript" >
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
