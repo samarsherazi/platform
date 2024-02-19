@@ -51,7 +51,7 @@
                         <span>Leave a Ticket</span>
                     </a>
                 </li>
-                <li id="profile" ><a href="JavaScript:void(0);" class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Profile">
+                <li id="profile" <?php echo isset($is_account_profile_page) && $is_account_profile_page ? 'class="active"' : ''; ?>><a href="JavaScript:void(0);" class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Profile">
                     <svg width="19" height="21" viewBox="0 0 19 21" fill="none" xmlns="https://www.w3.org/2000/svg">
                         <path d="M17.6667 19.75V17.6667C17.6667 16.5616 17.2277 15.5018 16.4463 14.7204C15.6649 13.939 14.6051 13.5 13.5 13.5H5.16667C4.0616 13.5 3.00179 13.939 2.22039 14.7204C1.43899 15.5018 1 16.5616 1 17.6667V19.75" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M9.33268 9.33333C11.6339 9.33333 13.4993 7.46785 13.4993 5.16667C13.4993 2.86548 11.6339 1 9.33268 1C7.0315 1 5.16602 2.86548 5.16602 5.16667C5.16602 7.46785 7.0315 9.33333 9.33268 9.33333Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

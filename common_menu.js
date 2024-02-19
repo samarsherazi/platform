@@ -161,6 +161,9 @@ $('#leave_a_ticket').click(function () {
 });
 
 $('#profile').click(function () {
+  if ($('#profile').hasClass('active')) {
+    return;
+  }
   $('.profile').show();
   $('.leave_a_ticket').hide();
   $('#full_campaing_list').hide();
@@ -177,8 +180,10 @@ $('#profile').click(function () {
   $.ajax({
     url: 'account_profile.php',
     success: function (data) {
+      // Important to not duplicate data
+      $('.profile_data').remove();
       data = $(data).find('.profile_data');
-      $('.profile').append().html(data);
+      $('.row.profile').html(data);
       $('.profile_data').wrapAll("<div class='col-md-12' />");
     }
   });

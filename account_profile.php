@@ -17,6 +17,7 @@ function isEU($countrycode) {
 }
 
 $check = isEU(strtoupper($p['country']));
+$is_account_profile_page = true;
 ?><!DOCTYPE html>
 <html>
   <head>
@@ -31,6 +32,7 @@ $check = isEU(strtoupper($p['country']));
 	<link rel="icon" type="image/png" href="images/favicon.png">
 	<link href="http://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/css/select2.css" rel="stylesheet" />
 	<link href="css/select2.css" rel="stylesheet"/>
+    <link href="css/front-style.css" rel="stylesheet" />
     <link href="wizard-v2/css/custom-test-10102022.css" rel="stylesheet" />
     <!--[if lt IE 9]>
         <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
@@ -91,7 +93,8 @@ $check = isEU(strtoupper($p['country']));
   <img src="" style="width:0px;height:0px;position:absolute;top:-10px;left:-10px;" id="imgscript">
   <? //require_once 'common_menu.php'; ?>
     <div class="wrapper">
-
+  <?php require_once 'common_menu.php'; ?>
+        <div class="rgtsidecontent">
 <?// require_once 'account_menu.php'; ?>
 
   <? require_once 'global_menu.php'  ;?>
@@ -107,24 +110,35 @@ $check = isEU(strtoupper($p['country']));
             <div class="row profile" style="display:none;"> </div>
             <div id="full_campaing_list">
           <!-- Content Header (Page header) -->
-          <section class="content-header">
-                    <?php  if($check){ ?>
-            <div class="row">
-              <div class="col-md-12 topmdcol desktopV">
-                  <div class="navbar-custom-text">Save VAT!
-              As you registered as a European community member, we need your VAT registration number (individual or company) in order to charge you without tax. You can enter it <a href="https://share.hsforms.com/1a7eGOYjzTwKFGqfFPRPqUw2nk9q" target="_BLANK">here</a>, register from a different country, or leave this for later, where you will be able to edit your references at the time of doing a payment.
-                </div>
-              </div>
-            </div>
-        <?php } ?>
-            <h1>
-              Profile information
-              <small>Information must be real and accurate</small>
-            </h1>
-          </section>
+                <?php if ($check) { ?>
+                    <section class="content-header">
+                        <div class="row">
+                            <div class="col-md-12 topmdcol desktopV">
+                                <div class="navbar-custom-text">Save VAT!
+                                    As you registered as a European community member, we need your VAT registration
+                                    number (individual or company) in order to charge you without tax. You can enter it
+                                    <a href="https://share.hsforms.com/1a7eGOYjzTwKFGqfFPRPqUw2nk9q" target="_BLANK">here</a>,
+                                    register from a different country, or leave this for later, where you will be able
+                                    to edit your references at the time of doing a payment.
+                                </div>
+                            </div>
+                        </div>
+                        <h1>
+                            Profile information
+                            <small>Information must be real and accurate</small>
+                        </h1>
+                    </section>
+                <?php } ?>
 
           <div class="profile_data">
-
+              <?php if (!$check) { ?>
+                  <section class="content-header">
+                      <h1>
+                          Profile information
+                          <small>Information must be real and accurate</small>
+                      </h1>
+                  </section>
+              <?php } ?>
 
           <!-- Main content -->
           <section class="content">
@@ -1004,11 +1018,12 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
         </div><!-- /.container -->
         </div><!-- ./wrapper -->
       </div><!-- /.content-wrapper -->
-      <footer class="main-footer">
+      <footer class="main-footer footer-static">
         <div class="container">
 	        Copyright protected &copy; 2010-<?=date("Y");?> <b>Yeesshh Ltd.</b> All rights reserved.
         </div><!-- /.container -->
       </footer>
+    </div>
     </div><!-- ./wrapper -->
 
     <script src="plugins/jQuery/jQuery-2.1.4.min.js"></script>
@@ -1022,6 +1037,7 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
     <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/v2.js"></script>
     <script type="text/javascript" src="https://platform.yeesshh.com/common_menu_migrationfile.js"></script>
     <script type="text/javascript" src="wizard-v2/js/custom.js"></script>
+    <script type="text/javascript" src="common_menu.js"></script>
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript" >
    (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
