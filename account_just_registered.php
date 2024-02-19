@@ -1,17 +1,10 @@
 <?php
-ini_set('display_errors', 1); ini_set('display_startup_errors', 1); error_reporting(E_ALL); 
 require_once 'config.php';
-require_once 'function.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-
-if($q['id']=='') { header('location: logout.php'); die(); }
-//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: logout.php'); die(); }
-if($q['status']=='Banned') { header('location: logout.php'); die(); }
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
 ?><!DOCTYPE html>
 <html>

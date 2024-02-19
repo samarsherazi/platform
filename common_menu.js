@@ -175,7 +175,7 @@ $('#profile').click(function () {
   $('#account_over_view').removeClass('active');
   $('#wizard').removeClass('active');
   $.ajax({
-    url: 'account_profile2.php',
+    url: 'account_profile.php',
     success: function (data) {
       data = $(data).find('.profile_data');
       $('.profile').append().html(data);
@@ -224,7 +224,7 @@ $(document).on("click",".Change_profile_data",function(e) {
   var resP =  $(".profile_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile2.php",
+    url: "account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
@@ -242,7 +242,7 @@ $(document).on("click",".submit_passowrd",function(e) {
   var resP =  $(".password_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile2.php",
+    url: "account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
