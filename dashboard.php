@@ -1,47 +1,28 @@
-<?
-header('Cache-Control: no cache'); 
-session_cache_limiter('private_no_expire'); 
+<?php
+header('Cache-Control: no cache');
+session_cache_limiter('private_no_expire');
 session_start();
 
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-require_once 'config.php';
-require_once 'function.php';
-
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php?s=10'); die(); }
-
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
 setcookie("FirstPop",null,-1,"/",".yeesshh.com");
-
 setcookie("ForceCampaign",null,-1,"/",".yeesshh.com");
-
-$user = base64_decode($_COOKIE['PuTlogged']);
-
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username` = '$user' LIMIT 1"));
-
-
-//if($_SERVER['REMOTE_ADDR'] == '51.178.249.191'){
-    if($q["usertype"]!="admin" && $q["myDSP"]!="1"){
-        //header("Location: https://platform.yeesshh.com/get-premium.php", true, 307 ); // 307 is temporary redirect
-        //exit;
-    }
-//}
-//Get the advertiser_id that will be used in $ Funds link in the common_munue
 
 $isMyDSP = $q["myDSP"];
 $isVipLink = $isMyDSP ;
 
-
 $platform_advertiser_id = NULL;
 $getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
-
 if (mysql_num_rows($getAdvertiserId) > 0) {
- 
     $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
     $platform_advertiser_id = $getPlatform_id['platform_user_id'];
 }
-
-//
-
 
 $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = ".$q["id"]." and platform_name = 'my.yeesshh'");
 if(mysql_num_rows($getAdvertiserId) > 0){
@@ -56,7 +37,7 @@ if(mysql_num_rows($getAdvertiserId) > 0){
                $YessshhCampaigns = "exist";
          }
      }
- }
+}
     // if($q["myDSP"]=="0")
 		// {
 		// 		$platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
@@ -80,12 +61,6 @@ $p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `usernam
 $yeesshcampigns = mysql_fetch_assoc(mysql_query("SELECT * FROM `user_platform_mapping` WHERE `mydsp_user_id` ='$q[id]'  AND `platform_name` = 'my.yeesshh' LIMIT 1"));
 
 $erkcampigns = mysql_fetch_assoc(mysql_query("SELECT * FROM `user_platform_mapping` WHERE `mydsp_user_id` ='$q[id]'  AND `platform_name` = 'eureekkaa' LIMIT 1"));
-
-
-if($q["id"]=='') { header('location: logout.php?s=70'); die(); }
-
-
-if($q["status"]=='Banned' || $q["status"]=='Deleted') { header('location: logout.php?s=73'); die(); }
 
           //$getDspCampaign = mysql_query("select * FROM campaigns where username = '".$q["username"]."'");
 
