@@ -352,7 +352,9 @@ if ($user_details['usertype'] !== 'admin') {
 								}		
 								
 								$title_group = ($group=="domain")?"subid":$group;
-								$groupForData = $group;
+                                // Fix group name data
+                                $tmpGroupVal = explode(',', str_replace("`", "", $group));
+								$groupForData = $tmpGroupVal[0];
 							 		if($g=='2') { $extra_column = "<th>Publisher</th>"; }
 								 	
 							}	
@@ -494,11 +496,9 @@ if ($user_details['usertype'] !== 'admin') {
 									$where_pub_url = "publisher";	
 									$val_pub_url = $val_url = $row[$groupForData];	
 								}else{
-									$where_pub_url = (count($where_array) < $max_filters && stripos($where_url, "publisher") === false) ? $where_url .",publisher" : $where_url; 
+									$where_pub_url = (count($where_array) < $max_filters && stripos($where_url, "publisher") === false) ? $where_url .",publisher" : $where_url;
 									$where_url = (count($where_array) < $max_filters && stripos($where_url, $title_group) === false) ? $where_url .",$title_group" : $where_url;
-									$groupVal = explode(',', str_replace("`", "", $groupForData));
-                                    $groupVal = $groupVal[0];
-									$val_pub_url = $val_url = (count($val_array) < $max_filters) ? $val_url .",".$row[$groupVal] : $val_url;
+									$val_pub_url = $val_url = (count($val_array) < $max_filters) ? $val_url .",".$row[$groupForData] : $val_url;
 								}
 
 
