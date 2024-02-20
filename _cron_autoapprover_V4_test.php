@@ -1,0 +1,535 @@
+<?php
+
+error_reporting(1);
+
+// date_default_timezone_set('America/Los_Angeles');
+set_time_limit(1200);
+
+class AutoApproverV4
+{
+
+    private $host = "192.168.0.3";
+    private $userName = "pads_popeyeads_web";
+    private $password = "p0p3y3ads";
+    private $dbName = "popeyeads_web_db";
+    
+    private $link;
+    private $pendingCampaigns;
+    private $approvedCampaigns=[];
+    private $declinedCampaigns=[];
+
+    private $secondStageApprovedCampaigns;
+    private $secondStageDeclinedCampaigns;
+
+    private $thirdStageApprovedCampaigns;
+    private $thirdStageDeclinedCampaigns;
+
+  
+
+    private $newOffersUrl = 'https://staging.yeesshh.com/admin/api/OfferNew/?version=4&userToken=A69WJAnAwX8dmX5p&range=0-10' ;
+    private $advertiserPaymentUrl = 'https://staging.yeesshh.com/admin/api/AdvertiserTransaction/?version=4&userToken=A69WJAnAwX8dmX5p&range=0-10&filters=advertiser:';
+
+   
+    /*
+     Divided into 3 parts:
+
+     Part 1: In the initial stage, we correlate users with the advertiser_ids obtained from the $newOffersUrl.
+     Subsequently, we verify the presence of any active projects associated with those advertisers and approve the corresponding campaigns.
+
+     Part 2: Moving to the second stage, we examine the campaigns that were declined in the first stage to verify whether
+     their advertiser_ids have approved payments.
+     This information is retrieved from the $advertiserPaymentUrl for each advertiser.
+
+     Part 3: Advancing to the third stage, we try-out the campaigns previously declined in the second stage to determine if
+     their advertiser_ids have PAYPAL or BANKWIRE payments via the $transactionApiUrl.
+  */
+    public function __construct()
+    {
+        $this->connectToDb();
+        $this->fetchPendingCampaigns();
+        $this->checkCampaignsFirstStage();
+        $this->checkCampaignsSecondAndThirdStage();
+       // $this->checkCampaignsThirdStage();
+        $this->approveCampaigns();
+    }
+
+    public function connectToDb()
+    {
+        $this->link = new mysqli("$this->host", "$this->userName", "$this->password", "$this->dbName") or die('Can not connect.');
+    }
+
+    function writeLog($content)
+    {
+        $logFilePath = "logfile.txt";
+
+        // Check if the log file exists, if not, create it
+        if (!file_exists($logFilePath)) {
+            $logFile = fopen($logFilePath, "w") or die("Unable to create log file!");
+            fclose($logFile);
+        }
+
+        // Append content to the log file
+        file_put_contents($logFilePath, $content . PHP_EOL, FILE_APPEND);
+    }
+
+    public function fetchPendingCampaigns()
+    {
+        $curl_session = curl_init();
+
+        curl_setopt($curl_session, CURLOPT_URL, $this->newOffersUrl);
+        curl_setopt($curl_session, CURLOPT_RETURNTRANSFER, 1);
+
+        //this must  be commented out in production(removed SSL verifier)
+        curl_setopt($curl_session, CURLOPT_SSL_VERIFYPEER, false);
+        curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
+        curl_setopt($curl_session, CURLOPT_TIMEOUT, 60);
+        curl_setopt($curl_session, CURLOPT_CONNECTTIMEOUT, 20);
+        //
+
+        $response = curl_exec($curl_session);
+
+        if (curl_errno($curl_session)) {
+            echo 'Curl error: ' . curl_error($curl_session);
+        }
+
+        curl_close($curl_session);
+        $this->pendingCampaigns = [];
+
+        //echo ($response);
+        $count = 0;
+
+
+      
+
+        $arr = json_decode($response, TRUE);
+
+
+
+       // exit();
+
+        foreach ($arr["response"]["rows"] as $record) {
+            $count++;
+
+
+            $adArray = $record["Ad"]["value"];
+
+          
+            foreach ($adArray as $adKeyValue => $adDetails) {
+                // Access the approval status for the current ad
+                $approvalStatus = $adDetails["approval_status"];
+        
+                // Check if the approval status is "APPROVED"
+                if ($approvalStatus !== "APPROVED") {
+                    $this->pendingCampaigns[] = [
+                        'row_number' => $count,
+                        'advertiser_id' => $record["advertiser_id"],
+                        'campaign_name' => $record["name"],
+                        'campaign_id' => $record["id"],
+                        "adKeyValue" => $adKeyValue
+                        //'advertiser_id'=>$record["id"]
+                    ];
+                } else {
+                    
+                }
+            }
+        //    / var_dump($this->pendingCampaigns);
+           
+
+            // $this->pendingCampaigns[] = [
+            //     'row_number' => $count,
+            //     'advertiser_id' => $record["advertiser_id"],
+            //     'campaign_name' => $record["name"],
+            //     'campaign_id' => $record["id"],
+            //     //'advertiser_id'=>$record["id"]
+            // ];
+        }
+      
+    }
+
+    //pending campigns will be checked for approval
+    public function checkCampaignsFirstStage()
+    {
+        $pendingCampaigns = $this->pendingCampaigns;
+        $count = 0;
+
+
+       //// $this->writeLog('----------------------User mapping + first stage------------------');
+        echo '<h1>----------------------User mapping + first stage------------------</h1>';
+
+       // $this->writeLog('Total number of campaigns are  ' . count($this->pendingCampaigns));
+        echo 'Total number of PENDING campaigns are  ' . count($this->pendingCampaigns) . '<br>';
+
+       // $this->writeLog('-----------------------------------------------------------');
+        echo '<h1>-----------------------------------------------------------</h1>';
+
+        foreach ($pendingCampaigns as $pendingCampaign) {
+            $query = "SELECT * FROM `user_platform_mapping` WHERE platform_user_id = '{$pendingCampaign['advertiser_id']}' AND platform_name = 'my.yeesshh'";
+            $result = $this->link->query($query);
+            $row = $result->fetch_assoc();
+            $count++;
+
+
+        
+            // get the username from the users table
+            if ($row) {
+                $logMessage = $count . ' .advertiser_id is ' . $pendingCampaign['advertiser_id'] . '  and mydsp_user_id is' . $row["mydsp_user_id"];
+               // $this->writeLog($logMessage);
+                echo $logMessage . '<br>';
+            } else {
+                $logMessage = $count . ' .advertiser_user_id ' . $pendingCampaign['advertiser_id'] . ' project not found';
+               // $this->writeLog($logMessage);
+                echo $logMessage . '<br>';
+            }
+
+            if ($row["mydsp_user_id"] != 0) {
+                $query2 = "SELECT * fROM users WHERE id={$row["mydsp_user_id"]} ";
+
+                $result2 = $this->link->query($query2);
+                $row2 = $result2->fetch_assoc();
+                $row2count = $result2->num_rows;
+
+                if ($row2count != 0) {
+                    $logMessage = 'mydsp is' . $row["mydsp_user_id"] . ' and  Username is ' . $row2["username"];
+                   // $this->writeLog($logMessage);
+                    echo $logMessage . '<br>';
+
+                    $query3 = "SELECT * FROM campaigns WHERE username = '{$row2["username"]}' AND status = 'Active'";
+                    $result3 = $this->link->query($query3);
+                    $row3 = $result3->fetch_array();
+                    $row3Count = $result3->num_rows;
+
+                    if ($row3Count != 0) {
+                        $logMessage = $pendingCampaign['campaign_name'] . ' is approved the already active campaign is ' . $row3['title'];
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+                        $this->approvedCampaigns[] = [
+                            "campaign_id" => $pendingCampaign['campaign_id'],
+                            "campaign_name" => $pendingCampaign['campaign_name'],
+                            "advertiser_id" => $pendingCampaign['advertiser_id'],
+                            "status" => 'approved',
+                            "adKeyValue" =>$pendingCampaign['adKeyValue'],
+                            "reason" => 'found an already active campaign for this advertiser '.$pendingCampaign['advertiser_id'],
+                        ];
+                    } else {
+                        $logMessage = $pendingCampaign['campaign_name'] . ' is declined';
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+                        $this->declinedCampaigns[] = [
+                            "campaign_id" => $pendingCampaign['campaign_id'],
+                            "campaign_name" => $pendingCampaign['campaign_name'],
+                            "advertiser_id" => $pendingCampaign['advertiser_id'],
+                            "adKeyValue" =>$pendingCampaign['adKeyValue'],
+                            "status" => 'declined'
+                        ];
+                    }
+                } else {
+                    $logMessage = ' Username not found <br>' . $pendingCampaign['campaign_name'] . ' is declined No project is found <br>';
+                   // $this->writeLog($logMessage);
+                    echo $logMessage;
+                    $this->declinedCampaigns[] = [
+                        "campaign_id" => $pendingCampaign['campaign_id'],
+                        "campaign_name" => $pendingCampaign['campaign_name'],
+                        "advertiser_id" => $pendingCampaign['advertiser_id'],
+                        "adKeyValue" =>$pendingCampaign['adKeyValue'],
+                        "status" => 'declined'
+                    ];
+                }
+            } else {
+                $logMessage = ' mydsp id is Not found' . $pendingCampaign['campaign_name'] . ' is declined';
+               // $this->writeLog($logMessage);
+                echo $logMessage.'<br>';
+                $this->declinedCampaigns[] = [
+                    "campaign_id" => $pendingCampaign['campaign_id'],
+                    "campaign_name" => $pendingCampaign['campaign_name'],
+                    "advertiser_id" => $pendingCampaign['advertiser_id'],
+                    "adKeyValue" =>$pendingCampaign['adKeyValue'],
+                    "status" => 'declined'
+                ];
+            }
+        }
+    }
+
+
+    public function checkCampaignsSecondAndThirdStage()
+    {
+       // $this->writeLog('----------------------Second Stage------------------');
+        echo '<h1>----------------------Second Stage------------------</h1>';
+        echo 'Total number of campaigns are  ' . count($this->pendingCampaigns) . '<br>';
+        echo 'Number of approved campaigns ' . count($this->approvedCampaigns) . '<br>';
+        echo 'Number of declined campaigns ' . count($this->declinedCampaigns) . '<br>';
+        echo '<h1>-----------------------------------------------------------</h1>';
+        //$this->declinedCampaigns = [];
+
+        $totalRows = 0;
+
+        //$queryString='';
+        foreach ($this->declinedCampaigns as $declinedCampaign) {
+            //$queryString.=$declinedCampaign["advertiser_id"];
+            $totalRows++;
+
+            $curl_session2 = curl_init();
+
+            curl_setopt($curl_session2, CURLOPT_URL, $this->advertiserPaymentUrl . $declinedCampaign["advertiser_id"]);
+            // Set the timeout options
+            curl_setopt($curl_session2, CURLOPT_TIMEOUT, 200);
+            curl_setopt($curl_session2, CURLOPT_CONNECTTIMEOUT, 200);
+            curl_setopt($curl_session2, CURLOPT_RETURNTRANSFER, true);
+
+            //this must  be commented out in production(removed SSL verifier)
+            curl_setopt($curl_session2, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl_session2, CURLOPT_SSL_VERIFYHOST, false);
+
+            //
+
+            $response = curl_exec($curl_session2);
+
+            if (curl_errno($curl_session2)) {
+               // $this->writeLog('Curl error: ' . curl_error($curl_session2));
+                echo 'Curl error: ' . curl_error($curl_session2);
+            }
+
+            curl_close($curl_session2);
+
+            $data = json_decode($response, true);
+
+
+            if (!empty($data['response']['rows'])) {
+                foreach ($data['response']['rows'] as $row) {
+                    //echo $data['response']['rows']['approving_status'];
+
+                    if ($row['approving_status'] == "APPROVED" && $row['advertiser_id'] == $declinedCampaign["advertiser_id"]) {
+                        $this->secondStageApprovedCampaigns[] = [
+                            "campaign_id" => $declinedCampaign['campaign_id'],
+                            "campaign_name" => $declinedCampaign['campaign_name'],
+                            "advertiser_id" => $declinedCampaign['advertiser_id'],
+                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                            "status" => 'approved',
+                            "reason" => 'found an approved transcation for this advertiser '.$declinedCampaign['advertiser_id']
+                        ];
+
+                        $logMessage = $totalRows . '. ' . $declinedCampaign['campaign_name'] . ' with id ' . $declinedCampaign['campaign_id'] . ' with advertiser id ' . $declinedCampaign['advertiser_id'] . ' is approved';
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+                        //echo 'Approved';
+                    } else {
+                        //$count_declined++;
+
+                        $this->secondStageDeclinedCampaigns[] = [
+                            "campaign_id" => $declinedCampaign['campaign_id'],
+                            "campaign_name" => $declinedCampaign['campaign_name'],
+                            "advertiser_id" => $declinedCampaign['advertiser_id'],
+                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                            "status" => 'declined'
+                        ];
+
+                        $logMessage = $totalRows . '. ' . $declinedCampaign['campaign_name'] . ' with id ' . $declinedCampaign['campaign_id'] . ' with advertiser id ' . $declinedCampaign['advertiser_id'] . ' is declined';
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+                       
+                    }
+                }
+            } else {
+                
+
+                $this->secondStageDeclinedCampaigns[] = [
+                    "campaign_id" => $declinedCampaign['campaign_id'],
+                    "campaign_name" => $declinedCampaign['campaign_name'],
+                    "advertiser_id" => $declinedCampaign['advertiser_id'],
+                    "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                    "status" => 'declined'
+                ];
+
+                $logMessage = $totalRows . '. ' . $declinedCampaign['campaign_name'] . ' with id ' . $declinedCampaign['campaign_id'] . ' with advertiser id ' . $declinedCampaign['advertiser_id'] . ' is declined';
+               // $this->writeLog($logMessage);
+                echo $logMessage . '<br>';
+                //echo 'Not approved';
+            }
+        }
+        
+           // $this->approvedCampaigns = array_merge($this->approvedCampaigns, $this->secondStageApprovedCampaigns);
+       
+        $this->declinedCampaigns = $this->secondStageDeclinedCampaigns;
+
+        echo '<br> Out of  ' . $totalRows . ' previously declined campaigns<br>';
+        echo '<br> number of approved campaigns are ' . count($this->secondStageApprovedCampaigns) . '<br>';
+        echo ' number of declined campaigns are   ' . count($this->secondStageDeclinedCampaigns) . '<br>';
+
+    // /    var_dump($this->approvedCampaigns);
+
+        if(count($this->secondStageApprovedCampaigns) != 0){
+
+           // $this->writeLog('----------------------Third Stage------------------');
+            echo '<h1>----------------------Third Stage------------------</h1>';
+            echo 'Total number of campaigns are  ' . count($this->pendingCampaigns) . '<br>';
+            echo 'Number of approved campaigns ' . count($this->secondStageApprovedCampaigns) . '<br>';
+            echo 'Number of declined campaigns ' . count($this->declinedCampaigns) . '<br>';
+            echo '<h1>-----------------------------------------------------------</h1>';
+
+        
+            foreach ($this->secondStageApprovedCampaigns as $declinedCampaign) {
+               
+
+                $response = json_decode($response, TRUE);
+
+                if ($recordId = key($response["response"]["rows"]) != null) {
+                    $recordId = key($response["response"]["rows"]);
+                    $description = $response["response"]["rows"][$recordId]["description"];
+                    $paymentMethod = $response["response"]["rows"][$recordId]["payment_system"];
+
+                    $positionPaypal = stripos($description, 'PAYPAL');
+                    $positonBankwire = stripos($description, 'Bank wire');
+                    $positonBankwireWithoutSpaces = stripos($description, 'Bankwire');
+
+                }
+
+                if ($recordId != 0 && isset($response["response"]["rows"][$recordId]["advertiser_id"]) && $response["response"]["rows"][$recordId]["advertiser_id"] == $declinedCampaign["advertiser_id"]) {
+                    if ($positionPaypal !== null || $positonBankwire !== null || $positonBankwireWithoutSpaces !== null || $paymentMethod == 'PAYPAL') {
+                        $this->thirdStageApprovedCampaigns[] = [
+                            "campaign_id" => $declinedCampaign["campaign_id"],
+                            "campaign_name" => $declinedCampaign["campaign_name"],
+                            "advertiser_id" => $declinedCampaign["advertiser_id"],
+                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                            "status" => 'approved',
+                            "reason" => 'found out Bank wire or Paypal in the description'.$declinedCampaign['advertiser_id']
+                            
+                        ];
+
+                        $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is approved';
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+                    } else {
+                        $this->thirdStageDeclinedCampaigns[] = [
+                            "campaign_id" => $declinedCampaign["campaign_id"],
+                            "campaign_name" => $declinedCampaign["campaign_name"],
+                            "advertiser_id" => $declinedCampaign["advertiser_id"],
+                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                            "status" => 'declined'
+                        ];
+
+                        $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
+                       // $this->writeLog($logMessage);
+                        echo $logMessage . '<br>';
+
+                        
+                    }
+                } else {
+                    $this->thirdStageDeclinedCampaigns[] = [
+                        "campaign_id" => $declinedCampaign["campaign_id"],
+                        "campaign_name" => $declinedCampaign["campaign_name"],
+                        "advertiser_id" => $declinedCampaign["advertiser_id"],
+                        "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                        "status" => 'declined'
+                    ];
+
+                    $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
+                   // $this->writeLog($logMessage);
+                    echo $logMessage . '<br>';
+                }
+            }
+
+            echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
+            echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
+            echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
+
+
+        
+
+
+            if (!empty($this->thirdStageApprovedCampaigns)) {
+                $this->approvedCampaigns = array_merge($this->approvedCampaigns, $this->thirdStageApprovedCampaigns);
+            }
+            $this->declinedCampaigns = $this->thirdStageDeclinedCampaigns;
+
+        
+            }else{
+                echo 'No campaign was approved in 3rd stage';
+                $this->approvedCampaigns = $this->secondStageApprovedCampaigns;
+            }    
+        
+    }
+
+
+    public function approveCampaigns()
+    {
+        $emailMessage = "Following Campaign/s are not approved <br>";
+
+        foreach($this->thirdStageDeclinedCampaigns as $declinedCampaign ){
+            $emailMessage.=  $declinedCampaign["campaign_name"] .
+                            ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
+
+            $to = "fabricio@yeesshh.com";
+            $headers = "From: root@popeyeads.net";
+            $subject = "Auto Approver V4 has encountered an error " . date("Y-m-d H:i:s");
+            $txt = $emailMessage;
+        }
+        
+        echo'<br><br><h6>'. $txt.'</h6>';
+        mail($to, $subject, $txt, $headers);
+
+        
+        echo '<h1>------------------------Approving stage-----------------------</h1>';
+        echo '<br>';
+  
+        $requestParameters=[];
+
+        $logMessage='following campaigns are approved';
+
+        $approveCount = 0;
+
+        
+        foreach($this->approvedCampaigns as $approvedCampaign){
+            $approvingUrl = "https://staging.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=A69WJAnAwX8dmX5p&range=0-10";
+
+            $adkeyRequestValue = intval(substr($approvedCampaign["adKeyValue"], 1, -1));
+            $requestParameters = [
+                "mode" => "UPDATE",
+                "edit" => [
+                    ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
+                ]
+            ];   
+
+            $curl_approvalRequest = curl_init();
+            curl_setopt($curl_approvalRequest, CURLOPT_URL, $approvingUrl);
+            curl_setopt($curl_approvalRequest, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($curl_approvalRequest, CURLOPT_CUSTOMREQUEST, "PUT"); 
+            curl_setopt($curl_approvalRequest, CURLOPT_HTTPHEADER, [
+                'Content-Type: application/json',
+            ]);
+            curl_setopt($curl_approvalRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
+    
+            //this must  be commented out in production(removed SSL verifier)
+            curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYPEER, false);
+            curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYHOST, false);
+            curl_setopt($curl_approvalRequest, CURLOPT_TIMEOUT, 60);
+            curl_setopt($curl_approvalRequest, CURLOPT_CONNECTTIMEOUT, 20);
+            //
+
+            $response = curl_exec($curl_approvalRequest);
+
+            if (curl_errno($curl_approvalRequest)) {
+               // $this->writeLog('Curl error: ' . curl_error($curl_approvalRequest));
+                echo 'Curl error: ' . curl_error($curl_approvalRequest);
+            }
+
+            curl_close($curl_approvalRequest);
+
+            $approveCount ++;
+            $logMessage=  $approveCount.'. campaign Name is '. $approvedCampaign["campaign_name"].' with id '.$approvedCampaign["campaign_name"].' advertiser id is '.$approvedCampaign["advertiser_id"].' is approved';
+
+           echo '<br>'.$response;
+           
+           
+            $this->writeLog( date("Y-m-d H:i:s"));
+            $this->writeLog($logMessage);
+            $this->writeLog( "Reason: ". $approvedCampaign["reason"]);
+    
+        //     break;
+        }
+
+    }
+
+}
+
+$obj = new AutoApproverV4();
+
+?>
