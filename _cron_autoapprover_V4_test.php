@@ -1,8 +1,8 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// ini_set('display_errors', 1);
+// ini_set('display_startup_errors', 1);
+// error_reporting(E_ALL);
 
 
 // date_default_timezone_set('America/Los_Angeles');
@@ -462,13 +462,15 @@ class AutoApproverV4
             $emailMessage.=  $declinedCampaign["campaign_name"] .
                             ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
 
+           
+        }
+
             $to = "fabricio@yeesshh.com";
             $headers = "From: root@popeyeads.net";
-            $subject = "Auto Approver V4 has encountered an error " . date("Y-m-d H:i:s");
+        $subject = "Auto Approver V4 declined campaigns " . date("Y-m-d H:i:s");
             $txt = $emailMessage;
-        }
         
-        echo'<br><br><h6>'. $txt.'</h6>';
+       // echo'<br><br><h6>'. $txt.'</h6>';
         mail($to, $subject, $txt, $headers);
 
         
@@ -481,7 +483,7 @@ class AutoApproverV4
 
         $approveCount = 0;
 
-        
+        if(count($this->approvedCampaigns)>0){
         foreach($this->approvedCampaigns as $approvedCampaign){
             $approvingUrl = "https://staging.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=A69WJAnAwX8dmX5p&range=0-10";
 
@@ -489,7 +491,7 @@ class AutoApproverV4
             $requestParameters = [
                 "mode" => "UPDATE",
                 "edit" => [
-                    ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
+                        ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
                 ]
             ];   
 
@@ -529,6 +531,7 @@ class AutoApproverV4
             $this->writeLog( "Reason: ". $approvedCampaign["reason"]);
     
         //     break;
+            }
         }
 
     }
