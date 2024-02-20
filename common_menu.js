@@ -161,6 +161,9 @@ $('#leave_a_ticket').click(function () {
 });
 
 $('#profile').click(function () {
+  if ($('#profile').hasClass('active')) {
+    return;
+  }
   $('.profile').show();
   $('.leave_a_ticket').hide();
   $('#full_campaing_list').hide();
@@ -175,10 +178,12 @@ $('#profile').click(function () {
   $('#account_over_view').removeClass('active');
   $('#wizard').removeClass('active');
   $.ajax({
-    url: 'account_profile2.php',
+    url: 'account_profile.php',
     success: function (data) {
+      // Important to not duplicate data
+      $('.profile_data').remove();
       data = $(data).find('.profile_data');
-      $('.profile').append().html(data);
+      $('.row.profile').html(data);
       $('.profile_data').wrapAll("<div class='col-md-12' />");
     }
   });
@@ -224,7 +229,7 @@ $(document).on("click",".Change_profile_data",function(e) {
   var resP =  $(".profile_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile2.php",
+    url: "account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
@@ -242,7 +247,7 @@ $(document).on("click",".submit_passowrd",function(e) {
   var resP =  $(".password_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile2.php",
+    url: "account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
