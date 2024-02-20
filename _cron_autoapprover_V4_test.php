@@ -60,7 +60,7 @@ class AutoApproverV4
 
     function writeLog($content)
     {
-        $logFilePath = "logfile.txt";
+        $logFilePath = "logs/autoApproverV4_staging.logs";
 
         // Check if the log file exists, if not, create it
         if (!file_exists($logFilePath)) {
@@ -382,8 +382,10 @@ class AutoApproverV4
 
                 }
 
-                if ($recordId != 0 && isset($response["response"]["rows"][$recordId]["advertiser_id"]) && $response["response"]["rows"][$recordId]["advertiser_id"] == $declinedCampaign["advertiser_id"]) {
-                    if ($positionPaypal !== null || $positonBankwire !== null || $positonBankwireWithoutSpaces !== null || $paymentMethod == 'PAYPAL') {
+               // echo '<h3>'.$positionPaypal.'</h3>';
+
+             //   if ($recordId != null && isset($response["response"]["rows"][$recordId]["advertiser_id"])) {
+                    if ($positionPaypal !== null || $positonBankwire !== null || $positonBankwireWithoutSpaces !== null || $paymentMethod == 'PAYPAL' || $paymentMethod == 'paypal' || $paymentMethod == 'Paypal') {
                         $this->thirdStageApprovedCampaigns[] = [
                             "campaign_id" => $declinedCampaign["campaign_id"],
                             "campaign_name" => $declinedCampaign["campaign_name"],
@@ -412,19 +414,19 @@ class AutoApproverV4
 
                         
                     }
-                } else {
-                    $this->thirdStageDeclinedCampaigns[] = [
-                        "campaign_id" => $declinedCampaign["campaign_id"],
-                        "campaign_name" => $declinedCampaign["campaign_name"],
-                        "advertiser_id" => $declinedCampaign["advertiser_id"],
-                        "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "status" => 'declined'
-                    ];
+                // } else {
+                //     $this->thirdStageDeclinedCampaigns[] = [
+                //         "campaign_id" => $declinedCampaign["campaign_id"],
+                //         "campaign_name" => $declinedCampaign["campaign_name"],
+                //         "advertiser_id" => $declinedCampaign["advertiser_id"],
+                //         "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                //         "status" => 'declined'
+                //     ];
 
-                    $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
-                   // $this->writeLog($logMessage);
-                    echo $logMessage . '<br>';
-                }
+                //     $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
+                //    // $this->writeLog($logMessage);
+                //     echo $logMessage . '<br>';
+                // }
             }
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
