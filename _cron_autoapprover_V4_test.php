@@ -410,15 +410,7 @@ class AutoApproverV4
                        // $this->writeLog($logMessage);
                         echo $logMessage . '<br>';
 
-                        $emailMessage = "Following Campaign/s are not approved <br>" . $declinedCampaign["campaign_name"] .
-                            ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"];
-
-                        $to = "fabricio@yeesshh.com";
-                        $headers = "From: root@popeyeads.net";
-                        $subject = "Auto Approver V4 has encountered an error " . date("Y-m-d H:i:s");
-                        $txt = $emailMessage;
-
-                        mail($to, $subject, $txt, $headers);
+                        
                     }
                 } else {
                     $this->thirdStageDeclinedCampaigns[] = [
@@ -459,6 +451,20 @@ class AutoApproverV4
 
     public function approveCampaigns()
     {
+        $emailMessage = "Following Campaign/s are not approved <br>";
+
+        foreach($this->thirdStageDeclinedCampaigns as $declinedCampaign ){
+            $emailMessage.=  $declinedCampaign["campaign_name"] .
+                            ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
+
+            $to = "fabricio@yeesshh.com";
+            $headers = "From: root@popeyeads.net";
+            $subject = "Auto Approver V4 has encountered an error " . date("Y-m-d H:i:s");
+            $txt = $emailMessage;
+        }
+        
+        echo'<br><br><h6>'. $txt.'</h6>';
+        mail($to, $subject, $txt, $headers);
 
         
         echo '<h1>------------------------Approving stage-----------------------</h1>';
@@ -478,7 +484,7 @@ class AutoApproverV4
             $requestParameters = [
                 "mode" => "UPDATE",
                 "edit" => [
-                    ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
+                    ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
                 ]
             ];   
 
