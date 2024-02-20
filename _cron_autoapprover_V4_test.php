@@ -346,7 +346,7 @@ class AutoApproverV4
             }
         }
         
-            $this->approvedCampaigns = array_merge($this->approvedCampaigns, $this->secondStageApprovedCampaigns);
+           // $this->approvedCampaigns = array_merge($this->approvedCampaigns, $this->secondStageApprovedCampaigns);
        
         $this->declinedCampaigns = $this->secondStageDeclinedCampaigns;
 
@@ -356,17 +356,17 @@ class AutoApproverV4
 
     // /    var_dump($this->approvedCampaigns);
 
-        if(count($this->secondStageDeclinedCampaigns) != 0){
+        if(count($this->secondStageApprovedCampaigns) != 0){
 
            // $this->writeLog('----------------------Third Stage------------------');
             echo '<h1>----------------------Third Stage------------------</h1>';
             echo 'Total number of campaigns are  ' . count($this->pendingCampaigns) . '<br>';
-            echo 'Number of approved campaigns ' . count($this->approvedCampaigns) . '<br>';
+            echo 'Number of approved campaigns ' . count($this->secondStageApprovedCampaigns) . '<br>';
             echo 'Number of declined campaigns ' . count($this->declinedCampaigns) . '<br>';
             echo '<h1>-----------------------------------------------------------</h1>';
 
         
-            foreach ($this->declinedCampaigns as $declinedCampaign) {
+            foreach ($this->secondStageApprovedCampaigns as $declinedCampaign) {
                
 
                 $response = json_decode($response, TRUE);
@@ -435,9 +435,9 @@ class AutoApproverV4
                 }
             }
 
-            echo '<br> Out of  ' . count($this->declinedCampaigns) . ' previously declined campaigns<br>';
-            echo '<br> number of approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
-            echo ' number of declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
+            echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
+            echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
+            echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
 
 
         
@@ -478,7 +478,7 @@ class AutoApproverV4
             $requestParameters = [
                 "mode" => "UPDATE",
                 "edit" => [
-                    ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
+                    ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
                 ]
             ];   
 
