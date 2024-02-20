@@ -52,7 +52,6 @@ class AutoApproverV4
         $this->fetchPendingCampaigns();
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
-       // $this->checkCampaignsThirdStage();
         $this->approveCampaigns();
     }
 
@@ -82,13 +81,6 @@ class AutoApproverV4
         curl_setopt($curl_session, CURLOPT_URL, $this->newOffersUrl);
         curl_setopt($curl_session, CURLOPT_RETURNTRANSFER, 1);
 
-        //this must  be commented out in production(removed SSL verifier)
-        // curl_setopt($curl_session, CURLOPT_SSL_VERIFYPEER, false);
-        // curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
-        // curl_setopt($curl_session, CURLOPT_TIMEOUT, 60);
-        // curl_setopt($curl_session, CURLOPT_CONNECTTIMEOUT, 20);
-        //
-
         $response = curl_exec($curl_session);
 
         if (curl_errno($curl_session)) {
@@ -98,25 +90,15 @@ class AutoApproverV4
         curl_close($curl_session);
         $this->pendingCampaigns = [];
 
-        //echo ($response);
         $count = 0;
 
-
-      
-
         $arr = json_decode($response, TRUE);
-
-
-
-       // exit();
 
         foreach ($arr["response"]["rows"] as $record) {
             $count++;
 
-
             $adArray = $record["Ad"]["value"];
 
-          
             foreach ($adArray as $adKeyValue => $adDetails) {
                 // Access the approval status for the current ad
                 $approvalStatus = $adDetails["approval_status"];
@@ -129,22 +111,9 @@ class AutoApproverV4
                         'campaign_name' => $record["name"],
                         'campaign_id' => $record["id"],
                         "adKeyValue" => $adKeyValue
-                        //'advertiser_id'=>$record["id"]
                     ];
-                } else {
-                    
                 }
             }
-        //    / var_dump($this->pendingCampaigns);
-           
-
-            // $this->pendingCampaigns[] = [
-            //     'row_number' => $count,
-            //     'advertiser_id' => $record["advertiser_id"],
-            //     'campaign_name' => $record["name"],
-            //     'campaign_id' => $record["id"],
-            //     //'advertiser_id'=>$record["id"]
-            // ];
         }
       
     }
@@ -376,25 +345,18 @@ class AutoApproverV4
                 $positionBankwire = null;
                 $positionBankwireWithoutSpaces = null;
                 $paymentMethodString =null;
-                // Assuming $response is an array
-                //$responseString = json_encode($response);
 
                 $decodedResponse = json_decode($response, TRUE);
                 foreach ($decodedResponse as $key => $value) {
                     if($key == "response"){
                   
-                        foreach($value["rows"] as $key2 => $value2){
-                       
-                            $description = $value2["description"];
-                            $paymentMethod = $value2["payment_system"];
+                        foreach($value["rows"] as $key2 => $value2) {
+                            $description = strtolower($value2["description"]);
+                        
+                            $containsBankWire = strpos($description, 'bank wire') !== false || strpos($description, 'bankwire') !== false;
+                            $containsPayPal = strpos($description, 'paypal') !== false || strpos($description, 'pay pal') !== false;
+                            $paymentMethodContainsPaypal = strpos($paymentMethod, 'paypal') !== false || strpos($paymentMethod, 'pay pal') !== false;
 
-                            $paymentMethodString = stripos($paymentMethod, 'Paypal');
-                            $description = stripos($description, 'PAYPAL');
-                            $positionBankwire = stripos($description, 'Bank wire');
-                            $positionBankwireWithoutSpaces = stripos($description, 'Bankwire');
-
-                            echo'<pre>Description  '. $description.'</pre>';
-                                            
                         }
                         
                     }
@@ -402,51 +364,35 @@ class AutoApproverV4
 
                 }
 
-             
-
-             //   if ($recordId != null && isset($response["response"]["rows"][$recordId]["advertiser_id"])) {
-                    if ($positionPaypal !== null || $positonBankwire !== null || $positonBankwireWithoutSpaces !== null || $paymentMethod == 'PAYPAL' || $paymentMethod == 'paypal' || $paymentMethod == 'Paypal') {
-                        $this->thirdStageApprovedCampaigns[] = [
-                            "campaign_id" => $declinedCampaign["campaign_id"],
-                            "campaign_name" => $declinedCampaign["campaign_name"],
-                            "advertiser_id" => $declinedCampaign["advertiser_id"],
-                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                            "status" => 'approved',
-                            "reason" => 'found out Bank wire or Paypal in the description'.$declinedCampaign['advertiser_id']
-                            
-                        ];
-
-                        $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is approved';
-                       // $this->writeLog($logMessage);
-                        echo $logMessage . '<br>';
-                    } else {
-                        $this->thirdStageDeclinedCampaigns[] = [
-                            "campaign_id" => $declinedCampaign["campaign_id"],
-                            "campaign_name" => $declinedCampaign["campaign_name"],
-                            "advertiser_id" => $declinedCampaign["advertiser_id"],
-                            "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                            "status" => 'declined'
-                        ];
-
-                        $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
-                       // $this->writeLog($logMessage);
-                        echo $logMessage . '<br>';
-
+                if ($containsBankWire !== null || $containsPayPal !== null || $paymentMethodContainsPaypal !== null ) {
+                    $this->thirdStageApprovedCampaigns[] = [
+                        "campaign_id" => $declinedCampaign["campaign_id"],
+                        "campaign_name" => $declinedCampaign["campaign_name"],
+                        "advertiser_id" => $declinedCampaign["advertiser_id"],
+                        "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                        "status" => 'approved',
+                        "reason" => 'found out Bank wire or Paypal in the description'.$declinedCampaign['advertiser_id']
                         
-                    }
-                // } else {
-                //     $this->thirdStageDeclinedCampaigns[] = [
-                //         "campaign_id" => $declinedCampaign["campaign_id"],
-                //         "campaign_name" => $declinedCampaign["campaign_name"],
-                //         "advertiser_id" => $declinedCampaign["advertiser_id"],
-                //         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                //         "status" => 'declined'
-                //     ];
+                    ];
 
-                //     $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
-                //    // $this->writeLog($logMessage);
-                //     echo $logMessage . '<br>';
-                // }
+                    $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is approved';
+                    // $this->writeLog($logMessage);
+                    echo $logMessage . '<br>';
+                } else {
+                    $this->thirdStageDeclinedCampaigns[] = [
+                        "campaign_id" => $declinedCampaign["campaign_id"],
+                        "campaign_name" => $declinedCampaign["campaign_name"],
+                        "advertiser_id" => $declinedCampaign["advertiser_id"],
+                        "adKeyValue" =>$declinedCampaign['adKeyValue'],
+                        "status" => 'declined'
+                    ];
+
+                    $logMessage = $declinedCampaign["campaign_name"] . ' with id ' . $declinedCampaign["campaign_id"] . ' with advertiser id ' . $declinedCampaign["advertiser_id"] . ' is declined';
+                    // $this->writeLog($logMessage);
+                    echo $logMessage . '<br>';
+
+                    
+                }
             }
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
@@ -487,7 +433,6 @@ class AutoApproverV4
         $subject = "Auto Approver V4 declined campaigns " . date("Y-m-d H:i:s");
             $txt = $emailMessage;
         
-       // echo'<br><br><h6>'. $txt.'</h6>';
         mail($to, $subject, $txt, $headers);
 
         
@@ -501,53 +446,52 @@ class AutoApproverV4
         $approveCount = 0;
 
         if(count($this->approvedCampaigns)>0){
-        foreach($this->approvedCampaigns as $approvedCampaign){
-            $approvingUrl = "https://staging.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=A69WJAnAwX8dmX5p&range=0-10";
+            foreach($this->approvedCampaigns as $approvedCampaign){
+                $approvingUrl = "https://staging.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=A69WJAnAwX8dmX5p&range=0-10";
 
-            $adkeyRequestValue = intval(substr($approvedCampaign["adKeyValue"], 1, -1));
-            $requestParameters = [
-                "mode" => "UPDATE",
-                "edit" => [
-                        ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
-                ]
-            ];   
+                $adkeyRequestValue = intval(substr($approvedCampaign["adKeyValue"], 1, -1));
+                $requestParameters = [
+                    "mode" => "UPDATE",
+                    "edit" => [
+                            ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
+                    ]
+                ];   
 
-            $curl_approvalRequest = curl_init();
-            curl_setopt($curl_approvalRequest, CURLOPT_URL, $approvingUrl);
-            curl_setopt($curl_approvalRequest, CURLOPT_RETURNTRANSFER, 1);
-            curl_setopt($curl_approvalRequest, CURLOPT_CUSTOMREQUEST, "PUT"); 
-            curl_setopt($curl_approvalRequest, CURLOPT_HTTPHEADER, [
-                'Content-Type: application/json',
-            ]);
-            curl_setopt($curl_approvalRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
-    
-            //this must  be commented out in production(removed SSL verifier)
-            // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYPEER, false);
-            // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYHOST, false);
-            // curl_setopt($curl_approvalRequest, CURLOPT_TIMEOUT, 60);
-            // curl_setopt($curl_approvalRequest, CURLOPT_CONNECTTIMEOUT, 20);
-            //
+                $curl_approvalRequest = curl_init();
+                curl_setopt($curl_approvalRequest, CURLOPT_URL, $approvingUrl);
+                curl_setopt($curl_approvalRequest, CURLOPT_RETURNTRANSFER, 1);
+                curl_setopt($curl_approvalRequest, CURLOPT_CUSTOMREQUEST, "PUT"); 
+                curl_setopt($curl_approvalRequest, CURLOPT_HTTPHEADER, [
+                    'Content-Type: application/json',
+                ]);
+                curl_setopt($curl_approvalRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
+        
+                //this must  be commented out in production(removed SSL verifier)
+                // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYPEER, false);
+                // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYHOST, false);
+                // curl_setopt($curl_approvalRequest, CURLOPT_TIMEOUT, 60);
+                // curl_setopt($curl_approvalRequest, CURLOPT_CONNECTTIMEOUT, 20);
+                //
 
-            $response = curl_exec($curl_approvalRequest);
+                $response = curl_exec($curl_approvalRequest);
 
-            if (curl_errno($curl_approvalRequest)) {
-               // $this->writeLog('Curl error: ' . curl_error($curl_approvalRequest));
-                echo 'Curl error: ' . curl_error($curl_approvalRequest);
-            }
+                if (curl_errno($curl_approvalRequest)) {
+                // $this->writeLog('Curl error: ' . curl_error($curl_approvalRequest));
+                    echo 'Curl error: ' . curl_error($curl_approvalRequest);
+                }
 
-            curl_close($curl_approvalRequest);
+                curl_close($curl_approvalRequest);
 
-            $approveCount ++;
-            $logMessage=  $approveCount.'. campaign Name is '. $approvedCampaign["campaign_name"].' with id '.$approvedCampaign["campaign_name"].' advertiser id is '.$approvedCampaign["advertiser_id"].' is approved';
+                $approveCount ++;
+                $logMessage=  $approveCount.'. campaign Name is '. $approvedCampaign["campaign_name"].' with id '.$approvedCampaign["campaign_name"].' advertiser id is '.$approvedCampaign["advertiser_id"].' is approved';
 
-           echo '<br>'.$response;
-           
-           
-            $this->writeLog( date("Y-m-d H:i:s"));
-            $this->writeLog($logMessage);
-            $this->writeLog( "Reason: ". $approvedCampaign["reason"]);
-    
-        //     break;
+                echo '<br>'.$response;
+            
+            
+                $this->writeLog( date("Y-m-d H:i:s"));
+                $this->writeLog($logMessage);
+                $this->writeLog( "Reason: ". $approvedCampaign["reason"]);
+        
             }
         }
 
