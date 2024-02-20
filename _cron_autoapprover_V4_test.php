@@ -372,20 +372,37 @@ class AutoApproverV4
             foreach ($this->secondStageApprovedCampaigns as $declinedCampaign) {
                
 
-                $response = json_decode($response, TRUE);
+                $positionPaypal = null;
+                $positionBankwire = null;
+                $positionBankwireWithoutSpaces = null;
+                $paymentMethodString =null;
+                // Assuming $response is an array
+                //$responseString = json_encode($response);
 
-                if ($recordId = key($response["response"]["rows"]) != null) {
-                    $recordId = key($response["response"]["rows"]);
-                    $description = $response["response"]["rows"][$recordId]["description"];
-                    $paymentMethod = $response["response"]["rows"][$recordId]["payment_system"];
+                $decodedResponse = json_decode($response, TRUE);
+                foreach ($decodedResponse as $key => $value) {
+                    if($key == "response"){
+                  
+                        foreach($value["rows"] as $key2 => $value2){
+                       
+                            $description = $value2["description"];
+                            $paymentMethod = $value2["payment_system"];
 
-                    $positionPaypal = stripos($description, 'PAYPAL');
-                    $positonBankwire = stripos($description, 'Bank wire');
-                    $positonBankwireWithoutSpaces = stripos($description, 'Bankwire');
+                            $paymentMethodString = stripos($paymentMethod, 'Paypal');
+                            $description = stripos($description, 'PAYPAL');
+                            $positionBankwire = stripos($description, 'Bank wire');
+                            $positionBankwireWithoutSpaces = stripos($description, 'Bankwire');
+
+                            echo'<pre>Description  '. $description.'</pre>';
+                                            
+                        }
+                        
+                    }
+
 
                 }
 
-               // echo '<h3>'.$positionPaypal.'</h3>';
+             
 
              //   if ($recordId != null && isset($response["response"]["rows"][$recordId]["advertiser_id"])) {
                     if ($positionPaypal !== null || $positonBankwire !== null || $positonBankwireWithoutSpaces !== null || $paymentMethod == 'PAYPAL' || $paymentMethod == 'paypal' || $paymentMethod == 'Paypal') {
