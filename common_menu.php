@@ -1,3 +1,16 @@
+<?php
+
+$user_id = isset($user_details["id"]) ? $user_details["id"] : isset($q["id"]) ? $q['id'] : 0;
+
+$arPlatformIds = [];
+$query = "select platform_user_id, platform_name from user_platform_mapping where mydsp_user_id = " . $user_id;
+$a = mysql_query($query);
+while($row=mysql_fetch_array($a)){
+    $arPlatformIds[$row['platform_name']] = $row['platform_user_id'];
+}
+$arPlatformIds['mydsp'] = $user_id;
+
+?>
 <div id="left-menu">
         <a href="JavaScript:void(0);" class="threedots">
             <svg enable-background="new 0 0 32 32" id="Glyph" version="1.1" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><path d="M13,16c0,1.654,1.346,3,3,3s3-1.346,3-3s-1.346-3-3-3S13,14.346,13,16z" id="XMLID_294_"></path><path d="M13,26c0,1.654,1.346,3,3,3s3-1.346,3-3s-1.346-3-3-3S13,24.346,13,26z" id="XMLID_295_"></path><path d="M13,6c0,1.654,1.346,3,3,3s3-1.346,3-3s-1.346-3-3-3S13,4.346,13,6z" id="XMLID_297_"></path></svg>
@@ -6,12 +19,12 @@
             <ul>
                 <li><a
                 <?php if($isVipLink == 1): ?>
-                    href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>&p=mydsp" 
+                    href="https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?adv_id=<?php echo $arPlatformIds['mydsp'] ?>&p=mydsp"
                 <?php else: ?>
-                    href="https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=<?php echo $platform_advertiser_id ?>" 
+                    href="https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=<?php echo $arPlatformIds['my.yeesshh'] ?>"
                 <?php endif ?>
 
-                class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Funds">
+                class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Funds" target="paymentWindow">
                     <svg width="15" height="25" viewBox="0 0 15 25" fill="none" xmlns="https://www.w3.org/2000/svg">
                         <path d="M7.25 1V23.9167" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M12.4583 5.1665H4.64583C3.6789 5.1665 2.75157 5.55062 2.06784 6.23434C1.38411 6.91807 1 7.8454 1 8.81234C1 9.77927 1.38411 10.7066 2.06784 11.3903C2.75157 12.0741 3.6789 12.4582 4.64583 12.4582H9.85417C10.8211 12.4582 11.7484 12.8423 12.4322 13.526C13.1159 14.2097 13.5 15.1371 13.5 16.104C13.5 17.0709 13.1159 17.9983 12.4322 18.682C11.7484 19.3657 10.8211 19.7498 9.85417 19.7498H1" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -51,7 +64,7 @@
                         <span>Leave a Ticket</span>
                     </a>
                 </li>
-                <li id="profile" ><a href="JavaScript:void(0);" class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Profile">
+                <li id="profile" <?php echo isset($is_account_profile_page) && $is_account_profile_page ? 'class="active"' : ''; ?>><a href="JavaScript:void(0);" class="js-btn-tooltip" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Profile">
                     <svg width="19" height="21" viewBox="0 0 19 21" fill="none" xmlns="https://www.w3.org/2000/svg">
                         <path d="M17.6667 19.75V17.6667C17.6667 16.5616 17.2277 15.5018 16.4463 14.7204C15.6649 13.939 14.6051 13.5 13.5 13.5H5.16667C4.0616 13.5 3.00179 13.939 2.22039 14.7204C1.43899 15.5018 1 16.5616 1 17.6667V19.75" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         <path d="M9.33268 9.33333C11.6339 9.33333 13.4993 7.46785 13.4993 5.16667C13.4993 2.86548 11.6339 1 9.33268 1C7.0315 1 5.16602 2.86548 5.16602 5.16667C5.16602 7.46785 7.0315 9.33333 9.33268 9.33333Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

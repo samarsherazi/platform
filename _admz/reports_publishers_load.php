@@ -1,5 +1,5 @@
 <?
-require_once '../config.php';
+require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
@@ -352,7 +352,9 @@ if ($user_details['usertype'] !== 'admin') {
 								}		
 								
 								$title_group = ($group=="domain")?"subid":$group;
-								$groupForData = $group;
+                                // Fix group name data
+                                $tmpGroupVal = explode(',', str_replace("`", "", $group));
+								$groupForData = $tmpGroupVal[0];
 							 		if($g=='2') { $extra_column = "<th>Publisher</th>"; }
 								 	
 							}	
@@ -468,7 +470,6 @@ if ($user_details['usertype'] !== 'admin') {
 
 									}else{
 										$gr = mysql_fetch_assoc(mysql_query("SELECT `name` as title FROM `remote_feeds` WHERE `id`='$row[campaign]'"));
-
 									}
 									
 
@@ -495,13 +496,9 @@ if ($user_details['usertype'] !== 'admin') {
 									$where_pub_url = "publisher";	
 									$val_pub_url = $val_url = $row[$groupForData];	
 								}else{
-									$where_pub_url = (count($where_array) < $max_filters && stripos($where_url, "publisher") === false) ? $where_url .",publisher" : $where_url; 
-
-									$where_url = (count($where_array) < $max_filters && stripos($where_url, $title_group) === false) ? $where_url .",$title_group" : $where_url; 
-
-									$val_pub_url = $val_url = (count($val_array) < $max_filters) ? $val_url .",".$row[$groupForData] : $val_url; 
-
-
+									$where_pub_url = (count($where_array) < $max_filters && stripos($where_url, "publisher") === false) ? $where_url .",publisher" : $where_url;
+									$where_url = (count($where_array) < $max_filters && stripos($where_url, $title_group) === false) ? $where_url .",$title_group" : $where_url;
+									$val_pub_url = $val_url = (count($val_array) < $max_filters) ? $val_url .",".$row[$groupForData] : $val_url;
 								}
 
 
