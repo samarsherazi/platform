@@ -80,10 +80,10 @@ class AutoApproverV4
         curl_setopt($curl_session, CURLOPT_RETURNTRANSFER, 1);
 
         //this must  be commented out in production(removed SSL verifier)
-        curl_setopt($curl_session, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
-        curl_setopt($curl_session, CURLOPT_TIMEOUT, 60);
-        curl_setopt($curl_session, CURLOPT_CONNECTTIMEOUT, 20);
+        // curl_setopt($curl_session, CURLOPT_SSL_VERIFYPEER, false);
+        // curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
+        // curl_setopt($curl_session, CURLOPT_TIMEOUT, 60);
+        // curl_setopt($curl_session, CURLOPT_CONNECTTIMEOUT, 20);
         //
 
         $response = curl_exec($curl_session);
@@ -276,8 +276,8 @@ class AutoApproverV4
             curl_setopt($curl_session2, CURLOPT_RETURNTRANSFER, true);
 
             //this must  be commented out in production(removed SSL verifier)
-            curl_setopt($curl_session2, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($curl_session2, CURLOPT_SSL_VERIFYHOST, false);
+            // curl_setopt($curl_session2, CURLOPT_SSL_VERIFYPEER, false);
+            // curl_setopt($curl_session2, CURLOPT_SSL_VERIFYHOST, false);
 
             //
 
@@ -500,10 +500,10 @@ class AutoApproverV4
             curl_setopt($curl_approvalRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
     
             //this must  be commented out in production(removed SSL verifier)
-            curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYHOST, false);
-            curl_setopt($curl_approvalRequest, CURLOPT_TIMEOUT, 60);
-            curl_setopt($curl_approvalRequest, CURLOPT_CONNECTTIMEOUT, 20);
+            // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYPEER, false);
+            // curl_setopt($curl_approvalRequest, CURLOPT_SSL_VERIFYHOST, false);
+            // curl_setopt($curl_approvalRequest, CURLOPT_TIMEOUT, 60);
+            // curl_setopt($curl_approvalRequest, CURLOPT_CONNECTTIMEOUT, 20);
             //
 
             $response = curl_exec($curl_approvalRequest);
