@@ -1194,8 +1194,8 @@ $duplicateDomainErrors = '';
                 } 
                 else if ($domainErrors){
                 echo $domainErrors;
-}
-                else if ($duplicateDomainErrors){
+                }
+else if ($duplicateDomainErrors){
                 echo $duplicateDomainErrors;
                 }
                 else if($url=='') {
@@ -2169,6 +2169,31 @@ $duplicateDomainErrors = '';
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
                                         <select size="3" class="select2" name="publishers[]" id="publishers" multiple autocomplete=off>
                                         <?php
+
+                                           $ids = join(',', array_map('intval', $categoryarr));
+                                    /*        echo "<pre>";
+                                            print_r($ids);*/
+                                          /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
+                                            $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
+                                            //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
+                                                $countpub = 0;
+
+                                              
+                                                
+                                            $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
+                                            $publishers= mysql_query($sql_pubs); 
+                                            $publishersarr = array();
+                                            while ($row = mysql_fetch_assoc($publishers)) {
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
+                                                    $publishersarr[] =  $row['publisher_id'];
+                                                }
+                                                if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
+                                                    $publishersarr[] =  $row['publisher_id'];
+                                                }  
+                                            }
+
+
+                                         
                                             while ($row = mysql_fetch_assoc($result)) {
                                                 if($row["publiser_id"] > 0 ){ 
                                                     echo '<option value="'.$row["publiser_id"].'"';
