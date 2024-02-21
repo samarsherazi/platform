@@ -372,7 +372,17 @@ function addDataToEailQueue($emailQueueData){
 
     }
 
-sendTransactionalMessage();
+try {
+    sendTransactionalMessage();
+} catch (Throwable $e) {
+    echo "Throwable:" . PHP_EOL;
+    echo $e->getCode() . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+} catch (Exception $e) {
+    echo "Exception:" . PHP_EOL;
+    echo $e->getCode() . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+}
 
 
 
