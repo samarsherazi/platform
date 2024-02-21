@@ -1,4 +1,6 @@
 <?php
+// export PHP_IDE_CONFIG=serverName=platform.yeesshh.int && php _cron_send_emails.php
+
 	require_once 'vendor/autoload.php';
 	/*require_once '../function.php';*/
 
@@ -29,7 +31,7 @@
 	function sendTransactionalMessage(){
 		$SignatureHtml = fopen('../signature.html', 'r'); // don't need `or die()`
 	    $signatureVariable = fread($SignatureHtml, filesize('../signature.html'));
-	    fclose($file);
+	    fclose($SignatureHtml);
 		$platform = 'myDSP'; //For now it is fixed later it will be from variable.
 		
 		$queue = array();
