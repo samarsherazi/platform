@@ -219,7 +219,9 @@
 
 		$responseObj =  new stdClass;
 
-        if(isset($response) && !empty($response)){
+		$responseError = (is_string($response) && str_replace("400 Bad Request", "", $response) != $response);
+
+        if(isset($response) && !empty($response) && !$responseError){
           $status =  $response[0]->status;
 
           if($status == 'sent' || $status == "queued" ){
