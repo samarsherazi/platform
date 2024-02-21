@@ -225,7 +225,7 @@ class AutoApproverV4
     public function checkCampaignsSecondAndThirdStage()
     {
 
-        if(count($this->declinedCampaigns)<0){
+        if(count($this->declinedCampaigns) != 0){
 
 
        // $this->writeLog('----------------------Second Stage------------------');
