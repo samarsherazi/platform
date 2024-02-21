@@ -237,7 +237,7 @@ class AutoApproverV4
         //$this->declinedCampaigns = [];
 
         $totalRows = 0;
-
+        $totalResponse = [];
         //$queryString='';
         foreach ($this->declinedCampaigns as $declinedCampaign) {
             //$queryString.=$declinedCampaign["advertiser_id"];
@@ -268,6 +268,7 @@ class AutoApproverV4
 
             $data = json_decode($response, true);
 
+            array_push($totalResponse, $data);
 
             if (!empty($data['response']['rows'])) {
                 foreach ($data['response']['rows'] as $row) {
@@ -331,7 +332,6 @@ class AutoApproverV4
         echo ' number of declined campaigns are   ' . count($this->secondStageDeclinedCampaigns) . '<br>';
 
     // /    var_dump($this->approvedCampaigns);
-
         if(count($this->secondStageApprovedCampaigns) != 0){
 
            // $this->writeLog('----------------------Third Stage------------------');
@@ -340,8 +340,6 @@ class AutoApproverV4
             echo 'Number of approved campaigns ' . count($this->secondStageApprovedCampaigns) . '<br>';
             echo 'Number of declined campaigns ' . count($this->declinedCampaigns) . '<br>';
             echo '<h1>-----------------------------------------------------------</h1>';
-
-        
             foreach ($this->secondStageApprovedCampaigns as $declinedCampaign) {
                
 
@@ -350,11 +348,10 @@ class AutoApproverV4
                 $positionBankwireWithoutSpaces = null;
                 $paymentMethodString =null;
 
-                $decodedResponse = json_decode($response, TRUE);
-                foreach ($decodedResponse as $key => $value) {
-                    if($key == "response"){
+                
+                foreach ($totalResponse as $value) {
                   
-                        foreach($value["rows"] as $key2 => $value2) {
+                    foreach($value['response']["rows"] as $key2 => $value2) {
                             $description = strtolower($value2["description"]);
                             $paymentMethod =  strtolower($value2["payment_system"]);
                         
@@ -363,9 +360,6 @@ class AutoApproverV4
                             $paymentMethodContainsPaypal = strpos($paymentMethod, 'paypal') !== false || strpos($paymentMethod, 'pay pal') !== false;
 
                         }
-                        
-                    }
-
 
                 }
 
