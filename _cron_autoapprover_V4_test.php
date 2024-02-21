@@ -224,6 +224,10 @@ class AutoApproverV4
 
     public function checkCampaignsSecondAndThirdStage()
     {
+
+        if(count($this->declinedCampaigns)<0){
+
+
        // $this->writeLog('----------------------Second Stage------------------');
         echo '<h1>----------------------Second Stage------------------</h1>';
         echo 'Total number of campaigns are  ' . count($this->pendingCampaigns) . '<br>';
@@ -352,6 +356,7 @@ class AutoApproverV4
                   
                         foreach($value["rows"] as $key2 => $value2) {
                             $description = strtolower($value2["description"]);
+                            $paymentMethod =  strtolower($value2["payment_system"]);
                         
                             $containsBankWire = strpos($description, 'bank wire') !== false || strpos($description, 'bankwire') !== false;
                             $containsPayPal = strpos($description, 'paypal') !== false || strpos($description, 'pay pal') !== false;
@@ -412,6 +417,9 @@ class AutoApproverV4
             }else{
                 echo 'No campaign was approved in 3rd stage';
                 $this->approvedCampaigns = $this->secondStageApprovedCampaigns;
+                }
+        } else{
+            echo '<h1>----------All the campaigns are already approved-------------</h1><h5>Ending Now</h5>';
             }    
         
     }
