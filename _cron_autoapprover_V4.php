@@ -224,6 +224,10 @@ class AutoApproverV4
 
     public function checkCampaignsSecondAndThirdStage()
     {
+
+        if(count($this->declinedCampaigns) != 0){
+
+
        // $this->writeLog('----------------------Second Stage------------------');
         echo '<h1>----------------------Second Stage------------------</h1>';
         echo 'Total number of campaigns are  ' . count($this->pendingCampaigns) . '<br>';
@@ -233,7 +237,7 @@ class AutoApproverV4
         //$this->declinedCampaigns = [];
 
         $totalRows = 0;
-
+        $totalResponse = [];
         //$queryString='';
         foreach ($this->declinedCampaigns as $declinedCampaign) {
             //$queryString.=$declinedCampaign["advertiser_id"];
@@ -264,6 +268,7 @@ class AutoApproverV4
 
             $data = json_decode($response, true);
 
+            array_push($totalResponse, $data);
 
             if (!empty($data['response']['rows'])) {
                 foreach ($data['response']['rows'] as $row) {
@@ -327,7 +332,6 @@ class AutoApproverV4
         echo ' number of declined campaigns are   ' . count($this->secondStageDeclinedCampaigns) . '<br>';
 
     // /    var_dump($this->approvedCampaigns);
-
         if(count($this->secondStageApprovedCampaigns) != 0){
 
            // $this->writeLog('----------------------Third Stage------------------');
@@ -336,8 +340,6 @@ class AutoApproverV4
             echo 'Number of approved campaigns ' . count($this->secondStageApprovedCampaigns) . '<br>';
             echo 'Number of declined campaigns ' . count($this->declinedCampaigns) . '<br>';
             echo '<h1>-----------------------------------------------------------</h1>';
-
-        
             foreach ($this->secondStageApprovedCampaigns as $declinedCampaign) {
                
 
@@ -346,21 +348,18 @@ class AutoApproverV4
                 $positionBankwireWithoutSpaces = null;
                 $paymentMethodString =null;
 
-                $decodedResponse = json_decode($response, TRUE);
-                foreach ($decodedResponse as $key => $value) {
-                    if($key == "response"){
+                
+                foreach ($totalResponse as $value) {
                   
-                        foreach($value["rows"] as $key2 => $value2) {
+                    foreach($value['response']["rows"] as $key2 => $value2) {
                             $description = strtolower($value2["description"]);
+                            $paymentMethod =  strtolower($value2["payment_system"]);
                         
                             $containsBankWire = strpos($description, 'bank wire') !== false || strpos($description, 'bankwire') !== false;
                             $containsPayPal = strpos($description, 'paypal') !== false || strpos($description, 'pay pal') !== false;
                             $paymentMethodContainsPaypal = strpos($paymentMethod, 'paypal') !== false || strpos($paymentMethod, 'pay pal') !== false;
 
                         }
-                        
-                    }
-
 
                 }
 
@@ -412,6 +411,9 @@ class AutoApproverV4
             }else{
                 echo 'No campaign was approved in 3rd stage';
                 $this->approvedCampaigns = $this->secondStageApprovedCampaigns;
+                }
+        } else{
+            echo '<h1>----------All the campaigns are already approved-------------</h1><h5>Ending Now</h5>';
             }    
         
     }
@@ -453,7 +455,7 @@ class AutoApproverV4
                 $requestParameters = [
                     "mode" => "UPDATE",
                     "edit" => [
-                            ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
+                            ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
                     ]
                 ];   
 
