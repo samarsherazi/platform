@@ -455,7 +455,7 @@ class AutoApproverV4
                 $requestParameters = [
                     "mode" => "UPDATE",
                     "edit" => [
-                            ["id" => $adkeyRequestValue, "approval_status" => "PENDING"]  
+                            ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
                     ]
                 ];   
 
