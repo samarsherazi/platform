@@ -1,4 +1,5 @@
 <?php
+// export PHP_IDE_CONFIG=serverName=platform.yeesshh.int && php _cron_send_emails.php
 
 	require_once 'vendor/autoload.php';
 	/*require_once '../function.php';*/
@@ -353,7 +354,19 @@ function addDataToEailQueue($emailQueueData){
 
     }
 
-sendTransactionalMessage();
+    try {
+        sendTransactionalMessage();
+    } catch (Throwable $e) {
+	    echo "Throwable:" . PHP_EOL;
+        echo $e->getCode() . PHP_EOL;
+        echo $e->getMessage() . PHP_EOL;
+    } catch (Exception $e) {
+        echo "Exception:" . PHP_EOL;
+	    echo $e->getCode() . PHP_EOL;
+	    echo $e->getMessage() . PHP_EOL;
+    }
+
+
 
 
 
