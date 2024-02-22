@@ -1,4 +1,5 @@
 <?php
+// export PHP_IDE_CONFIG=serverName=platform.yeesshh.int && php _cron_send_emails.php
 
 	require_once 'vendor/autoload.php';
 	/*require_once '../function.php';*/
@@ -285,7 +286,7 @@
 
     function get_queue(){
         $con = connection_db();
-        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `eq_attempts` ASC  LIMIT 70 ";
+        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `id` DESC, `eq_attempts` ASC  LIMIT 70 ";
 
        
         $queue = array();
@@ -353,7 +354,19 @@ function addDataToEailQueue($emailQueueData){
 
     }
 
-sendTransactionalMessage();
+    try {
+        sendTransactionalMessage();
+    } catch (Throwable $e) {
+	    echo "Throwable:" . PHP_EOL;
+        echo $e->getCode() . PHP_EOL;
+        echo $e->getMessage() . PHP_EOL;
+    } catch (Exception $e) {
+        echo "Exception:" . PHP_EOL;
+	    echo $e->getCode() . PHP_EOL;
+	    echo $e->getMessage() . PHP_EOL;
+    }
+
+
 
 
 

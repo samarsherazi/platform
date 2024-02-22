@@ -1,4 +1,6 @@
 <?php
+// export PHP_IDE_CONFIG=serverName=platform.yeesshh.int && php _cron_send_emails.php
+
 	require_once 'vendor/autoload.php';
 	/*require_once '../function.php';*/
 
@@ -29,7 +31,7 @@
 	function sendTransactionalMessage(){
 		$SignatureHtml = fopen('../signature.html', 'r'); // don't need `or die()`
 	    $signatureVariable = fread($SignatureHtml, filesize('../signature.html'));
-	    fclose($file);
+	    fclose($SignatureHtml);
 		$platform = 'myDSP'; //For now it is fixed later it will be from variable.
 		
 		$queue = array();
@@ -304,9 +306,8 @@
 
     function get_queue(){
         $con = connection_db();
-        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `eq_attempts` ASC  LIMIT 70 ";
+        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `id` DESC, `eq_attempts` ASC  LIMIT 70 ";
 
-       
         $queue = array();
         $rows=mysqli_fetch_all(mysqli_query($con, $sql),MYSQLI_ASSOC);
 
@@ -372,7 +373,17 @@ function addDataToEailQueue($emailQueueData){
 
     }
 
-sendTransactionalMessage();
+try {
+    sendTransactionalMessage();
+} catch (Throwable $e) {
+    echo "Throwable:" . PHP_EOL;
+    echo $e->getCode() . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+} catch (Exception $e) {
+    echo "Exception:" . PHP_EOL;
+    echo $e->getCode() . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+}
 
 
 
