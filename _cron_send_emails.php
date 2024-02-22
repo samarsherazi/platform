@@ -286,7 +286,7 @@
 
     function get_queue(){
         $con = connection_db();
-        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `eq_attempts` ASC  LIMIT 70 ";
+        $sql = "SELECT * FROM `email_queue`  WHERE `eq_attempts` < 4  ORDER BY `id` DESC, `eq_attempts` ASC  LIMIT 70 ";
 
        
         $queue = array();
