@@ -112,32 +112,53 @@ if(isset($_POST['dosub'])){
         $oCookie->create( 'platsPlogged', [$username], $rtime );
 		
 		$ip = $_SERVER['REMOTE_ADDR'];
+
+		// /var_dump($_SERVER);
 		
 
 		$systemUsed=$_SERVER["HTTP_SEC_CH_UA_PLATFORM"];
 
-		echo $systemUsed;
+		//echo $systemUsed;
 		
 		$existingIP=strval(mysql_fetch_array(mysql_query("SELECT `ip` from `users` WHERE `id`='$test[id]'")));
+
+		//add it to the record table
+
+
+		//
+
+		// $ipp= "23.232.12.11";
+
+
+		// $ch = curl_init('http://ipwhois.app/json/' . $ipp);
+		// curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+		// $json = curl_exec($ch);
+		// curl_close($ch);
+		// // Decode JSON response
+		// $ipWhoIsResponse = json_decode($json, true);
+		// // Country code output, field "country_code"
+		// var_dump($ipWhoIsResponse);
+			
+			
+		$output = shell_exec($command . ' 2>&1');
+		echo ($output);
+
+
 
 		if($existingIP != strval($ip)){
 			echo 'suspicious Attempt<br>';
 			echo 'the attempt was made by this IP'.strval($ip).'<br>';	
 
-			// /var_dump($user_details["email"]);
-
 			//for local
-			$phpPath = 'C:/xampp/php/';
-			$command = $phpPath."php send_suspicious_alert.php " . escapeshellarg($user_details["id"]) . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
+		//	$phpPath = 'C:/xampp/php/';
+		//	$command = $phpPath."php send_suspicious_alert.php " . escapeshellarg($user_details["id"]) . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
 			//
 
 			//for production
-			//$command = "php send_suspicious_alert.php " . escapeshellarg("uss") . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
+			$command = "php send_suspicious_alert.php " . escapeshellarg("uss") . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
 			//
+
 			
-			
-			$output = shell_exec($command . ' 2>&1');
-			echo ($output);
 
 		}
 
