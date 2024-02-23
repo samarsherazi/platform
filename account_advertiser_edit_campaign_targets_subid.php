@@ -426,7 +426,7 @@ if( ($subidQueryBlackResult)){
     <link rel="stylesheet" href="css/common.min.css" />
     <link rel="stylesheet" href="css/default.min.css" />
     <link rel="stylesheet" href="css/default.mobile.min.css" />
-    <script src="https://mydsp.yeesshh.com/js/kendo.all.min.js"></script>
+    <script src="/js/kendo.all.min.js"></script>
 
     <script>
 	$("select").select2();

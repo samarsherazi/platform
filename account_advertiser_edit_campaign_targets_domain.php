@@ -1,14 +1,10 @@
 	<?
-	require_once 'config.php';
-	if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-	if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-	$user = base64_decode($_COOKIE['PuTlogged']);
-	$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-	$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-	if($q[id]=='') { header('location: logout.php'); die(); }
-	if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-	//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: logout.php'); die(); }
-	if($q[status]=='Banned') { header('location: logout.php'); die(); }
+    require_once __DIR__ . '/config.php';
+    require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+    $q = $user_details; // ** Todo: remove;
+    $p = $user_profile; // ** Todo: remove;
+    $user = $username;  // ** Todo: remove;
 
 	$id=(int)$_REQUEST['id'];
 	if($id<'1'){ die(); }
@@ -140,8 +136,8 @@
 	                <?
 	                
 	                if(isset($_POST['dosub'])){
-	                    $pref = $_SERVER['HTTP_REFERER'];
-	                    if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets_domain.php/i",$pref)){ die(); }
+//	                    $pref = $_SERVER['HTTP_REFERER'];
+//	                    if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets_domain.php/i",$pref)){ die(); }
 	                    $publishercampaigns = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
 	                    $publishercampaigns = ltrim(rtrim($publishercampaigns, "}"), "{");
 
@@ -429,7 +425,7 @@
 	    <link rel="stylesheet" href="css/common.min.css" />
 	    <link rel="stylesheet" href="css/default.min.css" />
 	    <link rel="stylesheet" href="css/default.mobile.min.css" />
-	    <script src="https://mydsp.yeesshh.com/js/all.min.js"></script>
+	    <script src="/js/all.min.js"></script>
 
 	    <script>
 	    $("select").select2();
@@ -561,7 +557,7 @@
 	                    pageSize: 30,
 	                    transport: {
 	                        read:  {
-	                            url: "https://mydsp.yeesshh.com/services/campaign_domains.php?type=campaign_publisher&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+	                            url: "/services/campaign_domains.php?type=campaign_publisher&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
 	                            dataType: "jsonp"
 	                        }
 	                    },
@@ -780,7 +776,7 @@
 	                    type: "jsonp",
 	                    transport: {
 	                        read:  {
-	                            url: "https://mydsp.yeesshh.com/services/campaign_publishers.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+	                            url: "/services/campaign_publishers.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
 	                            dataType: "jsonp"
 	                        }
 	                    }
