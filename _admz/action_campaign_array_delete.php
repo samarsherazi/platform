@@ -83,12 +83,17 @@ $migration_done = $f[migration_done];
 $campaign_budget = $f[campaign_budget];
 $last_updated = $f[last_updated];
 
+    $campaign_budget = $f['campaign_budget'];
+    $last_user_approved = $f['last_user_approved'];
+    $last_user_denied = $f['last_user_denied'];
+    $user_created = $f['user_created'];
+    $changeDate = date("Y-m-d");
+    $changeDatetime = date("Y-m-d H:i:s");
 
-mysql_query("INSERT INTO `audit_campaigns`(`campaign_id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$campaign_id','$username','$title','$url','$country','$category','$browser','$os','$origin','$keyword','$cpm','$budget','$blocked','$status','$imp','$allowed','$today_spent','$daily_limit','$cc_blocked','$domain_targeted','$adult_content','$allow_adult','$backup','$start_date','$end_date','$delivery_speed','$frequency_value','$frequency_interval','$dayparting','$devices','$devicebrand','$connectiontype','$mobilecarrier','$subids','$publishertargeting','$subidtargeting','$daily_budget_limit','$today_impressions','$synched','$blacklisting','$cloaking','$last_budget_applied','$previous_status','$last_user_edit','$last_user_ip')");
+    $query = "INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`, `campaign_budget`, `last_user_approved`, `last_user_denied`, `user_created`, `audit_changedate`, `audit_changedate_time`) 
+                VALUES ('$campaign_id','$username','$title','$url','$country','$category','$browser','$os','$origin','$keyword','$cpm','$budget','$blocked','$status','$imp','$allowed','$today_spent','$daily_limit','$cc_blocked','$domain_targeted','$adult_content','$allow_adult','$backup','$start_date','$end_date','$delivery_speed','$frequency_value','$frequency_interval','$dayparting','$devices','$devicebrand','$connectiontype','$mobilecarrier','$subids','$publishertargeting','$subidtargeting','$daily_budget_limit','$today_impressions','$synched','$blacklisting','$cloaking','$last_budget_applied','$previous_status','$last_user_edit','$last_user_ip', '{$campaign_budget}', '{$last_user_approved}', '{$last_user_denied}', '{$user_created}', '{$changeDate}', '{$changeDatetime}')";
+    $r = mysql_query($query);
 
-
-
-	
 	mysql_query("DELETE FROM `campaigns` WHERE `id`='$values[$i]'");
 }
 
