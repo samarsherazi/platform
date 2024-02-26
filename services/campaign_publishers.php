@@ -28,7 +28,7 @@ if($type == 'campaign_publisher'){
 	    $strJSON.= '{"PublisherID":"'.$row[publisher_id].'","PublisherID":"'.$row[publisher_id].'","Enabled":"1","BidAdjustment":"'.$BidAdjustment.'","CalculatedBid":"'.number_format($CalculatedBid,2).'"},';
 	}
 }else if($type == 'category_publisher'){
-	$result = mysql_query("SELECT p.*, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`");
+	$result = mysql_query("SELECT p.*, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") AND cp.bid_adjustment != '0' AND cp.bid_adjustment != '100' GROUP BY p.`publiser_id`");
 	while ($row = mysql_fetch_assoc($result)) {
 		if(is_null($row[bid_adjustment])){ $BidAdjustment = 100; $isEnabled = 0;}else{ $BidAdjustment = $row[bid_adjustment]; $isEnabled = 1;}
 		$CalculatedBid = ($bid * $BidAdjustment)/100;
