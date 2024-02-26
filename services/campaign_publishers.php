@@ -33,7 +33,7 @@ if($type == 'campaign_publisher'){
 		if(is_null($row[bid_adjustment])){ $BidAdjustment = 100; $isEnabled = 0;}
 		else{ $BidAdjustment = $row[bid_adjustment]; $isEnabled = 1;}
 
-		if($row[bid_adjustment] != 100 && $row[bid_adjustment] != 0 ){
+		if(($row[bid_adjustment] != 100 && $row[bid_adjustment] != 0) || $row[bid_adjustment] == null ){
 			
 		$CalculatedBid = ($bid * $BidAdjustment)/100;
 	    $strJSON.= '{"PublisherID":'.$row[publiser_id].',"Enabled":"'.$isEnabled.'","BidAdjustment":"'.$BidAdjustment.'","CalculatedBid":"'.number_format($CalculatedBid,2).'"},';
