@@ -875,9 +875,12 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
 if(!empty($_POST)){
   $password_hidden_value = $_POST['password_hidden_value'];
   if (!empty($password_hidden_value || $password_hidden_value == 'password_former')) {
-    $opass = htmlspecialchars($_REQUEST['opass'],ENT_QUOTES);
-    $npass = htmlspecialchars($_REQUEST['npass'],ENT_QUOTES);
-    $npass2 = htmlspecialchars($_REQUEST['npass2'],ENT_QUOTES);
+//    $opass = htmlspecialchars($_REQUEST['opass'],ENT_QUOTES);
+//    $npass = htmlspecialchars($_REQUEST['npass'],ENT_QUOTES);
+//    $npass2 = htmlspecialchars($_REQUEST['npass2'],ENT_QUOTES);
+    $opass = $_REQUEST['opass'];
+    $npass = $_REQUEST['npass'];
+    $npass2 = $_REQUEST['npass2'];
 
     if($opass==''){
     echo '<div class="alert alert-warning alert-dismissable" id="show_password_errors"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -909,7 +912,8 @@ if(!empty($_POST)){
     <h4><i class="fa fa-check-square-o"></i> Success!</h4>
     <p>Your password has been updated.</p>
     </div>';
-    mysql_query("UPDATE `users` SET `password`='$npass' WHERE `username`='$user'");
+        $query = sprintf("UPDATE `users` SET `password`= '%s' WHERE `username`='%s' ", mysql_real_escape_string($npass), mysql_real_escape_string($user));
+        mysql_query($query);
 $time = time();
 mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Password change','The password of your myDSP account has been changed.','warning','$time','1')");
 
@@ -917,7 +921,7 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
           $data['name'] = $q['username'];
           $data['email'] = $q['email'];
           $data['login'] = $q['username'];
-          $data['type'] = "DIRECT";
+//          $data['type'] = "DIRECT";
           $data['read_only'] = false;
           $data['password'] = $npass;
           $data['password_repeat'] = $npass2;
