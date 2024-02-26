@@ -1,101 +1,69 @@
 <?php
-
 //     $os = array("79.152.128.53", "51.178.249.191","124.253.182.51","49.156.106.103","124.253.103.51","124.253.66.235");
-
 // if(!in_array($_SERVER['REMOTE_ADDR'], $os)){
 //     die('Please note our scheduled Network Maintenance window January 18 to 19th during which periodic downtime could be experienced.');
 // }
-
 // die('Please note our scheduled Network Maintenance window January 18 to 19th during which periodic downtime could be experienced.');
 require_once 'config.php';
 require_once 'function.php';
 require_once '_admz/helper.php';
 require_once 'os-and-browsers.php';
-
 header('Access-Control-Allow-Origin: *');
-
-
 if (!(isset($_COOKIE['Plogged']))) {
-
     header('location: logout.php');
-
     die();
-
 }
-
 if ($_COOKIE['Plogged'] == '') {
-
     header('location: logout.php');
     die();
-
 }
-
 if (empty($_COOKIE['PuTlogged'])) {
     $user = base64_decode($_COOKIE['Plogged']);
 } else {
     $user = base64_decode($_COOKIE['PuTlogged']);
 }
-
-
 $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-
 $isMyDSP = $q["myDSP"];
 $isCouponCategory = $q['couponCategory'];
 //Get the advertiser_id that will be used in $ Funds link in the common_munue
 $platform_advertiser_id = NULL;
-$getAdvertiserId =  mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
-
+$getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " LIMIT 1");
 if (mysql_num_rows($getAdvertiserId) > 0) {
- 
     $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
     $platform_advertiser_id = $getPlatform_id['platform_user_id'];
 }
-
 //
-
-$isVipLink = $isMyDSP ;
-
+$isVipLink = $isMyDSP;
 $isVIP = 0;
-
-if($isMyDSP == 1 && $isCouponCategory == 1) {
+if ($isMyDSP == 1 && $isCouponCategory == 1) {
     $isVIP = 1;
     $platformType = 'myDsp';
- }
-
+}
 if ($_SERVER['REMOTE_ADDR'] == '51.178.249.191') {
     // print_r($_GET);exit;
 }
-
 if (isset($_SERVER["HTTP_REFERER"])) {
     $utm_medium = "Referral";
     //$utm_source = $_SERVER["HTTP_REFERER"];
     $utm_source = parse_url($_SERVER["HTTP_REFERER"], PHP_URL_HOST);
 }
-
 $page_title = 'Create Campaign';
 $page_description = 'Create campaign wizard';
-
-
 if ($_REQUEST['r'] != '') {
-
     $r = $_REQUEST['r'];
     $rtime = time() + 86400;
     setcookie("ref", $r, $rtime, "/", ".popundertotal.com");
 }
-
 $uri = $_SERVER['REQUEST_URI'];
 $uri = explode("/", $uri);
 $uri = $uri[2] == '' ? $uri[1] : $uri[2];
 $uri = explode("?", $uri);
 $uri = $uri[0];
 $uri = str_replace(".php", "", $uri);
-
 //token to fetch api data
 $eurrekaToken = creatTokenEurreekka();
 $yeesshhToken = creatToken();
-
 ?>
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -109,9 +77,7 @@ $yeesshhToken = creatToken();
     <? if ($page_description != '') { ?>
         <meta itemprop="description" content="<?= $page_description; ?>">
     <? } ?>
-
     <link rel="icon" type="image/png" href="images/favicon.png">
-
     <link href="plugins/select2/select2.css" rel="stylesheet"/>
     <link href="css/select2.css" rel="stylesheet"/>
     <link href="plugins/select2/select2-bootstrap.css" rel="stylesheet"/>
@@ -122,60 +88,44 @@ $yeesshhToken = creatToken();
     <!-- <link rel="stylesheet" type="text/css" href="./wizard-v2/webfonts/stylesheet.css"> -->
     <link rel="stylesheet" type="text/css" href="./wizard-v2/web-fonts/stylesheet.css">
     <link rel="stylesheet" type="text/css" href="./wizard-v2/css/custom_style-test-10102022.css">
-
     <link rel="stylesheet" type="text/css" href="/wizard-v2/additional_pages/css/style-test-10102022.css">
-
     <!-- <link href="http://fonts.cdnfonts.com/css/helvetica-2" rel="stylesheet"> -->
-
-
     <!-- <link rel="stylesheet" type="text/css" href="./css/ionicons.min.css"> -->
     <link rel="stylesheet" type="text/css" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
     <link rel="stylesheet" type="text/css"
           href="https://raw.githubusercontent.com/forsigner/magic-check/master/css/magic-check.css">
-
     <!-- Secelect CSS -->
     <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
-
     <!-- sweet alert -->
     <link rel="stylesheet" href="fnon.min.css">
-
     <!-- Jquery -->
     <script type="text/javascript" src="wizard-v2/js/jquery.min.js"></script>
     <script type="text/javascript" src="wizard-v2/js/popper.min.js"></script>
     <script type="text/javascript" src="wizard-v2/js/custom.js"></script>
     <script type="text/javascript" src="wizard-v2/js/bootstrap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
-
     <script type="text/javascript">
         $(document).ready(function () {
-
             var allcookies = document.cookie;
             // Get all the cookies pairs in an array
             cookiearray = allcookies.split(';');
-
             // Now take key value pair out of this array
             for (var i = 0; i < cookiearray.length; i++) {
                 name = cookiearray[i].split('=')[0];
                 value = cookiearray[i].split('=')[1];
                 if (name.trim() == 'hubspotutk') {
-
                     $('#hubspotutk').val(value);
                 }
             }
         });
-
         window.dataLayer = window.dataLayer || [];
-
-
     </script>
-
     <!-- Event snippet for Sign up - Completed conversion page
     In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
     <script>
         function gtag_report_conversion(url) {
             console.log("inside grc");
             var callback = function () {
-
                 if (typeof (url) != 'undefined') {
                     window.location = url;
                 }
@@ -185,10 +135,8 @@ $yeesshhToken = creatToken();
                 'transaction_id': '',
                 'event_callback': callback
             });
-
             return false;
         }
-
 
         (function (m, e, t, r, i, k, a) {
             m[i] = m[i] || function () {
@@ -198,25 +146,18 @@ $yeesshhToken = creatToken();
             k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
         })
         (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
         ym(89472561, "init", {
             clickmap: true,
             trackLinks: true,
             accurateTrackBounce: true
         });
         ym(89472561, 'reachGoal', 'signupconfirmed');
-
-
     </script>
-
     <noscript>
         <div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt=""/></div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
-
-
     <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-
     <style type="text/css">
         .accordion .card-header a {
             position: relative;
@@ -259,13 +200,16 @@ $yeesshhToken = creatToken();
             font-family: 'Helvetica';
             font-weight: 900;
         }
-        #domains{
+
+        #domains {
             height: 50px;
             line-height: 52px !important
         }
-        .campaign_form .option_sec h5{
+
+        .campaign_form .option_sec h5 {
             justify-content: flex-start;
         }
+
         /*Hide disabled OS options*/
         .pc__os.select2-result-unselectable, .mobile__os.select2-result-unselectable {
             display: none;
@@ -278,9 +222,7 @@ $yeesshhToken = creatToken();
     <script src="js/wizard.js"></script>
 </head>
 <body>
-
 <input type="hidden" name="isMyDSP" value="<?php echo $isMyDSP ?>" id="isMyDSPField">
-
 <div class="container mainwizardpage">
     <div id="logo">
         <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="https://www.w3.org/2000/svg">
@@ -295,7 +237,6 @@ $yeesshhToken = creatToken();
         <!-- <span class="big-logo"><i class="ionicons ion-ios-more"></i></span> -->
         <!-- <span class="small-logo"><i class="ionicons ion-ios-more"></i></span> -->
     </div><!--logo-->
-
     <div class="loader" style="display: none;"><p id="messageRedirect" style="text-align: center; color: #000;"></p>
     </div>
     <? require_once 'common_menu.php'; ?>
@@ -322,13 +263,11 @@ $yeesshhToken = creatToken();
                 </ul>
             </div>
         </div>
-
         <div id="page-container">
             <div class="page_content">
                 <div class="page_head text-center">
                     <div class="wizardpgehdr">
                         <div class="emptydiv">
-
                         </div>
                         <div class="wizard_top_update">
                             <div class="back_button" data-toggle="tooltip" data-toggle="tooltip" data-placement="top"
@@ -341,7 +280,6 @@ $yeesshhToken = creatToken();
                             </div>
                         </div>
                     </div>
-
                     <div class="page_title">
                         <?php
                         if (!empty($_GET['id'])) {
@@ -354,8 +292,6 @@ $yeesshhToken = creatToken();
                             !</h1>
                     </div>
                 </div><!--page_head-->
-
-
                 <!-- referal data fetch using ajax -->
                 <div class="row referal_data" style="display:none;">
                 </div>
@@ -365,10 +301,7 @@ $yeesshhToken = creatToken();
                 </div>
                 <div class="row profile" style="display:none;">
                 </div>
-
                 <!-- referal data fetch using ajax -->
-
-
                 <div class="row full_campaing_list" id="full_campaing_list">
                     <div class="col-md-7">
                         <div id="accordion" class="accordion">
@@ -386,58 +319,38 @@ $yeesshhToken = creatToken();
                                             </svg>
                                         </a>
                                     </div>
-
                                     <div id="CampaignOne" class="card-body collapse show" data-parent="#accordion">
                                         <div class="card-body">
                                             <div class="campaign_form">
-
                                                 <?php
                                                 global $eurekacampaign_name;
-
                                                 if ($_GET['platform'] == 'myDsp') {
-
                                                     // fetch mydsp data FROM campaigns table
-
                                                     if (!empty($_GET['id']) && isset($_GET['id'])) {
                                                         $id = $_GET['id'];
                                                         $query1 = mysql_query("SELECT * FROM `campaigns` where `id`= '$id'");
                                                         $row1 = mysql_fetch_assoc($query1);
                                                         $explodeurl = preg_split("/[?,&]/", $row1['url']);
                                                     }
-
                                                     // get campaign name
                                                     $campaing_name = ($row1['title'] != null) ? $row1['title'] . ' - CLONE' : '';
-
-
                                                     $dailybudget = $row1['daily_budget_limit'];
                                                     $totalbudget = $row1['budget'];
-
                                                 } else if ($_GET['platform'] == 'eureka') {
-
                                                     // fetch mydsp data FROM campaigns table
-
                                                     if (!empty($_GET['id']) && isset($_GET['id'])) {
                                                         $id = $_GET['id'];
-
                                                         $eurekadata = httpGet("https://login.eureekkaa.com/admin/api/Campaign/$id?token=$eurrekaToken&filters=is_active:1&version=3");
-
-
                                                         foreach ($eurekadata->response->rows as $key => $value) {
-
                                                             $eurekacampaign_name = $value->name;
                                                         }
                                                     }
-
                                                     // get campaign name
                                                     $campaing_name = $eurekacampaign_name . ' - CLONE';
                                                 } else if ($_GET['platform'] == 'dsp') {
-
                                                     if (!empty($_GET['id']) && isset($_GET['id'])) {
-
                                                         $id = $_GET['id'];
-
                                                         $dspdata = httpGet("https://login.yeesshh.com/admin/api/Campaign/$id?token=$yeesshhToken&version=3");
-
                                                         foreach ($dspdata->response->rows as $key => $value) {
                                                             $dspcampaign_name = $value->name;
                                                             $platform_advertiser_id = $value->advertiser_id;
@@ -446,15 +359,9 @@ $yeesshhToken = creatToken();
                                                             $dailybudget = $value->budget_daily;
                                                             $totalbudget = $value->budget_total;
                                                         }
-
                                                         $campaing_name = $dspcampaign_name . ' - CLONE';
-
-
                                                         $offerads = httpGet("https://login.yeesshh.com/admin/api/OfferNew/?token=$yeesshhToken&filters=campaign:$campaignid");
-
-
                                                         foreach ($offerads->response as $key => $value) {
-
                                                             $device_types = $value->device_types;
                                                             $bid = $value->bid;
                                                             $platform_advertiser_id = $value->advertiser_id;
@@ -470,12 +377,10 @@ $yeesshhToken = creatToken();
                                                                 $location[] = strtoupper($Locationvalue->id);
                                                             }
                                                         }
-
                                                         $device_typeq = $device_types[0];
                                                         foreach ($location as $browserafter) {
                                                             $browserpost .= $browserafter . ";";
                                                         }
-
                                                         $browserarr = substr($browserpost, 0, -1);
                                                         $browserarr = explode(";", $browserarr);
                                                         $row1['country'] = $browserpost;
@@ -483,26 +388,18 @@ $yeesshhToken = creatToken();
                                                         $row1['devices'] = ($device_typeq == 'DESKTOP') ? '2' : '4';
                                                         $explodeurl = preg_split("/[?,&]/", $row1['url']);
                                                         $row1['cpm'] = $bid * 1000;
-
                                                         $offer_id = $offers_feed_id;
                                                         $bollen = true;
-
                                                         $offerLocation = httpGet("https://login.yeesshh.com/admin/api/OfferNew/Location/$location_key?token=$yeesshhToken&range=0-500");
-
                                                         foreach ($offerLocation->response as $key => $value) {
-
                                                             foreach ($value as $l) {
-
                                                                 $location1[] = $l->name;
                                                                 $location_code[] = strtoupper($l->id);
                                                             }
                                                         }
-
                                                         $array1 = $location_code;
-
                                                         // fetch countries from database
                                                         $fetch_country = mysql_query("SELECT * FROM `new_countries`");
-
                                                         while ($row2 = mysql_fetch_assoc($fetch_country)) {
                                                             $country_code[] = $row2['code'];
                                                         }
@@ -511,7 +408,6 @@ $yeesshhToken = creatToken();
                                                     }
                                                 }
                                                 ?>
-
                                                 <div class="input_filed">
                                                     <label>What is your campaign name?</label>
                                                     <input type="text" name="description" id="campaign_name"
@@ -560,15 +456,15 @@ $yeesshhToken = creatToken();
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Paused
                                                                     <input id="status_after_approval_false"
-                                                                           type="radio" <?=  ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
+                                                                           type="radio" <?= ($row1['status_after_approval'] == 0 || $row1['status_after_approval'] == "0") ? 'checked' : ''; ?>
                                                                            class="coselected dis"
-                                                                           name="status_after_approval" value="0" checked
+                                                                           name="status_after_approval" value="0"
+                                                                           checked
                                                                            required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
                                                         </div>
-
                                                     </div><!--option_filed-->
                                                 <?php endif; ?> <!--~AutoApprover V2 Disable-->
                                                 <div class="option_sec disable mobileordesktopwrapper">
@@ -595,43 +491,38 @@ $yeesshhToken = creatToken();
                                                     </div>
                                                     <p class="error c_devices_erro"></p>
                                                 </div><!--option_filed-->
-
-
                                                 <div class="option_sec disable trafficwrapper">
-
-                                                 <?php if($isVIP != 1): ?>
-                                                     <h5>Type of traffic</h5>
-                                                     <div class="d-flex align-items-center">
-                                                         <div class="option_item" id="mainstream_traffic_wrapper">
-                                                             <label class="opt_selt">Mainstream
-                                                                 <input type="radio" id="mainstream_traffic"
-                                                                        name="traffic" value="Mainstream" required/>
-                                                                 <span class="checkmark"></span>
-                                                             </label>
-                                                         </div>
-                                                         <!--  this class for checkbox if required in future ( checkvalue ) -->
-                                                         <div class="option_item" id="adult_main_wrapper_as">
-                                                             <label class="opt_selt">Adult
-                                                                 <input type="radio" id="adult_traffice" name="traffic"
-                                                                        value="Adult" required/>
-                                                                 <span class="checkmark"></span>
-                                                             </label>
-                                                         </div>
-                                                     </div>
-                                                     <p class="error c_traffic_erro"></p>
-                                                 <?php endif ?>
-
-
-
+                                                    <?php if ($isVIP != 1): ?>
+                                                        <h5>Type of traffic</h5>
+                                                        <div class="d-flex align-items-center">
+                                                            <div class="option_item" id="mainstream_traffic_wrapper">
+                                                                <label class="opt_selt">Mainstream
+                                                                    <input type="radio" id="mainstream_traffic"
+                                                                           name="traffic" value="Mainstream" required/>
+                                                                    <span class="checkmark"></span>
+                                                                </label>
+                                                            </div>
+                                                            <!--  this class for checkbox if required in future ( checkvalue ) -->
+                                                            <div class="option_item" id="adult_main_wrapper_as">
+                                                                <label class="opt_selt">Adult
+                                                                    <input type="radio" id="adult_traffice"
+                                                                           name="traffic"
+                                                                           value="Adult" required/>
+                                                                    <span class="checkmark"></span>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                        <p class="error c_traffic_erro"></p>
+                                                    <?php endif ?>
                                                     <!-- VIP Coupon Access Fields -->
-                                                    <?php  if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
-
-
+                                                    <?php if ($isCouponCategory == 1 && $isMyDSP == 1): ?>
                                                         <h5 class="mb-2">Select the brand you would like to target
-                                                         <span  class="js-btn-tooltip ml-2" data-toggle="tooltip"
-                                                          data-placement="top" data-custom-class="tooltip-primary"
-                                                          title="If you have multiple domians seprate them by a new line eg: example.com example2.com">
-                                                            <svg style="float:left" width="22" height="22" class="question_tooltip"
+                                                            <span class="js-btn-tooltip ml-2" data-toggle="tooltip"
+                                                                  data-placement="top"
+                                                                  data-custom-class="tooltip-primary"
+                                                                  title="If you have multiple domians seprate them by a new line eg: example.com example2.com">
+                                                            <svg style="float:left" width="22" height="22"
+                                                                 class="question_tooltip"
                                                                  viewBox="0 0 18 18" fill="none"
                                                                  xmlns="https://www.w3.org/2000/svg">
                                                                 <path d="M18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9Z"
@@ -642,38 +533,36 @@ $yeesshhToken = creatToken();
                                                          </span>
                                                         </h5>
                                                         <div class="input_filed">
-                                                            <textarea  name="domain" id="domains"placeholder="example: nike.com" rows="5" ></textarea>
+                                                            <textarea name="domain" id="domains"
+                                                                      placeholder="example: nike.com"
+                                                                      rows="5"></textarea>
                                                             <p class="error c_domains_error"></p>
                                                         </div>
-
-
                                                         <!-- Operating System --->
                                                         <h5>Operating Systems</h5>
-
                                                         <div class="d-flex align-items-center">
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All OS
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="osAll" type="radio" name="os" value="all" checked
-                                                                        required>
+                                                                    <input id="osAll" type="radio" name="os" value="all"
+                                                                           checked
+                                                                           required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Selected OS
                                                                     <input id="osSelected" type="radio" name="os"
-                                                                        value="selected" required>
+                                                                           value="selected" required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-
-
                                                             <!-------------------->
                                                         </div>
                                                         <p class="error c_os_radio_error"></p>
-
                                                         <div class="option_item">
-                                                            <div class="input_filed" id="selectedOs" style="display:none">
+                                                            <div class="input_filed" id="selectedOs"
+                                                                 style="display:none">
                                                                 <select id="operatingSystem" class="select2"
                                                                         name="opsys[]" multiple="multiple"
                                                                         autocomplete="off">
@@ -694,33 +583,30 @@ $yeesshhToken = creatToken();
                                                                 </script>
                                                             </div>
                                                         </div>
-
                                                         <!-- Browser --->
                                                         <h5>Browsers</h5>
-
                                                         <div class="d-flex align-items-center">
                                                             <div class="option_item">
                                                                 <label class="opt_selt">All Browsers
                                                                     <!-- <input id=traffic_from_m type="radio" name="traffic_from" class="coselected dis" value="mobile" required> -->
-                                                                    <input id="bAll" type="radio" name="bs" value="all" checked
-                                                                        required>
+                                                                    <input id="bAll" type="radio" name="bs" value="all"
+                                                                           checked
+                                                                           required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
                                                             <div class="option_item">
                                                                 <label class="opt_selt">Selected Browsers
                                                                     <input id="bSelected" type="radio" name="bs"
-                                                                        value="selected" required>
+                                                                           value="selected" required>
                                                                     <span class="checkmark"></span>
                                                                 </label>
                                                             </div>
-
                                                         </div>
                                                         <p class="error c_browser_radio_error"></p>
-
                                                         <div class="option_item">
                                                             <div class="input_filed" id="selectedBrowser"
-                                                                style="display:none">
+                                                                 style="display:none">
                                                                 <select id="browser" class="select2" name="opsys[]"
                                                                         multiple="multiple" autocomplete="off">
                                                                     <?php foreach ($yeesshhBrowsers as $yeesshhBrowser): ?>
@@ -737,122 +623,87 @@ $yeesshhToken = creatToken();
                                                         <!-- OS Script -->
                                                         <script>
                                                             document.addEventListener("DOMContentLoaded", function () {
-
                                                                 var mobileRadio = document.getElementById('traffic_from_m');
                                                                 var desktopRadio = document.getElementById('traffic_from_d');
-
-                                                                <?php if($isVIP ==1 ): ?>
+                                                                <?php if($isVIP == 1 ): ?>
                                                                 //dynamically bind the error message for the Operating system
-
-                                                                $('#operatingSystem').on('change', function() {
-                                                                    $selectedValue=$(this).val();
-                                                                    if($selectedValue != ''){
+                                                                $('#operatingSystem').on('change', function () {
+                                                                    $selectedValue = $(this).val();
+                                                                    if ($selectedValue != '') {
                                                                         $('.c_os_select_error').html('')
-                                                                    }else{
+                                                                    } else {
                                                                         $('.c_os_select_error').html('Please select at least one Operating System/s')
                                                                     }
-
                                                                 });
-
                                                                 //end dynamic binding
                                                                 //dynamically bind the error message for the BROWSER
-
-                                                                $('#browser').on('change', function() {
-                                                                    $selectedValue=$(this).val();
-                                                                    if($selectedValue != ''){
+                                                                $('#browser').on('change', function () {
+                                                                    $selectedValue = $(this).val();
+                                                                    if ($selectedValue != '') {
                                                                         $('.c_browser_select_error').html('')
-                                                                    }else{
+                                                                    } else {
                                                                         $('.c_browser_select_error').html('Please select at least one Browser/s')
                                                                     }
                                                                 });
-
                                                                 //end dynamic binding
                                                                 <?php endif ?>
-
-
-
-
                                                                 var operatingSystemSelect = $('#operatingSystem');
-
                                                                 var browserSelect = $('#browser');
-
-
-
-                                                                mobileRadio.addEventListener('click', function() {
-
+                                                                mobileRadio.addEventListener('click', function () {
                                                                     //    / console.log('Mobile radio button clicked');
-                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                    if (operatingSystemSelect.innerHTML != '') {
                                                                         operatingSystemSelect.val(null).trigger('change');
                                                                     }
-                                                                    if(browserSelect.innerHTML != ''){
+                                                                    if (browserSelect.innerHTML != '') {
                                                                         browserSelect.val(null).trigger('change');
                                                                     }
-
                                                                     var pcOsElements = document.querySelectorAll('.pc__os');
-                                                                    pcOsElements.forEach(function(element) {
+                                                                    pcOsElements.forEach(function (element) {
                                                                         element.disabled = true;
                                                                     });
-
                                                                     var mobileOsElements = document.querySelectorAll('.mobile__os');
-                                                                    mobileOsElements.forEach(function(element) {
+                                                                    mobileOsElements.forEach(function (element) {
                                                                         element.disabled = false;
                                                                     });
-
-
                                                                 });
-
-                                                                desktopRadio.addEventListener('click', function() {
-
+                                                                desktopRadio.addEventListener('click', function () {
                                                                     // console.log('Desktop radio button clicked');
-
                                                                     var mobileOsElements = document.querySelectorAll('.mobile__os');
-                                                                    mobileOsElements.forEach(function(element) {
+                                                                    mobileOsElements.forEach(function (element) {
                                                                         element.disabled = true;
                                                                     });
-
                                                                     var pcOsElements = document.querySelectorAll('.pc__os');
-                                                                    pcOsElements.forEach(function(element) {
+                                                                    pcOsElements.forEach(function (element) {
                                                                         element.disabled = false;
                                                                     });
-
-                                                                    if(operatingSystemSelect.innerHTML != ''){
+                                                                    if (operatingSystemSelect.innerHTML != '') {
                                                                         operatingSystemSelect.val(null).trigger('change');
                                                                     }
-                                                                    if(browserSelect.innerHTML != ''){
+                                                                    if (browserSelect.innerHTML != '') {
                                                                         browserSelect.val(null).trigger('change');
                                                                     }
-
                                                                 });
-
-
                                                                 window.selectedDevice = '';
                                                                 window.selectedOsType = '';
                                                                 window.selectedBrowserType = '';
-
-
                                                                 var deviceMobile = document.getElementById("traffic_from_m");
                                                                 var deviceDesktop = document.getElementById("traffic_from_d");
-
                                                                 deviceMobile.addEventListener("change", function () {
                                                                     selectedDevice = deviceMobile.value;
-                                                                    handleOSChange();handleBrowserChange();
-
+                                                                    handleOSChange();
+                                                                    handleBrowserChange();
                                                                 });
-
                                                                 deviceDesktop.addEventListener("change", function () {
                                                                     selectedDevice = deviceDesktop.value;
-                                                                    handleOSChange();handleBrowserChange();
+                                                                    handleOSChange();
+                                                                    handleBrowserChange();
                                                                 });
-
-
                                                                 var osAllRadio = document.getElementById("osAll");
                                                                 var osSelectedRadio = document.getElementById("osSelected");
-
                                                                 osAllRadio.addEventListener("change", function () {
                                                                     selectedOsType = osAllRadio.value;
                                                                     handleOSChange();
                                                                 });
-
                                                                 osSelectedRadio.addEventListener("change", function () {
                                                                     selectedOsType = osSelectedRadio.value;
                                                                     handleOSChange();
@@ -862,28 +713,22 @@ $yeesshhToken = creatToken();
                                                                     // Operating System
                                                                     var selectElement = document.getElementById('operatingSystem');
                                                                     var options = selectElement.options;
-
                                                                     if (selectedOsType == 'all') {
                                                                         var selectElement = document.getElementById("selectedOs");
-
                                                                         selectElement.style.display = "none";
                                                                     } else if (selectedOsType == 'selected') {
                                                                         var selectElement = document.getElementById("selectedOs");
                                                                         selectElement.style.display = "block";
                                                                     }
                                                                     enableDisableOptions(options, selectedOsType);
-
                                                                 }
 
                                                                 var bAllRadio = document.getElementById("bAll");
                                                                 var bSelectedRadio = document.getElementById("bSelected");
-
-
                                                                 bAllRadio.addEventListener("change", function () {
                                                                     selectedBrowserType = bAllRadio.value;
                                                                     handleBrowserChange();
                                                                 });
-
                                                                 bSelectedRadio.addEventListener("change", function () {
                                                                     selectedBrowserType = bSelectedRadio.value;
                                                                     handleBrowserChange();
@@ -893,8 +738,6 @@ $yeesshhToken = creatToken();
                                                                     // Browsers
                                                                     var selectElement = document.getElementById('browser');
                                                                     var options = selectElement.options;
-
-
                                                                     if (selectedBrowserType == 'all') {
                                                                         var selectElement = document.getElementById("selectedBrowser");
                                                                         selectElement.style.display = "none";
@@ -902,7 +745,7 @@ $yeesshhToken = creatToken();
                                                                         var selectElement = document.getElementById("selectedBrowser");
                                                                         selectElement.style.display = "block";
                                                                     }
-                                                                    enableDisableOptions(options,selectedBrowserType);
+                                                                    enableDisableOptions(options, selectedBrowserType);
                                                                 }
 
                                                                 function enableDisableOptions(options, selectedType) {
@@ -930,43 +773,29 @@ $yeesshhToken = creatToken();
                                                                 }
                                                             });
                                                         </script>
-
                                                     <?php endif; ?>
                                                     <!--  /   VIP Coupon Access Fields -->
-
-
                                                     <!----------------- This Filed is hidden. USed for logic implented for API ------>
                                                     <input type="hidden" name="type" value="" id="types">
                                                     <input type="hidden" name="type" value="" id="device">
                                                     <input type="hidden" name="type" value="" id="datafeed">
                                                     <!-------------------------------------------------------->
-
-
                                                     <div class="steps_btn">
-
                                                         <button class="firs_step_process">Next</button>
                                                     </div>
-
                                                 </div><!--campaign_form-->
                                             </div>
                                         </div>
                                     </div>
                                     <!--CampaignOne End-->
-
                                     <!--Disable campign category section if the user is vip-->
                                     <?php if ($isMyDSP == 0 || $isCouponCategory == 0) {
-
-
                                         ?>
                                         <!--CampaignTwo Start-->
-
-
                                         <div class="campaign_step_two disable">
-
                                             <div class="card-header collapsed" data-toggle="collapse"
                                                  data-parent="#accordion" href="#CampaignTwo">
                                                 <a class="card-title">
-
                                                     <h5>Campaign category</h5>
                                                     <svg width="27" height="15" viewBox="0 0 27 15" fill="none"
                                                          xmlns="https://www.w3.org/2000/svg">
@@ -978,7 +807,6 @@ $yeesshhToken = creatToken();
                                             <div id="CampaignTwo" class="card-body collapse" data-parent="#accordion">
                                                 <div class="card-body">
                                                     <div class="campaign_form">
-
                                                         <div class="option_sec">
                                                             <div class="d-flex align-items-center flex-wrap">
                                                                 <div class="option_item">
@@ -1037,7 +865,6 @@ $yeesshhToken = creatToken();
                                                                         </label>
                                                                     </div> -->
                                                                 <!--option_item-->
-
                                                                 <div class="option_item">
                                                                     <label class="opt_selt">Streaming
                                                                         <input type="radio" value="113"
@@ -1107,19 +934,14 @@ $yeesshhToken = creatToken();
                                                                 </div><!--option_item-->
                                                             </div>
                                                         </div><!--option_filed-->
-
                                                         <p class="error c_campaign_cateogry_erro"></p>
-
                                                         <!-- <p class="note"><b>Note:</b> You can select only one category</p> -->
-
                                                         <input type="hidden" value="<?php echo $_GET['platform']; ?>"
                                                                id="clone_first_timeplatform_valeu">
-
                                                         <div class="campaignwizard_category_note">
                                                             * Be aware that any aggressive campaigns are not allowed to
                                                             run.
                                                         </div>
-
                                                         <div class="forbothdspandmydsp">
                                                             <h5 style="margin-top: 30px !important;display: inline-block;margin-bottom: 0px;">
                                                                 Choose traffic type</h5>
@@ -1136,28 +958,20 @@ $yeesshhToken = creatToken();
                                                                             <span class="checkmark"></span>
                                                                         </label>
                                                                     </div><!--option_item-->
-
                                                                     <div class="option_item" style="flex: 0 0 40%;">
                                                                         <label class="opt_selt">Premium pops
-
                                                                             <?php if ($isMyDSP == 1): ?>
                                                                             <input type="radio" value="myDsp"
                                                                                    name="platform_cehck_category_asjsasked" <?php echo ($_GET['platform'] == 'myDsp') ? 'checked' : ''; ?> >
-
                                                                             <?php else: ?>
                                                                             <input type="radio" value="yeessh"
                                                                                    name="platform_cehck_category_asjsasked" <?php echo ($_GET['platform'] == 'dsp') ? 'checked' : ''; ?> >
                                                                                 <script type="text/javascript">
-
                                                                                 </script>
-
                                                                             <?php endif ?>
-
-
                                                                             <span class="checkmark"></span>
                                                                         </label>
                                                                     </div>  <!--option_item-->
-
                                                                 </div>
                                                             </div>
                                                             <p class="error c_campaign_platform_cadsf_erro"></p>
@@ -1168,13 +982,11 @@ $yeesshhToken = creatToken();
                                                             <button data-feed="" class="second_step_process">Next
                                                             </button>
                                                         </div>
-
                                                     </div><!--campaign_form-->
                                                 </div>
                                             </div>
                                         </div>
                                         <!--CampaignTwo End-->
-
                                     <?php } else {
                                         echo '<input type="hidden" value="116" name="campaign_cateogry" checked >';
                                         echo ' <input type="hidden" value="myDsp" name="platform_cehck_category_asjsasked" checked >';
@@ -1205,21 +1017,15 @@ $yeesshhToken = creatToken();
                                                         <li><span class="alltier_2">Tier 2</span></li>
                                                         <li><span class="alltier_3">Tier 3</span></li>
                                                     </ul>
-
                                                     <div class="input_filed">
-
                                                         <div class="select2-field position-relative">
                                                             <label>Country </label>
                                                             <select class="select2" name="country[]" id="country"
                                                                     multiple autocomplete=off>
-
                                                                 <?php
-
                                                                 $query = mysql_query("SELECT * FROM `new_countries`");
-
                                                                 while ($row = mysql_fetch_assoc($query)) {
                                                                     ?>
-
                                                                     <option class="<?php echo $row['continent']; ?>"
                                                                             data-code="<?php echo $row['code']; ?>"
                                                                             value='<?php echo $row['code']; ?>' <? if (in_array($row['code'], $countryarr)) {
@@ -1227,25 +1033,19 @@ $yeesshhToken = creatToken();
                                                                     } ?>><?php echo $row['country']; ?>
                                                                         ( <?php echo $row['code']; ?> )
                                                                     </option>
-
                                                                 <?php } ?>
                                                             </select>
-
                                                             <svg class="position-absolute" width="27" height="15"
                                                                  viewBox="0 0 27 15" fill="none"
                                                                  xmlns="https://www.w3.org/2000/svg">
                                                                 <path d="M25.0527 0.511251C24.446 -0.0776151 23.4812 -0.0776151 22.8745 0.511251L14.5796 8.56303C13.9729 9.15189 13.0081 9.15189 12.4014 8.56303L4.10651 0.511251C3.49986 -0.0776148 2.535 -0.077616 1.92835 0.51125L1.35564 1.06717C0.722925 1.68134 0.722925 2.69693 1.35564 3.3111L12.4014 14.0331C13.0081 14.622 13.9729 14.622 14.5796 14.0331L25.6254 3.3111C26.2581 2.69693 26.2581 1.68134 25.6254 1.06717L25.0527 0.511251Z"
                                                                       fill="black"/>
                                                             </svg>
-
-
                                                         </div>
                                                         <p class="error c_country_erro"></p>
                                                         <!-- <div class="clear_all_button"><a href="#">Clear</a></div> -->
                                                     </div>
                                                     <?php
-
-
                                                     ?>
                                                     <!-- <div class="input_filed">
                                                                 <label>Total Budget In $</label>
@@ -1279,8 +1079,6 @@ $yeesshhToken = creatToken();
                                                             <input type="text" id="wizardpagecpmcehcke" name="maxbid"
                                                                    value="<?= ($row1['cpm']) ? $row1['cpm'] : ''; ?>">
                                                             <a href="#" class="yellow_btn bg_yellow recomended_button">Recommended <?php echo $isVIP ? 0.01 : 1; ?>$</a>
-
-
                                                         </div>
                                                         <p class="error c_cpm_budget_erro"></p>
                                                     </div>
@@ -1289,7 +1087,6 @@ $yeesshhToken = creatToken();
                                                         </button>
                                                         <button data-feed="" class="third_step_process">Next</button>
                                                     </div>
-
                                                 </div><!--campaign_form-->
                                             </div>
                                         </div>
@@ -1546,7 +1343,6 @@ $yeesshhToken = creatToken();
                                                                     </label>
                                                                 </li>
                                                             </ul>
-
                                                             <ul class="check_items mt10 yeesshh" id="yeesshhlist">
                                                                 <li>
                                                                     <label class="opt_selt <?= (in_array("banner={banner}", $explodeurl)) ? "macro_onclick" : ''; ?>">Ad
@@ -1577,7 +1373,6 @@ $yeesshhToken = creatToken();
                                                                         <span class="checkmark"></span>
                                                                     </label>
                                                                 </li>
-
                                                                 <li>
                                                                     <label class="opt_selt <?= (in_array("carrier={carrier}", $explodeurl)) ? "macro_onclick" : ''; ?>">Visitor's
                                                                         ISP
@@ -1728,7 +1523,6 @@ $yeesshhToken = creatToken();
                                                             </ul>
                                                         </div>
                                                     </div>
-
                                                     <div class="input_filed" style="position:relative;">
                                                         <label>Select any of the below tracking system<span
                                                                     class="js-btn-tooltip" data-toggle="tooltip"
@@ -1743,19 +1537,13 @@ $yeesshhToken = creatToken();
                                                                       fill="#4AC4D3"/>
                                                                 <path d="M8.15976 11.4473H9.92308V13H8.15976V11.4473ZM6 7.57891C6.04734 6.55809 6.43984 5.83456 7.17752 5.40833C7.643 5.13611 8.21499 5 8.89349 5C9.78501 5 10.5247 5.19342 11.1124 5.58026C11.7041 5.96709 12 6.54018 12 7.29953C12 7.76517 11.8718 8.15738 11.6154 8.47616C11.4655 8.66958 11.1775 8.91672 10.7515 9.2176L10.3314 9.5131C10.1026 9.67428 9.95069 9.86232 9.87574 10.0772C9.8284 10.2133 9.80276 10.4247 9.79882 10.7112H8.20118C8.22485 10.1059 8.28797 9.68861 8.39053 9.45937C8.4931 9.22655 8.7574 8.9597 9.18343 8.65883L9.61539 8.35259C9.7574 8.25588 9.87179 8.15021 9.95858 8.03559C10.1164 7.83859 10.1953 7.62189 10.1953 7.38549C10.1953 7.11328 10.1065 6.86613 9.92899 6.64406C9.75542 6.4184 9.4359 6.30557 8.97041 6.30557C8.51282 6.30557 8.18738 6.44347 7.99408 6.71927C7.80473 6.99507 7.71006 7.28162 7.71006 7.57891H6Z"
                                                                       fill="white"/>
-
                                                             </svg></span></label>
                                                         <ul class="check_items"
                                                             id="campaign_url_store_for_removal_achal">
-
                                                             <!-- Hidden filed to store campaign URL -->
-
                                                             <input type="hidden" name="campaign_url_store_for_removal"
                                                                    value="<?= (in_array('clickID=[CLICK_ID]', $explodeurl) && in_array('value=[COST]', $explodeurl)) ? 'clickID=[CLICK_ID]&value=[COST]' : ''; ?><?= (in_array('external_id=[CLICK_ID]', $explodeurl)) ? 'external_id=[CLICK_ID]' : ''; ?><?= (in_array("publisher_data1=[CLICK_ID]", $explodeurl) && in_array("payout_amount=[COST]", $explodeurl)) ? 'publisher_data1=[CLICK_ID]&payout_amount=[COST]' : ''; ?><?= (in_array("pid=[CLICK_ID]", $explodeurl)) ? 'pid=[CLICK_ID]' : ''; ?><?= (in_array('clickID={conversion}', $explodeurl) && in_array('value={bid}', $explodeurl)) ? 'clickID={conversion}&value={bid}' : ''; ?><?= (in_array('external_id={conversion}', $explodeurl)) ? 'external_id={conversion}' : ''; ?><?= (in_array("publisher_data1={conversion}", $explodeurl) && in_array("payout_amount={bid}", $explodeurl)) ? 'publisher_data1={conversion}&payout_amount={bid}' : ''; ?><?= (in_array("pid={conversion}", $explodeurl)) ? 'pid={conversion}' : ''; ?>">
-
                                                             <!-- Hidden filed to store campaign URL -->
-
-
                                                             <div class="mydsp url_fileds_era">
                                                                 <li>
                                                                     <label class="opt_selt">VOLUUM
@@ -1793,7 +1581,6 @@ $yeesshhToken = creatToken();
                                                                                class="tracing_system_others" <?php if ($id != null) {
                                                                             echo (in_array("pid=[CLICK_ID]", $explodeurl) || in_array("pid=[CLICK_ID]", $explodeurl) || (in_array("publisher_data1=[CLICK_ID]", $explodeurl) && in_array("payout_amount=[COST]", $explodeurl)) || (in_array('external_id=[CLICK_ID]', $explodeurl)) || (in_array("clickID=[CLICK_ID]", $explodeurl)) || in_array("clickID={conversion}", $explodeurl) || in_array("external_id={conversion}", $explodeurl) || in_array("publisher_data1={conversion}", $explodeurl) || in_array("pid={conversion}", $explodeurl)) ? '' : 'checked';
                                                                         } ?>>
-
                                                                         <span class="checkmark"></span>
                                                                     </label>
                                                                 </li>
@@ -1865,14 +1652,12 @@ $yeesshhToken = creatToken();
                                                                           fill="#4AC4D3"/>
                                                                     <path d="M8.15976 11.4473H9.92308V13H8.15976V11.4473ZM6 7.57891C6.04734 6.55809 6.43984 5.83456 7.17752 5.40833C7.643 5.13611 8.21499 5 8.89349 5C9.78501 5 10.5247 5.19342 11.1124 5.58026C11.7041 5.96709 12 6.54018 12 7.29953C12 7.76517 11.8718 8.15738 11.6154 8.47616C11.4655 8.66958 11.1775 8.91672 10.7515 9.2176L10.3314 9.5131C10.1026 9.67428 9.95069 9.86232 9.87574 10.0772C9.8284 10.2133 9.80276 10.4247 9.79882 10.7112H8.20118C8.22485 10.1059 8.28797 9.68861 8.39053 9.45937C8.4931 9.22655 8.7574 8.9597 9.18343 8.65883L9.61539 8.35259C9.7574 8.25588 9.87179 8.15021 9.95858 8.03559C10.1164 7.83859 10.1953 7.62189 10.1953 7.38549C10.1953 7.11328 10.1065 6.86613 9.92899 6.64406C9.75542 6.4184 9.4359 6.30557 8.97041 6.30557C8.51282 6.30557 8.18738 6.44347 7.99408 6.71927C7.80473 6.99507 7.71006 7.28162 7.71006 7.57891H6Z"
                                                                           fill="white"/>
-
                                                             </svg></span></label>
                                                         <input type="text" name="Campaign"
                                                                placeholder="example:conversion "
                                                                id="clickid_parameter_name" readonly disabled>
                                                         <p class="error c_clickid_parameter_name_erro"></p>
                                                     </div>
-
                                                     <div class="input_filed">
                                                         <label>Please specify the value of your conversion
                                                             <span class="js-btn-tooltip" data-toggle="tooltip"
@@ -1892,7 +1677,6 @@ $yeesshhToken = creatToken();
                                                                placeholder="OPTIONAL - example: value={payout}"
                                                                id="conversion_value_url" readonly disabled>
                                                     </div>
-
                                                     <div class="input_filed">
                                                         <label>Conversion postback url: <span class="js-btn-tooltip"
                                                                                               data-toggle="tooltip"
@@ -1901,12 +1685,10 @@ $yeesshhToken = creatToken();
                                                                                               title="This is the URL you should set up on your system to send the clickid back to"><svg
                                                                         width="18" height="18" viewBox="0 0 18 18"
                                                                         fill="none" xmlns="https://www.w3.org/2000/svg">
-
                                                                     <path d="M18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9Z"
                                                                           fill="#4AC4D3"/>
                                                                     <path d="M8.15976 11.4473H9.92308V13H8.15976V11.4473ZM6 7.57891C6.04734 6.55809 6.43984 5.83456 7.17752 5.40833C7.643 5.13611 8.21499 5 8.89349 5C9.78501 5 10.5247 5.19342 11.1124 5.58026C11.7041 5.96709 12 6.54018 12 7.29953C12 7.76517 11.8718 8.15738 11.6154 8.47616C11.4655 8.66958 11.1775 8.91672 10.7515 9.2176L10.3314 9.5131C10.1026 9.67428 9.95069 9.86232 9.87574 10.0772C9.8284 10.2133 9.80276 10.4247 9.79882 10.7112H8.20118C8.22485 10.1059 8.28797 9.68861 8.39053 9.45937C8.4931 9.22655 8.7574 8.9597 9.18343 8.65883L9.61539 8.35259C9.7574 8.25588 9.87179 8.15021 9.95858 8.03559C10.1164 7.83859 10.1953 7.62189 10.1953 7.38549C10.1953 7.11328 10.1065 6.86613 9.92899 6.64406C9.75542 6.4184 9.4359 6.30557 8.97041 6.30557C8.51282 6.30557 8.18738 6.44347 7.99408 6.71927C7.80473 6.99507 7.71006 7.28162 7.71006 7.57891H6Z"
                                                                           fill="white"/>
-
                                                             </svg></span></label>
                                                         <div class="conversion d-flex align-items-center"
                                                              style="position: relative;">
@@ -1920,21 +1702,18 @@ $yeesshhToken = creatToken();
                                                                style="margin-left: 15px;">Test</a>
                                                         </div>
                                                     </div>
-
                                                     <div class="steps_btn">
                                                         <button data-feed="" class="fourth_step_process_back">Back
                                                         </button>
                                                         <button data-feed="" class="fourth_step_process">CONFIRM
                                                         </button>
                                                     </div>
-
                                                 </div><!--campaign_form-->
                                             </div>
                                         </div>
                                     </div>
                                     <!--CampaignFour End-->
                                     <!--CampaignFive Start-->
-
                                     <!--
                                         <div class="campaign_step_five disable">
                                             <div class="card-header collapsed" data-toggle="collapse" data-parent="#accordion" href="#CampaignFive">
@@ -1979,7 +1758,6 @@ $yeesshhToken = creatToken();
                                                 </div>
                                             </div>
                                         </div>
-
                                     -->
                                     <!--CampaignFive End-->
                                 </div>
@@ -2058,11 +1836,9 @@ $yeesshhToken = creatToken();
                                         </tr>
                                         </thead>
                                         <tbody>
-
                                         </tbody>
                                     </table>
                                 </div>
-
                                 <div id="desktop_table" class="table_desing tab-pane">
                                     <table>
                                         <thead>
@@ -2075,8 +1851,6 @@ $yeesshhToken = creatToken();
                                         </tr>
                                         </thead>
                                         <tbody>
-
-
                                         </tbody>
                                     </table>
                                 </div>
@@ -2279,8 +2053,6 @@ $yeesshhToken = creatToken();
     </div>
 </div>
  -->
-
-
     </div><!--main-content-->
     <div class="live_chat">
         <a href="#">
@@ -2291,18 +2063,12 @@ $yeesshhToken = creatToken();
         </a>
     </div>
 </div><!-- container-->
-
-
 <script src="plugins/select2/select2.min.js"></script>
-
 <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-
 <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/v2.js"></script>
 <!-- common js for common menu -->
 <script charset="utf-8" type="text/javascript" src="common_menu.js"></script>
-
 <script type="text/javascript" src="fnon.min.js"></script>
-
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function (m, e, t, r, i, k, a) {
@@ -2318,7 +2084,6 @@ $yeesshhToken = creatToken();
         k = e.createElement(t), a = e.getElementsByTagName(t)[0], k.async = 1, k.src = r, a.parentNode.insertBefore(k, a)
     })
     (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-
     ym(89472561, "init", {
         clickmap: true,
         trackLinks: true,
@@ -2329,112 +2094,68 @@ $yeesshhToken = creatToken();
     <div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt=""/></div>
 </noscript>
 <!-- /Yandex.Metrika counter -->
-
-
 <!-- Country Select 2 Define --->
-
 <script type="text/javascript">
     var $exampleMulti = $('#country').select2({
-
         placeholder: "Select a Country",
         allowClear: true
-
     });
-
-
     $('.clear_all_button a').click(function (event) {
-
         event.preventDefault();
-
         $("#country").val(null).trigger("change")
         $('input[name="maxbid"]').val('');
         $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
     });
-
     $(document.body).on("change", "#country", function () {
-
         var country = $(this).val();
-
         var countrycode = country;
-
         var types = $('#types').val();
-
         var getplatform = "<?php echo $_GET['platform']; ?>";
-
         var types;
-
         if (types == '') {
-
             types = 'myDsp';
-
         } else {
             types = $('#types').val();
         }
         var mobileanddesktop = $("input[name='traffic_from']:checked").val();
         //  console.log(mobileanddesktop);
-
         //Ajax url define for country
-
         var url = "mobile_2days_data.php";
         var url1 = "desktop_2days.php";
-
         if (types == 'myDsp') {
             var url = "mobile_2days_data_for_Premium_pops.php";
             var url1 = "desktop_2days__for_Premium_pops.php";
         }
-
-
         $('#mobile_table table').DataTable().destroy();
-
         $('#desktop_table table').DataTable().destroy();
-
-
         $.ajax({
             type: 'POST',
             url: url,
             data: {country: countrycode},
             success: function (data) {
-
-
                 $("#mobile_table table tbody tr").remove();
-
                 $('#mobile_table table').find('tbody').append(data);
-
                 $('#mobile_table table').DataTable();
-
                 $('.country_data_append').empty().append(data);
-
                 var amountvalue = [];
-
                 var avoid = '$';
                 // Change The recomended_button On The basis on Choose Device
                 if (mobileanddesktop == 'mobile') {
-
                     $('.country_data_append tr').find("td:nth-child(5)").each(function () {
-
                         myString = $(this).html().replace(avoid, '');
-
                         amountvalue.push(myString);
-
                     });
                     let numberArray = amountvalue.map(Number)
-
                     var max = Math.max.apply(Math, numberArray);
-
                     if ((max != "-Infinity") && (country.length > 0)) {
-
                         var result = 'Recommended ' + (yeesshhIsVIP ? Math.max(0.01, max / 1000) : max) + '$';
-
                         $('.recomended_button').html(result);
                     } else {
                         $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
                     }
-
                 }
             }
         });
-
-
         $.ajax({
             type: 'POST',
             url: url1,
@@ -2442,7 +2163,6 @@ $yeesshhToken = creatToken();
             success: function (data) {
                 $("#desktop_table table tbody tr").remove();
                 $('#desktop_table table').find('tbody').append(data);
-
                 $('#desktop_table table').DataTable();
                 // Change The recomended_button On The basis on Choose Device
                 $('.country_data_append').empty().append(data);
@@ -2461,13 +2181,9 @@ $yeesshhToken = creatToken();
                     } else {
                         $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.01 : 1) + '$');
                     }
-
                 }
-
-
             }
         });
-
         /* Remove Limit Error message */
         let maxbiidd = $('#wizardpagecpmcehcke').val();
         let selectedcountry = $(this).val();
@@ -2492,330 +2208,155 @@ $yeesshhToken = creatToken();
                 }
             }
         }
-
     });
-
-
     var obj = [];
-
     $(".alleurope").on("click", function () {
-
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
             $(".europe").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
-
         } else {
-
-
             $(this).removeClass('button_click_once');
-
-
             $exampleMulti.val(null).trigger("change");
-
         }
-
-
     });
-
     $(".allnothamerica").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
-
             $(".north_america").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
     });
-
-
     $(".allsouthamerica").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
-
             $(".south_america").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
     });
-
     $(".allafrica").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
-
             $(".africa").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
     });
-
     $(".allasia").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
-
             $(".asia").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
-
     });
-
     $(".alltier_1").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
-
             $(".tier1").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
-
     });
-
     $(".alltier_2").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
             $(".tier2").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
     });
-
     $(".alltier_3").on("click", function () {
-
         var obj = [];
-
         var adasd = $(this).attr('class');
-
         var str2 = 'button_click_once';
-
         var str2founf = adasd.search(str2);
-
         if (str2founf < 0) {
-
             $(".tier3").each(function () {
-
                 var code = $(this).attr('data-code');
-
                 obj.push(code);
-
             });
-
             $(this).parent().parent().find('.button_click_once').removeClass('button_click_once');
-
             $(this).addClass('button_click_once');
-
             $exampleMulti.val(obj).trigger("change");
-
         } else {
-
             $(this).removeClass('button_click_once');
-
             $exampleMulti.val(null).trigger("change");
-
-
         }
-
-
     });
-
-
 </script>
-
-
 <script type="text/javascript">
-
-
     $(document).ready(function () {
-
         $("input[name='tracing_system']").change(function () {
-
             var sdsaf = $('input[name="campaign_url_store_for_removal"]').val();
             if (sdsaf.slice(-1) == "&") {
                 darepl = sdsaf.substr(0, sdsaf.length - 1);
@@ -2827,204 +2368,132 @@ $yeesshhToken = creatToken();
                 var ads = sd.replace(darepl, '');
                 var adss = ads.replace('?&', "?").replace('&&', "&");
                 $('#url').val(adss);
-
             }
-
             $('#clickid_parameter_name').prop('readonly', true);
             $('#conversion_value_url').prop('readonly', true);
-
             $('#clickid_parameter_name').prop('disabled', true);
             $('#conversion_value_url').prop('disabled', true);
-
-
             if ($(this).is(":checked")) {
-
                 /* Add myDSP Micros to make macro remove functionality */
                 if ($(this).val() == '[clickID],[value]') {
                     variables.push('clickID=[CLICK_ID]', 'value=[COST]');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('external_id=[CLICK_ID]', 'publisher_data1=[CLICK_ID]', 'payout_amount=[COST]', 'pid=[CLICK_ID]');
                 }
                 if ($(this).val() == '[external_id]') {
                     variables.push('external_id=[CLICK_ID]');
-
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID=[CLICK_ID]', 'value=[COST]', 'publisher_data1=[CLICK_ID]', 'payout_amount=[COST]', 'pid=[CLICK_ID]');
-
                     console.log(variables);
-
                 }
                 if ($(this).val() == '[publisher_data1],[payout_amount]') {
                     variables.push('publisher_data1=[CLICK_ID]', 'payout_amount=[COST]');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID=[CLICK_ID]', 'value=[COST]', 'external_id=[CLICK_ID]', 'pid=[CLICK_ID]');
-
                 }
                 if ($(this).val() == '[pid]') {
                     variables.push('pid=[CLICK_ID]');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID=[CLICK_ID]', 'value=[COST]', 'external_id=[CLICK_ID]', 'publisher_data1=[CLICK_ID]', 'payout_amount=[COST]');
                 }
-
                 /* Add YEESSH Micros to make macro remove functionality */
                 if ($(this).val() == '{clickID},{value}') {
                     variables.push('clickID={conversion}', 'value={bid}');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('external_id={conversion}', 'publisher_data1={conversion}', 'payout_amount={bid}', 'pid={conversion}');
                 }
                 if ($(this).val() == '{external_id}') {
                     variables.push('external_id={conversion}');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID={conversion}', 'value={bid}', 'publisher_data1={conversion}', 'payout_amount={bid}', 'pid={conversion}');
                 }
                 if ($(this).val() == '{publisher_data1},{payout_amount}') {
                     variables.push('publisher_data1={conversion}', 'payout_amount={bid}');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID={conversion}', 'value={bid}', 'external_id={conversion}', 'pid={conversion}');
                 }
                 if ($(this).val() == '{pid}') {
                     variables.push('pid={conversion}');
                     Array.prototype.remove = function () {
                         var params = Array.apply(null, arguments);
-
                         return $.grep(this, function (value) {
                             return $.inArray(value, params) < 0;
                         });
                     }
-
                     variables = variables.remove('clickID={conversion}', 'value={bid}', 'external_id={conversion}', 'publisher_data1={conversion}', 'payout_amount={bid}');
                 }
-
-
                 var val = $(this).val();
-
                 $('.tracing_system_others').prop('checked', false);
-
-
                 $('#postbackurlcopy').removeClass("copied").text('Copy');
-
-
                 const myArray = val.split(",");
-
-
                 /* Remove For First Macros */
-
                 var click = myArray[0];
-
                 var fsdfsdffs = click.replace('[', '');
-
                 var fdshgrw = fsdfsdffs.replace(']', '');
-
                 var inbetweenvakue = fdshgrw.replace('{', '');
-
                 var Finalltweenvakue = inbetweenvakue.replace('}', '');
-
                 $('#clickid_parameter_name').val(Finalltweenvakue);
-
-
                 /* Define the XML URL */
-
                 var types = $('#types').val();
-
                 var url;
-
                 if (types == 'myDsp') {
-
                     url = 'https://mydsp.yeesshh.com/conversion?c=';
-
                 } else {
-
                     url = 'https://xml.yeesshh.com/conversion?c=';
-
                 }
-
-
                 if (myArray[1]) {
-
-
                     /* Remove the Brackets for second macros */
-
                     var click1 = myArray[1];
-
                     var fsdfsdffs1 = click1.replace('[', '');
-
                     var fdshgrw1 = fsdfsdffs1.replace(']', '');
-
                     var inbetweenvakue1 = fdshgrw1.replace('{', '');
-
                     var Finalltweenvakue1 = inbetweenvakue1.replace('}', '');
-
                     $('#conversion_value_url').val(Finalltweenvakue1);
-
-
                     /* Hidden Filled of campaing URL */
-
                     var dasaf = $('input[name="campaign_url_store_for_removal"]').val();
-
-
                     if (dasaf != 'null') {
-
                         var faa = $('.campaing_url').val();
-
-
                         faa = faa.replace(dasaf, '');
-
-
                         if (faa.indexOf('?') != -1) {
                             faa = faa;
                         } else {
                             faa = faa + '?';
                         }
-
                         if (faa.substr(faa.length - 1) == '?') {
                             faa = faa;
                         } else {
@@ -3032,75 +2501,50 @@ $yeesshhToken = creatToken();
                                 faa = faa + '&';
                             }
                         }
-
-
                         /* Getting Platform Type */
                         var platformType = $('#types').val();
-
                         if (platformType == 'yeessh') {
-
                             /* Hidden Filled value added of campaing URL */
                             var ddahg = Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                             /* Campaign URL Filled value added of campaing URL */
                             var campaign_url = faa + Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             /* XML URL Entry */
-
-
                             $('#xml_url_final').val(url + myArray[0] + '&VALUE=' + myArray[1]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
-
                         } else {
-
                             /* Hidden Filled value added of campaing URL */
                             var ddahg = Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                             /* Campaign URL Filled value added of campaing URL */
                             var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             /* XML URL Entry */
-
-
                             $('#xml_url_final').val(url + myArray[0] + '&VALUE=' + myArray[1]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
                         }
-
-
                     } else {
-
                         var faa = $('.campaing_url').val();
-
                         if (faa.indexOf('?') != -1) {
                             faa = faa;
                         } else {
                             faa = faa + '?';
                         }
-
-
                         if (faa.substr(faa.length - 1) == '?') {
                             faa = faa;
                         } else {
@@ -3108,74 +2552,50 @@ $yeesshhToken = creatToken();
                                 faa = faa + '&';
                             }
                         }
-
-
                         /* Getting Platform Type */
                         var platformType = $('#types').val();
-
                         if (platformType == 'yeessh') {
-
                             var dda = Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                             $('input[name="campaign_url_store_for_removal"]').val(dda);
-
-
                             var campaign_url = faa + Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                             $('.campaing_url').val(campaign_url);
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             $('#xml_url_final').val(url + myArray[0] + '&VALUE=' + myArray[1]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
                         } else {
-
                             var dda = Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                             $('input[name="campaign_url_store_for_removal"]').val(dda);
-
                             var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             $('#xml_url_final').val(url + myArray[0] + '&VALUE=' + myArray[1]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
-
                         }
                     }
-
                 } else {
-
-
                     /* Hidden Filled of campaing URL */
-
                     var dasaf = $('input[name="campaign_url_store_for_removal"]').val();
-
                     $('#conversion_value_url').val(' ');
                     if (dasaf != 'null') {
-
                         var faa = $('.campaing_url').val();
                         faa = faa.replace(dasaf, '');
-
                         if (faa.indexOf('?') != -1) {
                             faa = faa;
                         } else {
                             faa = faa + '?';
                         }
-
                         if (faa.substr(faa.length - 1) == '?') {
                             faa = faa;
                         } else {
@@ -3183,73 +2603,50 @@ $yeesshhToken = creatToken();
                                 faa = faa + '&';
                             }
                         }
-
                         /* Getting Platform Type */
                         var platformType = $('#types').val();
-
                         if (platformType == 'yeessh') {
-
                             /* Hidden Filled value added of campaing URL */
                             var ddahg = Finalltweenvakue + '={conversion}';
                             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                             /* Campaign URL Filled value added of campaing URL */
                             var campaign_url = faa + Finalltweenvakue + '={conversion}';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             /* XML URL Entry */
-
-
                             $('#xml_url_final').val(url + myArray[0]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
-
                         } else {
-
                             /* Hidden Filled value added of campaing URL */
                             var ddahg = Finalltweenvakue + '=[CLICK_ID]';
                             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                             /* Campaign URL Filled value added of campaing URL */
                             var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             /* XML URL Entry */
-
-
                             $('#xml_url_final').val(url + myArray[0]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
                         }
-
-
                     } else {
-
                         var faa = $('.campaing_url').val();
-
                         if (faa.indexOf('?') != -1) {
                             faa = faa;
                         } else {
                             faa = faa + '?';
                         }
-
                         if (faa.substr(faa.length - 1) == '?') {
                             faa = faa;
                         } else {
@@ -3257,94 +2654,60 @@ $yeesshhToken = creatToken();
                                 faa = faa + '&';
                             }
                         }
-
                         /* Getting Platform Type */
                         var platformType = $('#types').val();
-
                         if (platformType == 'yeessh') {
-
                             var dda = Finalltweenvakue + '={conversion}';
                             $('input[name="campaign_url_store_for_removal"]').val(dda);
-
-
                             var campaign_url = faa + Finalltweenvakue + '={conversion}';
                             $('.campaing_url').val(campaign_url);
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             $('#xml_url_final').val(url + myArray[0]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
                         } else {
-
                             var dda = Finalltweenvakue + '=[CLICK_ID]';
                             $('input[name="campaign_url_store_for_removal"]').val(dda);
-
                             var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]';
                             $('.campaing_url').val(campaign_url);
-
-
                             $('#url').css("height", "auto");
                             var asd = $('#url').get(0).scrollHeight + 20;
                             $('#url').css("height", (asd) + "px");
                             $('#url').css("overflowY", "hidden");
-
                             $('#xml_url_final').val(url + myArray[0]);
                             $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             $('#xml_url_final').css("height", (asd) + "px");
                             $('#xml_url_final').css("overflowY", "hidden");
-
-
                         }
                     }
                 }
-
             }
         });
     })
-
-
 </script>
-
-
 <!-- Campaign URL Validation -->
-
 <script type="text/javascript">
-
-
     function f1(el) {
         var val = el.value;
         return val.slice(0, el.selectionStart).length;
     }
 
-
     $('#url').keyup(function () {
-
         var adsdr = $(this).val();
-
-
         if (/^(http|https|ftp):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,10}(:[0-9]{1,5})?(\/.*)?$/i.test(adsdr)) {
-
             $('.c_campaignurl_erro').html('');
             $('.fourth_step_process').prop("disabled", false);
-
         } else {
-
             $('.c_campaignurl_erro').html('Enter a valid URL');
-
             $('.fourth_step_process').prop("disabled", true);
-
             return false;
-
         }
-
     });
     /*  Micro functionality  */
     var variables = [];
@@ -3355,14 +2718,12 @@ $yeesshhToken = creatToken();
 
     var idfs = "<?php echo $id; ?>";
     var tyype = "<?php echo $_GET['platform']; ?>";
-
     if (idfs) {
         $.each($(".campaing_url_catenation:checked"), function () {
             variables.push($(this).val());
         });
         if (tyype == 'dsp') {
             $.each($("input[name='tracing_system']:checked"), function () {
-
                 if ($(this).val() == '{clickID},{value}') {
                     variables.push('clickID={conversion}', 'value={bid}');
                 } else if ($(this).val() == '{external_id}') {
@@ -3375,7 +2736,6 @@ $yeesshhToken = creatToken();
             });
         } else {
             $.each($("input[name='tracing_system']:checked"), function () {
-
                 if ($(this).val() == '[clickID],[value]') {
                     variables.push('clickID=[CLICK_ID]', 'value=[COST]');
                 } else if ($(this).val() == '[external_id]') {
@@ -3388,13 +2748,9 @@ $yeesshhToken = creatToken();
             });
         }
     }
-
-
     $('.campaing_url').keyup(function (event) {
-
         let url = $(this).val();
         if (url[url.length - 1] == '&') {
-
             let valll = $(this).val().slice(0, -1);
             $(this).val(valll);
         }
@@ -3402,14 +2758,11 @@ $yeesshhToken = creatToken();
             let vall = $(this).val().slice(0, -1);
             $(this).val(vall);
         }
-
-
         if (event.keyCode == 8 || event.keyCode == 46) {
             let url = $(this).val();
             let result = url.substr(url.indexOf('?') + 1);
             result = result.split('&');
             unique_selection = variables.filter(onlyUnique);
-
             let before_ = "";
             if (url.indexOf('?') > -1) {
                 before_ = url.substring(0, url.indexOf('?'));
@@ -3421,7 +2774,6 @@ $yeesshhToken = creatToken();
                 let variableDeleted = unique_selection.filter(x => !difference.includes(x));
                 const join_difference = difference.join("&");
                 $(this).val(`${before_}?${join_difference}`);
-
                 $.each(variableDeleted, (index, value) => {
                     $(`input[value="${value}"]`).prop('checked', false).trigger('change').removeClass('firstimeclick').parent().removeClass('macro_onclick');
                     if ($(".tracing_system_others").is(":checked")) {
@@ -3476,7 +2828,6 @@ $yeesshhToken = creatToken();
                         $('#conversion_value_url').val('');
                         $('#xml_url_final').val('');
                     }
-
                     if (`${value}` == 'publisher_data1={conversion}' || `${value}` == 'payout_amount={bid}') {
                         var uurl = $(this).val().replace('publisher_data1={conversion}', '').replace('payout_amount={bid}', '');
                         $(this).val(uurl);
@@ -3520,7 +2871,6 @@ $yeesshhToken = creatToken();
                         $('#conversion_value_url').val('');
                         $('#xml_url_final').val('');
                     }
-
                     if ($(".tracing_system_others").is(":checked")) {
                         if (`${value}` == arr[0] || `${value}` == arr[1]) {
                             var uurl = $(this).val().replace(arr[0], '').replace(arr[1], '');
@@ -3538,42 +2888,33 @@ $yeesshhToken = creatToken();
                                     variables.splice($.inArray(removeItem, variables), 1);
                                 }
                             }
-
                         }
                     }
-
                 });
-
             } else {
                 before_ = url;
             }
         }
-
     }).keydown(function (event) {
         const t = event.target;
         if (t.value[t.selectionStart - 1] == '&' || t.value[t.selectionStart - 1] == '?') {
-
             if (event.which == 8) {
                 var e = jQuery.Event("keyup");
                 e.which = 37;
                 $(this).trigger(e);
                 event.preventDefault();
             }
-
         }
         if (t.value[t.selectionStart] == '&' || t.value[t.selectionStart] == '?') {
-
             if (event.which == 46) {
                 var e = jQuery.Event("keyup");
                 e.which = 37;
                 $(this).trigger(e);
                 event.preventDefault();
             }
-
         }
     });
     $('.campaing_url_catenation').on('click', function () {
-
         /* Add button value to remove micros from url */
         if ($(this).prop('checked')) {
             variables.push($(this).val());
@@ -3581,220 +2922,122 @@ $yeesshhToken = creatToken();
             var removeItem = $(this).val();
             variables.splice($.inArray(removeItem, variables), 1);
         }
-
         var url_srt = $('.campaing_url').val();
         if (!url_srt.trim()) {
             $('.c_campaignurl_erro').html('Please add URL First befor adding any Macros');
-
             return false;
-
         }
-
-
         var as = 0;
-
         var assd = $(this).parent().find('.firstimeclick');
-
-
         if (assd.length > 0) {
             as = 1;
         }
-
-
         if (as == 0) {
-
-
             var url = $('.campaing_url').val();
-
             /* Get the ? in URL */
-
-
             var urllenght1 = url.length;
-
             var position1 = f1(document.getElementById('url'));
-
             if (position1 < urllenght1) {
-
                 /*$('.c_campaignurl_erro').html("You can't add macro in between the URL. Change the Cursor position");*/
-
                 var fieldInput = $('.campaing_url');
                 var fldLength = fieldInput.val().length;
                 fieldInput.focus();
                 fieldInput[0].setSelectionRange(fldLength, fldLength);
-
                 /*  return false;*/
-
             } else {
                 $('.c_campaignurl_erro').html("");
             }
-
-
             $(this).addClass('firstimeclick');
-
             $(this).parent().addClass('macro_onclick');
-
             var val = $(this).val();
-
             var last_digit_url = url.charAt(url.length - 1);
-
             var fsd;
-
             if (last_digit_url == '?') {
-
                 val = val + '&'
                 var position = f1(document.getElementById('url'));
                 var urllenght = url.length;
                 var output = url.substr(0, position) + val + url.substr(position);
-
                 /* Textarea Hight auto */
-
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
-
-
                 $('#url').css("height", (asd) + "px");
-
                 $('#url').css("overflowY", "hidden");
-
-
                 $('#url').val(output);
-
-
             } else if (last_digit_url == '#') {
-
                 url = url.replace('#', '');
-
                 val = '?' + val + '&';
-
                 var position = f1(document.getElementById('url'));
                 var urllenght = url.length;
                 var output = url.substr(0, position) + val + url.substr(position);
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
-
                 $('#url').css("overflowY", "hidden");
-
-
                 $('#url').val(output);
-
-
             } else if (last_digit_url == '&') {
-
                 val = val + '&';
                 var position = f1(document.getElementById('url'));
                 var urllenght = url.length;
                 var output = url.substr(0, position) + val + url.substr(position);
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
-
                 $('#url').css("overflowY", "hidden");
-
                 $('#url').val(output);
-
             } else if (url.indexOf("?") >= 0) {
-
                 val = '&' + val + '&';
                 var position = f1(document.getElementById('url'));
                 var urllenght = url.length;
                 var output = url.substr(0, position) + val + url.substr(position);
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
-
                 $('#url').css("overflowY", "hidden");
-
-
                 $('#url').val(output);
-
-
             } else {
-
                 val = '?' + val + '&';
                 var position = f1(document.getElementById('url'));
                 var urllenght = url.length;
                 var output = url.substr(0, position) + val + url.substr(position);
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
-
                 $('#url').css("overflowY", "hidden");
-
-
                 $('#url').val(output);
-
             }
-
-
         } else {
-
             $(this).removeClass('firstimeclick');
-
             $(this).parent().removeClass('macro_onclick');
-
             var val = $(this).val();
-
             var url = $('.campaing_url').val();
-
             if (url.substr(url.length - 1) != '&') {
                 val = val;
             } else {
                 val = val + '&';
             }
-
             myStringadut = url.replace(val, '').replace('?&', '?').replace('&&', '&');
-
             $('#url').val(myStringadut);
-
         }
-
-
     })
-
-
 </script>
-
-
 <!-- Recomended Value Update -------------------------------------------------------------------------------------------------->
-
 <script type="text/javascript">
     $('.recomended_button').click(function (event) {
-
         event.preventDefault();
-
         var myString = $(this).html();
-
         var avoid = 'Recommended';
-
         myString1 = myString.replace(avoid, '');
-
         var avoid1 = '$';
-
         myString2 = myString1.replace(avoid1, '');
-
         var value = parseFloat(myString2);
-
         $('input[name="maxbid"]').val(value);
-
         /* Remove limit errror message from countries */
         if (value <= 10) {
             $('.c_country_erro').html('');
         }
-
-
     });
 </script>
-
-
 <script type="text/javascript">
-
-
     var adultcheck;
     var platformname = "<?php echo $_GET['platform'] ?>";
     var variables1 = "<?php echo ($_GET['platform'] == 'eureka') ? $_GET['platform'] : ''; ?>";
@@ -3805,57 +3048,38 @@ $yeesshhToken = creatToken();
         if ((platformname == 'dsp') || (platformname == 'myDsp')) {
             console.log('click:DSP');
             $('.mydspcheck').trigger('click');
-
         }
         if (variables1) {
             console.log('click: Erk');
             $('.eurekacheck').trigger('click');
         }
-
     });
-
     $('input[name="pushOrPop"]').on('click change', function (e) {
-
         var pushorpop = $(this).val();
-
         console.log(pushorpop);
-
         if (pushorpop == 'push') {
-
             /* When User select push radio button. This query will work */
-
             $('#types').val('eurreka');
             $('#datafeed').val('176798');
             $('.firs_step_process').text('Create Campaign');
             $('.mobileordesktopwrapper').addClass('disable');
             $('.trafficwrapper').addClass('disable');
-
         } else {
             $('#types').val('dsp');
             $('#datafeed').val('104433');
             $('.firs_step_process').text('Next');
-
             $('.mobileordesktopwrapper').removeClass('disable');
             $('.trafficwrapper').removeClass('disable');
         }
-
     });
-
-
     /* Mobile and Desktop Validation */
-
     $('input[name="traffic_from"]').on('click change', function (e) {
-
         var traffic = $(this).val();
-
         if ($(this).is(':checked')) {
             $('.c_devices_erro').html('');
         }
-
         if (traffic == 'mobile') {
-
             /* When User select push radio button. This query will work */
-
             $('#types').val('yeessh');
             $('#device').val('mobile');
             $('#adult_traffice').attr("disabled", false);
@@ -3866,10 +3090,7 @@ $yeesshhToken = creatToken();
             // $('#datafeed').val('176798');
             // $('input[name="traffic"]').prop('checked', false);
             $('.traffic_device li:nth-child(1) a').trigger("click");
-
         } else {
-
-
             $('#types').val('yeessh');
             $('#device').val('desktop');
             $('#adult_traffice').attr("disabled", false);
@@ -3879,9 +3100,7 @@ $yeesshhToken = creatToken();
             $('.firs_step_process').attr('data-feed', '').text('Next');
             // $('input[name="traffic"]').prop('checked', false);
             $('.traffic_device li:nth-child(3) a').trigger("click");
-
         }
-
     });
     //trigger main stream or adult
     $(document).ready(function () {
@@ -3892,77 +3111,44 @@ $yeesshhToken = creatToken();
             $('#adult_traffice').trigger('click');
         }
     });
-
-
     /* Campaign About (Mainstrem, Adult) Validation */
-
     $('input[name="traffic"]').on('click change', function (e) {
-
         var traffic = $(this).val();
-
         if ($(this).is(':checked')) {
             $('.c_traffic_erro').html('');
         }
-
-
         if (traffic == 'Mainstream') {
-
             /* When User select push radio button. This query will work */
-
             $('#types').val('yeessh');
             $('#datafeed').val('104433');
-
-
         } else {
-
             adultcheck = $(this).val();
             $('#types').val('yeessh');
             $('#datafeed').val('142890');
-
-
         }
-
     });
-
-
     /* Category Validation */
     $('input[name="campaign_cateogry"]').on('click change', function (e) {
-
         var campaign_cateogry = $(this).val();
-
         if ($(this).is(':checked')) {
             $('.c_campaign_cateogry_erro').html('');
         }
-
-
         var cateogry_plaform = $(this).val();
-
         var radio = $(this);
-
-
         if ((campaign_cateogry == '102') || (campaign_cateogry == '109')) {
-
             /* When User select push radio button. This query will work */
-
             $('#types').val('myDsp');
             $('#datafeed').val('80335');
             $(".forbothdspandmydsp").hide();
-
-
         } else if (campaign_cateogry == '111') {
-
             $('#types').val('yeessh');
             $('#datafeed').val('117382');
             $(".forbothdspandmydsp").hide();
-
         } else if (campaign_cateogry == '205') {
-
             $('#types').val('yeessh');
             $('#datafeed').val('348260');
             $(".forbothdspandmydsp").hide();
-
         } else {
-
             $(".forbothdspandmydsp").show();
             $('input[name="platform_cehck_category_asjsasked"]').attr('checked', false);
             if (campaign_cateogry == '116') {
@@ -3972,17 +3158,10 @@ $yeesshhToken = creatToken();
             } else {
                 $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").removeAttr('disabled');
                 $("input[name='platform_cehck_category_asjsasked'][value='yeessh']").closest('.option_item').css('opacity', 1);
-
             }
-
         }
-
-
     });
-
-
     $('input[name="platform_cehck_category_asjsasked"]').click(function (e) {
-
         if ($(this).is(':checked')) {
             $('.c_campaign_platform_cadsf_erro').html('');
         }
@@ -3990,40 +3169,29 @@ $yeesshhToken = creatToken();
         var getid = "<?php echo $id; ?>";
         var platform = $('#clone_first_timeplatform_valeu').val();
         var wizardplatformname = $(this).val();
-
         console.log(platform);
         console.log(wizardplatformname);
         if (wizardplatformname == 'yeessh') {
             wizardplatformname = 'dsp';
         }
-
         if (platform) {
             if (platform == wizardplatformname) {
                 var vaipe = 0;
-
             } else {
                 var vaipe = $('#url').val();
                 $('#clone_first_timeplatform_valeu').val(' ');
             }
         } else {
             var vaipe = $('#url').val();
-
         }
-
         //var vaipe = $('#url').val();
-
         if (vaipe.length > 1) {
-
             var cateogry_plaform = $(this).val();
-
             var radio = $(this);
             $(this).prop('checked', false);
-
             // if (confirm('Your changes will reset the campaign URL macros that you will need to enter again')) {
             Fnon.Ask.Warning('Your changes will reset the campaign URL macros that you will need to enter again', 'Info', 'Yes', 'No', (result) => {
-
                 if (result == true) {
-
                     $('#url').val('');
                     $('#xml_url_final').val('');
                     $('#clickid_parameter_name').val('');
@@ -4031,11 +3199,8 @@ $yeesshhToken = creatToken();
                     $('input[name="campaing_url_catenation"]').find('.firstimeclick').removeClass('firstimeclick');
                     $('input[name="campaing_url_catenation"]').removeClass('firstimeclick');
                     $('input[name="campaing_url_catenation"]').parent().removeClass('macro_onclick');
-
                     $('input[name="campaing_url_catenation"]').prop("checked", false);
-
                     $('input[name="tracing_system"]').prop("checked", false);
-
                     if (cateogry_plaform == 'yeessh') {
                         $('#types').val('yeessh');
                     } else {
@@ -4043,15 +3208,11 @@ $yeesshhToken = creatToken();
                     }
                     variables.length = 0;
                     $(this).trigger('change');
-
                     $(this).prop('checked', true);
                     $(this).attr('checked', true);
                     $('input[name="platform_cehck_category_asjsasked"]').not(this).attr('checked', false);
-
-
                     $(this).addClass('checked_traffic_selected');
                     $('input[name="platform_cehck_category_asjsasked"]').not(this).removeClass('checked_traffic_selected');
-
                 } else {
                     $('.checked_traffic_selected').prop('checked', true);
                     e.stopPropagation();
@@ -4061,20 +3222,13 @@ $yeesshhToken = creatToken();
                         alert();
                     }, 5000);
                     radio.checked = false;
-
                 }
             });
-
         } else {
-
-
             $(this).attr('checked', true);
             $('input[name="platform_cehck_category_asjsasked"]').not(this).attr('checked', false);
-
-
             $(this).addClass('checked_traffic_selected');
             $('input[name="platform_cehck_category_asjsasked"]').not(this).removeClass('checked_traffic_selected');
-
             var cateogry_plaform = $(this).val();
             if (cateogry_plaform == 'yeessh') {
                 $('#types').val('yeessh');
@@ -4082,12 +3236,8 @@ $yeesshhToken = creatToken();
                 $('#types').val('myDsp');
             }
         }
-
-
     })
-
     /* functionality to remove firststep error messages */
-
     $('#campaign_name').focusout(function () {
         if ($(this).val() == '') {
             $('.c_name_erro').html('Please enter campaign name');
@@ -4096,159 +3246,126 @@ $yeesshhToken = creatToken();
             $('.c_name_erro').html('');
         }
     });
-
     /* First Step Validation */
-
     $(".firs_step_process").click(function () {
-
-
         $(".steps_tab li:nth-child(2) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
         var campaign_name = $('#campaign_name').val();
-
-
         var pushorpop = $("input[name='pushOrPop']:checked").val();
-
         var mobileanddesktop = $("input[name='traffic_from']:checked").val();
-
-
-        if(document.getElementById('domains')){
+        if (document.getElementById('domains')) {
             var inputText = document.getElementById('domains').value.trim();
             var domains = inputText.split('\n');
-        }else{
+        } else {
             var domains = [];
         }
-
         var domainRegex = /^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-
         if (campaign_name == '') {
             $('.c_name_erro').html('Please enter campaign name')
-
             return false;
         }
-
         if (!$("input[name=pushOrPop]:checked").val()) {
-
             $('.c_pushorpop_erro').html('Please Choose Add format');
             return false;
         }
-
-
         if (pushorpop == 'pop') {
-
-
             if (!$("input[name=traffic_from]:checked").val()) {
-
                 $('.c_devices_erro').html('Please Choose Device');
                 return false;
             }
-
-
             //THE BELOW FIELDS WILL ONLY BE VALIDATED IF A USER IS A VIP(MYDSP AND MYCOUPON == 1)
-	        <?php if ($isVIP != 1 ) {  ?>
+            <?php if ($isVIP != 1 ) {  ?>
             if (!$("input[name=traffic]:checked").val()) {
                 $('.c_traffic_erro').html('Please select traffic type');
                 return false;
             } else {
                 // Error message removing on click of the radio buttons
             }
-	        <?php } ?>
-
+            <?php } ?>
             <?php if($isVIP == 1 ){ ?>
-
-
-
-                var isValid = domains.every(function (domain) {
-                    return domain.trim() !== '' && domainRegex.test(domain.trim());
-                });
-                if (inputText == '') {
-                    $('.c_domains_error').html('Please enter domains');
-                    return false;
-                }else if(!isValid ){
-                    $('.c_domains_error').html('Please enter valid domains. Make sure each domain is on a separate line.');
-                    return false;
-                }else{
-                    $('.c_domains_error').html('');
-                }
-
-                if ($("input[name='os']:checked").val() == undefined) {
-                    $('.c_os_radio_error').html('Please Choose Operating System/s')
-                    console.log("OS Emoty");
-
-                    return false;
-                }else if($("input[name='os']:checked").val() == 'selected'){
-                    var osSelect = $('#operatingSystem').val();
-
-                    if(osSelect.length == 0){
-                        $('.c_os_select_error').html('Please select at least one Operating System/s')
-                        return false;
-                    }else{
-                        $('.c_os_select_error').html('')
-
-                    }
-                    console.log(osSelect);
-                }else{
-                    $('.c_os_radio_error').html('')
-                }
-
-                if ($("input[name='bs']:checked").val() == undefined ) {
-                    $('.c_browser_radio_error').html('Please choose Browser/s')
-                    return false;
-                }else if($("input[name='bs']:checked").val() == 'selected'){
-                    var bsSelect = $('#browser').val();
-                    if(bsSelect.length == 0){
-                        $('.c_browser_select_error').html('Please select at least one Browser/s')
-                        return false;
-                    }else{
-                        $('.c_browser_select_error').html('')
-                    }
-                    console.log(bsSelect);
-                }else{
-                    $('.c_browser_radio_error').html('')
-                }
-
-                <?php  } ?>
-
-            //END OF ONLY VIP USERS FIELDS VALIDATION
-
-
-            if (mobileanddesktop == 'desktop') {
-
-                if(<?php  echo $isVIP; ?> == 1){
-                $('.campaign_step_three').removeClass('disable');
-                $('#CampaignThree').addClass('show');
-                $('#CampaignOne').removeClass('show');
-            }
-                else{
-                $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
-            }
-
+            var isValid = domains.every(function (domain) {
+                return domain.trim() !== '' && domainRegex.test(domain.trim());
+            });
+            if (inputText == '') {
+                $('.c_domains_error').html('Please enter domains');
+                return false;
+            } else if (!isValid) {
+                $('.c_domains_error').html('Please enter valid domains. Make sure each domain is on a separate line.');
+                return false;
             } else {
-                if(<?php echo $isVIP; ?> == 1){
-                $('.campaign_step_three').removeClass('disable');
-                $('#CampaignThree').addClass('show');
-                $('#CampaignOne').removeClass('show');
-            }else{
-                $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
-                $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-                $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+                $('.c_domains_error').html('');
             }
+            if ($("input[name='os']:checked").val() == undefined) {
+                $('.c_os_radio_error').html('Please Choose Operating System/s')
+                console.log("OS Emoty");
+                return false;
+            } else if ($("input[name='os']:checked").val() == 'selected') {
+                var osSelect = $('#operatingSystem').val();
+                if (osSelect.length == 0) {
+                    $('.c_os_select_error').html('Please select at least one Operating System/s')
+                    return false;
+                } else {
+                    $('.c_os_select_error').html('')
+                }
+                console.log(osSelect);
+            } else {
+                $('.c_os_radio_error').html('')
             }
-
+            if ($("input[name='bs']:checked").val() == undefined) {
+                $('.c_browser_radio_error').html('Please choose Browser/s')
+                return false;
+            } else if ($("input[name='bs']:checked").val() == 'selected') {
+                var bsSelect = $('#browser').val();
+                if (bsSelect.length == 0) {
+                    $('.c_browser_select_error').html('Please select at least one Browser/s')
+                    return false;
+                } else {
+                    $('.c_browser_select_error').html('')
+                }
+                console.log(bsSelect);
+            } else {
+                $('.c_browser_radio_error').html('')
+            }
+            <?php  } ?>
+            //END OF ONLY VIP USERS FIELDS VALIDATION
+            if (mobileanddesktop == 'desktop') {
+                if (<?php  echo $isVIP; ?> == 1
+            )
+                {
+                    $('.campaign_step_three').removeClass('disable');
+                    $('#CampaignThree').addClass('show');
+                    $('#CampaignOne').removeClass('show');
+                }
+            else
+                {
+                    $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+                }
+            } else {
+                if (<?php echo $isVIP; ?> == 1
+            )
+                {
+                    $('.campaign_step_three').removeClass('disable');
+                    $('#CampaignThree').addClass('show');
+                    $('#CampaignOne').removeClass('show');
+                }
+            else
+                {
+                    $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+                    $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
+                    $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+                }
+            }
             // checked campaign_category selection
             $('input[name="campaign_cateogry"]').each(function () {
                 if ($(this).is(":checked")) {
                     $(this).trigger('click');
                 }
             });
-
             /* premium select */
             // var premiumvariable = "<?php echo ($_GET['platform'] == 'myDsp') ? $_GET['platform'] : ''; ?>";
             var premiumvariable = "<?php echo (!empty($_GET['platform'])) ? $_GET['platform'] : ''; ?>";
@@ -4266,12 +3383,9 @@ $yeesshhToken = creatToken();
             // campaign_url_store_for_removal hidden trigger
             var checkurl = "<?php echo ($row1['url'] != null) ? $row1['url'] : ''; ?>";
             $(document).ready(function () {
-
                 if (checkurl) {
                     $('input[name="tracing_system"]').each(function () {
-
                         if ($(this).is(':checked')) {
-
                             $(this).parent().addClass('first_click');
                             var val = $(this).val();
                             const myArray = val.split(",");
@@ -4294,7 +3408,6 @@ $yeesshhToken = creatToken();
                             } else {
                                 $('#xml_url_final').val(url + myArray[0] + '&VALUE=' + myArray[1]);
                             }
-
                             // $('#xml_url_final').css("height", "auto");
                             var asd = $('#xml_url_final').get(0).scrollHeight;
                             // $('#xml_url_final').css("height",( asd ) + "px");
@@ -4303,7 +3416,6 @@ $yeesshhToken = creatToken();
                     });
                 }
                 if ($('.tracing_system_others').is(':checked') == true) {
-
                     if (checkurl.indexOf('?') != -1) {
                         checkurl = checkurl;
                     } else {
@@ -4319,28 +3431,22 @@ $yeesshhToken = creatToken();
                             checkurl = checkurl;
                         }
                     }
-
                     let chkurll = checkurl.substr(checkurl.indexOf('?') + 1);
                     aarr2 = chkurll.split('&');
-
                     var aarr = [];
                     $.each($(".campaing_url_catenation"), function () {
                         aarr.push($(this).val());
                     });
                     var diff = [];
-
                     diff.aarr2 = aarr2.filter(function (value) {
                         if (aarr.indexOf(value) === -1) {
                             return value;
                         }
                     });
-
                     $("#clickid_parameter_name").prop('disabled', false);
                     $("#clickid_parameter_name").prop('readonly', false);
                     $("#conversion_value_url").prop('disabled', false);
                     $("#conversion_value_url").prop('readonly', false);
-
-
                     $('input[name="campaign_url_store_for_removal"]').val(diff.aarr2.join('&'));
                     d = diff.aarr2.join('&');
                     var tpye = $('#types').val();
@@ -4365,7 +3471,6 @@ $yeesshhToken = creatToken();
                             }
                         }
                     } else if (myArray.length == 1) {
-
                         if ($('#url').val().includes("[CLICK_ID]") == true || $('#url').val().includes("{conversion}") == true) {
                             // $('input[name="campaign_url_store_for_removal"]').val(myArray.join('&'));
                             $('#clickid_parameter_name').val(myArray[0]);
@@ -4385,8 +3490,6 @@ $yeesshhToken = creatToken();
                             }
                         }
                     }
-
-
                     if ($('#conversion_value_url').val() == '' && $('#clickid_parameter_name').val() == '') {
                         $('#xml_url_final').val('');
                     } else {
@@ -4405,12 +3508,10 @@ $yeesshhToken = creatToken();
                             }
                         }
                     }
-
                     $('#url').css("height", "auto");
                     var asd = $('#url').get(0).scrollHeight + 77;
                     $('#url').css("height", (asd) + "px");
                     $('#url').css("overflowY", "hidden");
-
                     // add element to the variables array to remove text from url
                     var ar = $('input[name="campaign_url_store_for_removal"]').val();
                     if (ar[ar.length - 1] == '&') {
@@ -4422,112 +3523,64 @@ $yeesshhToken = creatToken();
                     } else {
                         variables.push(arr[0]);
                     }
-
                 }
-
             });
-
-
         } else {
-
-
             finalsubmition();
         }
-
     });
-
     /* Second Step Validation */
-
     $(".second_step_process_back").click(function () {
-
         $(".steps_tab li:nth-child(1) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
         $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_one').removeClass('disable', 4000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignOne').addClass('show', 5000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_one .card-header').attr('aria-expanded', 'true');
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'false');
-
-
     });
-
     $(".forbothdspandmydsp").hide();
-
     $(".second_step_process").click(function () {
-
-
         var campaign_cateogry = $("input[name='campaign_cateogry']:checked").val();
-
         if (!$("input[name=campaign_cateogry]:checked").val()) {
-
             $('.c_campaign_cateogry_erro').html('Please Choose atleast one category');
             return false;
         } else {
-
             $('.c_campaign_cateogry_erro').html('');
-
             var campaign_cateogry = $("input[name='platform_cehck_category_asjsasked']:checked").val();
-
             if ($('.forbothdspandmydsp').css('display') != 'none') {
                 if (!$("input[name=platform_cehck_category_asjsasked]:checked").val()) {
-
                     $('.c_campaign_platform_cadsf_erro').html('Please Choose atleast one category');
                     return false;
                 } else {
                     $('.c_campaign_platform_cadsf_erro').html("");
                 }
-
             }
-
-
         }
-
-
         $(".steps_tab li:nth-child(3) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
         $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three').removeClass('disable', 4000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignThree').addClass('show', 5000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'true');
-
-
     });
-
-
     /* Third Step Validation */
-
-
     $(".third_step_process_back").click(function () {
-
-
-
-        if(<?php echo $isVIP; ?> == 1){
-
-        $('#CampaignThree').removeClass('show');
-        $('#CampaignOne').addClass('show');
-        //alert("line 4439");
-
-    }else{
-
-        $(".steps_tab li:nth-child(2) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
-        $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
-        $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
-
-        $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
-
-        $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
-        $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'false');
-
-    }
+        if (<?php echo $isVIP; ?> == 1
+    )
+        {
+            $('#CampaignThree').removeClass('show');
+            $('#CampaignOne').addClass('show');
+            //alert("line 4439");
+        }
+    else
+        {
+            $(".steps_tab li:nth-child(2) img").attr("src", "./wizard-v2/images/Jelly_active.png");
+            $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
+            $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_two').removeClass('disable', 4000);
+            $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignTwo').addClass('show', 5000);
+            $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_two .card-header').attr('aria-expanded', 'true');
+            $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'false');
+        }
     });
     $(".third_step_process").click(function () {
         const selectedCountries = $('#country').val();
@@ -4537,12 +3590,9 @@ $yeesshhToken = creatToken();
         } else {
             $('.c_country_erro').html('');
         }
-
         // var total_budget = $('#total_budget').val();
-
         // if(total_budget == ''){
         //     $('.total_budget_erro').html('Please add Total Budget');
-
         //     return false;
         // }
         // Daily budget validation (is not a required data)
@@ -4577,222 +3627,121 @@ $yeesshhToken = creatToken();
             $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
         }
-
         $(".steps_tab li:nth-child(4) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
         $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_four').removeClass('disable', 4000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignFour').addClass('show', 5000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('.card-header').attr('aria-expanded', 'false');
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_four .card-header').attr('aria-expanded', 'true');
-
         var typeasr = $('#types').val();
-
         if (typeasr == 'yeessh') {
-
             $('.yeesshh').show();
             $('.mydsp').hide();
-
         } else {
             $('.yeesshh').hide();
             $('.mydsp').show();
         }
-
         // Recommedion Button  Error
-
-
     });
-
-
     /* Fourth Step Validation */
-
-
     $(".fourth_step_process_back").click(function () {
-
         $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
-
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_three').removeClass('disable', 4000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('#CampaignThree').addClass('show', 5000);
-
         $(this).parent().parent().parent().parent().parent().parent().parent().find('.campaign_step_three .card-header').attr('aria-expanded', 'true');
         $(this).parent().parent().parent().parent().parent().parent().find('.campaign_step_four .card-header').attr('aria-expanded', 'false');
-
     });
-
     $(".fourth_step_process").click(function () {
-
-
         var asfsdgd = $('.campaing_url').val();
-
         if (asfsdgd.trim().length < 1) {
-
             $('.c_campaignurl_erro').html('Please add URL');
-
             return false;
-
         } else {
             $('.c_campaignurl_erro').html('');
         }
-
         var str2 = "?";
-
         var str3 = "&";
-
         if (asfsdgd.indexOf(str2) == -1) {
-
             if (asfsdgd.indexOf(str3) != -1) {
-
                 var adsowr = asfsdgd.replace(/&/, '?');
-
-
                 $('#url').val(adsowr);
             }
-
         }
-
         /* Click ID Requried Options */
-
         /* var asfsdggggd = $('#clickid_parameter_name').val();
         if(asfsdggggd.trim().length < 1){
-
         $('.c_clickid_parameter_name_erro').html('Please add Parameter');
-
         return false;
-
         }else {
         $('.c_clickid_parameter_name_erro').html('');
         }
         */
-
         $(".steps_tab li:nth-child(5) img").attr("src", "./wizard-v2/images/Jelly_active.png");
-
-
         finalsubmition();
-
-
     });
 
-
     /* This is final Submition function everything is call here */
-
     function finalsubmition() {
-
         var arr_ck = '<?php  echo $_COOKIE['PuTlogged'] ?>';
         var campaign_name = $("#campaign_name").val();
         var status_after_approval = $("input[name='status_after_approval']:checked").val();
-
         //  var domainValue = document.querySelector('textarea[name="domain"]').value;
-
-
-
         var selectedBrowsers = [];
         var selectedOs = [];
-
         var browser = $("#browser").val();
         var os = $("#operatingSystem").val();
-
-
         selectedBrowsers = $("#browser").val() || [];
         selectedOs = $("#operatingSystem").val() || [];
-
         selectedBrowsersString = selectedBrowsers.join(";");
         selectedOsString = selectedOs.join(";");
         // alert(selectedBrowsers);
         // alert(selectedOs);
-
-
         var adultcheck = $('input[name="traffic"]:checked').serialize();
-
         <?php if($isVIP != 1 ){ ?>
-
-            if (adultcheck) {
-                var avoid = 'traffic=';
-
-                myStringadut = adultcheck.replace(avoid, '');
-
-                if (myStringadut) {
-
-                    var checkAdultTraffic = adultcheck.length;
-
-                    if (checkAdultTraffic == 1 ) {
-
-                        var adulttraf = "yes";
-
-                        if (typeof category == 'undefined') {
-
-                            $(".c_campaign_cateogry_erro").html('Please select the category');
-
-                            return false;
-                        }
-
-                    } else {
-
-                        var adulttraf = "no";
-
+        if (adultcheck) {
+            var avoid = 'traffic=';
+            myStringadut = adultcheck.replace(avoid, '');
+            if (myStringadut) {
+                var checkAdultTraffic = adultcheck.length;
+                if (checkAdultTraffic == 1) {
+                    var adulttraf = "yes";
+                    if (typeof category == 'undefined') {
+                        $(".c_campaign_cateogry_erro").html('Please select the category');
+                        return false;
                     }
-
                 } else {
-
                     var adulttraf = "no";
-
                 }
-
+            } else {
+                var adulttraf = "no";
             }
-
-            <?php }else{ ?>
-            var adulttraf = "no";
-            <?php } ?>
+        }
+        <?php }else{ ?>
+        var adulttraf = "no";
+        <?php } ?>
         var platformType = $('#types').val();
-
         if (platformType == 'myDsp') {
-
             $("#messageRedirect").text("Accessing Mydsp traffic");
-
         } else if (platformType == 'yeessh') {
-
             $("#messageRedirect").text("Accessing Yeesshh traffic");
-
         } else if (platformType == 'eurreka') {
-
             $("#messageRedirect").text("Accessing Eureekkaa traffic");
-
         } else {
             $("#messageRedirect").text("Please wait updating the data");
         }
-
         var category = $("input[name='campaign_cateogry']:checked").val();
-
         if (category) {
-
             var category = $("input[name='campaign_cateogry']:checked").val();
-
         } else {
-
             var category = "";
-
         }
-
-
         var country;
-
-
         country = $('#country').val();
-
-
         var maxbid = $("input[name='maxbid']").val();
-
         const cpm$cpcName = yeesshhIsVIP ? 'CPC' : 'CPM';
-
         if (platformType != 'eurreka') {
-
             if (maxbid == '') {
-
                 $('.c_cpm_budget_erro').html('Please add Bid Amount');
-
                 return false;
             } else if (maxbid == 0 || maxbid < 0.01) {
                 $('.c_cpm_budget_erro').html('Minimum ' + cpm$cpcName + ' is $0.01');
@@ -4801,17 +3750,12 @@ $yeesshhToken = creatToken();
                 $('#CampaignFour').removeClass('show');
                 $('#CampaignThree').addClass('show');
                 $('#campaign_step_four').addClass('disable');
-
                 return false;
-
             } else {
                 $('.c_cpm_budget_erro').html('');
             }
-
             var campaign_url = $('.campaing_url').val();
-
             if (platformType == 'yeessh') {
-
                 if (campaign_url.includes('[')) {
                     $('.c_campaignurl_erro').html('Please add Macros from the list');
                     return false;
@@ -4820,11 +3764,8 @@ $yeesshhToken = creatToken();
                     $('.c_campaignurl_erro').html('Please add Macros from the list');
                     return false;
                 }
-
             }
-
             if (platformType == 'myDsp') {
-
                 if (campaign_url.includes('{')) {
                     $('.c_campaignurl_erro').html('Please add Macros from the list');
                     return false;
@@ -4833,23 +3774,14 @@ $yeesshhToken = creatToken();
                     $('.c_campaignurl_erro').html('Please add Macros from the list');
                     return false;
                 }
-
             }
-
             var device_types = $('#device').val();
-
             if (device_types == 'mobile') {
-
                 campaign_name = campaign_name + '_mobile';
-
             } else if (device_types == 'desktop') {
-
                 campaign_name = campaign_name + '_desktop';
-
             }
-
             var traffic_types = $('input[name="traffic"]:checked').val();
-
             if ((device_types == 'desktop') && (traffic_types == 'Adult')) {
                 var feedvalue = 117382;
             } else if ((device_types == 'desktop') && (traffic_types == 'Mainstream')) {
@@ -4861,30 +3793,20 @@ $yeesshhToken = creatToken();
             } else {
                 var feedvalue = 176798;
             }
-
             if ((platformType == 'yeessh') && (category == '205')) {
                 var feedvalue = 348260;
             }
-
             if ($('input[name="platform_cehck_category_asjsasked"]').is(':checked') && $('input[name="platform_cehck_category_asjsasked"]').val() == 'yeessh') {
                 var feedvalue = 330494;
             }
-
-
         } else {
             var feedvalue = 176798;
         }
-
-
         $('.loader').show();
-
         var imp_url = $('#xml_url_final').val();
-
         // var total_budget = $('#total_budget').val();
         var daily_budget = $('#daily_budget').val();
-
         if (((!yeesshhIsVIP && maxbid > 10) || yeesshhIsVIP) && (country.length > 1)) {
-
             $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             $('.loader').hide();
             $('.full_campaing_list').show();
@@ -4892,13 +3814,10 @@ $yeesshhToken = creatToken();
             $('#CampaignFour').removeClass('show');
             $('#CampaignThree').addClass('show');
             $('#campaign_step_four').addClass('disable');
-
             return false;
         }
-
         if (daily_budget) {
             if (daily_budget < 1) {
-
                 $('.daily_budget_erro').html('Daily Budget should be greater than $1');
                 $('.loader').hide();
                 $('.full_campaing_list').show();
@@ -4906,14 +3825,11 @@ $yeesshhToken = creatToken();
                 $('#CampaignFour').removeClass('show');
                 $('#CampaignThree').addClass('show');
                 $('#campaign_step_four').addClass('disable');
-
                 return false;
             }
         }
-
         // if(total_budget){
         //     if( total_budget < 1 ){
-
         //         $('.total_budget_erro').html('Total Budget should be greater than $1');
         //         $('.loader').hide();
         //         $('.full_campaing_list').show();
@@ -4921,122 +3837,100 @@ $yeesshhToken = creatToken();
         //         $('#CampaignFour').removeClass('show');
         //         $('#CampaignThree').addClass('show');
         //         $('#campaign_step_four').addClass('disable');
-
         //         return false;
         //     }
         // }
-
-
         if ("<?php echo $_SERVER['REMOTE_ADDR']  ?>" == '51.178.249.191') {
             console.log('Feed value: ' + feedvalue);
             console.log("Cater: " + $('input[name="platform_cehck_category_asjsasked"]').val());
             return;
         }
-
         var myDsp = "myDsp";
         $.ajax({
-
             cache: false,
             url: "wizard-v2-create-vip.php",
             type: "POST",
             // data:{campaign_name:campaign_name,adulttraf:adulttraf,platformType:platformType,category:category, feedvalue:feedvalue,maxbid:maxbid,country:country,url:campaign_url,device_types:device_types,imp_url:imp_url,total_budget:total_budget,daily_budget:daily_budget},
-
-        data: {
-            <?php if($isVIP == 1) {?>
+            data: {
+                <?php if($isVIP == 1) {?>
                 isVip: <?php echo $isVIP; ?>,
                 selectedOs: selectedOsString,
-                    selectedBrowsers: selectedBrowsersString,
-                    domain: document.querySelector('textarea[name="domain"]').value,
+                selectedBrowsers: selectedBrowsersString,
+                domain: document.querySelector('textarea[name="domain"]').value,
                 <?php } ?>
-
-            status_after_approval: status_after_approval,
+                status_after_approval: status_after_approval,
                 campaign_name: campaign_name,
                 adulttraf: adulttraf,
-                platformType: <?php if($isVIP== 1 ){ echo "myDsp";}else{ ?> platformType <?php } ?>,
-            category:<?php if($isVIP == 1 ){ echo '116';}else{ ?> category<?php } ?>,
-            feedvalue: feedvalue,
+                platformType: <?php if($isVIP == 1 ){
+                    echo "myDsp";
+                }else{ ?> platformType <?php } ?>,
+                category:<?php if($isVIP == 1 ){
+                    echo '116';
+                }else{ ?> category<?php } ?>,
+                feedvalue: feedvalue,
                 maxbid: yeesshhIsVIP ? maxbid * 1000 : maxbid,
                 country: country,
                 url: campaign_url,
                 device_types: device_types,
                 imp_url: imp_url,
-                daily_budget: daily_budget
-        },
-        success: function (output) {
-
-            console.log(output);
-
-            var result = $.parseJSON(output);
-
-
-            if (result['platform'] == 'error') {
-                $('.c_cpm_budget_erro').html(cpm$cpcName + " must be at least 0.01");
-                $('.loader').hide();
-                $('.full_campaing_list').show();
-                $('.success_section').hide();
-                $('#CampaignFour').removeClass('show');
-                $('#CampaignThree').addClass('show');
-                $('#campaign_step_four').addClass('disable');
-                return false;
+                daily_budget: daily_budget,
+                ad_format: yeesshhIsVIP ? '116' : '1',
+            },
+            success: function (output) {
+                console.log(output);
+                var result = $.parseJSON(output);
+                if (result['platform'] == 'error') {
+                    $('.c_cpm_budget_erro').html(cpm$cpcName + " must be at least 0.01");
+                    $('.loader').hide();
+                    $('.full_campaing_list').show();
+                    $('.success_section').hide();
+                    $('#CampaignFour').removeClass('show');
+                    $('#CampaignThree').addClass('show');
+                    $('#campaign_step_four').addClass('disable');
+                    return false;
+                }
+                if (result['platform'] == 'macros_error') {
+                    $('.c_campaignurl_erro').html(result['message']);
+                    $('.loader').hide();
+                    $('.full_campaing_list').show();
+                    $('.success_section').hide();
+                    return false;
+                }
+                if (result['platform'] == 'eurreka') {
+                    window.location = result['field'];
+                    $('.full_campaing_list').hide();
+                    $('.success_section').show();
+                } else if (result['platform'] == 'yeessh') {
+                    var as = 'https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=' + result['field'];
+                    var lnk = 'https://dsp.yeesshh.com/advertiser/campaigns';
+                    var ds = 'https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=' + lnk;
+                    $('.addfunds').attr('href', as);
+                    $('#backtodashboard').attr('href', ds);
+                    $('.loader').hide();
+                    $('.full_campaing_list').hide();
+                    $('.success_section').show();
+                } else if (result['platform'] == 'nofound') {
+                    alert('User Not found on the requested platform.');
+                    window.location = result['field'];
+                    $('.full_campaing_list').hide();
+                    $('.success_section').show();
+                } else {
+                    var as = 'https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?p=mydsp&adv_id=' + result['field'] + '&p=mydsp';
+                    var ds = 'https://platform.yeesshh.com/dashboard.php';//backtodashboard
+                    $('.addfunds').attr('href', as);
+                    $('#backtodashboard').attr('href', ds);
+                    $('.loader').hide();
+                    $('.full_campaing_list').hide();
+                    $('.success_section').show();
+                }
             }
-
-            if (result['platform'] == 'macros_error') {
-                $('.c_campaignurl_erro').html(result['message']);
-                $('.loader').hide();
-                $('.full_campaing_list').show();
-                $('.success_section').hide();
-                return false;
-            }
-
-            if (result['platform'] == 'eurreka') {
-                window.location = result['field'];
-                $('.full_campaing_list').hide();
-                $('.success_section').show();
-            } else if (result['platform'] == 'yeessh') {
-
-                var as = 'https://payments.yeesshh.com/PaymentProcessing/Paypal/payment.php?adv_id=' + result['field'];
-                var lnk = 'https://dsp.yeesshh.com/advertiser/campaigns';
-                var ds = 'https://platform.yeesshh.com/redirects_login.php?type=yeesshh&redirectUrl=' + lnk;
-                $('.addfunds').attr('href', as);
-                $('#backtodashboard').attr('href', ds);
-                $('.loader').hide();
-                $('.full_campaing_list').hide();
-                $('.success_section').show();
-            } else if (result['platform'] == 'nofound') {
-                alert('User Not found on the requested platform.');
-                window.location = result['field'];
-
-                $('.full_campaing_list').hide();
-                $('.success_section').show();
-
-            } else {
-
-                var as = 'https://payments.yeesshh.com/PaymentProcessing/mydsp/Paypal/payment.php?p=mydsp&adv_id=' + result['field'] + '&p=mydsp';
-
-                var ds = 'https://platform.yeesshh.com/dashboard.php';//backtodashboard
-                $('.addfunds').attr('href', as);
-                $('#backtodashboard').attr('href', ds);
-
-                $('.loader').hide();
-
-                $('.full_campaing_list').hide();
-                $('.success_section').show();
-
-            }
-
-
-        }
-    });
-
-
+        });
     }
 </script>
-
 <script type="text/javascript">
     //country auto select
     var post_id = "<?php echo $id; ?>";
     var platform_check = "<?php echo $_GET['platform']; ?>";
-
     if (post_id) {
         var country = [];
         if (platform_check == 'myDsp') {
@@ -5046,62 +3940,38 @@ $yeesshhToken = creatToken();
         }
         country = country.split(';');
         $exampleMulti.val(country).trigger("change");
-
         $(document.body).on("change", "input[name='platform_cehck_category_asjsasked']", function () {
-
             $exampleMulti.trigger("change");
-
         });
-
     } else {
-
         $.ajax({
             type: 'POST',
             url: 'mobile_2days_data.php',
             success: function (data) {
-
-
                 $('#mobile_table table').find('tbody').append(data);
-
                 $('#mobile_table table').DataTable();
             }
         });
-
-
         $.ajax({
             type: 'POST',
             url: 'desktop_2days.php',
             success: function (data) {
-
-
                 $('#desktop_table table').find('tbody').append(data);
-
                 $('#desktop_table table').DataTable();
             }
         });
     }
-
 </script>
-
-
 <script type="text/javascript">
     $('.move_arrow_left').click(function () {
-
-
         $('.traffic_device li:nth-child(1) a').trigger("click");
-
     });
-
     $('.move_arrow_right').click(function () {
-
         $('.traffic_device li:nth-child(3) a').trigger("click");
-
     });
 </script>
-
 <script type="text/javascript">
     $(document).ready(function () {
-
         $('.js-btn-tooltip').tooltip();
         $('.js-btn-tooltip--custom').tooltip({
             customClass: 'tooltip-custom'
@@ -5109,7 +3979,6 @@ $yeesshhToken = creatToken();
         $('.js-btn-tooltip--custom-alt').tooltip({
             customClass: 'tooltip-custom-alt'
         });
-
         $('.js-btn-popover').popover();
         $('.js-btn-popover--custom').popover({
             customClass: 'popover-custom'
@@ -5117,16 +3986,11 @@ $yeesshhToken = creatToken();
         $('.js-btn-popover--custom-alt').popover({
             customClass: 'popover-custom-alt'
         });
-
     })
 </script>
-
 <script type="text/javascript">
-
     $(document).ready(function (event) {
-
         $(".other_sec").hide();
-
         $('#mydsplist li').each(function (index, item) {
             if ($(this).find("input[type=checkbox]").prop("checked")) {
                 $(".other_sec").show();
@@ -5144,7 +4008,6 @@ $yeesshhToken = creatToken();
         $(".other_filed").click(function () {
             $(".other_sec").show();
             $(".other_filed").attr('style', 'background-color: #4AC4D3 !important; color: white !important;border-bottom: 1px solid !important');
-
         });
         $(".close").click(function (event) {
             // $(".other_sec").hide();
@@ -5161,12 +4024,9 @@ $yeesshhToken = creatToken();
                     $(".other_filed").removeAttr('style');
                 }
             })
-
-
         });
     });
 </script>
-
 <script type="text/javascript">
     $(document).ready(function () {
         $(".other_tracking_sec").hide();
@@ -5182,144 +4042,96 @@ $yeesshhToken = creatToken();
         });
     });
 </script>
-
 <!-- For getting Hight value data -->
-
 <div style="display:none;" class="country_data_append">
-
 </div>
-
-
 <script type="text/javascript">
-
     $(document).ready(function () {
-
-
         $('#postbackurlcopy').click(function (event) {
-
             event.preventDefault();
-
-
             /* Get the text field */
             var copyText = document.getElementById("xml_url_final");
-
-
             /* Select the text field */
             copyText.select();
             copyText.setSelectionRange(0, 99999); /* For mobile devices */
-
-
             /* Copy the text inside the text field */
             navigator.clipboard.writeText(copyText.value);
-
             /* $(this).parent().append('<span class="sweetalert_custom">Post back URL Copied</span>');*/
-
             $(this).addClass('copied');
-
             $(this).html('Copied');
-
             /*$('.sweetalert_custom').delay(2000).fadeOut('slow');*/
-
         });
     });
-
 </script>
-
-
 <script type="text/javascript">
     $(document).ready(function () {
-
         $("input[name='tracing_system']").click(function () {
             var url_srt = $('.campaing_url').val();
             if (!url_srt.trim()) {
                 $('.c_campaignurl_erro').html('Please add URL First befor adding any Tracking system');
                 return false;
             }
-
             $('.tracing_system_others').parent().removeClass('first_click');
             $('.tracing_system_others').prop('checked', false);
             var das = $(this).parent().hasClass('first_click');
             if (das) {
                 $(this).parent().removeClass('first_click');
                 $(this).prop('checked', false);
-
                 // $(this).find('.checkmark::after').hide();
                 // $(this).parent().find('.checkmark').hide();
                 $(this).parent().addClass('opt_selt_radio_double_clikc');
                 $('#clickid_parameter_name').val('');
                 $('#conversion_value_url').val('');
-
                 // clear conversion postback url
                 $('#xml_url_final').val('');
-
                 var sdsaf = $('input[name="campaign_url_store_for_removal"]').val();
                 $('input[name="campaign_url_store_for_removal"]').val('');
                 var sd = $('#url').val();
-
                 if (sd.indexOf('?') != -1) {
                     sd = sd;
                 } else {
                     sd = '?' + sd
                 }
-
                 var ads = sd.replace(sdsaf, '');
                 // var adss = ads.replace(/&&/g, "&");
                 var adss = ads.replace('?&', "?").replace('&&', "&");
                 $('#url').val(adss);
-
-
             } else {
-
                 $(this).parent().addClass('first_click');
                 $("input[name='tracing_system']").not(this).parent().removeClass('first_click');
                 $(this).parent().find('.checkmark').show();
                 $(this).parent().removeClass('opt_selt_radio_double_clikc');
             }
-
-
         });
-
     })
 </script>
-
-
 <script type="text/javascript">
     $('.tracing_system_others').click(function () {
-
         $('#clickid_parameter_name').removeAttr("readonly");
         $('#conversion_value_url').removeAttr("readonly");
-
         $('#clickid_parameter_name').removeAttr("disabled");
         $('#conversion_value_url').removeAttr("disabled");
-
         $(this).parent().addClass('first_click');
         $('#clickid_parameter_name').val('');
         $('#conversion_value_url').val('');
         $("#clickid_parameter_name").focus();
         $('#postbackurlcopy').removeClass("copied").text('Copy');
-
         var sdsaf = $('input[name="campaign_url_store_for_removal"]').val();
         if (sdsaf.substr(sdsaf.length - 1) == '&') {
             sdsaf = sdsaf.substr(0, sdsaf.length - 1);
         }
-
         $('input[name="campaign_url_store_for_removal"]').val('');
         var sd = $('#url').val();
-
         var adss = sd.replace(sdsaf, '').replace('?&', "?").replace('&&', "&");
-
         $('#url').val(adss);
         $('#xml_url_final').val('');
         $('input[name="tracing_system"]').prop('checked', false);
         $('input[name="tracing_system"]').parent().removeClass('first_click');
     })
 </script>
-
 <script type="text/javascript">
     $("#clickid_parameter_name").focusout(function () {
-
         if ($('input[name="campaign_url_store_for_removal"]').val() != "") {
-
             var ar = $('input[name="campaign_url_store_for_removal"]').val();
             if (ar[ar.length - 1] == '&') {
                 ar = ar.slice(0, -1);
@@ -5332,19 +4144,15 @@ $yeesshhToken = creatToken();
             }
             Array.prototype.remove = function () {
                 var params = Array.apply(null, arguments);
-
                 return $.grep(this, function (value) {
                     return $.inArray(value, params) < 0;
                 });
             }
             variables = variables.remove('clickID=[CLICK_ID]', 'value=[COST]', 'external_id=[CLICK_ID]', 'publisher_data1=[CLICK_ID]', 'payout_amount=[COST]', 'pid=[CLICK_ID]', 'clickID={conversion}', 'value={bid}', 'external_id={conversion}', 'publisher_data1={conversion}', 'payout_amount={bid}', 'pid={conversion}', arr[0], arr[1]);
-
         }
-
         if ($(this).val().trim() == '') {
             var sdsaf = $('input[name="campaign_url_store_for_removal"]').val();
             var sd = $('#url').val();
-
             if ($('#conversion_value_url').val() != "") {
                 if (sdsaf.slice(-1) == "&") {
                     darepl = sdsaf.substr(0, sdsaf.length - 1);
@@ -5352,7 +4160,6 @@ $yeesshhToken = creatToken();
                     darepl = sdsaf;
                 }
                 let result = darepl.substring(0, darepl.indexOf("&") + 1);
-
                 if (result.slice(-1) == "&") {
                     darepl1 = result.substr(0, result.length - 1);
                 } else {
@@ -5364,21 +4171,14 @@ $yeesshhToken = creatToken();
                 $('#url').val(ads);
                 var types = $('#types').val();
                 var url;
-
                 if ($(this).val() == "" && $('#conversion_value_url').val() == "") {
                     $('#xml_url_final').val('');
                 } else {
-
                     if (types == 'myDsp') {
-
                         $('#xml_url_final').val('https://mydsp.yeesshh.com/conversion?VALUE=' + '[' + $('#conversion_value_url').val() + ']');
-
                     } else {
-
                         $('#xml_url_final').val('https://xml.yeesshh.com/conversion?VALUE=' + '{' + $('#conversion_value_url').val() + '}');
                     }
-
-
                 }
             } else {
                 var sd = $('#url').val();
@@ -5390,43 +4190,29 @@ $yeesshhToken = creatToken();
                 var ads = sd.replace(darepl2, '').replace('&&', '&').replace('?&', "?");
                 $('#url').val(ads);
                 $('#xml_url_final').val('');
-
             }
             return false;
         }
         var types = $('#types').val();
         var url;
-
         if (types == 'myDsp') {
-
             url = 'https://mydsp.yeesshh.com/conversion?c=';
-
         } else {
-
             url = 'https://xml.yeesshh.com/conversion?c=';
-
         }
-
         var Finalltweenvakue = $(this).val().trim();
         var Finalltweenvakue1 = $('#conversion_value_url').val().trim();
-
         // var faa = $('.campaing_url').val();
-
-
         faaurl = $('.campaing_url').val();
         var da = $('input[name="campaign_url_store_for_removal"]').val();
-
         // darepl = da.substr(0,da.length-1);
         if (da.slice(-1) == "&") {
             darepl = da.substr(0, da.length - 1);
         } else {
             darepl = da;
         }
-
         var replurl = faaurl.replace(darepl, "");
         faa = replurl;
-
-
         if (faa.indexOf('?') != -1) {
             faa = faa;
         } else {
@@ -5439,7 +4225,6 @@ $yeesshhToken = creatToken();
                 faa = faa + '&';
             }
         }
-
         if (types == 'yeessh') {
             if (Finalltweenvakue1 == "") {
                 var ddahg = Finalltweenvakue + '={conversion}';
@@ -5447,7 +4232,6 @@ $yeesshhToken = creatToken();
                 var ddahg = Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
             }
             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
             /* Campaign URL Filled value added of campaing URL */
             if (Finalltweenvakue1 == "") {
                 var campaign_url = faa + Finalltweenvakue + '={conversion}';
@@ -5455,12 +4239,10 @@ $yeesshhToken = creatToken();
                 var campaign_url = faa + Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
             }
             $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
             $('#url').css("height", "auto");
             var asd = $('#url').get(0).scrollHeight + 20;
             $('#url').css("height", (asd) + "px");
             $('#url').css("overflowY", "hidden");
-
             if (Finalltweenvakue1 == "") {
                 var Finalltweenvakueadf = '{' + Finalltweenvakue + '}';
                 $('#xml_url_final').val(url + Finalltweenvakueadf);
@@ -5473,16 +4255,13 @@ $yeesshhToken = creatToken();
             var asd = $('#xml_url_final').get(0).scrollHeight;
             $('#xml_url_final').css("height", (asd) + "px");
             $('#xml_url_final').css("overflowY", "hidden");
-
         } else {
             if (Finalltweenvakue1 == "") {
                 var ddahg = Finalltweenvakue + '=[CLICK_ID]&';
             } else {
                 var ddahg = Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
             }
-
             $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
             // console.log(Finalltweenvakue);
             /* Campaign URL Filled value added of campaing URL */
             if (Finalltweenvakue1 == "") {
@@ -5490,16 +4269,12 @@ $yeesshhToken = creatToken();
             } else {
                 var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
             }
-
-
             // console.log(campaign_url.replace(ddahg,''));
             $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
             $('#url').css("height", "auto");
             var asd = $('#url').get(0).scrollHeight + 20;
             $('#url').css("height", (asd) + "px");
             $('#url').css("overflowY", "hidden");
-
             /* XML URL Entry */
             if (Finalltweenvakue1 == "") {
                 var Finalltweenvakueadf = '[' + Finalltweenvakue + ']';
@@ -5513,10 +4288,7 @@ $yeesshhToken = creatToken();
             var asd = $('#xml_url_final').get(0).scrollHeight;
             $('#xml_url_final').css("height", (asd) + "px");
             $('#xml_url_final').css("overflowY", "hidden");
-
         }
-
-
         var ar = $('input[name="campaign_url_store_for_removal"]').val();
         if (ar[ar.length - 1] == '&') {
             ar = ar.slice(0, -1);
@@ -5527,18 +4299,11 @@ $yeesshhToken = creatToken();
         } else {
             variables.push(arr[0]);
         }
-
-
     });
 </script>
-
-
 <script type="text/javascript">
     $("#conversion_value_url").focusout(function () {
-
-
         if ($('input[name="campaign_url_store_for_removal"]').val() != "") {
-
             var ar = $('input[name="campaign_url_store_for_removal"]').val();
             if (ar[ar.length - 1] == '&') {
                 ar = ar.slice(0, -1);
@@ -5551,48 +4316,35 @@ $yeesshhToken = creatToken();
             }
             Array.prototype.remove = function () {
                 var params = Array.apply(null, arguments);
-
                 return $.grep(this, function (value) {
                     return $.inArray(value, params) < 0;
                 });
             }
             variables = variables.remove('clickID=[CLICK_ID]', 'value=[COST]', 'external_id=[CLICK_ID]', 'publisher_data1=[CLICK_ID]', 'payout_amount=[COST]', 'pid=[CLICK_ID]', 'clickID={conversion}', 'value={bid}', 'external_id={conversion}', 'publisher_data1={conversion}', 'payout_amount={bid}', 'pid={conversion}', arr[0], arr[1]);
-
         }
-
         if ($(this).val().trim() == '') {
             var sdsaf = $('input[name="campaign_url_store_for_removal"]').val();
             var sd = $('#url').val();
-
             if ($('#clickid_parameter_name').val() != "") {
-
-
                 if (sdsaf.slice(-1) == "&") {
                     darepl = sdsaf.substr(0, sdsaf.length - 1);
                 } else {
                     darepl = sdsaf;
                 }
                 let result = darepl.substring(darepl.indexOf("&"));
-
                 var k = sdsaf.replace(result, '');
                 $('input[name="campaign_url_store_for_removal"]').val(k);
                 var ads = sd.replace(result, '').replace('&&', '&').replace('?&', "?");
                 $('#url').val(ads);
                 var types = $('#types').val();
                 var url;
-
                 if ($(this).val() == "" && $('#clickid_parameter_name').val() == "") {
                     $('#xml_url_final').val('');
                 } else {
-
                     if (types == 'myDsp') {
-
                         $('#xml_url_final').val('https://mydsp.yeesshh.com/conversion?c=' + '[' + $('#clickid_parameter_name').val().trim() + ']');
-
                     } else {
-
                         $('#xml_url_final').val('https://xml.yeesshh.com/conversion?c=' + '{' + $('#clickid_parameter_name').val().trim() + '}');
-
                     }
                 }
             } else {
@@ -5605,31 +4357,22 @@ $yeesshhToken = creatToken();
                 var ads = sd.replace(darepl2, '').replace('&&', '&').replace('?&', "?");
                 $('#url').val(ads);
                 $('#xml_url_final').val('');
-
             }
-
             return false;
         }
-
         var types = $('#types').val();
         var url;
-
-
         var Finalltweenvakue = $('#clickid_parameter_name').val().trim();
         var Finalltweenvakue1 = $(this).val().trim();
-
         faaurl = $('.campaing_url').val();
-
         var da = $('input[name="campaign_url_store_for_removal"]').val();
         if (da.slice(-1) == "&") {
             darepl = da.substr(0, da.length - 1);
         } else {
             darepl = da;
         }
-
         var replurl = faaurl.replace(darepl, "");
         faa = replurl;
-
         if (faa.indexOf('?') != -1) {
             faa = faa;
         } else {
@@ -5642,86 +4385,58 @@ $yeesshhToken = creatToken();
                 faa = faa + '&';
             }
         }
-
         if (Finalltweenvakue) {
-
             var dasaf = $('input[name="campaign_url_store_for_removal"]').val();
-
             if (dasaf != 'null') {
-
                 faa = faa.replace(dasaf, '');
-
                 if (faa.indexOf('?') != -1) {
                     faa = faa;
                 } else {
                     faa = faa + '?';
                 }
-
             }
-
             if (types == 'yeessh') {
-
                 url = 'https://xml.yeesshh.com/conversion?c=';
-
                 var ddahg = Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                 $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                 /* Campaign URL Filled value added of campaing URL */
                 var campaign_url = faa + Finalltweenvakue + '={conversion}&' + Finalltweenvakue1 + '={bid}';
                 $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
                 $('#url').css("overflowY", "hidden");
-
                 var Finalltweenvakueadf = '{' + Finalltweenvakue + '}';
                 var Finalltweenvakueadfwer = '{' + Finalltweenvakue1 + '}';
-
-
                 $('#xml_url_final').val(url + Finalltweenvakueadf + '&VALUE=' + Finalltweenvakueadfwer);
                 $('#xml_url_final').css("height", "auto");
                 var asd = $('#xml_url_final').get(0).scrollHeight;
                 $('#xml_url_final').css("height", (asd) + "px");
                 $('#xml_url_final').css("overflowY", "hidden");
-
             } else {
-
                 url = 'https://mydsp.yeesshh.com/conversion?c=';
-
                 var ddahg = Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                 $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                 /* Campaign URL Filled value added of campaing URL */
                 var campaign_url = faa + Finalltweenvakue + '=[CLICK_ID]&' + Finalltweenvakue1 + '=[COST]';
                 $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
                 $('#url').css("overflowY", "hidden");
-
                 /* XML URL Entry */
-
                 var Finalltweenvakueadf = '[' + Finalltweenvakue + ']';
                 var Finalltweenvakueadfwer = '[' + Finalltweenvakue1 + ']';
-
                 $('#xml_url_final').val(url + Finalltweenvakueadf + '&VALUE=' + Finalltweenvakueadfwer);
                 $('#xml_url_final').css("height", "auto");
                 var asd = $('#xml_url_final').get(0).scrollHeight;
                 $('#xml_url_final').css("height", (asd) + "px");
                 $('#xml_url_final').css("overflowY", "hidden");
-
             }
-
         } else {
-
             var dasaf = $('input[name="campaign_url_store_for_removal"]').val();
-
             if (dasaf != 'null') {
-
                 faa = faa.replace(dasaf, '');
-
                 if (faa.indexOf('?') != -1) {
                     faa = faa;
                 } else {
@@ -5734,63 +4449,44 @@ $yeesshhToken = creatToken();
                         faa = faa + '&';
                     }
                 }
-
             }
-
             if (types == 'yeessh') {
-
                 url = 'https://xml.yeesshh.com/conversion?VALUE=';
-
                 var ddahg = Finalltweenvakue1 + '={bid}';
                 $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                 /* Campaign URL Filled value added of campaing URL */
                 var campaign_url = faa + Finalltweenvakue1 + '={bid}';
                 $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
                 $('#url').css("overflowY", "hidden");
-
                 var Finalltweenvakueadf = '{' + Finalltweenvakue1 + '}';
-
                 $('#xml_url_final').val(url + Finalltweenvakueadf);
                 $('#xml_url_final').css("height", "auto");
                 var asd = $('#xml_url_final').get(0).scrollHeight;
                 $('#xml_url_final').css("height", (asd) + "px");
                 $('#xml_url_final').css("overflowY", "hidden");
-
             } else {
-
                 url = 'https://mydsp.yeesshh.com/conversion?VALUE=';
-
                 var ddahg = Finalltweenvakue1 + '=[COST]&';
                 $('input[name="campaign_url_store_for_removal"]').val(ddahg);
-
                 /* Campaign URL Filled value added of campaing URL */
                 var campaign_url = faa + Finalltweenvakue1 + '=[COST]';
                 $('.campaing_url').val(campaign_url.replace('&&', '&').replace('?&', "?"));
-
                 $('#url').css("height", "auto");
                 var asd = $('#url').get(0).scrollHeight + 20;
                 $('#url').css("height", (asd) + "px");
                 $('#url').css("overflowY", "hidden");
-
                 /* XML URL Entry */
-
                 var Finalltweenvakueadf = '[' + Finalltweenvakue1 + ']';
-
                 $('#xml_url_final').val(url + Finalltweenvakue1);
                 $('#xml_url_final').css("height", "auto");
                 var asd = $('#xml_url_final').get(0).scrollHeight;
                 $('#xml_url_final').css("height", (asd) + "px");
                 $('#xml_url_final').css("overflowY", "hidden");
-
             }
-
         }
-
         var ar = $('input[name="campaign_url_store_for_removal"]').val();
         if (ar[ar.length - 1] == '&') {
             ar = ar.slice(0, -1);
@@ -5801,31 +4497,23 @@ $yeesshhToken = creatToken();
         } else {
             variables.push(arr[0]);
         }
-
-
     });
 </script>
-
 <script type="text/javascript">
     var post_id1 = "<?php echo $id; ?>";
-
     if (post_id1 == "") {
-
         // To Change the Data on the basis on platform_cehck_category_asjsasked
         $(document.body).on("change", "input[name='platform_cehck_category_asjsasked']", function () {
             var types = $('#types').val();
             var url = "mobile_2days_data.php";
             var url1 = "desktop_2days.php";
-
             if (types == 'myDsp') {
                 var url = "mobile_2days_data_for_Premium_pops.php";
                 var url1 = "desktop_2days__for_Premium_pops.php";
                 $('.recomended_button').html('Recommended ' + (yeesshhIsVIP ? 0.02 : 2) + '$');
             }
-
             $('#mobile_table table').DataTable().destroy();
             $('#desktop_table table').DataTable().destroy();
-
             $.ajax({
                 type: 'POST',
                 url: url,
@@ -5835,7 +4523,6 @@ $yeesshhToken = creatToken();
                     $('#mobile_table table').DataTable();
                 }
             });
-
             $.ajax({
                 type: 'POST',
                 url: url1,
@@ -5845,11 +4532,8 @@ $yeesshhToken = creatToken();
                     $('#desktop_table table').DataTable();
                 }
             });
-
-
         });
     }
-
 </script>
 <script type="text/javascript">
     // checked desktop or mobile
@@ -5864,7 +4548,6 @@ $yeesshhToken = creatToken();
         });
     })
 </script>
-
 <script type="text/javascript">
     jQuery(document).ready(function () {
         $.ajax({
@@ -5888,15 +4571,10 @@ $yeesshhToken = creatToken();
                     $('.eurekacheck').parent().parent().removeClass('disable');
                     $('.eurekacheck').trigger('click');
                 }
-
             }
-
         });
     })
 </script>
-
 </body>
-
 </html>
-
     
