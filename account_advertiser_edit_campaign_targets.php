@@ -161,8 +161,9 @@ $targetingSetDefault = 50;
                         foreach ($publishercampaigns as $eachPubCampaign) {
 
                             $eachPublisher = explode(":", $eachPubCampaign); 
-                             $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);    
-                            $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
+                            $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);
+                            $eachPublisher[1] =  str_replace('&quot;', '', $eachPublisher[1]);                          
+                            $bid_adjustment = $subidtargetingpost == '0' ? 0 : (int)$eachPublisher[1];
 
                             if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
                                             
