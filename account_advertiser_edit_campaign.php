@@ -159,6 +159,13 @@ if($campaign[keyword]!=''){ $minbid = $minbid + 2; }
 // $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $dv_sql = "SELECT * FROM `device_brands` order by devicetype, name asc";
 $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
+
+// AdFormat info
+$ad_formats_query = mysql_query("SELECT * FROM `ad_formats`;");
+$ad_formats = [];
+while ($row = mysql_fetch_assoc($ad_formats_query)) {
+    $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
+}
 ?><!DOCTYPE html>
 <html>
 <head>
@@ -2643,6 +2650,24 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                     </div>
                                 </div>
+                                <?php
+                                if ($campaign['ad_format'] == $ad_formats['pop']['id']) { ?>
+                                    <div class="row form-group">
+                                        <div class="col-md-3" align=right>
+                                            <label for="ad-format">Ad Format:</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div id="ad-formats">
+                                                <select name="ad_format" id="ad-format" class="select2" disabled="true">
+                                                    <?php foreach ($ad_formats as $key => $ad_format) { ?>
+                                                        <option value='<?php echo $ad_format['id']; ?>' <?php echo $key === 'pop' ? 'selected="selected"' : ''; ?>><?php echo $ad_format['name']; ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                                <!-- Category -->
                                 <div class="row form-group">
                                     <div class="col-md-3" align=right>
                                         <label>Category of the campaign :</label>
@@ -4836,6 +4861,8 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
         $('.infotoggle a').click(function () {
             $('.landurlbox').slideToggle();
         });
+        // AdFormat
+        $('#ad-format').select2();
     });
 
     function f1(el) {
