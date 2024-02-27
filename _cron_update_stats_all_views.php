@@ -35,7 +35,7 @@ function roundToNext10Min(\DateTime $dt, $precision = 10) {
 //$dt = roundToNext10Min(new DateTime($str)); 
 
 
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 echo "START:".date("H:i:s")."<br>";
 
 function CallAPI($data)
