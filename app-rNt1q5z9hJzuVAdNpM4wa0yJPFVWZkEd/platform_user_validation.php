@@ -11,6 +11,7 @@ $oCookie = new SecureCookie();
 $arCookieValues = $oCookie->get($cookieNameToCheck);
 if (!$arCookieValues) { header('location: /logout.php'); die(); }
 $username = $arCookieValues[0];
+if ($username == 'thelocura2017') { header('location: /logout.php'); die(); }
 
 $query = sprintf("SELECT * FROM `users` WHERE `username`='%s' limit 1", mysql_real_escape_string($username));
 $user_details = $test = mysql_fetch_assoc(mysql_query($query));
