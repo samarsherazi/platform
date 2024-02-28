@@ -271,9 +271,16 @@ class AutoApproverV4
 
             $data = json_decode($response, true);
 
+            $hasRun = false;
            
 
             foreach($data["response"]["rows"] as $key => $value){
+                if (!$hasRun) {
+                    // Your code to run only once goes here
+            
+                    // Set the flag to true to ensure it doesn't run again
+                    $hasRun = true;
+                
 
                 
                 if($value["status"] == "APPROVED"){
@@ -288,8 +295,9 @@ class AutoApproverV4
                     ];
 
                 echo $rowsCount2.' .found an approved camaigns for the advertiser '.$declinedCampaign['advertiser_id'].' on ADKERNEL <br>'  ;  
+                        echo 'Campaign approved campaign '.$declinedCampaign['campaign_name'].' <br>'  ;  
 
-                    break;
+
                 }else{
                     $this->adkDeclinedCampaigns[] = [
                         "campaign_id" => $declinedCampaign['campaign_id'],
@@ -299,7 +307,10 @@ class AutoApproverV4
                         "status" => 'declined'
                     ];
 
-                    echo 'No approved capmaign was found on ADK for the advertiser  '.$declinedCampaign['advertiser_id'];
+                            echo $rowsCount2 .' .No approved campaign was found on ADK for the advertiser  '.$declinedCampaign['advertiser_id'].'<br>';
+                            echo $declinedCampaign['campaign_name'].'   is declined<br>';
+                           }
+
                 }
             }
         }
@@ -358,9 +369,18 @@ class AutoApproverV4
 
             
            // var_dump($data);
+           $hasRun = false;
 
             if (!empty($data['response']['rows'])) {
                 foreach ($data['response']['rows'] as $row) {
+
+                    if (!$hasRun) {
+                        // Your code to run only once goes here
+                
+                        // Set the flag to true to ensure it doesn't run again
+                        $hasRun = true;
+                    
+    
                 //    / echo $row['approving_status'] ;
 
                     if ($row['approving_status'] == "APPROVED" && $row['advertiser_id'] == $declinedCampaign["advertiser_id"]) {
@@ -373,7 +393,7 @@ class AutoApproverV4
                             "reason" => 'found an approved transcation for this advertiser '.$declinedCampaign['advertiser_id']
                         ];
 
-                        $logMessage = $totalRows . '. ' . $declinedCampaign['campaign_name'] . ' with id ' . $declinedCampaign['campaign_id'] . ' with advertiser id ' . $declinedCampaign['advertiser_id'] . ' has a transaction';
+                        $logMessage = $totalRows . '. ' . $declinedCampaign['campaign_name'] . ' with id ' . $declinedCampaign['campaign_id'] . ' with advertiser id ' . $declinedCampaign['advertiser_id'] . ' <h5>has a transaction</h5>';
                        // $this->writeLog($logMessage);
                         echo $logMessage . '<br>';
                         //echo 'Approved';
@@ -392,6 +412,7 @@ class AutoApproverV4
                        // $this->writeLog($logMessage);
                         echo $logMessage . '<br>';
                        
+                    }
                     }
                 }
             } else {
@@ -581,6 +602,59 @@ class AutoApproverV4
                 $this->writeLog( "Reason: ". $approvedCampaign["reason"]);
         
             }
+
+
+
+            //---------------------DECLINING CAMPAIGN----------------------------
+
+
+            // foreach($this->declinedCampaigns as $declinedCampaign){
+            //     $decliningUrl = "https://staging.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&token=u3mDnA72i5bi5RdMEiPhfiskmhOFZ7dq.u3&range=0-10";
+
+            //     $adkeyRequestValue = intval(substr($declinedCampaign["adKeyValue"], 1, -1));
+            //     $requestParameters = [
+            //         "mode" => "UPDATE",
+            //         "edit" => [
+            //                 ["id" => $adkeyRequestValue, "approval_status" => "DECLINED"]  
+            //         ]
+            //     ];   
+
+            //     $curl_decliningRequest = curl_init();
+            //     curl_setopt($curl_decliningRequest, CURLOPT_URL, $decliningUrl);
+            //     curl_setopt($curl_decliningRequest, CURLOPT_RETURNTRANSFER, 1);
+            //     curl_setopt($curl_decliningRequest, CURLOPT_CUSTOMREQUEST, "PUT"); 
+            //     curl_setopt($curl_decliningRequest, CURLOPT_HTTPHEADER, [
+            //         'Content-Type: application/json',
+            //     ]);
+            //     curl_setopt($curl_decliningRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
+        
+            //     //this must  be commented out in production(removed SSL verifier)
+            //     // curl_setopt($curl_decliningRequest, CURLOPT_SSL_VERIFYPEER, false);
+            //     // curl_setopt($curl_decliningRequest, CURLOPT_SSL_VERIFYHOST, false);
+            //     // curl_setopt($curl_decliningRequest, CURLOPT_TIMEOUT, 60);
+            //     // curl_setopt($curl_decliningRequest, CURLOPT_CONNECTTIMEOUT, 20);
+            //     //
+
+            //     $response = curl_exec($curl_decliningRequest);
+
+            //     if (curl_errno($curl_decliningRequest)) {
+            //     // $this->writeLog('Curl error: ' . curl_error($curl_approvalRequest));
+            //         echo 'Curl error: ' . curl_error($curl_decliningRequest);
+            //     }
+
+            //     curl_close($curl_decliningRequest);
+
+            //     $approveCount ++;
+            //     $logMessage=  $approveCount.'. campaign Name is '. $declinedCampaign["campaign_name"].' with id '.$declinedCampaign["campaign_name"].' advertiser id is '.$declinedCampaign["advertiser_id"].' is approved';
+
+            //     echo '<br>'.$response;
+            
+            
+            //     $this->writeLog( date("Y-m-d H:i:s"));
+            //     $this->writeLog($logMessage);
+            //     $this->writeLog( "Reason: ". $declinedCampaign["reason"]);
+        
+            // }
         }
 
     }
