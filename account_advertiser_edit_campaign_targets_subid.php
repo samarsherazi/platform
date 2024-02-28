@@ -1,20 +1,13 @@
 <?
-require_once 'config.php';
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if($q[id]=='') { header('location: logout.php'); die(); }
-if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-//if($_SERVER['REMOTE_ADDR']!=$q[ip]) { header('location: logout.php'); die(); }
-if($q[status]=='Banned') { header('location: logout.php'); die(); }
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
 
 $id=(int)$_REQUEST['id'];
 if($id<'1'){ die(); }
-
-
-
 
 $extra_condition = "";
 if($q[usertype]!='admin'){$extra_condition = " AND `username`='$user' ";}
@@ -162,8 +155,8 @@ if( ($subidQueryBlackResult)){
                 <?
                 
                 if(isset($_POST['dosub'])){
-                    $pref = $_SERVER['HTTP_REFERER'];
-                    if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets_subid.php/i",$pref)){ die(); }
+//                    $pref = $_SERVER['HTTP_REFERER'];
+//                    if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets_subid.php/i",$pref)){ die(); }
                     $publishersubidcampaigns = htmlspecialchars(strip_tags($_REQUEST['publishersubidcampaigns']),ENT_QUOTES);
                     $publishersubidcampaigns = ltrim(rtrim($publishersubidcampaigns, "}"), "{");
 
@@ -433,7 +426,7 @@ if( ($subidQueryBlackResult)){
     <link rel="stylesheet" href="css/common.min.css" />
     <link rel="stylesheet" href="css/default.min.css" />
     <link rel="stylesheet" href="css/default.mobile.min.css" />
-    <script src="https://mydsp.yeesshh.com/js/kendo.all.min.js"></script>
+    <script src="/js/kendo.all.min.js"></script>
 
     <script>
 	$("select").select2();
@@ -556,7 +549,7 @@ if( ($subidQueryBlackResult)){
                     pageSize: 30,
                     transport: {
                         read:  {
-                            url: "https://mydsp.yeesshh.com/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
                             dataType: "jsonp"
                         }
                     },
@@ -735,9 +728,6 @@ if( ($subidQueryBlackResult)){
     }
 
 
-// alert(<? echo $campaign[id]; ?>);
- 
-
      function categoryDropDownEditor(container, options) {
 
         // alert("https://mydsp.yeesshh.com/services/campaign_publishers.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>");
@@ -751,7 +741,7 @@ if( ($subidQueryBlackResult)){
                     type: "jsonp",
                     transport: {
                         read:  {
-                            url: "https://mydsp.yeesshh.com/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
                             dataType: "jsonp"
                         }
                     }
