@@ -3,11 +3,12 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../os-and-browsers.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
+if($user_details['usertype']!='admin') { header('location: /logout.php'); die(); }
+if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php'); die(); }
+
 $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
-
-if($user_details['usertype']!='admin'){header('location: /logout.php');}
 
 $stdate = date("Ymd");
 
