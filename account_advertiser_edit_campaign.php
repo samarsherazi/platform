@@ -812,15 +812,32 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     $domainsArray = explode("\n",$_REQUEST['domain_targeted']); 
                                     $domainsArray = array_filter($domainsArray, 'trim');
                                     $domains = array_map('trim',$domainsArray);
-                                    $domains = array_unique($domains);
 
+                                    $domainsTrimmed = [];
+
+                                    foreach($domains as $domain){
+                                        $value = str_replace(" ","",$domain);
+                                        $domainsTrimmed [] = $value ;
+                                    }
+
+                                    $uniqueDomainsTrimmed = array_unique($domainsTrimmed);
+
+$duplicateDomainErrors = '';
+
+                                    if(count($uniqueDomainsTrimmed) != count($domainsTrimmed)){
+
+                                        $duplicateDomainErrors =  "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
+                                        <h4><i class='fa fa-warning'></i> Warning!</h4>
+                                        <p>Duplicate Domains are not allowed</p>
+                                        </div>";
+                                    }
 
                                 // print_r($domains);exit;
 
                                 $domainErrors ='';
                               
                              
-                                foreach ($domains as $key => $value) {  
+                                foreach ($uniqueDomainsTrimmed as $key => $value) {
 
                                     if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
                                         
@@ -1177,6 +1194,9 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                 } 
                 else if ($domainErrors){
                 echo $domainErrors;
+                }
+else if ($duplicateDomainErrors){
+                echo $duplicateDomainErrors;
                 }
                 else if($url=='') {
                 echo '
@@ -1594,7 +1614,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                         if($domainSelected == 'all'){
                                     mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','*','100')");  
                             }elseif($domainSelected == 'white'){
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','100')");      
                                     }
@@ -1605,7 +1625,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 
                             }elseif($domainSelected == 'black'){
 
-                                    foreach ($domains as $domainValue) {
+                                    foreach ($uniqueDomainsTrimmed as $domainValue) {
 
                                         mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$id','$domainValue','0')");      
                                     }
@@ -2107,21 +2127,39 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 echo $checkslected;*/
                                 ?>
                                 </div>
+<?php
+                                    $ids = join(',', array_map('intval', $categoryarr));
+                                    $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
+                                    $countpub = 0;
+
+                                    $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
+                                    $publishers= mysql_query($sql_pubs);
+
+                                    $publishersarrs = array();
+                                    while ($row = mysql_fetch_assoc($publishers)) {
+                                        if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='1' && $row["bid_adjustment"]== '100'  ){
+                                            $publishersarrs[] =  $row['publisher_id'];
+                                        }
+                                        if($row['publisher_subid'] == '*' && $campaign['publishertargeting']=='0' && $row["bid_adjustment"]== '0'  ){
+                                            $publishersarrs[] =  $row['publisher_id'];
+                                        }
+                                    }
+                                ?>
                                 <div class="col-md-8">
                                         
                                         <div class="radio radio-inline" style="width:35%">
-                                        <input id=ptall type="radio" name="pt" value="all" style="float:left;" <? if(($campaign['publishertargeting_all'] == 1) || $_REQUEST['pt']=='all') { echo 'checked'; }  ?> autocomplete=off onchange="document.getElementById('pts').style.display='none';decrminbid(0.30);"/>
+                                        <input id=ptall type="radio" name="pt" value="all" style="float:left;" <? if(empty($publishersarr) || $campaign['publishertargeting_all'] == 1 || $_REQUEST['pt']=='all') { echo 'checked'; }  ?> autocomplete=off onchange="document.getElementById('pts').style.display='none';decrminbid(0.30);"/>
                                         <label for=ptall style="font-weight:400; margin-right:10px;">
                                             All publishers
                                         </label>
                                         </div>
                                          
                                         <div class="radio radio-inline radio-success" style="width:60%;">
-                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselected class="publisher_remove_all_selected" type="radio" name="pt" value="selected" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='1' || $_REQUEST['pt']=='selected') { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
                                             Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                         </label>
-                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting']=='0' && $campaign['publishertargeting_all'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                        <input id=ptselectedexc class="publisher_remove_all_selected" type="radio" name="pt" value="selectedexec" style="float:left;" <? if(!empty($publishersarr) && $campaign['publishertargeting'] == 0 || $_REQUEST['pt']=='selectedexec' ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
                                         <label for=ptselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip">
                                             Blacklist publishers
                                         </label>
@@ -2159,7 +2197,7 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                             while ($row = mysql_fetch_assoc($result)) {
                                                 if($row["publiser_id"] > 0 ){ 
                                                     echo '<option value="'.$row["publiser_id"].'"';
-                                                    if(in_array($row["publiser_id"],$publishersarr)){ echo 'selected'; } 
+                                                    if(in_array($row["publiser_id"],$publishersarrs)){ echo 'selected'; }
                                                     echo '>'.$row["publiser_id"].'</option>';
                                                 }
                                                      $countpub++;
@@ -2216,6 +2254,45 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                         </div>
                                 </div>
 
+
+                                <!--  DOMAIN TARGETING CODE STARTS HERE  -->
+
+                                <div class="row form-group mobile_doain_targeting_visible">
+                                        <div class="col-md-3" align=right>
+                                            <label>Domain targeting :</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                             <div class="radio radio-inline" style="width:35%">
+                                            <input id=dtall type="radio" name="dt" value="all" style="float:left;" <?php  if($domainQueryAllResult && !$domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryOtherResult ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='none';"/>
+                                            <label for=dtall style="font-weight:400; margin-right:10px;">
+                                              All Domain's
+                                            </label>
+                                        </div>
+
+                                        <div class="radio radio-inline radio-success" style="width:60%;">
+                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <?php   if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked';  } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
+                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php   /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
+                                              Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                            </label>
+                                            <input id=dtselectedexc type="radio" name="dt" value="selectedexec" style="float:left;" <?php  if(($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
+                                            <label for=dtselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php  /* title="Publisher targeting increases the minimum bid by $0.30 USD" */?> >
+                                              Blacklist Domain's
+                                            </label>
+                                             <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com
+                                            www.yeesshh.com." ></i>
+                                        </div>
+                                          <?php
+                                            $dis = 'none';
+                                            if((!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) ||  (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) ){
+                                              $dis = 'block';
+                                            }
+                                          ?>
+                                            <textarea id="dts" name="domain_targeted" style="width:100%; display: <?php  echo $dis; ?>;" data-toggle="tooltip" title="Format: One domain per line (Press Enter to add new domain.)"><?php   print_r( $textAresDomains);  ?></textarea>
+                                        </div>
+                                    </div>
+
+                                <!--  DOMAIN TARGETING END  -->
+
 <!-- ----------------- Subid Bid Specialization ---------------- -->
                                 <style>
                                     .btn-outline {
@@ -2228,16 +2305,33 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                     <div class="col-md-3" align="right">
                                         <label>Modify campaign Bid Specialization :</label>
                                     </div>
-                                    <div class="col-md-8">
+                                    <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets.php?id=<?php  echo $id; ?>">
+                                                Publisher Specialization
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_subid.php?id=<?php  echo $id; ?>">
                                                 Subid Bid Specialization
                                             </a>
+</div>
+                                    </div>
+
+                                    <div class="col-md-2">
+                                        <div>
+                                            <a class="btn btn-info btn-outline" href="account_advertiser_edit_campaign_targets_domain.php?id=<?php  echo $id; ?>">
+                                                Domain Bid Specialization
+                                            </a>
+                                </div>
                                         </div>
                                     </div>
                                 </div>
                                <!-- ----------------- Subid Bid Specialization ---------------- -->
-                           </div>
+
 
                                 
                                 
@@ -2382,51 +2476,16 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
                                 </div>
 
 
-                               
-                                
-                                        
-                                <!--  DOMAIN TARGETING CODE STARTS HERE  -->
 
-                                    <div class="row form-group mobile_doain_targeting_visible">
-                                        <div class="col-md-3" align=right>
-                                            <label>Domain targeting :</label>
-                                        </div>
-                                        <div class="col-md-8">
-                                             <div class="radio radio-inline" style="width:35%">
-                                            <input id=dtall type="radio" name="dt" value="all" style="float:left;" <? if($domainQueryAllResult && !$domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryOtherResult ) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='none';"/>
-                                            <label for=dtall style="font-weight:400; margin-right:10px;">
-                                              All Domain's
-                                            </label>
-                                        </div>
-                                             
-                                        <div class="radio radio-inline radio-success" style="width:60%;">
-                                            <input id=dtselected type="radio" name="dt" value="selected" style="float:left;" <? if(!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselected style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/?> >
-                                              Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                                            </label>
-                                            <input id=dtselectedexc type="radio" name="dt" value="selectedexec" style="float:left;" <? if(($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) { echo 'checked'; } ?> autocomplete=off onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselectedexc style="font-weight:400;margin-left:10px;" data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD" */?> >
-                                              Blacklist Domain's
-                                            </label>
-                                             <i class="fa fa-info-circle fa-fw" style="line-height:16px;margin-top: 12px;"  data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com 
-                                            www.yeesshh.com." ></i> 
-                                        </div>
-                                          <?php 
-                                            $dis = 'none';
-                                            if((!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult) ||  (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) ){
-                                              $dis = 'block';
-                                            }
-                                          ?>
-                                            <textarea id="dts" name="domain_targeted" style="width:100%; display: <?php echo $dis; ?>;" data-toggle="tooltip" title="Format: One domain per line (Press Enter to add new domain.)"><?php  print_r( $textAresDomains);  ?></textarea>
-                                        </div>
-                                    </div>
+                                
+
 
 
                               
-                                
 
-                              
-                               
+
+
+
 
 
                                  <!-- Start Mobile Carrier-->
@@ -3855,7 +3914,21 @@ $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 <script>
 
 
-    var devicetyp = '<?php echo ($devicetypearr==2)?$devicetypearr:''; ?>'; 
+
+var dtSelectedRadio = document.getElementById('dtselected');
+var dtSelectedExcRadio = document.getElementById('dtselectedexc');
+if (dtSelectedRadio.checked || dtSelectedExcRadio.checked) {
+ document.getElementById('dts').style.display=''
+  }
+  var ptSelectedRadio = document.getElementById('ptselected');
+var ptSelectedExcRadio = document.getElementById('ptselectedexc');
+if (ptSelectedRadio.checked || ptSelectedExcRadio.checked) {
+    document.getElementById('pts').style.display='';incrminbid(0.30);
+  }
+
+
+
+    var devicetyp = '<?php  echo ($devicetypearr==2)?$devicetypearr:''; ?>';
     $(document).ready(function(){
         if(devicetyp){
             $('#dvall').trigger('click');
