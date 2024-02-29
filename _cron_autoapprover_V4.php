@@ -54,7 +54,7 @@ class AutoApproverV4
         $this->fetchPendingCampaigns();
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
-    //    / $this->approveCampaigns();
+        $this->approveCampaigns();
     }
 
     public function connectToDb()
