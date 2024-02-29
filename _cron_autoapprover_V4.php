@@ -30,7 +30,7 @@ class AutoApproverV4
 
   
 
-    private $newOffersUrl = 'https://login.yeesshh.com/admin/api/OfferNew/?version=4&userToken=428CNWqR5c7ZFtjz&filters=review:true&range=0-30' ;
+    private $newOffersUrl = 'https://login.yeesshh.com/admin/api/OfferNew/?version=4&userToken=428CNWqR5c7ZFtjz&filters=review:true' ;
     private $advertiserPaymentUrl = 'https://login.yeesshh.com/admin/api/AdvertiserTransaction/?version=4&userToken=428CNWqR5c7ZFtjz&range=0-10&range=0-10&filters=advertiser:';
 
     private $offerAdsUrl = 'https://login.yeesshh.com/admin/api/OfferAd/?version=4&userToken=428CNWqR5c7ZFtjz&range=0-10&range=0-100&filters=advertiser:';
