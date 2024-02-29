@@ -159,12 +159,21 @@ if($campaign[keyword]!=''){ $minbid = $minbid + 2; }
 // $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $dv_sql = "SELECT * FROM `device_brands` order by devicetype, name asc";
 $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
-
+// Get campaign sub categories
+$campaign_sub_categories_query = mysql_query("SELECT * FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ");");
+$campaign_sub_categories_ids = [3, 5];
 // AdFormat info
 $ad_formats_query = mysql_query("SELECT * FROM `ad_formats`;");
 $ad_formats = [];
 while ($row = mysql_fetch_assoc($ad_formats_query)) {
     $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
+}
+// Traffic types
+$available_sub_categories_ids = [3, 5, 6, 8];
+$available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
+$available_sub_categories = [];
+while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
+    $available_sub_categories[(int)$row['sub_category_id']] = $row;
 }
 ?><!DOCTYPE html>
 <html>
@@ -2650,8 +2659,8 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
                                         </div>
                                     </div>
                                 </div>
-                                <?php
-                                if ($campaign['ad_format'] == $ad_formats['pop']['id']) { ?>
+                                <!-- Ad Format -->
+                                <?php if ($campaign['ad_format'] == $ad_formats['pop']['id'] || $campaign['ad_format'] == $ad_formats['branded']['id']) { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3" align=right>
                                             <label for="ad-format">Ad Format:</label>
@@ -2660,7 +2669,24 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
                                             <div id="ad-formats">
                                                 <select name="ad_format" id="ad-format" class="select2" disabled="true">
                                                     <?php foreach ($ad_formats as $key => $ad_format) { ?>
-                                                        <option value='<?php echo $ad_format['id']; ?>' <?php echo $key === 'pop' ? 'selected="selected"' : ''; ?>><?php echo $ad_format['name']; ?></option>
+                                                        <option value='<?php echo $ad_format['id']; ?>' <?php echo $ad_format['id'] === $campaign['ad_format'] ? 'selected="selected"' : ''; ?>><?php echo $ad_format['name']; ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                                <!-- Traffic Type -->
+                                <?php if ($campaign['ad_format'] == $ad_formats['branded']['id']) { ?>
+                                    <div class="row form-group">
+                                        <div class="col-md-3" align=right>
+                                            <label for="traffic-type">Traffic Type:</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div id="traffic-types">
+                                                <select name="traffic_type" id="traffic-type" class="select2" multiple>
+                                                    <?php foreach ($available_sub_categories as $sub_category_id => $available_sub_category) { ?>
+                                                        <option value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $campaign_sub_categories_ids) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
                                                     <?php } ?>
                                                 </select>
                                             </div>
@@ -2668,7 +2694,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
                                     </div>
                                 <?php } ?>
                                 <!-- Category -->
-                                <div class="row form-group">
+                                <div class="row form-group" <?php echo $campaign['ad_format'] == $ad_formats['branded']['id'] ? 'style="display: none;"' : ""; ?>>
                                     <div class="col-md-3" align=right>
                                         <label>Category of the campaign :</label>
                                     </div>
@@ -4863,6 +4889,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
         });
         // AdFormat
         $('#ad-format').select2();
+        $('#traffic-type').select2();
     });
 
     function f1(el) {
