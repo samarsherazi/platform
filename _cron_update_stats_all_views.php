@@ -11,6 +11,7 @@ error_reporting(1);
 echo "starttime".date("Y-m-d h:i:s");
 
 /** Adnan addition */
+/*
 define("PID_PATH",__FILE__.".pid");
 function exit_event() {
     unlink(PID_PATH);
@@ -225,7 +226,7 @@ if(isset($resultArray->clicks->error) == "no data"){
                 //$views_query.= " ('$date',' $value->publisher_id','$value->advertiser_id','$value->subid','$value->campaign_id','$value->country','$value->category_id','$value->browser_id','$value->browser_version','$value->os_id','4','$value->publisher_cost','$status','$time','$key','".$value->invalid_reason."','".$value->remote_subid."')"; 
 
                 $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0, $value->is_brand, $value->brand_category ),";
-                
+   die($views_query);             
                 $views_check_query.= " ('$value->ip','$value->country','$value->publisher_id','$value->subid','$value->referrer','$value->subid')";
                 $views_today_query.= " ('$value->ip','$value->subid','$value->publisher_id')";
                 //$views_track_query.= " ('$value->subid','$value->country','$value->publisher_id')";
