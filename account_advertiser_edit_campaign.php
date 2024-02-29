@@ -2,6 +2,7 @@
 require_once __DIR__ . '/config.php';
 require_once 'os-and-browsers.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+require_once __DIR__ . '/functions/account_advertiser_edit_campaign.php';
 $q = $user_details; // ** Todo: delete;
 $user = $username;  // ** Todo: delete;
 $textAresSubids = '';
@@ -159,9 +160,16 @@ if($campaign[keyword]!=''){ $minbid = $minbid + 2; }
 // $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $dv_sql = "SELECT * FROM `device_brands` order by devicetype, name asc";
 $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
+// Update campaign before to get data
+if (isset($_POST['dosub'])) {
+    update_campaign($campaign, $_POST);
+}
 // Get campaign sub categories
-$campaign_sub_categories_query = mysql_query("SELECT * FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ");");
-$campaign_sub_categories_ids = [3, 5];
+$campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ";");
+$campaign_sub_categories_ids = [];
+while ($row = mysql_fetch_assoc($campaign_sub_categories_query)) {
+    $campaign_sub_categories_ids[] = $row['sub_category_id'];
+}
 // AdFormat info
 $ad_formats_query = mysql_query("SELECT * FROM `ad_formats`;");
 $ad_formats = [];
@@ -2684,7 +2692,8 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                         </div>
                                         <div class="col-md-8">
                                             <div id="traffic-types">
-                                                <select name="traffic_type" id="traffic-type" class="select2" multiple>
+                                                <select name="traffic_types[]" id="traffic-type" class="select2"
+                                                        multiple>
                                                     <?php foreach ($available_sub_categories as $sub_category_id => $available_sub_category) { ?>
                                                         <option value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $campaign_sub_categories_ids) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
                                                     <?php } ?>
