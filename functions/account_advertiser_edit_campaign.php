@@ -7,10 +7,11 @@ require_once 'logger.php';
  *
  * @param array $campaign Campaign data
  * @param array $data Requested data
+ * @param string $log_name Log file name
  *
  * @return false|int
  */
-function update_campaign($campaign, $data)
+function yeesshh_update_campaign($campaign, $data, $log_name)
 {
     try {
         if (empty($campaign['id'])) {
@@ -18,17 +19,26 @@ function update_campaign($campaign, $data)
         }
         // Update traffic types (for Branded only!)
         if ($campaign['ad_format'] == 116) {
-            update_traffic_type($campaign['id'], !empty($data['traffic_types']) ? $data['traffic_types'] : []);
+            yeesshh_update_traffic_type($campaign['id'], !empty($data['traffic_types']) ? $data['traffic_types'] : [], $log_name);
         }
 
         return (int)$campaign['id'];
     } catch (\Exception $e) {
-        yeesshh_error_log($e->getMessage(), 1, 'account_advertiser_edit_campaign');
+        yeesshh_error_log($e->getMessage(), 1, $log_name);
         return false;
     }
 }
 
-function update_traffic_type($campaign_id, $data)
+/**
+ * Update traffic type data
+ *
+ * @param int $campaign_id Campaign ID
+ * @param array $data Traffic type data
+ * @param string $log_name Log file name
+ *
+ * @return bool
+ */
+function yeesshh_update_traffic_type($campaign_id, $data, $log_name)
 {
     try {
         // Get campaign sub categories
@@ -71,21 +81,21 @@ function update_traffic_type($campaign_id, $data)
             }
             $query = $query . implode(', ', $values) . ";";
             if (!mysql_query($query)) {
-                yeesshh_error_log("Failed to insert data in the `campaign_sub_categories` table.", 1, 'account_advertiser_edit_campaign');
-                yeesshh_error_log("Query: <" . $query . ">\n" . mysql_error(), 1, 'account_advertiser_edit_campaign');
+                yeesshh_error_log("Failed to insert data in the `campaign_sub_categories` table.", 1, $log_name);
+                yeesshh_error_log("Query: <" . $query . ">\n" . mysql_error(), 1, $log_name);
             }
         }
         // Delete data
         if (!empty($delete_sub_categories_ids)) {
             $query = "DELETE FROM `campaign_sub_categories` WHERE `campaign_id`={$campaign_id} AND `sub_category_id` IN ('" . implode("', '", $delete_sub_categories_ids) . "');";
             if (!mysql_query($query)) {
-                yeesshh_error_log("Failed to delete data from the `campaign_sub_categories` table.", 1, 'account_advertiser_edit_campaign');
-                yeesshh_error_log("Query: <" . $query . ">\n" . mysql_error(), 1, 'account_advertiser_edit_campaign');
+                yeesshh_error_log("Failed to delete data from the `campaign_sub_categories` table.", 1, $log_name);
+                yeesshh_error_log("Query: <" . $query . ">\n" . mysql_error(), 1, $log_name);
             }
         }
         return true;
     } catch (\Exception $e) {
-        yeesshh_error_log($e->getMessage(), 1, 'account_advertiser_edit_campaign');
+        yeesshh_error_log($e->getMessage(), 1, $log_name);
         return false;
     }
 }

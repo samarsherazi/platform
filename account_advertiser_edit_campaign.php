@@ -162,7 +162,7 @@ $dv_sql = "SELECT * FROM `device_brands` order by devicetype, name asc";
 $mb_sql = "SELECT * FROM `mobile_carriers` order by country asc ";
 // Update campaign before to get data
 if (isset($_POST['dosub'])) {
-    update_campaign($campaign, $_POST);
+    yeesshh_update_campaign($campaign, $_POST, 'account_advertiser_edit_campaign');
 }
 // Get campaign sub categories
 $campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ";");
