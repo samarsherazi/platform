@@ -131,7 +131,7 @@ try {
 $resultArray  = $resultArray1;
 $result = null;
 /// for views table   //
-$views_query = "INSERT INTO `views_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`created_at`,`impression_id`,`invalid_reason`,`remote_subid`,`campaign_type`,`net_revenue`,`net_impressions`) VALUES ";
+$views_query = "INSERT INTO `views_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`created_at`,`impression_id`,`invalid_reason`,`remote_subid`,`campaign_type`,`net_revenue`,`net_impressions`,`is_brand`,`brand_category`) VALUES ";
 
 /*$views_total_query = "";
 $views_check_query = "";
@@ -148,7 +148,7 @@ $empty_subid = 0;
 if(isset($resultArray->clicks->error) == "no data"){
     echo "me In no Data";
     mail("fabricio@yeesshh.com","ADN download no data", "last inserted time:".$to . "\n \n" .print_r($resultArray, true));
-    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','')"; 
+    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','', 0)";
 }else{
 
 
@@ -219,14 +219,14 @@ if(isset($resultArray->clicks->error) == "no data"){
                
                 //$views_query.= " ('$date',' $value->publisher_id','$value->advertiser_id','$value->subid','$value->campaign_id','$value->country','$value->category_id','$value->browser_id','$value->browser_version','$value->os_id','4','$value->publisher_cost','$status','$time','$key','".$value->invalid_reason."','".$value->remote_subid."')"; 
 
-                $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0 ),";
+                $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0, $value->is_brand, $value->brand_category ),";
                 
                 $views_check_query.= " ('$value->ip','$value->country','$value->publisher_id','$value->subid','$value->referrer','$value->subid')";
                 $views_today_query.= " ('$value->ip','$value->subid','$value->publisher_id')";
                 //$views_track_query.= " ('$value->subid','$value->country','$value->publisher_id')";
                 
             }else{
-                 $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0 ),";
+                 $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0, $value->is_brand, $value->brand_category ),";
 
               /*  $views_query.= " ('$date',' $value->publisher_id','$value->advertiser_id','$value->subid','$value->campaign_id','$value->country','$value->category_id','$value->browser_id','$value->browser_version','$value->os_id','4','$value->publisher_cost','$status','$time','$key','".$value->invalid_reason."','".$value->remote_subid."'),"; */
                 
