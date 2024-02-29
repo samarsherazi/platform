@@ -46,7 +46,9 @@ while($eachRow=mysql_fetch_assoc($viewsDataRows)){
     $eachRow["browser_version"] = "0";
     $eachRow["origin"] = "4";
     $eachRow["domain"] = "";
-    $sqlAggregateStats.= " ('{$strDateAggregate}', '".$eachRow["publisher"]."', '".$eachRow["advertiser"]."', '".$eachRow["domain"]."', '".$eachRow["campaign"]."', '".$eachRow["country"]."', '".$eachRow["category"]."', '".$eachRow["browser"]."', '".$eachRow["browser_version"]."', '".$eachRow["os"]."', '".$eachRow["origin"]."', '".$eachRow["cpm"]."', '".$eachRow["rpm"]."', '".$eachRow["paid"]."', '".$eachRow["impressions"]."', '".$eachRow["requests"]."', '".$eachRow["remote_subid"]."', '".$eachRow["net_revenue"]."', '".$eachRow["net_impressions"]."', '".$str_created_at ."', '".$eachRow["requests_raw"]."', '".$eachRow["campaign_type"]."'), '".$eachRow["is_brand"]."'), '".$eachRow["brand_category"]."'),";
+    if (empty($eachRow["is_brand"])) $eachRow["is_brand"] = 0;
+    if (empty($eachRow["brand_category"])) $eachRow["brand_category"] = 0;
+    $sqlAggregateStats.= " ('{$strDateAggregate}', '".$eachRow["publisher"]."', '".$eachRow["advertiser"]."', '".$eachRow["domain"]."', '".$eachRow["campaign"]."', '".$eachRow["country"]."', '".$eachRow["category"]."', '".$eachRow["browser"]."', '".$eachRow["browser_version"]."', '".$eachRow["os"]."', '".$eachRow["origin"]."', '".$eachRow["cpm"]."', '".$eachRow["rpm"]."', '".$eachRow["paid"]."', '".$eachRow["impressions"]."', '".$eachRow["requests"]."', '".$eachRow["remote_subid"]."', '".$eachRow["net_revenue"]."', '".$eachRow["net_impressions"]."', '".$str_created_at ."', '".$eachRow["requests_raw"]."', '".$eachRow["campaign_type"]."', '".$eachRow["is_brand"]."', '".$eachRow["brand_category"]."'),";
     break;
 }
 
