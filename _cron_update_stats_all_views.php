@@ -69,11 +69,13 @@ $Setfrom = "1661968322"; /// riday, December 10, 2021 12:00:01 AM
 //$viewsData = mysql_fetch_assoc(mysql_query("SELECT `created_at` FROM `views_adn` ORDER BY `id` DESC LIMIT 0,1"));
 $viewsData = mysql_fetch_assoc(mysql_query("SELECT `created_at` FROM `views_adn` ORDER BY `created_at` DESC LIMIT 0,1"));
 
+print_r($viewsData);
 
 // DEFINE SOME VARIABLE TO USE IN SCRIPT
 $from = $viewsData['created_at']? $viewsData['created_at'] : $Setfrom ;
 
 print_r($viewsData);
+
 
 
 $to = time() - (60*3);
