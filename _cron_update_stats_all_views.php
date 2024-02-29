@@ -154,7 +154,7 @@ $empty_subid = 0;
 if(isset($resultArray->clicks->error) == "no data"){
     echo "me In no Data";
     mail("fabricio@yeesshh.com","ADN download no data", "last inserted time:".$to . "\n \n" .print_r($resultArray, true));
-    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','', 0)";
+    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','', 0,0)";
 }else{
 
 
