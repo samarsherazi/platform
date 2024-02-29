@@ -73,6 +73,9 @@ $viewsData = mysql_fetch_assoc(mysql_query("SELECT `created_at` FROM `views_adn`
 // DEFINE SOME VARIABLE TO USE IN SCRIPT
 $from = $viewsData['created_at']? $viewsData['created_at'] : $Setfrom ;
 
+print_r($viewsData);
+
+
 $to = time() - (60*3);
 if(($to - $from) > 750){
     //we do not allow big updates we force max 750
