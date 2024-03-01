@@ -1,5 +1,5 @@
-<?
-
+<?php
+die();
 
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
