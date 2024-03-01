@@ -1,5 +1,5 @@
 <?php
-    die();
+    die('under maintenance');
 
 //$_SERVER['REMOTE_ADDR'];
 date_default_timezone_set('America/Los_Angeles');
