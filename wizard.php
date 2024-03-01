@@ -4951,7 +4951,7 @@ $yeesshhToken = creatToken();
 
             status_after_approval: status_after_approval,
                 campaign_name: campaign_name,
-            adulttraf: adulttraf === 'yes' ? 1 : 0,,
+            adulttraf: adulttraf === 'yes' ? 1 : 0,
                 platformType: <?php if($isVIP== 1 ){ echo "myDsp";}else{ ?> platformType <?php } ?>,
             category:<?php if($isVIP == 1 ){ echo '116';}else{ ?> category<?php } ?>,
             feedvalue: feedvalue,
