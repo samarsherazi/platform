@@ -330,13 +330,13 @@ $views_queryval= rtrim($views_query, ',');
 
 
 echo "START INSERTS".date("H:i:s")."<br>";
-$views_total_query_data =  mysql_query($views_total_query_data);
-if($views_total_query_data != 0){
-    echo "END views_total:".date("H:i:s")."<br>";
-} else {
-    $msg = mysql_error();
-    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
-}
+//$views_total_query_data =  mysql_query($views_total_query_data);
+//if($views_total_query_data != 0){
+//    echo "END views_total:".date("H:i:s")."<br>";
+//} else {
+//    $msg = mysql_error();
+//    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
+//}
    
 $views_check_query_data = mysql_query($views_check_query_data);
 
