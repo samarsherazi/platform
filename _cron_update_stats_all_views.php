@@ -312,7 +312,7 @@ echo "<br>SELECT `username` FROM `campaigns` WHERE `id`='$key'";
 
     $views_advertiser_query = $views_advertiser_query == "" ? "": "INSERT INTO `views_advertiser_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`impressions`,`created_at`,`hour`,`requests`,`remote_subid`,`net_revenue`,`net_impressions`,`estimated_revenue`,`campaign_type`) VALUES ".rtrim($views_advertiser_query, ","). "  ON DUPLICATE KEY UPDATE cpm = cpm + VALUES(cpm), impressions = impressions + VALUES(impressions) ";
 
-//       $views_total_query_data = $views_total_query == "" ? "": "INSERT INTO `views_total_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`rpm`,`impressions`,`created_at`,`hour`,`remote_subid`,`requests`,`net_revenue`,`net_impressions`,`estimated_revenue`,`requests_raw`,`campaign_type`) VALUES ".rtrim($views_total_query, ",") . "  ON DUPLICATE KEY UPDATE cpm = cpm + VALUES(cpm), rpm = rpm + VALUES(rpm), impressions = impressions + VALUES(impressions) ";
+       $views_total_query_data = $views_total_query == "" ? "": "INSERT INTO `views_total_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`rpm`,`impressions`,`created_at`,`hour`,`remote_subid`,`requests`,`net_revenue`,`net_impressions`,`estimated_revenue`,`requests_raw`,`campaign_type`) VALUES ".rtrim($views_total_query, ",") . "  ON DUPLICATE KEY UPDATE cpm = cpm + VALUES(cpm), rpm = rpm + VALUES(rpm), impressions = impressions + VALUES(impressions) ";
 //die($views_track_query_data);
 
 if($empty_subid > 0){
@@ -330,13 +330,13 @@ $views_queryval= rtrim($views_query, ',');
 
 
 echo "START INSERTS".date("H:i:s")."<br>";
-$views_total_query_data =  mysql_query($views_total_query_data);
-if($views_total_query_data != 0){
-    echo "END views_total:".date("H:i:s")."<br>";
-} else {
-    $msg = mysql_error();
-    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
-}
+//$views_total_query_data =  mysql_query($views_total_query_data);
+//if($views_total_query_data != 0){
+//    echo "END views_total:".date("H:i:s")."<br>";
+//} else {
+//    $msg = mysql_error();
+//    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
+//}
    
 $views_check_query_data = mysql_query($views_check_query_data);
 
