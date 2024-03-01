@@ -36,7 +36,7 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                       <p style="
                            /* display: none; /* comment this when we need to show the message */
                           /* background: yellow; */
-                      "><i class="fa fa-bullhorn"></i> under maintenance </p>
+                      "><i class="fa fa-bullhorn"></i> Dear clients, we're addressing a problem with our stats and reports to ensure accurate data for your decision-making. </p>
               </div>
           <div class="menu_box_res">
             <div class="navbar-header">
