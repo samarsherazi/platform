@@ -1,4 +1,6 @@
-<?
+<?php
+    die();
+
 //$_SERVER['REMOTE_ADDR'];
 date_default_timezone_set('America/Los_Angeles');
 require_once 'config.php';
