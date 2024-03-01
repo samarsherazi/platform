@@ -48,7 +48,8 @@ while($eachRow=mysql_fetch_assoc($viewsDataRows)){
     $eachRow["domain"] = "";
     if (empty($eachRow["is_brand"])) $eachRow["is_brand"] = 0;
     if (empty($eachRow["brand_category"])) $eachRow["brand_category"] = 0;
-    $sqlAggregateStats.= " ('{$strDateAggregate}', '".$eachRow["publisher"]."', '".$eachRow["advertiser"]."', '".$eachRow["domain"]."', '".$eachRow["campaign"]."', '".$eachRow["country"]."', '".$eachRow["category"]."', '".$eachRow["browser"]."', '".$eachRow["browser_version"]."', '".$eachRow["os"]."', '".$eachRow["origin"]."', '".$eachRow["cpm"]."', '".$eachRow["rpm"]."', '".$eachRow["paid"]."', '".$eachRow["impressions"]."', '".$eachRow["requests"]."', '".$eachRow["remote_subid"]."', '".$eachRow["net_revenue"]."', '".$eachRow["net_impressions"]."', '".$str_created_at ."', '".$eachRow["requests_raw"]."', '".$eachRow["campaign_type"]."', '".$eachRow["is_brand"]."', '".$eachRow["brand_category"]."'),";
+    $str_created_at = time();
+    $sqlAggregateStats.= " ('{$strDateAggregate}', '".$eachRow["publisher"]."', '".$eachRow["advertiser"]."', '".$eachRow["domain"]."', '".$eachRow["campaign"]."', '".$eachRow["country"]."', '".$eachRow["category"]."', '".$eachRow["browser"]."', '".$eachRow["browser_version"]."', '".$eachRow["os"]."', '".$eachRow["origin"]."', '".$eachRow["cpm"]."', '".$eachRow["rpm"]."', '".$eachRow["paid"]."', '".$eachRow["impressions"]."', '".$eachRow["requests"]."', '".$eachRow["remote_subid"]."', '".$eachRow["net_revenue"]."', '".$eachRow["net_impressions"]."', '".$str_created_at ."', '".$eachRow["requests_raw"]."', '".$eachRow["campaign_type"]."', '".$eachRow["is_brand"]."', '".$eachRow["brand_category"]."', 0, 0),";
 }
 
 $viewsDataRows = null; //emptying the memory
@@ -62,7 +63,7 @@ if($sqlAggregateStats != ""){
         die("nothing to aggregate line 89 $strDateAggregate");        
     }    
 
-    $sqlAggregateStats = "insert into views_total_light_adn (date, publisher, advertiser, domain, campaign, country, category, browser, browser_version, os, origin, cpm, rpm, paid, impressions, requests, remote_subid, net_revenue, net_impressions, created_at, requests_raw, campaign_type, is_brand, brand_category) values "  .rtrim($sqlAggregateStats, ","). ";";
+    $sqlAggregateStats = "insert into views_total_light_adn (date, publisher, advertiser, domain, campaign, country, category, browser, browser_version, os, origin, cpm, rpm, paid, impressions, requests, remote_subid, net_revenue, net_impressions, created_at, requests_raw, campaign_type, is_brand, brand_category, hour, estimated_revenue) values "  .rtrim($sqlAggregateStats, ","). ";";
     echo "<br>$sqlAggregateStats<br>";
     /**/
     if (!$result=mysql_query($sqlAggregateStats,$link)){
