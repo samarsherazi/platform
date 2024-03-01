@@ -34,9 +34,9 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                   }
                 </style>
                       <p style="
-                           display: none; /* comment this when we need to show the message*/
+                           /* display: none; /* comment this when we need to show the message */
                           /* background: yellow; */
-                      "><i class="fa fa-bullhorn"></i> The scheduled migration has completed, we continue to validate data retroactively.  Please contact support should you encounter any problems as the change is completed.</p>
+                      "><i class="fa fa-bullhorn"></i> under maintenance </p>
               </div>
           <div class="menu_box_res">
             <div class="navbar-header">
