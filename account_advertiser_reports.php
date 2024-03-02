@@ -1072,7 +1072,7 @@ if ($q["myDSP"] != "1" && $YessshhCampaigns == "") {
     $("#myform").submit(function (e) {
         $("#loader").html('<div align=center><img style="margin:50px;" src=images/loading2.gif></div>');
         e.preventDefault();
-        var actionurl = "account_advertiser_reports_load_test.php";
+        var actionurl = "account_advertiser_reports_load.php";
         $.ajax({
             url: actionurl,
             type: 'post',
