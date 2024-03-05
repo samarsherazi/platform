@@ -55,7 +55,7 @@ class AutoApproverV4
         $this->fetchPendingCampaigns();
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
-        $this->approveCampaigns();
+        //$this->approveCampaigns();
         $this->updateStatus();
     }
 
@@ -122,6 +122,7 @@ class AutoApproverV4
                     $this->pendingCampaigns[] = [
                         'row_number' => $count,
                         'advertiser_id' => $record["advertiser_id"],
+                        "ad_campaign_id" => $record["ad_campaign_id"],
                         'campaign_name' => $record["name"],
                         'campaign_id' => $record["id"],
                         "adKeyValue" => $adKeyValue
@@ -200,7 +201,7 @@ class AutoApproverV4
                             "advertiser_id" => $pendingCampaign['advertiser_id'],
                             "status" => 'approved',
                             "adKeyValue" =>$pendingCampaign['adKeyValue'],
-                            'ad_campaign_id' => $pendingCampaign["ad_campaign_id"],
+                            "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                             "reason" => 'found an already active campaign for this advertiser on MYDSP '.$pendingCampaign['advertiser_id'],
                         ];
                     } else {
@@ -290,14 +291,13 @@ class AutoApproverV4
 
                 
                 if($value["status"] == "APPROVED"){
-                
 
                     $this->approvedCampaigns[] = [
                         "campaign_id" => $declinedCampaign['campaign_id'],
                         "campaign_name" => $declinedCampaign['campaign_name'],
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "status" => 'approved',
-                        "adKeyValue" => $declinedCampaign['adKeyValue'],
+                        "adKeyValue" =>$declinedCampaign['adKeyValue'],
                         "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "reason" => 'found an already active campaign for this advertiser on ADKERNEL '.$declinedCampaign['advertiser_id'],
                     ];
@@ -312,7 +312,7 @@ class AutoApproverV4
                         "campaign_name" => $declinedCampaign['campaign_name'],
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
 
@@ -398,8 +398,8 @@ class AutoApproverV4
                             "campaign_name" => $declinedCampaign['campaign_name'],
                             "advertiser_id" => $declinedCampaign['advertiser_id'],
                             "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                            "status" => 'approved',
                             "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                            "status" => 'approved',
                             "reason" => 'found an approved transcation for this advertiser '.$declinedCampaign['advertiser_id']
                         ];
 
@@ -692,17 +692,13 @@ class AutoApproverV4
 
             $campaignId = $approvedCampaign['ad_campaign_id'];
 
-            $campaignId = str_replace("[","",$campaignId );
-            $campaignId = str_replace("]","",$campaignId );
-            $campaignId = str_replace("'","",$campaignId );
+            $statusUpdateUrl = 'https://staging.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=wk0BsA8iDoEr6ZHh';
 
-            $statusUpdateUrl = 'https://login.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=aIhpX7i5f2evyJpR';
-
-            echo '<h1>status_update_url_is :  '.$statusUpdateUrl.'</h1>';
-
+           // $adkeyRequestValue = $approvedCampaign["adKeyValue"];
+            //fetch status after approval of the campaign
             
           $details = mysql_fetch_array(mysql_query("SELECT * FROM `campaigns_adk` WHERE `campaign_id`='$campaignId'")) ;
-          $details['status_after_approval'] = 1 ;
+
             if(count($details) != 0){
                 $statusAfterApproval = $details['status_after_approval'];
 
