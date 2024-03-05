@@ -731,10 +731,10 @@ class AutoApproverV4
                 curl_setopt($curl_updateRequest, CURLOPT_POSTFIELDS,json_encode($requestParameters));
         
                 //this must  be commented out in production(removed SSL verifier)
-                curl_setopt($curl_updateRequest, CURLOPT_SSL_VERIFYPEER, false);
-                curl_setopt($curl_updateRequest, CURLOPT_SSL_VERIFYHOST, false);
-                curl_setopt($curl_updateRequest, CURLOPT_TIMEOUT, 60);
-                curl_setopt($curl_updateRequest, CURLOPT_CONNECTTIMEOUT, 20);
+                // curl_setopt($curl_updateRequest, CURLOPT_SSL_VERIFYPEER, false);
+                // curl_setopt($curl_updateRequest, CURLOPT_SSL_VERIFYHOST, false);
+                // curl_setopt($curl_updateRequest, CURLOPT_TIMEOUT, 60);
+                // curl_setopt($curl_updateRequest, CURLOPT_CONNECTTIMEOUT, 20);
                 
 
                 $response = curl_exec($curl_updateRequest);
