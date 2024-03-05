@@ -450,7 +450,7 @@ class AutoApproverV4
 
         echo '<br> Out of  ' . $totalRows . ' previously declined campaigns<br>';
         echo '<br> number of approved campaigns(second stage) are ' . count($this->secondStageApprovedCampaigns) . '<br>';
-        echo ' number of declined campaigns are (second stage)    ' . count($this->secondStageDeclinedCampaigns) . '<br>';
+       // echo ' number of declined campaigns are (second stage)    ' . count($this->secondStageDeclinedCampaigns) . '<br>';
 
 
         if(count($this->secondStageApprovedCampaigns) != 0){
@@ -516,7 +516,7 @@ class AutoApproverV4
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
             echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
-            echo ' number of FINAL declined campaigns are   ' . count($this->declinedCampaigns) . '<br>';
+          //  echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
 
 
         
@@ -544,11 +544,11 @@ class AutoApproverV4
     {
         $emailMessage = "Following Campaign/s are not approved <br>";
 
+        if(!empty($this->thirdStageDeclinedCampaigns)){
         foreach($this->thirdStageDeclinedCampaigns as $declinedCampaign ){
-            $emailMessage.=  $declinedCampaign["campaign_name"] .
-                            ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
-
+                $emailMessage.=  $declinedCampaign["campaign_name"] .' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
            
+            }
         }
 
             $to = "fabricio@yeesshh.com";
@@ -682,6 +682,7 @@ class AutoApproverV4
         $this->writeLog('<br>---------------------Status Change logs of campaigns-------------------------------<br>');
         echo '<br>---------------------Status Change logs of campaigns-------------------------------<br>';
 
+        if(count($this->approvedCampaigns) !== 0){
         $statusChangeCount = 0;
         $toDo = '';
         
@@ -696,6 +697,7 @@ class AutoApproverV4
 
            // $adkeyRequestValue = $approvedCampaign["adKeyValue"];
             //fetch status after approval of the campaign
+            
             
           $details = mysql_fetch_array(mysql_query("SELECT * FROM `campaigns_adk` WHERE `campaign_id`='$campaignId'")) ;
 
@@ -719,8 +721,8 @@ class AutoApproverV4
                  $requestParameters = [
                     'is_active' => false,
                  ];
+                 
                 }
-
 
 
                 $curl_updateRequest = curl_init();
@@ -766,15 +768,12 @@ class AutoApproverV4
 
                 
             }
-            var_dump('approved campaigns are <pre>'.$this->approvedCampaigns);
 
-            var_dump('2nd stage approved campaigns are <pre>'.$this->secondStageApprovedCampaigns);
-            var_dump('3rd stage approved campaigns are <pre>'.$this->thirdStageApprovedCampaigns);
+            }
+
         }
 
     }
-
-
 
 $obj = new AutoApproverV4();
 
