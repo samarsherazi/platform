@@ -119,9 +119,14 @@ if ($_POST['platformType'] == "yeessh") {
                 $maxbid = 0.01;
 
             }
-
-
             $as = strtoupper($_POST['device_types']);
+
+             //Saving the data in campaign_adk table
+
+             mysql_query("INSERT INTO `campaigns_adk`(`advertiser_id`, `campaign_id`, `status_after_approval`)
+             VALUES ('$platform_advertiser_id1','$offeryeesh','$statusAfterApproval')");
+ 
+             //
 
 
             $maxbid1 = $maxbid / 1000;
