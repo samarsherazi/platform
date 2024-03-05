@@ -1,31 +1,13 @@
-<?
-//$_SERVER['REMOTE_ADDR'];
+<?php
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
 date_default_timezone_set('America/Los_Angeles');
-require_once 'config.php';
-if (!(isset($_COOKIE['PuTlogged']))) {
-    header('location: logout.php');
-    die();
-}
-if ($_COOKIE['PuTlogged'] == '') {
-    header('location: logout.php');
-    die();
-}
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if ($q["id"] == '') {
-    header('location: logout.php');
-    die();
-}
-if ($p["id"] == '') {
-    header('location: account_just_registered.php');
-    die();
-}
-//if($_SERVER['REMOTE_ADDR']!=$q["ip"]) { header('location: logout.php'); die(); }
-if ($q["status"] == 'Banned' || $q["status"] == 'Deleted') {
-    header('location: logout.php');
-    die();
-}
+
 $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " and platform_name = 'my.yeesshh'");
 if (mysql_num_rows($getAdvertiserId) > 0) {
     $getPlatform_id = mysql_fetch_assoc($getAdvertiserId);
@@ -1072,7 +1054,7 @@ if ($q["myDSP"] != "1" && $YessshhCampaigns == "") {
     $("#myform").submit(function (e) {
         $("#loader").html('<div align=center><img style="margin:50px;" src=images/loading2.gif></div>');
         e.preventDefault();
-        var actionurl = "account_advertiser_reports_load_test.php";
+        var actionurl = "account_advertiser_reports_load.php";
         $.ajax({
             url: actionurl,
             type: 'post',

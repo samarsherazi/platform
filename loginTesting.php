@@ -108,65 +108,25 @@ if(isset($_POST['dosub'])){
         setcookie("PUTemail",$test['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
         setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
         $oCookie = new SecureCookie();
-//        $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
+	//  $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
         $oCookie->create( 'platsPlogged', [$username], $rtime );
 		
 		$ip = $_SERVER['REMOTE_ADDR'];
 
-		// /var_dump($_SERVER);
-		
-
 		$systemUsed=$_SERVER["HTTP_SEC_CH_UA_PLATFORM"];
 
-		//echo $systemUsed;
-		
-		$existingIP=strval(mysql_fetch_array(mysql_query("SELECT `ip` from `users` WHERE `id`='$test[id]'")));
+		//for local
+		$phpPath = 'C:/xampp/php/';
+		$command = $phpPath."php send_suspicious_alert.php " . escapeshellarg($user_details["id"]) . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));			//
 
-		//add it to the record table
-
-
-		//
-
-		// $ipp= "23.232.12.11";
-
-
-		// $ch = curl_init('http://ipwhois.app/json/' . $ipp);
-		// curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		// $json = curl_exec($ch);
-		// curl_close($ch);
-		// // Decode JSON response
-		// $ipWhoIsResponse = json_decode($json, true);
-		// // Country code output, field "country_code"
-		// var_dump($ipWhoIsResponse);
-			
+		//for production
+		//$command = "php send_suspicious_alert.php " . escapeshellarg($user_details["id"]) . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));			//	
 			
 		$output = shell_exec($command . ' 2>&1');
-		echo ($output);
+		var_dump ($output);
 
-
-
-		if($existingIP != strval($ip)){
-			echo 'suspicious Attempt<br>';
-			echo 'the attempt was made by this IP'.strval($ip).'<br>';	
-
-			//for local
-		//	$phpPath = 'C:/xampp/php/';
-		//	$command = $phpPath."php send_suspicious_alert.php " . escapeshellarg($user_details["id"]) . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
-			//
-
-			//for production
-			$command = "php send_suspicious_alert.php " . escapeshellarg("uss") . " " . escapeshellarg($systemUsed) . " " . escapeshellarg(strval($ip));
-			//
-
-			
-
-		}
-
-		die();
-
-	
 		
-
+		exit();
 
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
 
