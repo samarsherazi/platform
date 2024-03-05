@@ -515,8 +515,8 @@ class AutoApproverV4
             }
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
-            echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
-            echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
+            echo '<br> number of Third Stage approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
+            echo ' number of Third Stage declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
 
 
         
