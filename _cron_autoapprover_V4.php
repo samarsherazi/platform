@@ -55,8 +55,8 @@ class AutoApproverV4
         $this->fetchPendingCampaigns();
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
-        //$this->approveCampaigns();
-$this->updateStatus();
+        $this->approveCampaigns();
+        $this->updateStatus();
     }
 
     public function connectToDb()
@@ -122,7 +122,7 @@ $this->updateStatus();
                     $this->pendingCampaigns[] = [
                         'row_number' => $count,
                         'advertiser_id' => $record["advertiser_id"],
-"ad_campaign_id" => $record["ad_campaign_id"],
+                        "ad_campaign_id" => $record["ad_campaign_id"],
                         'campaign_name' => $record["name"],
                         'campaign_id' => $record["id"],
                         "adKeyValue" => $adKeyValue
@@ -201,7 +201,7 @@ $this->updateStatus();
                             "advertiser_id" => $pendingCampaign['advertiser_id'],
                             "status" => 'approved',
                             "adKeyValue" =>$pendingCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                            "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                             "reason" => 'found an already active campaign for this advertiser on MYDSP '.$pendingCampaign['advertiser_id'],
                         ];
                     } else {
@@ -213,7 +213,7 @@ $this->updateStatus();
                             "campaign_name" => $pendingCampaign['campaign_name'],
                             "advertiser_id" => $pendingCampaign['advertiser_id'],
                             "adKeyValue" =>$pendingCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                            "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                             "status" => 'declined'
                         ];
                     }
@@ -226,7 +226,7 @@ $this->updateStatus();
                         "campaign_name" => $pendingCampaign['campaign_name'],
                         "advertiser_id" => $pendingCampaign['advertiser_id'],
                         "adKeyValue" =>$pendingCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
                 }
@@ -239,7 +239,7 @@ $this->updateStatus();
                     "campaign_name" => $pendingCampaign['campaign_name'],
                     "advertiser_id" => $pendingCampaign['advertiser_id'],
                     "adKeyValue" =>$pendingCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                    "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                     "status" => 'declined'
                 ];
             }
@@ -298,7 +298,7 @@ $this->updateStatus();
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "status" => 'approved',
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "reason" => 'found an already active campaign for this advertiser on ADKERNEL '.$declinedCampaign['advertiser_id'],
                     ];
 
@@ -312,7 +312,7 @@ $this->updateStatus();
                         "campaign_name" => $declinedCampaign['campaign_name'],
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
 
@@ -398,7 +398,7 @@ $this->updateStatus();
                             "campaign_name" => $declinedCampaign['campaign_name'],
                             "advertiser_id" => $declinedCampaign['advertiser_id'],
                             "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                            "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                             "status" => 'approved',
                             "reason" => 'found an approved transcation for this advertiser '.$declinedCampaign['advertiser_id']
                         ];
@@ -415,7 +415,7 @@ $this->updateStatus();
                             "campaign_name" => $declinedCampaign['campaign_name'],
                             "advertiser_id" => $declinedCampaign['advertiser_id'],
                             "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                            "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                             "status" => 'declined'
                         ];
 
@@ -433,7 +433,7 @@ $this->updateStatus();
                     "campaign_name" => $declinedCampaign['campaign_name'],
                     "advertiser_id" => $declinedCampaign['advertiser_id'],
                     "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                    "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                     "status" => 'declined'
                 ];
 
@@ -487,7 +487,7 @@ $this->updateStatus();
                         "campaign_name" => $declinedCampaign["campaign_name"],
                         "advertiser_id" => $declinedCampaign["advertiser_id"],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                         "status" => 'approved',
                         "reason" => 'found out Bank wire or Paypal in the description'.$declinedCampaign['advertiser_id']
                         
@@ -502,7 +502,7 @@ $this->updateStatus();
                         "campaign_name" => $declinedCampaign["campaign_name"],
                         "advertiser_id" => $declinedCampaign["advertiser_id"],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+                        "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
 
@@ -582,7 +582,7 @@ $this->updateStatus();
 
 
                 
-            echo '<h1>Approving url is:  '.$approvingUrl.'</h1>';
+                echo '<h1>Approving url is:  '.$approvingUrl.'</h1>';
 
                 $curl_approvalRequest = curl_init();
                 curl_setopt($curl_approvalRequest, CURLOPT_URL, $approvingUrl);
@@ -673,7 +673,7 @@ $this->updateStatus();
             //     $this->writeLog( "Reason: ". $declinedCampaign["reason"]);
         
             // }
-}
+        }
 
     }
 
@@ -693,7 +693,7 @@ $this->updateStatus();
 
             $campaignId = $approvedCampaign['ad_campaign_id'];
 
-            $statusUpdateUrl = 'https://staging.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=wk0BsA8iDoEr6ZHh';
+            $statusUpdateUrl = 'https://login.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=aIhpX7i5f2evyJpR';
 
            // $adkeyRequestValue = $approvedCampaign["adKeyValue"];
             //fetch status after approval of the campaign
