@@ -1,6 +1,4 @@
-<?
-
-
+<?php
 if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
 $user = base64_decode($_COOKIE['PuTlogged']);

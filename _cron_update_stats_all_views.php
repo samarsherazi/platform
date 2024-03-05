@@ -11,6 +11,7 @@ error_reporting(1);
 echo "starttime".date("Y-m-d h:i:s");
 
 /** Adnan addition */
+/*
 define("PID_PATH",__FILE__.".pid");
 function exit_event() {
     unlink(PID_PATH);
@@ -35,7 +36,7 @@ function roundToNext10Min(\DateTime $dt, $precision = 10) {
 //$dt = roundToNext10Min(new DateTime($str)); 
 
 
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 echo "START:".date("H:i:s")."<br>";
 
 function CallAPI($data)
@@ -69,9 +70,14 @@ $Setfrom = "1661968322"; /// riday, December 10, 2021 12:00:01 AM
 //$viewsData = mysql_fetch_assoc(mysql_query("SELECT `created_at` FROM `views_adn` ORDER BY `id` DESC LIMIT 0,1"));
 $viewsData = mysql_fetch_assoc(mysql_query("SELECT `created_at` FROM `views_adn` ORDER BY `created_at` DESC LIMIT 0,1"));
 
+print_r($viewsData);
 
 // DEFINE SOME VARIABLE TO USE IN SCRIPT
 $from = $viewsData['created_at']? $viewsData['created_at'] : $Setfrom ;
+
+print_r($viewsData);
+
+
 
 $to = time() - (60*3);
 if(($to - $from) > 750){
@@ -131,7 +137,7 @@ try {
 $resultArray  = $resultArray1;
 $result = null;
 /// for views table   //
-$views_query = "INSERT INTO `views_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`created_at`,`impression_id`,`invalid_reason`,`remote_subid`,`campaign_type`,`net_revenue`,`net_impressions`) VALUES ";
+$views_query = "INSERT INTO `views_adn` (`date`,`publisher`,`advertiser`,`domain`,`campaign`,`country`,`category`,`browser`,`browser_version`,`os`,`origin`,`cpm`,`paid`,`created_at`,`impression_id`,`invalid_reason`,`remote_subid`,`campaign_type`,`net_revenue`,`net_impressions`,`is_brand`,`brand_category`,`rpm`) VALUES ";
 
 /*$views_total_query = "";
 $views_check_query = "";
@@ -148,11 +154,12 @@ $empty_subid = 0;
 if(isset($resultArray->clicks->error) == "no data"){
     echo "me In no Data";
     mail("fabricio@yeesshh.com","ADN download no data", "last inserted time:".$to . "\n \n" .print_r($resultArray, true));
-    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','')"; 
+    $views_query .= " ('$date','','','','','','','','','','','','".$resultArray->clicks->error."','$time','".$resultArray->clicks->error."','','','','','',0,0,0)";
 }else{
 
 
         foreach ($resultArray->clicks as $key => $value) {
+            $advertiserCost = isset($value->advertiser_cost) ? $value->advertiser_cost : 0;
 
             // $value->status == 2;
             if($value->status == 0){
@@ -219,14 +226,14 @@ if(isset($resultArray->clicks->error) == "no data"){
                
                 //$views_query.= " ('$date',' $value->publisher_id','$value->advertiser_id','$value->subid','$value->campaign_id','$value->country','$value->category_id','$value->browser_id','$value->browser_version','$value->os_id','4','$value->publisher_cost','$status','$time','$key','".$value->invalid_reason."','".$value->remote_subid."')"; 
 
-                $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0 ),";
-                
+                $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0, $value->is_brand, $value->brand_category, $advertiserCost ),";
+ 
                 $views_check_query.= " ('$value->ip','$value->country','$value->publisher_id','$value->subid','$value->referrer','$value->subid')";
                 $views_today_query.= " ('$value->ip','$value->subid','$value->publisher_id')";
                 //$views_track_query.= " ('$value->subid','$value->country','$value->publisher_id')";
                 
             }else{
-                 $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0 ),";
+                 $views_query.=  "('".$date."','".$value->publisher_id."','".$value->advertiser_id."','".$value->subid."','".$value->winner_id."','".$value->country."','".$value->category_id."','".$value->browser_id."','".$value->browser_version."','".$value->os_id."',4,'".$value->publisher_cost."','".$status."','".$time."','".$key."', '".$invalid."', '".$value->remote_subid."','".$value->winner_type."',0.00,0, $value->is_brand, $value->brand_category, $advertiserCost ),";
 
               /*  $views_query.= " ('$date',' $value->publisher_id','$value->advertiser_id','$value->subid','$value->campaign_id','$value->country','$value->category_id','$value->browser_id','$value->browser_version','$value->os_id','4','$value->publisher_cost','$status','$time','$key','".$value->invalid_reason."','".$value->remote_subid."'),"; */
                 
@@ -323,13 +330,13 @@ $views_queryval= rtrim($views_query, ',');
 
 
 echo "START INSERTS".date("H:i:s")."<br>";
-$views_total_query_data =  mysql_query($views_total_query_data);
-if($views_total_query_data != 0){
-    echo "END views_total:".date("H:i:s")."<br>";
-} else {
-    $msg = mysql_error();
-    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
-}
+//$views_total_query_data =  mysql_query($views_total_query_data);
+//if($views_total_query_data != 0){
+//    echo "END views_total:".date("H:i:s")."<br>";
+//} else {
+//    $msg = mysql_error();
+//    mail("fabricio@yeesshh.com", "Views Total SQL Query Failed", $msg);
+//}
    
 $views_check_query_data = mysql_query($views_check_query_data);
 

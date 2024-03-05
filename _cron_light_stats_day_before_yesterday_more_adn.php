@@ -1,5 +1,7 @@
 <?php
-//die("killing until better solution comes");
+die("killing until better solution comes");
+
+// ***** ******* //
 error_reporting(1);
 date_default_timezone_set('America/Los_Angeles');
 ini_set('display_startup_errors',1);
