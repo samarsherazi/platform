@@ -693,7 +693,7 @@ class AutoApproverV4
 
             $campaignId = $approvedCampaign['ad_campaign_id'];
 
-            $statusUpdateUrl = 'https://staging.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=wk0BsA8iDoEr6ZHh';
+            $statusUpdateUrl = 'https://login.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=aIhpX7i5f2evyJpR';
 
            // $adkeyRequestValue = $approvedCampaign["adKeyValue"];
             //fetch status after approval of the campaign
