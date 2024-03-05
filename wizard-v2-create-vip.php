@@ -354,6 +354,24 @@ if ($_POST['platformType'] == "myDsp") {
     $campaign_id = mysql_insert_id();
     if ($campaign_id) {
         setcookie("campaignexist", null, -1, "/", ".yeesshh.com");
+        // Insert default subcategories
+        $query = "INSERT INTO `campaign_sub_categories` (`campaign_id`, `category_id`, `sub_category_id`, `specialization`) VALUES ";
+        $values = [];
+        $default_sub_categories_ids = ['*', 3, 5, 6, 8];
+        foreach ($default_sub_categories_ids as $id) {
+            $row = [
+                'campaign_id' => $campaign_id,
+                'category_id' => 116,
+                'sub_category_id' => $id === '*' ? "'*'" : $id,
+                'specialization' => $id !== '*' ? 100 : 0,
+            ];
+            $values[] = "(" . implode(', ', $row) . ")";
+        }
+        $query = $query . implode(', ', $values) . ";";
+        if (!mysql_query($query)) {
+            fwrite($myfile, "--Failed to insert data in the `campaign_sub_categories` table.\n\r");
+            fwrite($myfile, "--Query: <" . $query . ">\n\r" . mysql_error());
+        }
     }
     fwrite($myfile, "Campaign Id " . $campaign_id . "\n\r");
     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
