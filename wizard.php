@@ -441,7 +441,7 @@ $yeesshhToken = creatToken();
                                                     </div>
                                                     <p class="error c_pushorpop_erro"></p>
                                                 </div><!--option_filed-->
-                                                <?php if ($isMyDSP == 1): ?>  <!--~AutoApprover V2 Disable-->
+                                               
                                                     <div class="option_sec">
                                                         <h5>Choose status of campaign after approval</h5>
                                                         <div class="d-flex align-items-center">
@@ -466,7 +466,7 @@ $yeesshhToken = creatToken();
                                                             </div>
                                                         </div>
                                                     </div><!--option_filed-->
-                                                <?php endif; ?> <!--~AutoApprover V2 Disable-->
+                                              
                                                 <div class="option_sec disable mobileordesktopwrapper">
                                                     <h5>Choose device</h5>
                                                     <div class="d-flex align-items-center">
