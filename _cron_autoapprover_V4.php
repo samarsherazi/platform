@@ -56,7 +56,7 @@ class AutoApproverV4
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
         //$this->approveCampaigns();
-        $this->updateStatus();
+$this->updateStatus();
     }
 
     public function connectToDb()
@@ -88,7 +88,7 @@ class AutoApproverV4
 
          //this must  be commented out in production(removed SSL verifier)
         // curl_setopt($curl_session, CURLOPT_SSL_VERIFYPEER, false);
-       //  curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
+        //  curl_setopt($curl_session, CURLOPT_SSL_VERIFYHOST, false);
 
         //
 
@@ -122,7 +122,7 @@ class AutoApproverV4
                     $this->pendingCampaigns[] = [
                         'row_number' => $count,
                         'advertiser_id' => $record["advertiser_id"],
-                        "ad_campaign_id" => $record["ad_campaign_id"],
+"ad_campaign_id" => $record["ad_campaign_id"],
                         'campaign_name' => $record["name"],
                         'campaign_id' => $record["id"],
                         "adKeyValue" => $adKeyValue
@@ -201,7 +201,7 @@ class AutoApproverV4
                             "advertiser_id" => $pendingCampaign['advertiser_id'],
                             "status" => 'approved',
                             "adKeyValue" =>$pendingCampaign['adKeyValue'],
-                            "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                             "reason" => 'found an already active campaign for this advertiser on MYDSP '.$pendingCampaign['advertiser_id'],
                         ];
                     } else {
@@ -213,7 +213,7 @@ class AutoApproverV4
                             "campaign_name" => $pendingCampaign['campaign_name'],
                             "advertiser_id" => $pendingCampaign['advertiser_id'],
                             "adKeyValue" =>$pendingCampaign['adKeyValue'],
-                            "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                             "status" => 'declined'
                         ];
                     }
@@ -226,7 +226,7 @@ class AutoApproverV4
                         "campaign_name" => $pendingCampaign['campaign_name'],
                         "advertiser_id" => $pendingCampaign['advertiser_id'],
                         "adKeyValue" =>$pendingCampaign['adKeyValue'],
-                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
                 }
@@ -239,7 +239,7 @@ class AutoApproverV4
                     "campaign_name" => $pendingCampaign['campaign_name'],
                     "advertiser_id" => $pendingCampaign['advertiser_id'],
                     "adKeyValue" =>$pendingCampaign['adKeyValue'],
-                    "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                     "status" => 'declined'
                 ];
             }
@@ -298,7 +298,7 @@ class AutoApproverV4
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "status" => 'approved',
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "reason" => 'found an already active campaign for this advertiser on ADKERNEL '.$declinedCampaign['advertiser_id'],
                     ];
 
@@ -312,7 +312,7 @@ class AutoApproverV4
                         "campaign_name" => $declinedCampaign['campaign_name'],
                         "advertiser_id" => $declinedCampaign['advertiser_id'],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
+"ad_campaign_id" => $pendingCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
 
@@ -398,7 +398,7 @@ class AutoApproverV4
                             "campaign_name" => $declinedCampaign['campaign_name'],
                             "advertiser_id" => $declinedCampaign['advertiser_id'],
                             "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                            "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                             "status" => 'approved',
                             "reason" => 'found an approved transcation for this advertiser '.$declinedCampaign['advertiser_id']
                         ];
@@ -415,7 +415,7 @@ class AutoApproverV4
                             "campaign_name" => $declinedCampaign['campaign_name'],
                             "advertiser_id" => $declinedCampaign['advertiser_id'],
                             "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                            "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                             "status" => 'declined'
                         ];
 
@@ -433,7 +433,7 @@ class AutoApproverV4
                     "campaign_name" => $declinedCampaign['campaign_name'],
                     "advertiser_id" => $declinedCampaign['advertiser_id'],
                     "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                    "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                     "status" => 'declined'
                 ];
 
@@ -450,7 +450,7 @@ class AutoApproverV4
 
         echo '<br> Out of  ' . $totalRows . ' previously declined campaigns<br>';
         echo '<br> number of approved campaigns(second stage) are ' . count($this->secondStageApprovedCampaigns) . '<br>';
-       // echo ' number of declined campaigns are (second stage)    ' . count($this->secondStageDeclinedCampaigns) . '<br>';
+        echo ' number of declined campaigns are (second stage)    ' . count($this->secondStageDeclinedCampaigns) . '<br>';
 
 
         if(count($this->secondStageApprovedCampaigns) != 0){
@@ -487,7 +487,7 @@ class AutoApproverV4
                         "campaign_name" => $declinedCampaign["campaign_name"],
                         "advertiser_id" => $declinedCampaign["advertiser_id"],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                         "status" => 'approved',
                         "reason" => 'found out Bank wire or Paypal in the description'.$declinedCampaign['advertiser_id']
                         
@@ -502,7 +502,7 @@ class AutoApproverV4
                         "campaign_name" => $declinedCampaign["campaign_name"],
                         "advertiser_id" => $declinedCampaign["advertiser_id"],
                         "adKeyValue" =>$declinedCampaign['adKeyValue'],
-                        "ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
+"ad_campaign_id" => $declinedCampaign["ad_campaign_id"],
                         "status" => 'declined'
                     ];
 
@@ -516,7 +516,7 @@ class AutoApproverV4
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
             echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
-          //  echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
+            echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
 
 
         
@@ -544,11 +544,11 @@ class AutoApproverV4
     {
         $emailMessage = "Following Campaign/s are not approved <br>";
 
-        if(!empty($this->thirdStageDeclinedCampaigns)){
         foreach($this->thirdStageDeclinedCampaigns as $declinedCampaign ){
-                $emailMessage.=  $declinedCampaign["campaign_name"] .' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
+            $emailMessage.=  $declinedCampaign["campaign_name"] .
+                            ' having id ' . $declinedCampaign["campaign_id"] . '  with Advertiser Id ' . $declinedCampaign["advertiser_id"].'<br>';
+
            
-            }
         }
 
             $to = "fabricio@yeesshh.com";
@@ -570,7 +570,7 @@ class AutoApproverV4
 
         if(count($this->approvedCampaigns)>0){
             foreach($this->approvedCampaigns as $approvedCampaign){
-                $approvingUrl = "https://login.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=aIhpX7i5f2evyJpRjz&range=0-10";
+                $approvingUrl = "https://login.yeesshh.com/admin/api/OfferNew/Ad/".$approvedCampaign["campaign_id"]."?&userToken=aIhpX7i5f2evyJpR&range=0-10";
 
                 $adkeyRequestValue = intval(substr($approvedCampaign["adKeyValue"], 1, -1));
                 $requestParameters = [
@@ -673,7 +673,7 @@ class AutoApproverV4
             //     $this->writeLog( "Reason: ". $declinedCampaign["reason"]);
         
             // }
-        }
+}
 
     }
 
@@ -769,11 +769,11 @@ class AutoApproverV4
                 
             }
 
-            }
-
         }
 
     }
+
+}
 
 $obj = new AutoApproverV4();
 
