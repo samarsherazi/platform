@@ -2,7 +2,7 @@
 
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
-// error_reporting(E_ALL);
+error_reporting(E_ALL);
 
 
 // date_default_timezone_set('America/Los_Angeles');
@@ -516,7 +516,7 @@ class AutoApproverV4
 
             echo '<br> Out of  ' . count($this->secondStageApprovedCampaigns) . ' previously approved campaigns<br>';
             echo '<br> number of FINAL approved campaigns are ' . count($this->thirdStageApprovedCampaigns) . '<br>';
-            echo ' number of FINAL declined campaigns are   ' . count($this->thirdStageDeclinedCampaigns) . '<br>';
+            echo ' number of FINAL declined campaigns are   ' . count($this->declinedCampaigns) . '<br>';
 
 
         
@@ -579,6 +579,10 @@ class AutoApproverV4
                             ["id" => $adkeyRequestValue, "approval_status" => "APPROVED"]  
                     ]
                 ];   
+
+
+                
+            echo '<h1>Approving url is:  '.$approvingUrl.'</h1>';
 
                 $curl_approvalRequest = curl_init();
                 curl_setopt($curl_approvalRequest, CURLOPT_URL, $approvingUrl);
@@ -694,6 +698,8 @@ class AutoApproverV4
 
             $statusUpdateUrl = 'https://login.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=aIhpX7i5f2evyJpR';
 
+            echo '<h1>status_update_url_is :  '.$statusUpdateUrl.'</h1>';
+
             
           $details = mysql_fetch_array(mysql_query("SELECT * FROM `campaigns_adk` WHERE `campaign_id`='$campaignId'")) ;
           $details['status_after_approval'] = 1 ;
@@ -764,7 +770,10 @@ class AutoApproverV4
 
                 
             }
+            var_dump('approved campaigns are <pre>'.$this->approvedCampaigns);
 
+            var_dump('2nd stage approved campaigns are <pre>'.$this->secondStageApprovedCampaigns);
+            var_dump('3rd stage approved campaigns are <pre>'.$this->thirdStageApprovedCampaigns);
         }
 
     }
