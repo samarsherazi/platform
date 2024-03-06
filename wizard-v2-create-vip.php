@@ -80,7 +80,7 @@ if ($_POST['platformType'] == "yeessh") {
 
              mysql_query("INSERT INTO `campaigns_adk`(`advertiser_id`, `campaign_id`, `status_after_approval`)
              VALUES ('$platform_advertiser_id1','$offeryeesh','$statusAfterApproval')");
- 
+
              //
 
 

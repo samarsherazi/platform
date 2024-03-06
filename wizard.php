@@ -441,7 +441,7 @@ $yeesshhToken = creatToken();
                                                     </div>
                                                     <p class="error c_pushorpop_erro"></p>
                                                 </div><!--option_filed-->
-                                               
+
                                                     <div class="option_sec">
                                                         <h5>Choose status of campaign after approval</h5>
                                                         <div class="d-flex align-items-center">
@@ -466,7 +466,7 @@ $yeesshhToken = creatToken();
                                                             </div>
                                                         </div>
                                                     </div><!--option_filed-->
-                                              
+
                                                 <div class="option_sec disable mobileordesktopwrapper">
                                                     <h5>Choose device</h5>
                                                     <div class="d-flex align-items-center">
@@ -3861,13 +3861,13 @@ $yeesshhToken = creatToken();
                 status_after_approval: status_after_approval,
                 campaign_name: campaign_name,
                 adulttraf: adulttraf === 'yes' ? 1 : 0,
-                platformType: <?php if($isVIP== 1 ){
+                platformType: <?php if($isVIP == 1 ){
                     echo "myDsp";
                 }else{ ?> platformType <?php } ?>,
-            category:<?php if($isVIP == 1 ){
-                echo '116';
-            }else{ ?> category<?php } ?>,
-            feedvalue: feedvalue,
+                category:<?php if($isVIP == 1 ){
+                    echo '116';
+                }else{ ?> category<?php } ?>,
+                feedvalue: feedvalue,
                 maxbid: yeesshhIsVIP ? maxbid * 1000 : maxbid,
                 country: country,
                 url: campaign_url,
