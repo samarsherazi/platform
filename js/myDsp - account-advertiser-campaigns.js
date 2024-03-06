@@ -1,71 +1,88 @@
-(function() {
+(function () {
     'use strict';
 
     $("#checkall_box").click(function () {
-        clickOnSelectAll( this.checked );
+        clickOnSelectAll(this.checked);
+    });
+
+    $('#campaigns-types-tabs button').click(function (e) {
+        const $target = $(e.target);
+        if ($target.hasClass('active')) {
+            return;
+        }
+        // Update traffic type value
+        $('input[name="traffic_type"]').val($target.data('id') || '');
+        $('#campaigns-types-tabs button.active').removeClass('active');
+        $target.addClass('active');
+        // Update the list
+        fetchData();
     });
 
     fetchData();
 })();
 
-function fetchData( onlyOneId, forceAction ){
-    $(".customloader").css("display","block");
+function fetchData(onlyOneId, forceAction) {
+    $(".customloader").css("display", "block");
     $("#websites_wrapper").hide();
     var selected_id_val = $('#selected_id_val').attr("val");
     var campaignlist = $('#campaignlist').val();
+    const trafficType = $('input[name="traffic_type"]').val();
     var ends = $('#ends').val();
 
-    if (typeof table != 'undefined') var currentPage = table.page();
-    else var currentPage = 0;
+    if (typeof table != 'undefined') var currentPage = table.page(); else var currentPage = 0;
     $.ajax({
-        cache:false,
-        type:"GET",
-        url: "ajax_account_advertiser_campaigns.php?campaignlist="+campaignlist+"&ends="+ends+"&selectedid="+selected_id_val+"&onlyOneId="+onlyOneId+"&forceAction="+forceAction,
-        error: function(jqXHR, textStatus, errorThrown) {
+        cache: false,
+        type: "GET",
+        url: "ajax_account_advertiser_campaigns.php?campaignlist=" + campaignlist + "&ends=" + ends + "&selectedid=" + selected_id_val + "&onlyOneId=" + onlyOneId + "&forceAction=" + forceAction + (trafficType ? '&traffic_type=' + trafficType : ''),
+        error: function (jqXHR, textStatus, errorThrown) {
             $('#ends').parent().addClass('disabled');
             $('#ends').attr('disabled', true);
             $('#ends').val('Set Status');
             $("#checkall_box").attr('checked', false);
-            $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
+            $('.top_deletete_button_for_array').addClass("disabled").prop("href", "");
             $('.total_number_row_selected').html(0);
         },
-        success: function(result){
+        success: function (result) {
             $(".customloader").hide();
             $("#websites_wrapper").show();
             $('#websites').DataTable().destroy();
             $('#websites').find('tbody').empty();
             $('#websites').find('tbody').append(result);
-            table =  $('#websites')
-                .on( 'init.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
-                    setTimeout(function(){refreshRowEvents();}, 0);
+            table = $('#websites')
+                .on('init.dt', function () {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function () {
+                        refreshRowEvents();
+                    }, 0);
                 })
-                .on( 'search.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
-                    setTimeout(function(){refreshRowEvents();}, 0);
+                .on('search.dt', function () {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function () {
+                        refreshRowEvents();
+                    }, 0);
                 })
-                .on( 'page.dt', function() {        // ** Must be defined BEFORE the datatable, and in a thread.
-                    setTimeout(function(){refreshRowEvents();}, 0);
+                .on('page.dt', function () {        // ** Must be defined BEFORE the datatable, and in a thread.
+                    setTimeout(function () {
+                        refreshRowEvents();
+                    }, 0);
                 })
                 .DataTable({
-                "bFilter": true,
-                "bSort": true,
-                "bInfo": false,
-                "bAutoWidth": true,
-                "aaSorting": [],
-                "aoColumnDefs": [{
-                    'bSortable': false,
-                    'aTargets': [0]
-                }, {
-                    'targets': 4 //, // the target for this configuration, 0 it's the first column
-                    // 'render': $.fn.dataTable.render.ellipsis(20)
-                }],
-                "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {
-                    "sType": "currency"
-                },  {"sType": "numeric"}, {}
-                ],
-                language: {
-                    searchPlaceholder: "Search"
-                },
-            }).draw();
+                    "bFilter": true,
+                    "bSort": true,
+                    "bInfo": false,
+                    "bAutoWidth": true,
+                    "aaSorting": [],
+                    "aoColumnDefs": [{
+                        'bSortable': false, 'aTargets': [0]
+                    }, {
+                        'targets': 4 //, // the target for this configuration, 0 it's the first column
+                        // 'render': $.fn.dataTable.render.ellipsis(20)
+                    }],
+                    "aoColumns": [{}, {}, {}, {}, {"sType": "string"}, {}, {
+                        "sType": "currency"
+                    }, {"sType": "numeric"}, {}],
+                    language: {
+                        searchPlaceholder: "Search"
+                    },
+                }).draw();
 
             // refreshAllEvents(currentPage);
 
@@ -80,7 +97,7 @@ function fetchData( onlyOneId, forceAction ){
 
 function refreshSelectedIdsFromRows(currentPage) {
     var oTable = $('#websites').dataTable();
-    oTable.fnPageChange( currentPage );
+    oTable.fnPageChange(currentPage);
 
     var selected_id_val = [];
     table.rows().every(function (rowIdx, tableLoop, rowLoop) {
@@ -98,18 +115,18 @@ function refreshSelectedIdsFromRows(currentPage) {
     $('.enable_disable_select_option').prop("disabled", false);
 
     if (total > 0) {
-        $('.top_deletete_button_for_array').removeClass("disabled").prop("href","action_campaign_array_delete.php?id="+selected_id_val+"");
+        $('.top_deletete_button_for_array').removeClass("disabled").prop("href", "action_campaign_array_delete.php?id=" + selected_id_val + "");
         $('#ends').parent().removeClass('disabled');
         $('#ends').attr('disabled', false);
     } else {
-        $('.top_deletete_button_for_array').addClass("disabled").prop("href","");
-        $('#selected_id_val').attr("val","");
+        $('.top_deletete_button_for_array').addClass("disabled").prop("href", "");
+        $('#selected_id_val').attr("val", "");
         $('#ends').parent().addClass('disabled');
         $('#ends').attr('disabled', true);
     }
 }
 
-function clickOnSelectAll( valueChecked ) {
+function clickOnSelectAll(valueChecked) {
     table.rows().every(function (rowIdx, tableLoop, rowLoop) {
         var data = this.node();
         $(data).find('input.dm_checkbox_as').prop('checked', valueChecked);
@@ -120,21 +137,23 @@ function clickOnSelectAll( valueChecked ) {
 }
 
 function refreshPaginatorEvents() {
-    $('#websites').on( 'page.dt', function () {
-        setTimeout( function () { refreshRowEvents(); }, 1000 );
-    } );
+    $('#websites').on('page.dt', function () {
+        setTimeout(function () {
+            refreshRowEvents();
+        }, 1000);
+    });
 }
 
 function refreshRowEvents() {
-    $( '.dm_checkbox_as.not-event-yet' ).each( function() {
+    $('.dm_checkbox_as.not-event-yet').each(function () {
         $(this).removeClass('not-event-yet');
-        $(this).change(function() {
+        $(this).change(function () {
             $("#checkall_box").prop('checked', false)
             refreshSelectedIdsFromRows(table.page());
         });
     });
 
-    $( '.campaign-row select.status_change.not-event-yet' ).each( function() {
+    $('.campaign-row select.status_change.not-event-yet').each(function () {
         $(this).removeClass('not-event-yet');
         $(this).on('change', function () {
             var selectedValue = $(this).val();
@@ -142,19 +161,17 @@ function refreshRowEvents() {
 
             Swal.fire({
                 title: 'Are you sure?',
-                text: 'Do you want to set the value to '+selectedValue,
+                text: 'Do you want to set the value to ' + selectedValue,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, Change to '+selectedValue
+                confirmButtonText: 'Yes, Change to ' + selectedValue
             }).then((result) => {
                 if (result.isConfirmed) {
-                    fetchData( campaignId, selectedValue );
-                } else if (
-                    /* Read more about handling dismissals below */
-                    result.dismiss === Swal.DismissReason.cancel
-                ) {
+                    fetchData(campaignId, selectedValue);
+                } else if (/* Read more about handling dismissals below */
+                    result.dismiss === Swal.DismissReason.cancel) {
                     // ** Error
                 }
             });

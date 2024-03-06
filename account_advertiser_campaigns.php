@@ -21,6 +21,16 @@ if ($q["myDSP"] != "1" && $YessshhCampaigns == "") {
     $finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=" . $platrurl;
     header("Location: $finaslurl", true, 307); // 307 is temporary redirect
 }
+$isVIP = 0;
+if ($q["myDSP"] && $q['couponCategory']) {
+    $isVIP = 1;
+}
+$main_sub_categories = [
+    ['id' => 3, 'title' => 'Coupon'],
+    ['id' => 5, 'title' => 'A&P'],
+    ['id' => 6, 'title' => 'Intext'],
+    ['id' => 8, 'title' => 'BNPL'],
+];
 //if($p["id"]=='') { header('location: account_just_registered.php'); die(); }
 //if($_SERVER['REMOTE_ADDR']!=$q["ip"]) { header('location: logout.php'); die(); }
 ?><!DOCTYPE html>
@@ -43,6 +53,7 @@ if ($q["myDSP"] != "1" && $YessshhCampaigns == "") {
     <link rel="stylesheet" href="fnon.min.css">
     <link href="wizard-v2/css/custom.css" rel="stylesheet"/>
     <link href="css/custom-table.css" rel="stylesheet"/>
+    <link href="css/account_advertiser_campaigns.min.css" rel="stylesheet"/>
     <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
     <!--[if lt IE 9]>
     <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
@@ -909,6 +920,15 @@ if ($q["myDSP"] != "1" && $YessshhCampaigns == "") {
     <!-- Full Width Column -->
     <div class="content-wrapper">
         <div class="rgtsidecontent">
+            <?php if ($isVIP) { ?>
+                <div id="campaigns-types-tabs">
+                    <button class="active" data-id="">All</button>
+                    <?php foreach ($main_sub_categories as $sub_category) { ?>
+                        <button data-id="<?php echo $sub_category['id']; ?>"><?php echo $sub_category['title']; ?></button>
+                    <?php } ?>
+                    <input type="hidden" name="traffic_type" value=""/>
+                </div>
+            <?php } ?>
             <div class="Campaigns-heading">
                 <h1>Campaigns</h1>
                 <input type="text" id="userbal" value="<?php echo $q["money"]; ?>" hidden>
