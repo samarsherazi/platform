@@ -35,7 +35,7 @@ echo "<br>date queried agg: $strDateAggregate  \n";
 $sql_agg_light = "SELECT date, publisher, advertiser, campaign, country, category, browser, os,  sum(cpm) as 'cpm', sum(rpm) as 'rpm', paid, sum(impressions) as 'impressions', sum(requests) as 'requests', remote_subid, sum(net_revenue) as 'net_revenue', sum(net_impressions) as 'net_impressions', sum(requests_raw) as 'requests_raw', campaign_type, is_brand, brand_category FROM `views_total_adn` WHERE date = '$strDateAggregate'  group BY date, publisher, advertiser, campaign, country, category, browser, os,  paid, remote_subid, campaign_type, is_brand, brand_category ";
 $viewsDataRows = mysql_query($sql_agg_light);
 
-die($sql_agg_light);
+//die($sql_agg_light);
 //$viewsDataRows = mysql_query($sql_before);
 
 
