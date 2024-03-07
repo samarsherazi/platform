@@ -34,7 +34,7 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                   }
                 </style>
                       <p style="background: yellow;
-                           /* display: none; /* comment this when we need to show the message */
+                           display: none; /* comment this when we need to show the message */
                       "><i class="fa fa-bullhorn"></i>
                           <!-- Dear clients, we're working to fix the problem with our stats and reports to ensure accurate data for your decision-making. -->
                           Dear clients, we are doing a maintenance of the stats. Please apologize for the inconvenience.
