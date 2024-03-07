@@ -33,11 +33,11 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
                     margin-top: 70px;
                   }
                 </style>
-                      <p style="
-                           display: none; /* comment this when we need to show the message */
-                          /* background: yellow; */
+                      <p style="background: yellow;
+                           /* display: none; /* comment this when we need to show the message */
                       "><i class="fa fa-bullhorn"></i>
-                          Dear clients, we're working to fix the problem with our stats and reports to ensure accurate data for your decision-making.
+                          <!-- Dear clients, we're working to fix the problem with our stats and reports to ensure accurate data for your decision-making. -->
+                          Dear clients, we are doing a maintenance of the stats. Please apologize for the inconvenience.
                       </p>
               </div>
           <div class="menu_box_res">
