@@ -38,7 +38,6 @@ $viewsDataRows = mysql_query($sql_agg_light);
 //die($sql_agg_light);
 //$viewsDataRows = mysql_query($sql_before);
 
-
 echo "END fetch views_total_adn:".date("H:i:s")." NO LIMIT<br>";// exit;
 
 $sqlAggregateStats = "";
