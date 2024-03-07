@@ -36,6 +36,8 @@ if ($daterange[0] == $daterange[1]) {
     $daterangeclause = " WHERE $from.date='" . $daterange[0] . "' ";
     $daterangeclausePostback = "WHERE date='" . $daterange[0] . "' ";
 } else {
+    if ($daterange[1] == '20240306' || $daterange[1] == '20240307' || $daterange[1] == '20240308' ) $daterange[1] = '20240305';
+
     $daterangeclause = " WHERE $from.date BETWEEN '" . $daterange[0] . "' AND '" . $daterange[1] . "' ";
     $daterangeclausePostback = "WHERE  date BETWEEN '" . $daterange[0] . "' AND '" . $daterange[1] . "' ";
 }
