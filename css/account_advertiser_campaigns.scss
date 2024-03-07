@@ -1,0 +1,40 @@
+#campaigns-types-tabs {
+  padding: 20px 25px;
+  display: inline-block;
+  vertical-align: middle;
+
+  button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #e7eaec;
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    float: left;
+
+
+    &:first-of-type {
+      border-top-left-radius: 5px;
+      border-bottom-left-radius: 5px;
+    }
+    &:last-of-type {
+      border-top-right-radius: 5px;
+      border-bottom-right-radius: 5px;
+    }
+    &:not(:first-of-type) {
+      margin-left: -1px;
+    }
+    &:not(:last-of-type) {
+      &.active {
+        border-right: 2px solid;
+      }
+    }
+
+    &.active {
+      border-color: #4284c2;
+      color: #4284c2;
+      background-color: #e6f1fd;
+    }
+  }
+}
