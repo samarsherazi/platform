@@ -1,5 +1,6 @@
 <?php
 
+die();
 ini_set("memory_limit",-1);
 date_default_timezone_set("UTC");
 error_reporting(E_ALL);
