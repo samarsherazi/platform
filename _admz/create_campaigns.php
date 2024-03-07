@@ -40,6 +40,23 @@ $stdate = date("Ymd");
 $dlimit1 = "checked";
 $blacklistingNo = "checked";
 $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_categories` as publisher_categories LEFT JOIN `categories` as categories ON categories.id =  publisher_categories.category_id GROUP BY `category_id`");
+// AdFormat info
+$ad_formats_query = mysql_query("SELECT * FROM `ad_formats`;");
+$ad_formats = [];
+while ($row = mysql_fetch_assoc($ad_formats_query)) {
+    $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
+}
+$selected_ad_format = isset($_REQUEST['ad_format']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['ad_format'] : 1;
+// Traffic types
+$available_sub_categories_ids = [3, 5, 6, 8];
+$available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
+$available_sub_categories = [];
+while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
+    $available_sub_categories[(int)$row['sub_category_id']] = $row;
+}
+$selected_traffic_types = isset($_REQUEST['traffic_types']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['traffic_types'] : [];
+// Advertiser
+$selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['advertiser']) ? $_REQUEST['advertiser'] : '';
 // print_r("SELECT `category_id`,`categoryname` FROM `publisher_categories` as publisher_categories LEFT JOIN `categories` as categories ON categories.id =  publisher_categories.category_id GROUP BY `category_id`");
 // die();
 ?><!DOCTYPE html>
@@ -69,6 +86,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         #sts {
             width: 100%;
         }
+
         .countrySelection #s2id_country {
             height: auto !important;
             max-height: 100px;
@@ -76,28 +94,34 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
             overflow-y: scroll;
             border: 1px solid #aaa;
         }
+
         .countrySelection #s2id_country ul {
             background: #fff !important;
             border: none;
         }
+
         .is-fixed {
             position: fixed;
             margin-top: -190px;
             z-index: 1000;
             background: #fff;
         }
+
         .labelcls {
             font-weight: 400;
             padding: 7px;
             margin: -7px;
             display: block;
         }
+
         .selected {
             background: #E2ECF3;
         }
+
         .content-wrapper {
             padding-top: 100px !important;
         }
+
         @media ( max-width: 767px) {
             .content-wrapper {
                 padding-top: 70px !important;
@@ -251,7 +275,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                         if ($pt == 'selectedexec' && empty($_POST['publishers'])) {
                                             $publisherstargetingpost = '1';
                                         }
-                                        // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                                        // SUBID WHITLISTING/BLACKLISTING TARGETING
                                         $st = htmlspecialchars($_REQUEST['st'], ENT_QUOTES);
                                         if ($st == 'all') {
                                             $subid = 'all';
@@ -262,7 +286,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                         if ($st == 'selectedexec') {
                                             $subid = 'black';
                                         }
-                                        // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                                        // SUBID WHITLISTING/BLACKLISTING TARGETING
                                         $dt = htmlspecialchars($_REQUEST['dt'], ENT_QUOTES);
                                         if ($dt == 'all') {
                                             $domainSelected = 'all';
@@ -468,7 +492,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                                 $checksub = 0;
                                             }
                                         }
-                                        /// for blacklist ///  
+                                        /// for blacklist ///
                                         $totalblacklist = "";
                                         if ($pub1 == 'black') {
                                             $totalpub = count($_POST['publishers']);
@@ -718,7 +742,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                         // <h4><i class="fa fa-warning"></i> Warning!</h4>
                                         // <p>You can not allocate a budget higher than your available funds.</p>
                                         // </div>';
-                                        // } 
+                                        // }
                                         else if ($blacklisting == 1 && $blacklisting_value <= 0) {
                                             echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning!</h4>
@@ -763,7 +787,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                             $url = htmlspecialchars_decode($url);
                                             // $sqlselect = "SELECT `id` FROM `campaigns` ORDER BY `id` desc limit 1";
                                             // $SelectDataRows = mysql_query($sqlselect);
-                                            // while($data=mysql_fetch_assoc($SelectDataRows)){ 
+                                            // while($data=mysql_fetch_assoc($SelectDataRows)){
                                             //     $last_id=$data['id']+1;
                                             //     $camp_sql = "INSERT INTO `campaigns` (`id`,`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`budget`,`status`,`allowed`,`domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,`devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,`last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`) VALUES('$last_id','$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','Pending','2','','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget','".$q["auto_cloaker"]."', 'New','$publishertargeting_all')";
                                             //     // echo $camp_sql;
@@ -772,11 +796,11 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                             // }
                                             $subidstargetingpost = 0;
                                             $blacklisting_value = 0;
-                                            $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
+                                            $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`ad_format`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
                             `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
                             `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
                             `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`, `user_created`) 
-                            VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','Pending','2',
+                            VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','Pending','2',
                             '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
                             '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
                             '" . $q["auto_cloaker"] . "', 'New','$publishertargeting_all', '$campaign_budget', '$user')";
@@ -788,14 +812,32 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                 <p>Invalid query: ' . mysql_error() . '</p>
                                 </div>';
                                             } else {
+                                                $new_campaign_id = mysql_insert_id();
+                                                if ($new_campaign_id && $selected_ad_format == 116) {
+                                                    // Insert sub categories of the branded campaign
+                                                    $campaign_sub_categories_query = "INSERT INTO `campaign_sub_categories` (`campaign_id`, `category_id`, `sub_category_id`, `specialization`) VALUES ";
+                                                    $campaign_sub_categories_values = [];
+                                                    array_unshift($selected_traffic_types, '*');
+                                                    foreach ($selected_traffic_types as $selected_traffic_type_id) {
+                                                        $campaign_sub_categories_row = [
+                                                            'campaign_id' => $new_campaign_id,
+                                                            'category_id' => 116,
+                                                            'sub_category_id' => $selected_traffic_type_id === '*' ? "'*'" : $selected_traffic_type_id,
+                                                            'specialization' => $selected_traffic_type_id !== '*' ? 100 : 0,
+                                                        ];
+                                                        $campaign_sub_categories_values[] = "(" . implode(', ', $campaign_sub_categories_row) . ")";
+                                                    }
+                                                    $campaign_sub_categories_query = $campaign_sub_categories_query . implode(', ', $campaign_sub_categories_values) . ";";
+                                                    mysql_query($campaign_sub_categories_query);
+                                                }
                                                 if ($pt == 'all') {
                                                     /* $ids = join(',', array_map('intval', $categorypre));
-                
+
                                     $query = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
-                
+
                                     while ($row = mysql_fetch_assoc($query)) {
-                
-                                    mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$campaign_id','$row[publiser_id]','100')");     
+
+                                    mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$campaign_id','$row[publiser_id]','100')");
                                     }*/
                                                     mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
                                                 } elseif ($pt == 'selected') {
@@ -884,16 +926,17 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                     </div>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
-                                            <label>Advertiser :</label>
+                                            <label for="advertiser">Advertiser :</label>
                                         </div>
                                         <div class="col-md-5">
                                             <select class="form-control" name="advertiser" id="advertiser"
                                                     autocomplete=off>
-                                                <?php
-                                                while ($rowAd = mysql_fetch_assoc($advertiser)) { ?>
-                                                    <option value="<?php echo $rowAd['username']; ?>" <?php if (in_array('AF', $countryarr) || $rowAd['id'] == $_GET['advertiser']) {
-                                                        echo 'selected';
-                                                    } ?>> <?php echo $rowAd['username']; ?></option>
+                                                <?php while ($rowAd = mysql_fetch_assoc($advertiser)) { ?>
+                                                    <option value="<?php echo $rowAd['username']; ?>"
+                                                        <?php if ($rowAd['username'] == $selected_advertiser) {
+                                                            echo 'selected';
+                                                        } ?>
+                                                            data-isvip="<?php echo $rowAd['myDSP'] == 1 && $rowAd['couponCategory'] == 1 ? 1 : 0; ?>"> <?php echo $rowAd['username']; ?></option>
                                                 <?php } ?>
                                             </select>
                                         </div>
@@ -1989,7 +2032,41 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                             </div>
                                         </div>
                                     </div>
+                                    <!-- Ad format -->
                                     <div class="row form-group">
+                                        <div class="col-md-3 cmntext">
+                                            <label for="ad-format">Ad format :</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div id="ad-formats">
+                                                <select id="ad-format" class="select2" disabled="disabled">
+                                                    <?php foreach ($ad_formats as $key => $ad_format) { ?>
+                                                        <option value='<?php echo $ad_format['id']; ?>' <?php echo $ad_format['id'] == $selected_ad_format ? 'selected="selected"' : ''; ?>><?php echo $ad_format['name']; ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                                <input type="hidden" name="ad_format"
+                                                       value="<?php echo $selected_ad_format; ?>"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Traffic Type -->
+                                    <div class="row form-group" <?php echo $selected_ad_format != $ad_formats['branded']['id'] ? 'style="display: none;"' : ''; ?>>
+                                        <div class="col-md-3 cmntext">
+                                            <label for="traffic-type">Traffic Type :</label>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div id="traffic-types">
+                                                <select name="traffic_types[]" id="traffic-type" class="select2"
+                                                        multiple>
+                                                    <?php foreach ($available_sub_categories as $sub_category_id => $available_sub_category) { ?>
+                                                        <option value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $selected_traffic_types) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
+                                                    <?php } ?>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Category -->
+                                    <div class="row form-group" <?php echo $selected_ad_format == $ad_formats['branded']['id'] ? 'style="display: none;"' : ''; ?>>
                                         <div class="col-md-3 cmntext">
                                             <label>Category of the campaign :</label>
                                         </div>
@@ -2322,7 +2399,8 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
                                                         echo 'selected';
                                                     } ?>>Linux
                                                     </option>
-                                                    <option value="0" class="pc__os" <?php if (in_array('0', $opsysarr)) {
+                                                    <option value="0"
+                                                            class="pc__os" <?php if (in_array('0', $opsysarr)) {
                                                         echo 'selected';
                                                     } ?>>Other PC OS
                                                     </option>
@@ -4102,6 +4180,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
 <link rel="stylesheet" href="../css/default.min.css"/>
 <link rel="stylesheet" href="../css/default.mobile.min.css"/>
 <script src="../js/all.min.js"></script>
+<script type="text/javascript" src="js/create_campaigns.js"></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function (m, e, t, r, i, k, a) {
@@ -4138,6 +4217,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
             // $('#blacklistingNumber').removeClass('disabledDiv');
         }
     }
+
     $("#connectiontype").select2();
     $("#publishers").select2();
     $("#category").select2();
@@ -4231,10 +4311,12 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         $('#dailyLimit').removeClass("disabledDiv");
         $('.onchnae_dsf').html('<div class="input-group" id= "dailyLimit" data-toggle="tooltip" title="Maximum Spend per day." style="margin: 12px 0 0;"><input type="text" class="form-control" name="daily_limit" id="daily_limit" value="<?=htmlspecialchars($_REQUEST['daily_limit'], ENT_QUOTES);?>" autocomplete="off"></div>');
     });
+
     function f1(el) {
         var val = el.value;
         return val.slice(0, el.selectionStart).length;
     }
+
     $('.macro').on('click', function () {
         var val = $(this).data('value');
         var url = $('#url').val();
@@ -4253,9 +4335,11 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         }
         $('.animated').autosize();
     });
+
     function lscript(url) {
         document.getElementById("imgscript").src = url;
     }
+
     function incrminbid(amount) {
         //we are not changing bid with targetings
         /*
@@ -4266,6 +4350,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         document.getElementById('minbid').value=parseFloat(fbid).toFixed(2);
         */
     }
+
     function decrminbid(amount) {
         //we are not changing bid with targetings
         /*
@@ -4276,9 +4361,11 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         document.getElementById('minbid').value=parseFloat(fbid).toFixed(2);
         */
     }
+
     function onChange(arg) {
         document.getElementById('mobilecarrier').value = this.selectedKeyNames().join("; ");
     }
+
     $('input[type="checkbox"].minimal-red, input[type="radio"].minimal-red').iCheck({
         checkboxClass: 'icheckbox_minimal-red',
         radioClass: 'iradio_minimal-red'
@@ -4298,6 +4385,7 @@ $catquery = mysql_query("SELECT `category_id`,`categoryname` FROM `publisher_cat
         $('input[name="startend"]').on('cancel.daterangepicker', function (ev, picker) {
             $(this).val('');
         });
+
         function blacklisting(val) {
             alert(val);
         }
@@ -4707,7 +4795,8 @@ function getCountArray()
         'ZM'
     );
 }
-// ------- Changes in Database 
+
+// ------- Changes in Database
 // ALTER TABLE `campaigns` CHANGE `blocked` `blocked` TEXT CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, 
 // CHANGE `today_spent` `today_spent` DECIMAL(10,6) NULL DEFAULT NULL, 
 // CHANGE `today_spent_adn` `today_spent_adn` VARCHAR(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL, //
