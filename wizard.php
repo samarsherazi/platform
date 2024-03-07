@@ -2194,8 +2194,6 @@ $yeesshhToken = creatToken();
             } else if (!selectedcountry.length) {
                 $('.c_country_erro').html(yeesshhIsVIP ? 'Please select one of the countries' : 'Please Choose at least one Country');
                 return false;
-            } else {
-                $('.c_country_erro').html('');
             }
         }
         if (!yeesshhIsVIP && maxbiidd <= 10) {
@@ -2203,11 +2201,11 @@ $yeesshhToken = creatToken();
                 if (selectedcountry.length > 1 && yeesshhIsVIP) {
                     $('.c_country_erro').html('Please limit your targeting to only one country');
                     return false;
-                } else {
-                    $('.c_country_erro').html('');
                 }
             }
         }
+        // If it had some error then it already returned with false
+        $('.c_country_erro').html('');
     });
     var obj = [];
     $(".alleurope").on("click", function () {
@@ -3626,6 +3624,8 @@ $yeesshhToken = creatToken();
         if (((!yeesshhIsVIP && maxBid > 10) || yeesshhIsVIP) && selectedCountries.length > 1) {
             $('.c_country_erro').html(yeesshhIsVIP ? 'Please limit your targeting to only one country' : 'Due to your CPM bid, please limit your targeting to only one country');
             return false;
+        } else {
+            $('.c_country_erro').html('');
         }
         $(".steps_tab li:nth-child(4) img").attr("src", "./wizard-v2/images/Jelly_active.png");
         $(this).parent().parent().parent().parent().parent().parent().find('.show').removeClass('show', 3000);
