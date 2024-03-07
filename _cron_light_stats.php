@@ -61,7 +61,7 @@ if($sqlAggregateStats != ""){
     }    
 
     $sqlAggregateStats = "insert into views_total_light_adn (date, publisher, advertiser, domain, campaign, country, category, browser, browser_version, os, origin, cpm, rpm, paid, impressions, requests, remote_subid, net_revenue, net_impressions, created_at, requests_raw, campaign_type, is_brand, brand_category) values "  .rtrim($sqlAggregateStats, ","). ";";
-    echo "<br>$sqlAggregateStats<br>";
+    //echo "<br>$sqlAggregateStats<br>";
     /**/
     if (!$result=mysql_query($sqlAggregateStats,$link)){
         $str_error.= "Error inserting/updating feeds description: " . mysql_error($link)."\n";
