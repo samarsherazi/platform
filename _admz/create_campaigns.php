@@ -1,40 +1,16 @@
 <?php
-$ip = $_SERVER['REMOTE_ADDR'];
-if (!(isset($_COOKIE['PuTlogged']))) {
-    header('location: ../logout.php');
-    die();
-}
-if ($_COOKIE['PuTlogged'] == '') {
-    header('location: ../logout.php');
-    die();
-}
-$user = base64_decode($_COOKIE['PuTlogged']);
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
-$admin = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-$advertiser = mysql_query("SELECT * FROM `users` WHERE `usertype`='advertiser'");
-if ($admin['id'] == '') {
-    header('location: ../logout.php');
-    die();
-}
-//if($q[username]!='tgves' && $q[username]!='t.bogdan') { header('location: ../logout.php'); die(); }
-if ($admin['usertype'] != 'admin') {
-    header('location: ../logout.php');
-    die();
-}
-if ($p['id'] == '') {
-    header('location: ../account_just_registered.php');
-    die();
-}
-if ($_SERVER['REMOTE_ADDR'] != $admin['ip'] && $q['usertype'] != 'admin') {
-    header('location: ../logout.php');
-    die();
-}
-if ($admin['status'] == 'Banned') {
-    header('location: ../logout.php');
-    die();
-}
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
+if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php'); die(); }
+
+$ip = $_SERVER['REMOTE_ADDR'];
+
 $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $stdate = date("Ymd");
 $dlimit1 = "checked";
@@ -2711,6 +2687,9 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+                                    <?php if ($selected_ad_format == 1166) { ?>
+                                        <!--  Branded campaigns CPC -->
+                                    <?php } else { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Bid per thousand impressions :</label>
@@ -2731,18 +2710,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                 here to see recommended bid</a>
                                         </div>
                                     </div>
-                                    <!-- <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label style="line-height:16px;">Campaign budget :</label>
-                </div>
-                <div class="col-md-3">
-                  <div class="input-group" data-toggle="tooltip" title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
-                    <span class="input-group-addon">$</span>
-                    <input type="text" class="form-control" name="budget" id="budget" autocomplete="off" value="<?= htmlspecialchars($_REQUEST['budget'], ENT_QUOTES); ?>">
-                    <span class="input-group-addon">USD</span>
-                  </div>
-                </div>
-                </div> -->
+                                    <?php } ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Daily limit :</label>
