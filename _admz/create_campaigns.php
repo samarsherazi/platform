@@ -2687,8 +2687,27 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
-                                    <?php if ($selected_ad_format == 1166) { ?>
-                                        <!--  Branded campaigns CPC -->
+                                    <?php if ($selected_ad_format == 116) { ?>
+                                        <div class="row form-group">
+                                            <div class="col-md-3 cmntext">
+                                                <label style="line-height:16px;">Cost Per Click :</label>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="input-group" data-toggle="tooltip"
+                                                     title="Maximum bid must be equal or above the minimum bid.">
+                                                    <span class="input-group-addon">$</span>
+                                                    <input type="text" class="form-control" name="maxbid" id="maxbid"
+                                                           value="<?= $_REQUEST['maxbid'] == '' ? '0.10' : htmlspecialchars($_REQUEST['maxbid'], ENT_QUOTES); ?>"
+                                                           autocomplete="off"><span class="input-group-addon">USD</span>
+                                                </div>
+                                            </div>
+                                            <div class="clicklink col-md-3">
+                                                <i class="fa fa-info-circle fa-fw"></i><a target="_blank"
+                                                                                          class="recomen_mobile_desktop_link"
+                                                                                          href="https://yeesshh.com/volumes-and-bids-desktop/">click
+                                                    here to see recommended bid</a>
+                                            </div>
+                                        </div>
                                     <?php } else { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
@@ -2773,6 +2792,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+                                    <?php if (!empty($_REQUEST['budget'])) { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext" align="right">
                                             <label style="line-height:16px;">Total budget :</label>
@@ -2788,6 +2808,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+                                    <?php } ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label>Day parting :</label>
