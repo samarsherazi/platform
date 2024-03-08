@@ -31,5 +31,18 @@
         }
     });
     // Traffic type
-    $("#traffic-type").select2();
+    var select2 = $("#traffic-type").select2();
+    select2.on( 'change', function () { $('div.alert-traffic-type').hide(); });
 });
+
+function onSubmitForm() {
+    var error = false;
+
+    var value = $('#traffic-type').select2('data');
+    if (value == '') {
+        $('div.alert-traffic-type').show();
+        error = true;
+    }
+
+    return !error;
+}
