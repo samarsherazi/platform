@@ -21,7 +21,7 @@ if (!mysql_select_db("$db_name",$link)) {
 echo "<pre>";
 echo "START:".date("H:i:s")."<br>";
 
-$daysBack = 1;
+$daysBack = 2;
 if(isset($_GET["daysBack"])){
 	$daysBack = (int)@$_GET["daysBack"];
 }
