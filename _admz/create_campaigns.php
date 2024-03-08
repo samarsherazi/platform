@@ -701,6 +701,11 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                             <h4><i class="fa fa-warning"></i> Warning!</h4>
                             <p>The bid must be equal or higher than $0.10 USD.</p>
                             </div>';
+                                        } else if ($selected_ad_format == 116 && $maxbid < 0.01) {
+                                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>The bid must be equal or higher than $0.01 USD.</p>
+                            </div>';
                                             // } else if($budget<'1'){
                                             // echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                                             // <h4><i class="fa fa-warning"></i> Warning!</h4>
@@ -2039,7 +2044,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                 <select name="traffic_types[]" id="traffic-type" class="select2"
                                                         multiple>
                                                     <?php foreach ($available_sub_categories as $sub_category_id => $available_sub_category) { ?>
-                                                        <option data-sel="is-an-option" value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $selected_traffic_types) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
+                                                        <option value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $selected_traffic_types) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
                                                     <?php } ?>
                                                 </select>
                                             </div>
