@@ -38,8 +38,10 @@
 function onSubmitForm() {
     var error = false;
 
+    var adFormat = $("#ad-formats > input[name='ad_format']").val();
+
     var value = $('#traffic-type').select2('data');
-    if (value == '') {
+    if (adFormat == 116 && value == '') {
         $('div.alert-traffic-type').show();
         error = true;
     }
