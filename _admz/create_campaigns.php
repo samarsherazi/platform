@@ -781,14 +781,19 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             $subidstargetingpost = 0;
                                             $blacklisting_value = 0;
 
-                                            if ($selected_ad_format == 116) $maxbidToSave = ($maxbid * 1000);
-                                            else $maxbidToSave = $maxbid;
+                                            if ($selected_ad_format == 116) {
+                                                $maxbidToSave = ($maxbid * 1000);
+                                                $categorypostToSave = 116;
+                                            } else {
+                                                $maxbidToSave = $maxbid;
+                                                $categorypostToSave = $categorypost;
+                                            }
 
                                             $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`ad_format`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
                             `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
                             `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
                             `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`, `user_created`) 
-                            VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','{$maxbidToSave}','Pending','2',
+                            VALUES('$advertiserValue','$title','$url','$countrypost','{$categorypostToSave}','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','{$maxbidToSave}','Pending','2',
                             '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
                             '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
                             '" . $q["auto_cloaker"] . "', 'New','$publishertargeting_all', '$campaign_budget', '$user')";
