@@ -1,40 +1,18 @@
 <?php
-$ip = $_SERVER['REMOTE_ADDR'];
-if (!(isset($_COOKIE['PuTlogged']))) {
-    header('location: ../logout.php');
-    die();
-}
-if ($_COOKIE['PuTlogged'] == '') {
-    header('location: ../logout.php');
-    die();
-}
-$user = base64_decode($_COOKIE['PuTlogged']);
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../function.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
-$admin = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-$advertiser = mysql_query("SELECT * FROM `users` WHERE `usertype`='advertiser'");
-if ($admin['id'] == '') {
-    header('location: ../logout.php');
-    die();
-}
-//if($q[username]!='tgves' && $q[username]!='t.bogdan') { header('location: ../logout.php'); die(); }
-if ($admin['usertype'] != 'admin') {
-    header('location: ../logout.php');
-    die();
-}
-if ($p['id'] == '') {
-    header('location: ../account_just_registered.php');
-    die();
-}
-if ($_SERVER['REMOTE_ADDR'] != $admin['ip'] && $q['usertype'] != 'admin') {
-    header('location: ../logout.php');
-    die();
-}
-if ($admin['status'] == 'Banned') {
-    header('location: ../logout.php');
-    die();
-}
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+if($user_details['usertype']!='admin'){header('location: /logout.php');}
+if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php'); die(); }
+
+$ip = $_SERVER['REMOTE_ADDR'];
+
+$arAdvertiserList = getAdvertiserList();
 $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $stdate = date("Ymd");
 $dlimit1 = "checked";
@@ -78,6 +56,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
     <link href="../css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="../checkbox.css"/>
     <link rel="stylesheet" href="css/newstyle.css"/>
+    <link rel="stylesheet" href="/_admz/css/create_campaigns.css"/>
     <!--[if lt IE 9]>
     <script src="librarii/html5shiv.min.js"></script>
     <script src="librarii/respond.min.js"></script>
@@ -152,7 +131,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                             <div class="box-header with-border">
                                 <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
                             </div>
-                            <form action="create_campaigns.php" method=post>
+                            <form action="create_campaigns.php" method=post onsubmit="return onSubmitForm();">
                                 <div class="box-body newcmpgn">
                                     <?php if (isset($_POST['dosub'])) { ?>
                                         <input type="hidden" id="chacksubmit" value="1">
@@ -719,10 +698,15 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                             <h4><i class="fa fa-warning"></i> Warning!</h4>
                             <p>The maximum bid must be equal or higher than the minimum bid.</p>
                             </div>';
-                                        } else if ($maxbid < 0.10) {
+                                        } else if ($selected_ad_format == 1 && $maxbid < 0.10) {
                                             echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                             <h4><i class="fa fa-warning"></i> Warning!</h4>
                             <p>The bid must be equal or higher than $0.10 USD.</p>
+                            </div>';
+                                        } else if ($selected_ad_format == 116 && $maxbid < 0.01) {
+                                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                            <h4><i class="fa fa-warning"></i> Warning!</h4>
+                            <p>The bid must be equal or higher than $0.01 USD.</p>
                             </div>';
                                             // } else if($budget<'1'){
                                             // echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -796,11 +780,20 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             // }
                                             $subidstargetingpost = 0;
                                             $blacklisting_value = 0;
+
+                                            if ($selected_ad_format == 116) {
+                                                $maxbidToSave = ($maxbid * 1000);
+                                                $categorypostToSave = "116;";
+                                            } else {
+                                                $maxbidToSave = $maxbid;
+                                                $categorypostToSave = $categorypost;
+                                            }
+
                                             $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`ad_format`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
                             `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
                             `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
                             `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`, `user_created`) 
-                            VALUES('$advertiserValue','$title','$url','$countrypost','$categorypost','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','Pending','2',
+                            VALUES('$advertiserValue','$title','$url','$countrypost','{$categorypostToSave}','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','{$maxbidToSave}','Pending','2',
                             '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
                             '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
                             '" . $q["auto_cloaker"] . "', 'New','$publishertargeting_all', '$campaign_budget', '$user')";
@@ -931,7 +924,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         <div class="col-md-5">
                                             <select class="form-control" name="advertiser" id="advertiser"
                                                     autocomplete=off>
-                                                <?php while ($rowAd = mysql_fetch_assoc($advertiser)) { ?>
+                                                <?php foreach( $arAdvertiserList as $rowAd ) { ?>
                                                     <option value="<?php echo $rowAd['username']; ?>"
                                                         <?php if ($rowAd['username'] == $selected_advertiser) {
                                                             echo 'selected';
@@ -2044,8 +2037,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                         <option value='<?php echo $ad_format['id']; ?>' <?php echo $ad_format['id'] == $selected_ad_format ? 'selected="selected"' : ''; ?>><?php echo $ad_format['name']; ?></option>
                                                     <?php } ?>
                                                 </select>
-                                                <input type="hidden" name="ad_format"
-                                                       value="<?php echo $selected_ad_format; ?>"/>
+                                                <input type="hidden" name="ad_format" value="<?php echo $selected_ad_format; ?>"/>
                                             </div>
                                         </div>
                                     </div>
@@ -2062,6 +2054,9 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                         <option value='<?php echo $sub_category_id; ?>' <?php echo in_array($sub_category_id, $selected_traffic_types) ? 'selected="selected"' : ''; ?>><?php echo $available_sub_category['sub_category_name']; ?></option>
                                                     <?php } ?>
                                                 </select>
+                                            </div>
+                                            <div class="yp-alert alert-traffic-type">
+                                                <p>Select at least one traffic type</p>
                                             </div>
                                         </div>
                                     </div>
@@ -2713,14 +2708,15 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                     </div>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
-                                            <label style="line-height:16px;">Bid per thousand impressions :</label>
+                                            <label style="line-height:16px;" class="adFormat-class adFormat-116 <?php echo ($selected_ad_format == 116) ? 'active' : '' ?>">Cost Per Click :</label>
+                                            <label style="line-height:16px;" class="adFormat-class adFormat-1 <?php echo ($selected_ad_format != 116) ? 'active' : '' ?>">Bid per thousand impressions :</label>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="input-group" data-toggle="tooltip"
                                                  title="Maximum bid must be equal or above the minimum bid.">
                                                 <span class="input-group-addon">$</span>
                                                 <input type="text" class="form-control" name="maxbid" id="maxbid"
-                                                       value="<?= $_REQUEST['maxbid'] == '' ? '0.10' : htmlspecialchars($_REQUEST['maxbid'], ENT_QUOTES); ?>"
+                                                       value="<?= $maxbid == '' ? '0.10' : htmlspecialchars($maxbid, ENT_QUOTES); ?>"
                                                        autocomplete="off"><span class="input-group-addon">USD</span>
                                             </div>
                                         </div>
@@ -2731,18 +2727,6 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                 here to see recommended bid</a>
                                         </div>
                                     </div>
-                                    <!-- <div class="row form-group">
-                <div class="col-md-3 cmntext">
-                <label style="line-height:16px;">Campaign budget :</label>
-                </div>
-                <div class="col-md-3">
-                  <div class="input-group" data-toggle="tooltip" title="You can enter any budget above $1.00 USD as long as it's equal or above the Maximimum bid.">
-                    <span class="input-group-addon">$</span>
-                    <input type="text" class="form-control" name="budget" id="budget" autocomplete="off" value="<?= htmlspecialchars($_REQUEST['budget'], ENT_QUOTES); ?>">
-                    <span class="input-group-addon">USD</span>
-                  </div>
-                </div>
-                </div> -->
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Daily limit :</label>
@@ -2805,6 +2789,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+                                    <?php if (!empty($_REQUEST['budget'])) { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext" align="right">
                                             <label style="line-height:16px;">Total budget :</label>
@@ -2820,6 +2805,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+                                    <?php } ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label>Day parting :</label>
@@ -4148,9 +4134,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                     </div>
                                 </div>
                                 <div class="box-footer newcmpgnfoot" align=right>
-                                    <button type="submit" name="dosub" class="btn btn-danger">Submit campaign for
-                                        verification
-                                    </button>
+                                    <button type="submit" name="dosub" class="btn btn-danger">Submit campaign for verification</button>
                                 </div>
                             </form>
                         </div>
@@ -4180,7 +4164,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
 <link rel="stylesheet" href="../css/default.min.css"/>
 <link rel="stylesheet" href="../css/default.mobile.min.css"/>
 <script src="../js/all.min.js"></script>
-<script type="text/javascript" src="js/create_campaigns.js"></script>
+<script type="text/javascript" src="/_admz/js/create_campaigns.js"></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function (m, e, t, r, i, k, a) {

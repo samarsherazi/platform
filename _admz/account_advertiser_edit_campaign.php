@@ -3,11 +3,13 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../os-and-browsers.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 require_once __DIR__ . '/../functions/account_advertiser_edit_campaign.php';
+
 $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
 if($user_details['usertype']!='admin'){header('location: /logout.php');}
+if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php'); die(); }
 
 $textAresSubids = '';
 $id=(int)$_REQUEST['id'];

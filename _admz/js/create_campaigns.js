@@ -21,6 +21,8 @@
             $trafficTypeFieldRow.hide();
             // Show category row
             $categoryFieldRow.show();
+            $('label.adFormat-class.adFormat-116').removeClass('active');
+            $('label.adFormat-class.adFormat-1').addClass('active');
         } else if (adFormat === 116) { // Branded
             // Select all traffic types by default and show the row
             $trafficType.find('option').prop('selected', true);
@@ -28,8 +30,26 @@
             $trafficTypeFieldRow.show();
             // Hide category row
             $categoryFieldRow.hide();
+            $('label.adFormat-class.adFormat-116').addClass('active');
+            $('label.adFormat-class.adFormat-1').removeClass('active');
         }
     });
     // Traffic type
-    $("#traffic-type").select2();
+    var select2 = $("#traffic-type").select2();
+    select2.on( 'change', function () { $('div.alert-traffic-type').hide(); });
 });
+
+function onSubmitForm() {
+    var error = false;
+
+    var adFormat = $("#ad-formats > input[name='ad_format']").val();
+
+    var value = $('#traffic-type').select2('data');
+    if (adFormat == 116 && value == '') {
+        $('div.alert-traffic-type').show();
+        $('#traffic-type').select2('focus');
+        error = true;
+    }
+
+    return !error;
+}

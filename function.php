@@ -2065,4 +2065,13 @@
         }
 
 
+function getAdvertiserList() {
+    $sql = "SELECT * FROM `users` WHERE `usertype` = 'advertiser'";
+    $records = mysql_query($sql);
+    $arAdvertiserList = array();
+    while ($row = mysql_fetch_assoc($records)) {
+        $arAdvertiserList[$row['id']] = $row;
+    }
 
+    return $arAdvertiserList;
+}

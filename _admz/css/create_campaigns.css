@@ -1,0 +1,18 @@
+div.yp-alert {
+    color: red;
+    font-weight: bold;
+    display: none;
+}
+
+label.adFormat-class {
+    display: none;
+}
+
+label.adFormat-class.adFormat-116.active {
+    display: block;
+}
+
+label.adFormat-class.adFormat-1.active {
+    display: block;
+}
+
