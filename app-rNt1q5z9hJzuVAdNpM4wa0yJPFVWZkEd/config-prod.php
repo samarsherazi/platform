@@ -21,3 +21,6 @@ $dbHost = $sql_details['host'];
 $dbUser = $sql_details['user'];
 $dbPassword = $sql_details['pass'];
 $dbName = $sql_details['db'];
+
+$appAdminBackgroundColor = '#4AC4D3';
+$appBackgroundColor = '#FFFFFF';
