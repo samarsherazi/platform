@@ -43,6 +43,7 @@ function onSubmitForm() {
     var value = $('#traffic-type').select2('data');
     if (adFormat == 116 && value == '') {
         $('div.alert-traffic-type').show();
+        $('#traffic-type').select2('focus');
         error = true;
     }
 
