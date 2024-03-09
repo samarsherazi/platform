@@ -17,22 +17,29 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <!-- End of HubSpot Embed Code -->
+$appBackgroundColor = isset($appBackgroundColor) ? $appBackgroundColor : '#ffffff';
 <?
 $acumtimp = time();
 mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
 ?>
-      <header class="main-header">               
-        <nav class="navbar navbar-static-top">
+<style type="text/css">
+    .custom-background-color {
+        background: -webkit-linear-gradient(110deg, #ffffff 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: -o-linear-gradient(110deg, #ffffff 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: -moz-linear-gradient(110deg, #ffffff 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: linear-gradient(110deg, #ffffff 80%, <?php echo $appBackgroundColor; ?> 20%);
+    }
+
+    .content-wrapper{
+        margin-top: 70px;
+    }
+</style>
+      <header class="main-header">
+        <nav class="navbar navbar-static-top custom-background-color">
           <div class="container">
           <div class="col-md-12">
       
-              <div class="warning" style="padding: 5px 5px 3px 16px;text-align: center;font-weight: 700;background: white;color: #676a71;">
-
-                <style type="text/css">
-                  .content-wrapper{
-                    margin-top: 70px;
-                  }
-                </style>
+              <div class="warning" style="padding: 5px 5px 3px 16px;text-align: center;font-weight: 700;background: transparent;color: #676a71;">
                       <p style="background: yellow;
                            display: none; /* comment this when we need to show the message */
                       "><i class="fa fa-bullhorn"></i>
