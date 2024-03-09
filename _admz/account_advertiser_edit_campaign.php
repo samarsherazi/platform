@@ -458,10 +458,6 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                 $adult_content = (int)$_REQUEST['adult_content'];
                                 $minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']),ENT_QUOTES);
                                 $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']),ENT_QUOTES);
-                                    // Check to save a correct value for coupon categories
-                                    if ($maxbid && in_array(116, $categoryarr)) {
-                                        $maxbid *= 1000;
-                                    }
 
                                 $daily_limit =  (int) htmlspecialchars(strip_tags($_REQUEST['daily_limit']),ENT_QUOTES);
 
@@ -1372,9 +1368,13 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                $campaign_budget = 1;
 			    }
 
-							 
+                            // Check to save a correct value for coupon categories
+                            if ($maxbid && in_array(116, $categoryarr)) {
+                                $maxbidToSave = $maxbid * 1000;
+                            } else $maxbidToSave = $maxbid;
+
                             $url = htmlspecialchars_decode($url);
-                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."', `previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
+                            $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbidToSave',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '".$q["auto_cloaker"]."', `previous_status` = '".$campaign["status"]."' , `publishertargeting_all` = '".$publishertargeting_all."', `budget` = '{$budget}'  WHERE `id`='$id'";
                             
                             //mysql_query("INSERT INTO `audit_campaigns`(`id`, `username`, `title`, `url`, `country`, `category`, `browser`, `os`, `origin`, `keyword`, `cpm`, `budget`, `blocked`, `status`, `imp`, `allowed`, `today_spent`, `daily_limit`, `cc_blocked`, `domain_targeted`, `adult_content`, `allow_adult`, `backup`, `start_date`, `end_date`, `delivery_speed`, `frequency_value`, `frequency_interval`, `dayparting`, `devices`, `devicebrand`, `connectiontype`, `mobilecarrier`, `subids`, `publishertargeting`, `subidtargeting`, `daily_budget_limit`, `today_impressions`, `synched`, `blacklisting`, `cloaking`, `last_budget_applied`, `previous_status`, `last_user_edit`, `last_user_ip`) VALUES ('$id','$user','$title','$url','$countrypost','$categorypost','$browserpost','$opsyspost','$originpost','$keywordpost','$maxbid','$budget','$blockedpost','$status','".$campaign["imp"]."','".$campaign["allowed"]."','".$campaign["today_spent"]."','$daily_limit','".$campaign["cc_blocked"]."','','$adult_content','$allow_adult','".$campaign["backup"]."','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost','$mobilecarrierpost','".$campaign["subids"]."','$publisherstargetingpost','$subidstargetingpost','$daily_budget_limit','$today_impressions','0','$blacklisting_value','".$q["auto_cloaker"]."','".$campaign["last_budget_applied"]."','".$campaign["status"]."','".$campaign["last_user_edit"]."','".$campaign["last_user_ip"]."')");
                             // // print_r($browserpost);
@@ -2529,6 +2529,14 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                         <div id="brs" <? if(array_diff($b,$browserarr)){ echo''; }else{ echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
                                                 <select name="browser[]" id="browser" class="select2" multiple autocomplete=off>
+                                                    <?php foreach($yeesshhBrowsers as $yeesshhBrowser) { ?>
+                                                        <option class="" value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                        </option>
+                                                    <?php } ?>
+
+<?php /*
                                                     <?php foreach ($yeesshhBrowsers as $yeesshhBrowser):
                                                         // Filter for mobile/desktop devices
                                                         $classes = $yeesshhBrowser['classes'];
@@ -2544,6 +2552,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                             <?php echo $yeesshhBrowser['title']; ?>
                                                         </option>
                                                     <?php endforeach; ?>
+ */ ?>
                                                 </select>
                                             </div>
                                     </div>
@@ -2572,7 +2581,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                             <span class="input-group-addon">$</span>
                                             <?php
                                             if (isset($_REQUEST['daily_limit'])) {
-                                                $dailymax = $_REQUEST['maxbid'];
+                                                $dailymax = $maxbid;
                                                 $maxbidToShow = $dailymax;
                                             } else {
                                                 $dailymax = $campaign[cpm];

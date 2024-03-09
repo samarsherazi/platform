@@ -35,6 +35,12 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
 $selected_traffic_types = isset($_REQUEST['traffic_types']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['traffic_types'] : [];
 // Advertiser
 $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['advertiser']) ? $_REQUEST['advertiser'] : '';
+
+$domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targeted'] : '';
+
+$deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUOTES) : 2;
+
+
 // print_r("SELECT `category_id`,`categoryname` FROM `publisher_categories` as publisher_categories LEFT JOIN `categories` as categories ON categories.id =  publisher_categories.category_id GROUP BY `category_id`");
 // die();
 ?><!DOCTYPE html>
@@ -116,6 +122,14 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
     <!-- Full Width Column -->
     <div class="content-wrapper">
         <div class="container">
+            <div class="alert alert-container tabindex="0">
+                <input id="alertInput" type="text" value="" style="" />
+                <div class="close-hide">&times;</div>
+                <h4 class="alert-title-warning"><i class="fa fa-warning"></i> Warning!</h4>
+                <h4 class="alert-title-success"><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p class="alert-message"></p>
+            </div>
+
             <!-- Content Header (Page header) -->
             <section class="content-header">
                 <h1>
@@ -269,6 +283,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         $dt = htmlspecialchars($_REQUEST['dt'], ENT_QUOTES);
                                         if ($dt == 'all') {
                                             $domainSelected = 'all';
+                                            $domain_targeted = '';
                                         }
                                         if ($dt == 'selected') {
                                             $domainSelected = 'white';
@@ -283,7 +298,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         }
                                         $categoryarr = substr($categorypost, 0, -1);
                                         $categoryarr = explode(";", $categoryarr);
-                                        $dv = htmlspecialchars($_REQUEST['dv'], ENT_QUOTES);
+                                        $dv = $deviceType;
                                         if ($dv == '2') {
                                             $dvpost = '2';
                                             $_POST['devicetype'] = array(2);
@@ -385,7 +400,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             $dtpost = '';
                                         }
                                         if ($dt == 'selected') {
-                                            $dtpre = $_POST['domain_targeted'];
+                                            $dtpre = $domain_targeted;
                                             foreach ($dtpre as $dtafter) {
                                                 $dtpost .= $dtafter . ";";
                                             }
@@ -394,7 +409,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         }
                                         $dayparting = implode(";", $_POST['dayparting']) . ';';
                                         $dpartarr = explode(";", $dayparting);
-                                        $domainsArray = explode("\n", $_REQUEST['domain_targeted']);
+                                        $domainsArray = explode("\n", $domain_targeted);
                                         $domainsArray = array_filter($domainsArray, 'trim');
                                         $domains = array_map('trim', $domainsArray);
                                         $domains = array_unique($domains);
@@ -805,7 +820,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                 <p>Invalid query: ' . mysql_error() . '</p>
                                 </div>';
                                             } else {
-                                                $new_campaign_id = mysql_insert_id();
+                                                $campaign_id = $new_campaign_id = mysql_insert_id();
                                                 if ($new_campaign_id && $selected_ad_format == 116) {
                                                     // Insert sub categories of the branded campaign
                                                     $campaign_sub_categories_query = "INSERT INTO `campaign_sub_categories` (`campaign_id`, `category_id`, `sub_category_id`, `specialization`) VALUES ";
@@ -832,71 +847,72 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
 
                                     mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$campaign_id','$row[publiser_id]','100')");
                                     }*/
-                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','100', now(), now())");
                                                 } elseif ($pt == 'selected') {
                                                     foreach ($publisherspre as $key => $publisher_ids) {
-                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','100')");
+                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$publisher_ids','*','100', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')");
+                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','0', now(), now())");
                                                 } elseif ($pt == 'selectedexec') {
                                                     foreach ($publisherspre as $key => $publisher_ids) {
-                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$publisher_ids','*','0')");
+                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$publisher_ids','*','0', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','100', now(), now())");
                                                 }
                                                 $subiddd = explode("\n", $_REQUEST['publisher_subid']);
                                                 $subiddd = array_filter($subiddd, 'trim');
                                                 if ($subid == 'all') {
-                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','100', now(), now())");
                                                 } elseif ($subid == 'white') {
                                                     foreach ($subiddd as $subb) {
                                                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                        if (in_array($pubidsnew, $publishersIds)) {
-                                                            $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','0')";
+//                                                        if (in_array($pubidsnew, $publishersIds)) {
+                                                            // ** TODO: Check if publisher is already inserted. Unique key, but ...
+                                                            $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','*','0', now(), now())";
                                                             mysql_query($updatewhitelist);
-                                                        } else {
-                                                            $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','100')";
-                                                            mysql_query($updatewhitelist);
-                                                        }
+//                                                        } else {
+//                                                            $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','*','100', now(), now())";
+//                                                            mysql_query($updatewhitelist);
+//                                                        }
                                                         $subidnew1 = substr($subb, strpos($subb, '.'));
                                                         $subidnew = ltrim($subidnew1, '.');
-                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','$subidnew','100')");
+                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','$subidnew','100', now(), now())");
                                                     }
-                                                    if ($pt == 'all') {
-                                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','0')");
-                                                    }
+//                                                    if ($pt == 'all') {
+//                                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','0', now(), now())");
+//                                                    }
                                                 } elseif ($subid == 'black') {
                                                     foreach ($subiddd as $subb) {
                                                         $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                        if (in_array($pubidsnew, $publishersIds)) {
-                                                            $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','100')";
+//                                                        if (in_array($pubidsnew, $publishersIds)) {
+                                                            $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','*','100', now(), now())";
                                                             mysql_query($updateblacklist);
-                                                        } else {
-                                                            $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$pubidsnew','*','0')";
-                                                            mysql_query($updateblacklist);
-                                                        }
+//                                                        } else {
+//                                                            $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','*','0', now(), now())";
+//                                                            mysql_query($updateblacklist);
+//                                                        }
                                                         $subidnew1 = substr($subb, strpos($subb, '.'));
                                                         $subidnew = ltrim($subidnew1, '.');
                                                         $dt = explode(".", $subb);
-                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','$pubidsnew','$subidnew','0')");
+                                                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','$pubidsnew','$subidnew','0', now(), now())");
                                                     }
-                                                    if ($pt == 'all') {
-                                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$campaign_id','*','*','100')");
-                                                    }
+//                                                    if ($pt == 'all') {
+//                                                        mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('$campaign_id','*','*','100', now(), now())");
+//                                                    }
                                                 }
                                                 if ($domainSelected == 'all') {
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','100', now(), now())");
                                                 } elseif ($domainSelected == 'white') {
                                                     foreach ($domains as $domainValue) {
-                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");
+                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','$domainValue','100', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','0')");
+                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','0', now(), now())");
                                                 } elseif ($domainSelected == 'black') {
                                                     foreach ($domains as $domainValue) {
                                                         // $dt = explode(".",$subb);
-                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','0')");
+                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','$domainValue','0', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','100', now(), now())");
                                                 }
                                                 // mysql_query("UPDATE `users` SET `money`=`money`-'$budget' WHERE `username`='$user'");
                                                 echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
@@ -2190,6 +2206,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+
                                     <!-- Start Publisher Type-->
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
@@ -2323,7 +2340,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                        style="float:left;" <?php if (in_array('2', $devicetypearr)) {
                                                     echo 'checked';
                                                 }
-                                                if ($_REQUEST['dv'] == '') {
+                                                if ($deviceType == '') {
                                                     echo 'checked';
                                                 } ?> autocomplete=off class="device_type_selection"/>
                                                 <label for=dvall style="font-weight:400; margin-right:10px;">
@@ -2462,11 +2479,11 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                          www.yeesshh.com."></i>
                                             </div>
                                             <textarea id="dts" name="domain_targeted"
-                                                      style="width:100%; <?php if (!$_REQUEST['domain_targeted']) {
+                                                      style="width:100%; <?php if (!$domain_targeted) {
                                                           echo "display: none;";
                                                       } ?> " data-toggle="tooltip"
-                                                      title="Format: One domain per line (Press Enter to add new domain.)"><?php if (isset($_REQUEST['domain_targeted'])) {
-                                                    echo $_REQUEST['domain_targeted'];
+                                                      title="Format: One domain per line (Press Enter to add new domain.)"><?php if ($domain_targeted) {
+                                                    echo $domain_targeted;
                                                 } ?></textarea>
                                         </div>
                                     </div>
