@@ -1,11 +1,20 @@
 <?
 $acumtimp = time();
 mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
+
+$appBackgroundColor = isset($appBackgroundColor) ? $appBackgroundColor : '#4AC4D3';
 ?>
 
 
 <style type="text/css">
-  
+
+    .custom-background-color {
+        background: -webkit-linear-gradient(110deg, #4AC4D3 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: -o-linear-gradient(110deg, #4AC4D3 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: -moz-linear-gradient(110deg, #4AC4D3 80%, <?php echo $appBackgroundColor; ?> 20%);
+        background: linear-gradient(110deg, #4AC4D3 80%, <?php echo $appBackgroundColor; ?> 20%);
+    }
+
      .custom-header {
         display: flex;
         flex-wrap: wrap;
@@ -24,7 +33,7 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
     
 </style>
       <header class="main-header">               
-        <nav class="navbar navbar-static-top">
+        <nav class="navbar navbar-static-top custom-background-color">
           <div class="container">
           <div class="col-md-12 custom-header">
             <div class="navbar-header">

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../function.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
@@ -11,6 +12,7 @@ if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php
 
 $ip = $_SERVER['REMOTE_ADDR'];
 
+$arAdvertiserList = getAdvertiserList();
 $pubs_sql = "SELECT * FROM `publishers` WHERE `status`='active' ";
 $stdate = date("Ymd");
 $dlimit1 = "checked";
@@ -917,7 +919,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         <div class="col-md-5">
                                             <select class="form-control" name="advertiser" id="advertiser"
                                                     autocomplete=off>
-                                                <?php while ($rowAd = mysql_fetch_assoc($advertiser)) { ?>
+                                                <?php foreach( $arAdvertiserList as $rowAd ) { ?>
                                                     <option value="<?php echo $rowAd['username']; ?>"
                                                         <?php if ($rowAd['username'] == $selected_advertiser) {
                                                             echo 'selected';
@@ -2699,31 +2701,10 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
-                                    <?php if ($selected_ad_format == 116) { ?>
-                                        <div class="row form-group">
-                                            <div class="col-md-3 cmntext">
-                                                <label style="line-height:16px;">Cost Per Click :</label>
-                                            </div>
-                                            <div class="col-md-3">
-                                                <div class="input-group" data-toggle="tooltip"
-                                                     title="Maximum bid must be equal or above the minimum bid.">
-                                                    <span class="input-group-addon">$</span>
-                                                    <input type="text" class="form-control" name="maxbid" id="maxbid"
-                                                           value="<?= $maxbid == '' ? '0.10' : htmlspecialchars($maxbid, ENT_QUOTES); ?>"
-                                                           autocomplete="off"><span class="input-group-addon">USD</span>
-                                                </div>
-                                            </div>
-                                            <div class="clicklink col-md-3">
-                                                <i class="fa fa-info-circle fa-fw"></i><a target="_blank"
-                                                                                          class="recomen_mobile_desktop_link"
-                                                                                          href="https://yeesshh.com/volumes-and-bids-desktop/">click
-                                                    here to see recommended bid</a>
-                                            </div>
-                                        </div>
-                                    <?php } else { ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
-                                            <label style="line-height:16px;">Bid per thousand impressions :</label>
+                                            <label style="line-height:16px;" class="adFormat-class adFormat-116 <?php echo ($selected_ad_format == 116) ? 'active' : '' ?>">Cost Per Click :</label>
+                                            <label style="line-height:16px;" class="adFormat-class adFormat-1 <?php echo ($selected_ad_format != 116) ? 'active' : '' ?>">Bid per thousand impressions :</label>
                                         </div>
                                         <div class="col-md-3">
                                             <div class="input-group" data-toggle="tooltip"
@@ -2741,7 +2722,6 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                                 here to see recommended bid</a>
                                         </div>
                                     </div>
-                                    <?php } ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
                                             <label style="line-height:16px;">Daily limit :</label>

@@ -21,6 +21,8 @@
             $trafficTypeFieldRow.hide();
             // Show category row
             $categoryFieldRow.show();
+            $('label.adFormat-class.adFormat-116').removeClass('active');
+            $('label.adFormat-class.adFormat-1').addClass('active');
         } else if (adFormat === 116) { // Branded
             // Select all traffic types by default and show the row
             $trafficType.find('option').prop('selected', true);
@@ -28,6 +30,8 @@
             $trafficTypeFieldRow.show();
             // Hide category row
             $categoryFieldRow.hide();
+            $('label.adFormat-class.adFormat-116').addClass('active');
+            $('label.adFormat-class.adFormat-1').removeClass('active');
         }
     });
     // Traffic type
