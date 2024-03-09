@@ -2,7 +2,7 @@
 $acumtimp = time();
 mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
 
-$appBackgroundColor = isset($appBackgroundColor) ? $appBackgroundColor : '#4AC4D3';
+$appBackgroundColor = isset($appAdminBackgroundColor) ? $appAdminBackgroundColor : '#4AC4D3';
 ?>
 
 

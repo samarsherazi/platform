@@ -22,4 +22,5 @@ $dbUser = $sql_details['user'];
 $dbPassword = $sql_details['pass'];
 $dbName = $sql_details['db'];
 
+$appAdminBackgroundColor = '#00FF00';
 $appBackgroundColor = '#00FF00';
