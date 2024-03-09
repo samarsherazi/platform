@@ -35,6 +35,9 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
 $selected_traffic_types = isset($_REQUEST['traffic_types']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['traffic_types'] : [];
 // Advertiser
 $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['advertiser']) ? $_REQUEST['advertiser'] : '';
+
+$domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targeted'] : '';
+
 // print_r("SELECT `category_id`,`categoryname` FROM `publisher_categories` as publisher_categories LEFT JOIN `categories` as categories ON categories.id =  publisher_categories.category_id GROUP BY `category_id`");
 // die();
 ?><!DOCTYPE html>
@@ -116,6 +119,14 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
     <!-- Full Width Column -->
     <div class="content-wrapper">
         <div class="container">
+            <div class="alert alert-container tabindex="0">
+                <input id="alertInput" type="text" value="" style="" />
+                <div class="close-hide">&times;</div>
+                <h4 class="alert-title-warning"><i class="fa fa-warning"></i> Warning!</h4>
+                <h4 class="alert-title-success"><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p class="alert-message"></p>
+            </div>
+
             <!-- Content Header (Page header) -->
             <section class="content-header">
                 <h1>
@@ -269,6 +280,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         $dt = htmlspecialchars($_REQUEST['dt'], ENT_QUOTES);
                                         if ($dt == 'all') {
                                             $domainSelected = 'all';
+                                            $domain_targeted = '';
                                         }
                                         if ($dt == 'selected') {
                                             $domainSelected = 'white';
@@ -385,7 +397,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             $dtpost = '';
                                         }
                                         if ($dt == 'selected') {
-                                            $dtpre = $_POST['domain_targeted'];
+                                            $dtpre = $domain_targeted;
                                             foreach ($dtpre as $dtafter) {
                                                 $dtpost .= $dtafter . ";";
                                             }
@@ -394,7 +406,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                         }
                                         $dayparting = implode(";", $_POST['dayparting']) . ';';
                                         $dpartarr = explode(";", $dayparting);
-                                        $domainsArray = explode("\n", $_REQUEST['domain_targeted']);
+                                        $domainsArray = explode("\n", $domain_targeted);
                                         $domainsArray = array_filter($domainsArray, 'trim');
                                         $domains = array_map('trim', $domainsArray);
                                         $domains = array_unique($domains);
@@ -2190,6 +2202,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                                             </div>
                                         </div>
                                     </div>
+
                                     <!-- Start Publisher Type-->
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
@@ -2462,11 +2475,11 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
                          www.yeesshh.com."></i>
                                             </div>
                                             <textarea id="dts" name="domain_targeted"
-                                                      style="width:100%; <?php if (!$_REQUEST['domain_targeted']) {
+                                                      style="width:100%; <?php if (!$domain_targeted) {
                                                           echo "display: none;";
                                                       } ?> " data-toggle="tooltip"
-                                                      title="Format: One domain per line (Press Enter to add new domain.)"><?php if (isset($_REQUEST['domain_targeted'])) {
-                                                    echo $_REQUEST['domain_targeted'];
+                                                      title="Format: One domain per line (Press Enter to add new domain.)"><?php if ($domain_targeted) {
+                                                    echo $domain_targeted;
                                                 } ?></textarea>
                                         </div>
                                     </div>

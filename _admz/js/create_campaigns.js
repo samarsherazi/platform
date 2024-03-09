@@ -37,18 +37,52 @@
     // Traffic type
     var select2 = $("#traffic-type").select2();
     select2.on( 'change', function () { $('div.alert-traffic-type').hide(); });
+
+     $('div.alert div.close-hide').on('click', function () {
+         $(this).parent().removeClass('alert-warning').removeClass('alert-success');
+     });
 });
 
 function onSubmitForm() {
     var error = false;
 
+    var oAlert = $('div.container > div.alert.alert-container');
+    var oAlertMessage = oAlert.find('p.alert-message');
+    var oAlertTitleWarning = oAlert.find('alert-title-warning');
+    var oAlertTitleSuccess = oAlert.find('alert-title-success');
+
+    $('div.alert.alert-warning').removeClass('alert-warning');
+    $('div.alert.alert-success').removeClass('alert-success');
+    $('div.alert.alert-dismissable').hide();
+
+
     var adFormat = $("#ad-formats > input[name='ad_format']").val();
 
-    var value = $('#traffic-type').select2('data');
-    if (adFormat == 116 && value == '') {
-        $('div.alert-traffic-type').show();
-        $('#traffic-type').select2('focus');
-        error = true;
+    var trafficTypeValue = $('#traffic-type').select2('data');
+    var domainValue = $("textarea[name='domain_targeted']").val();
+    var domainRadioValue = $('input[name="dt"]:checked').val();
+
+    console.log( "Domain: " + domainValue + '|' + adFormat  + '|' + domainRadioValue );
+    if (adFormat == 116) {
+        if ( trafficTypeValue == '') {
+            // $('div.alert-traffic-type').show();
+            // $('#traffic-type').select2('focus');
+            error = true;
+
+            oAlert.addClass('alert-warning');
+            oAlertMessage.html('Select at least one traffic type');
+            oAlert.find('input').focus();
+        }
+
+        if (domainValue == '' || domainRadioValue == 'all') {
+            // $('div.alert-dts').show();
+            // $('#dt').focus();
+            error = true;
+
+            oAlert.addClass('alert-warning');
+            oAlertMessage.html('Select at least one domain');
+            oAlert.find('input').focus();
+        }
     }
 
     return !error;
