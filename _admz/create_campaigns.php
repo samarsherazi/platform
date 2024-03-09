@@ -38,6 +38,9 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
 
 $domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targeted'] : '';
 
+$deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUOTES) : 2;
+
+
 // print_r("SELECT `category_id`,`categoryname` FROM `publisher_categories` as publisher_categories LEFT JOIN `categories` as categories ON categories.id =  publisher_categories.category_id GROUP BY `category_id`");
 // die();
 ?><!DOCTYPE html>
@@ -295,7 +298,7 @@ $domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targe
                                         }
                                         $categoryarr = substr($categorypost, 0, -1);
                                         $categoryarr = explode(";", $categoryarr);
-                                        $dv = htmlspecialchars($_REQUEST['dv'], ENT_QUOTES);
+                                        $dv = $deviceType;
                                         if ($dv == '2') {
                                             $dvpost = '2';
                                             $_POST['devicetype'] = array(2);
@@ -2337,7 +2340,7 @@ $domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targe
                                                        style="float:left;" <?php if (in_array('2', $devicetypearr)) {
                                                     echo 'checked';
                                                 }
-                                                if ($_REQUEST['dv'] == '') {
+                                                if ($deviceType == '') {
                                                     echo 'checked';
                                                 } ?> autocomplete=off class="device_type_selection"/>
                                                 <label for=dvall style="font-weight:400; margin-right:10px;">

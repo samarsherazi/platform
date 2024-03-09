@@ -2529,6 +2529,14 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                         <div id="brs" <? if(array_diff($b,$browserarr)){ echo''; }else{ echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
                                                 <select name="browser[]" id="browser" class="select2" multiple autocomplete=off>
+                                                    <?php foreach($yeesshhBrowsers as $yeesshhBrowser) { ?>
+                                                        <option class="" value="<?php echo $yeesshhBrowser['id']; ?>"
+                                                            <?php echo in_array($yeesshhBrowser['id'], $browserarr) ? 'selected' : ''; ?>>
+                                                            <?php echo $yeesshhBrowser['title']; ?>
+                                                        </option>
+                                                    <?php } ?>
+
+<?php /*
                                                     <?php foreach ($yeesshhBrowsers as $yeesshhBrowser):
                                                         // Filter for mobile/desktop devices
                                                         $classes = $yeesshhBrowser['classes'];
@@ -2544,6 +2552,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                             <?php echo $yeesshhBrowser['title']; ?>
                                                         </option>
                                                     <?php endforeach; ?>
+ */ ?>
                                                 </select>
                                             </div>
                                     </div>
