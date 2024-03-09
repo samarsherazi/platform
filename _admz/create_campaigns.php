@@ -817,7 +817,7 @@ $domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targe
                                 <p>Invalid query: ' . mysql_error() . '</p>
                                 </div>';
                                             } else {
-                                                $new_campaign_id = mysql_insert_id();
+                                                $campaign_id = $new_campaign_id = mysql_insert_id();
                                                 if ($new_campaign_id && $selected_ad_format == 116) {
                                                     // Insert sub categories of the branded campaign
                                                     $campaign_sub_categories_query = "INSERT INTO `campaign_sub_categories` (`campaign_id`, `category_id`, `sub_category_id`, `specialization`) VALUES ";
@@ -897,18 +897,18 @@ $domain_targeted = isset($_REQUEST['domain_targeted']) ? $_REQUEST['domain_targe
                                                     }
                                                 }
                                                 if ($domainSelected == 'all') {
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
+                                                    $allOk = mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','100', now(), now())");
                                                 } elseif ($domainSelected == 'white') {
                                                     foreach ($domains as $domainValue) {
-                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','100')");
+                                                        $allOk = mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','$domainValue','100', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','0')");
+                                                    $allOk = mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','0', now(), now())");
                                                 } elseif ($domainSelected == 'black') {
                                                     foreach ($domains as $domainValue) {
                                                         // $dt = explode(".",$subb);
-                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','$domainValue','0')");
+                                                        mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','$domainValue','0', now(), now())");
                                                     }
-                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`) VALUES('$campaign_id','*','100')");
+                                                    mysql_query("INSERT INTO `campaign_domains` (`campaign_id`,`domain`,`bid_adjustment`, `date_created`, `date_updated`) VALUES('$campaign_id','*','100', now(), now())");
                                                 }
                                                 // mysql_query("UPDATE `users` SET `money`=`money`-'$budget' WHERE `username`='$user'");
                                                 echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
