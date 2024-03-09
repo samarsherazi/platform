@@ -783,7 +783,7 @@ $selected_advertiser = isset($_REQUEST['advertiser']) && !empty($_REQUEST['adver
 
                                             if ($selected_ad_format == 116) {
                                                 $maxbidToSave = ($maxbid * 1000);
-                                                $categorypostToSave = 116;
+                                                $categorypostToSave = "116;";
                                             } else {
                                                 $maxbidToSave = $maxbid;
                                                 $categorypostToSave = $categorypost;
