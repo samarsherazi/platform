@@ -3,7 +3,7 @@ $(document).ready(function () {
   var url1 = window.location.href;
   var geturl = url1.indexOf("wizard");
   
-  if (url1 == 'https://platform.yeesshh.com/dashboard.php') {
+  if (url1 == '/dashboard.php') {
     $('#account_over_view').addClass('active');
     $('#wizard').removeClass('active');
   } else if (geturl > 0) {
@@ -63,13 +63,13 @@ $('#account_over_view').click(function () {
   $('#page-container').removeClass('profile-active');
 
   if($('#isMyDSPField').val() == 0){
-    window.location.href = 'https://platform.yeesshh.com/dashboard.php';
+    window.location.href = '/dashboard.php';
     return;
   }
 
   var url = window.location.href;
-  if (url != 'https://platform.yeesshh.com/dashboard.php') {
-    window.location.href = 'https://platform.yeesshh.com/dashboard.php'; //Will take you to Google.
+  if (url != '/dashboard.php') {
+    window.location.href = '/dashboard.php'; //Will take you to Google.
   }
 });
 $('#wizard').click(function () {
@@ -90,8 +90,8 @@ $('#wizard').click(function () {
 
   $(this).addClass('active');
   var url = window.location.href;
-  if (url != 'https://platform.yeesshh.com/wizard.php') {
-    window.location.href = 'https://platform.yeesshh.com/wizard.php'; //Will take you to Google.
+  if (url != '/wizard.php') {
+    window.location.href = '/wizard.php'; //Will take you to Google.
   }
 
 });
@@ -130,7 +130,7 @@ $('#tracking').click(function () {
   $('#page-container').removeClass('profile-active');
 
   $.ajax({
-    url: 'tracking-setup.php',
+    url: '/tracking-setup.php',
     success: function (data) {
 
       data = $(data).find('.wizardrgttabcntn');
@@ -178,7 +178,7 @@ $('#profile').click(function () {
   $('#account_over_view').removeClass('active');
   $('#wizard').removeClass('active');
   $.ajax({
-    url: 'account_profile.php',
+    url: '/account_profile.php',
     success: function (data) {
       // Important to not duplicate data
       $('.profile_data').remove();
@@ -205,7 +205,7 @@ $('#referal').click(function () {
   $('#account_over_view').removeClass('active');
 
   $.ajax({
-    url: 'referral.php',
+    url: '/referral.php',
     success: function (data) {
       data = $(data).find('.wizardrgttabcnt');
       $('.referal_data').append().html(data);
@@ -217,7 +217,7 @@ $('#referal').click(function () {
 
 // Leave A Tiket Ajex 
 $.ajax({
-  url: 'leave-a-ticket.php',
+  url: '/leave-a-ticket.php',
   success: function (data) {
     data = $(data).find('.mainleavetckt');
     $('.leave_a_ticket').append().html(data);
@@ -229,7 +229,7 @@ $(document).on("click",".Change_profile_data",function(e) {
   var resP =  $(".profile_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile.php",
+    url: "/account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
@@ -247,7 +247,7 @@ $(document).on("click",".submit_passowrd",function(e) {
   var resP =  $(".password_change_form").serialize();
   $.ajax({
     type: "POST",
-    url: "account_profile.php",
+    url: "/account_profile.php",
     data:resP,
     success: function (data) {
       // console.log(data);
