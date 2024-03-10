@@ -4181,7 +4181,7 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
 <link rel="stylesheet" href="../css/default.min.css"/>
 <link rel="stylesheet" href="../css/default.mobile.min.css"/>
 <script src="../js/all.min.js"></script>
-<script type="text/javascript" src="/_admz/js/create_campaigns.js"></script>
+<script type="text/javascript" src="/_admz/js/create_campaigns.js?v=1"></script>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function (m, e, t, r, i, k, a) {
