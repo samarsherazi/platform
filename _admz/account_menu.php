@@ -98,11 +98,11 @@ $appBackgroundColor = isset($appAdminBackgroundColor) ? $appAdminBackgroundColor
                       <!-- Menu Footer-->
                       <li class="user-footer">
                         <div class="pull-left">
-                          <a href="../account.php" class="btn btn-default btn-flat">Account</a>
-                          <a href="https://platform.yeesshh.com/dashboard.php" class="btn btn-default btn-flat">Site</a>
+                          <a href="/account.php" class="btn btn-default btn-flat">Account</a>
+                          <a href="/dashboard.php" class="btn btn-default btn-flat">Site</a>
                         </div>
                         <div class="pull-right">
-                          <a href="https://platform.yeesshh.com/logout.php" class="btn btn-default btn-flat">Sign out</a>
+                          <a href=/logout.php" class="btn btn-default btn-flat">Sign out</a>
                         </div>
                       </li>
                     </ul>
