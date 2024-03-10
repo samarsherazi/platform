@@ -17,8 +17,6 @@ if($campaign[id]==''){ die(); }
 
 $minbid = '0.50';
 
-$campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id'  "));
-
 // print_r($campaign);exit;
 $cat = rtrim(str_replace(";",",",$campaign['category']),',');
 
