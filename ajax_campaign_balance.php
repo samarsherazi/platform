@@ -1,25 +1,14 @@
 <?php
-    require_once 'config.php';
-    require_once 'function.php';
-    if (!(isset($_COOKIE['PuTlogged']))) {
-        header('location: logout.php');
-        die();
-    }
-    if ($_COOKIE['PuTlogged'] == '') {
-        header('location: logout.php');
-        die();
-    }
-    $user = base64_decode($_COOKIE['PuTlogged']);
-    $q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-    $p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-    if ($q["id"] == '') {
-        header('location: logout.php');
-        die();
-    }
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
-    $userDetails = mysql_query("SELECT money FROM users  WHERE  username = '" . $q["username"] . "'");
-    $dspCamp = mysql_fetch_assoc($userDetails);
-    $mydspMoney = $dspCamp['money'] ?: 0;
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+
+    $mydspMoney = $user_details['money'] ?: 0;
     ////    YESSSHH  ////
 
     $getAdvertiserId = mysql_query("select platform_user_id from user_platform_mapping where mydsp_user_id = " . $q["id"] . " and platform_name = 'my.yeesshh'");
