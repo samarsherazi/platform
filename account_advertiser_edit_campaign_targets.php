@@ -126,9 +126,9 @@ $targetingSetDefault = 50;
                     $eachPublisher = explode(",", $publishercampaigns);
                     foreach ($eachPublisher as $key => $value){
                         $value = explode(":", $value);
-                        if($value[1] == '100'){
-                     $bidExceedError = true;
-                        }
+//                        if($value[1] == '100'){
+//                            $bidExceedError = true;
+//                        }
                     }
 
 
@@ -340,8 +340,9 @@ $targetingSetDefault = 50;
 
                                     </div>
                                     <div class="box-footer" align=right>
-                                        <a href="account_advertiser_edit_campaign.php?id=<?=$id?>"
-                                            class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a>
+<!--                                        <a href="account_advertiser_edit_campaign.php?id=<?=$id?>"
+                                            class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a> -->
+                                        <a href="#" class="btn btn-danger" onclick="window.close();">Close</a>
                                         <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
                                     </div>
                                 </form>

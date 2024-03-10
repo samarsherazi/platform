@@ -105,4 +105,59 @@
         // Trigger to update list of items
         $('#browser').trigger('change.select2');
     }
+
+    // ** REF: https://select2.org/programmatic-control/events
+    $("#publishers").on('select2:select', function (e) {
+        var data = e.params.data;
+        var publisherId = data.id;
+        var radioValue = $('[name="pt"]:checked').val();
+        if (radioValue == 'selectedexec') var value = 0;
+        else var value = 100;
+
+        setTimeout( function () {
+
+            $.ajax('/ajax_set_publisher_by_subid.php', {
+                type: 'POST',  // http method
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'add', value: value},  // data to submit
+                success: function (data, status, xhr) {
+                    // ** Done.
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    console.log('Error' + errorMessage);
+                }
+            });
+
+        }, 1);
+    });
+
+    // ** REF: https://stackoverflow.com/a/35807365
+    // ** REF: https://stackoverflow.com/a/41641826
+    $(".select2").on('select2:unselecting', function(e) {
+        $(this).data('unselecting', true);
+
+        var data = e.params.args.data;
+        var publisherId = data.id;
+
+        setTimeout( function () {
+
+            $.ajax('/ajax_set_publisher_by_subid.php', {
+                type: 'POST',  // http method
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', value: value},  // data to submit
+                success: function (data, status, xhr) {
+                    // ** Done.
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    console.log('Error' + errorMessage);
+                }
+            });
+
+        }, 1);
+
+    }).on('select2:opening', function(e) {
+        if ($(this).data('unselecting')) {
+            $(this).removeData('unselecting');
+            e.preventDefault();
+        }
+    });
+
 });

@@ -9,7 +9,7 @@ $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
 $textAresSubids = '';
-$id = (int)$_REQUEST['id'];
+$campaignId = $id = (int)$_REQUEST['id'];
 if ($id < '1') {
     echo "Unknown campaign, unable to edit it";
     die();
@@ -199,10 +199,11 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     <link href="dist/css/AdminLTE.min.css" rel="stylesheet" type="text/css"/>
     <link href="dist/css/skins/_all-skins.min.css" rel="stylesheet" type="text/css"/>
     <link rel="icon" type="image/png" href="images/favicon.png">
-    <link href="plugins/select2/select2.css" rel="stylesheet"/>
-    <link href="plugins/select2/select2-bootstrap.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<!--    <link href="plugins/select2/select2.css" rel="stylesheet"/> -->
+<!--    <link href="plugins/select2/select2-bootstrap.css" rel="stylesheet"/> -->
     <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
-    <link href="css/select2.css" rel="stylesheet"/>
+<!--    <link href="css/select2.css" rel="stylesheet"/> -->
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
     <link rel="stylesheet" href="fnon.min.css">
@@ -1685,7 +1686,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                         </div>
                                         <div id="cos">
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
-                                            <select name="country[]" id="country" multiple autocomplete=off>
+                                            <select name="country[]" id="country" class="select2" multiple autocomplete=off>
                                                 <option value='AF' <? if (in_array('AF', $countryarr)) {
                                                     echo 'selected';
                                                 } ?>>Afghanistan ( AF )
@@ -2760,7 +2761,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     $publishers = mysql_query($sql_pubs);
                                     $publishersarrs = array();
                                     while ($row = mysql_fetch_assoc($publishers)) {
-                                        if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '1' && $row["bid_adjustment"] == '100') {
+                                        if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '1' && $row["bid_adjustment"] > 0) {
                                             $publishersarrs[] = $row['publisher_id'];
                                         }
                                         if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '0' && $row["bid_adjustment"] == '0') {
@@ -2969,7 +2970,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline"
+                                            <a class="btn btn-info btn-outline" target="_yeAux"
                                                href="account_advertiser_edit_campaign_targets.php?id=<?php echo $id; ?>">
                                                 Publisher Specialization
                                             </a>
@@ -2977,7 +2978,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline"
+                                            <a class="btn btn-info btn-outline" target="_yeAux"
                                                href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
                                                 Subid Bid Specialization
                                             </a>
@@ -2985,7 +2986,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline"
+                                            <a class="btn btn-info btn-outline" target="_yeAux"
                                                href="account_advertiser_edit_campaign_targets_domain.php?id=<?php echo $id; ?>">
                                                 Domain Bid Specialization
                                             </a>
@@ -3087,7 +3088,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                         echo 'style="display:none;"';
                                     } ?>>
                                         <div class="clearfix" style="margin-bottom:5px;"></div>
-                                        <select name="opsys[]" id="opsys" multiple autocomplete=off>
+                                        <select name="opsys[]" id="opsys" class="select2" multiple autocomplete=off>
                                             <?php
                                             // Desktop & Mobile Condition 
                                             if ($devicetypearr == 2) {
@@ -4848,7 +4849,8 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
 <script src="plugins/slimScroll/jquery.slimscroll.min.js" type="text/javascript"></script>
 <script src='plugins/fastclick/fastclick.min.js'></script>
 <script src="dist/js/app.min.js" type="text/javascript"></script>
-<script src="plugins/select2/select2.min.js"></script>
+<!-- <script src="plugins/select2/select2.min.js"></script> -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 <script src="plugins/autosize/jquery.autosize.js"></script>
 <script src="plugins/iCheck/icheck.min.js" type="text/javascript"></script>
 <link href="plugins/iCheck/all.css" rel="stylesheet" type="text/css"/>
@@ -4885,6 +4887,8 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
 </noscript>
 <!-- /Yandex.Metrika counter -->
 <script>
+    var campaignId = '<?php echo $campaignId; ?>';
+
     $(document).ready(function () {
         if ($('#coall').is(':checked')) {
             $('#country').select2('destroy').find('option').prop('selected', 'selected').end().select2();
@@ -5503,7 +5507,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
         }
     });
 </script>
-<script src="js/account_advertiser_edit_campaign.js"></script>
+<script src="/js/account_advertiser_edit_campaign.js"></script>
 </body>
 </html>
 <?php
