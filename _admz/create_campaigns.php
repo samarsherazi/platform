@@ -62,7 +62,7 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
     <link href="../css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="../checkbox.css"/>
     <link rel="stylesheet" href="css/newstyle.css"/>
-    <link rel="stylesheet" href="/_admz/css/create_campaigns.css"/>
+    <link rel="stylesheet" href="/_admz/css/create_campaigns.css?v=1"/>
     <!--[if lt IE 9]>
     <script src="librarii/html5shiv.min.js"></script>
     <script src="librarii/respond.min.js"></script>
