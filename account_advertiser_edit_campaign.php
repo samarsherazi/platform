@@ -1,10 +1,13 @@
 <?
 require_once __DIR__ . '/config.php';
-require_once 'os-and-browsers.php';
+require_once __DIR__ . '/os-and-browsers.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 require_once __DIR__ . '/functions/account_advertiser_edit_campaign.php';
-$q = $user_details; // ** Todo: delete;
-$user = $username;  // ** Todo: delete;
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
 $textAresSubids = '';
 $id = (int)$_REQUEST['id'];
 if ($id < '1') {
@@ -21,19 +24,19 @@ if (!$campaign) {
     die();
 }
 $adv = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='{$campaign['username']}' LIMIT 1"));
-if ($campaign[blacklisting]) {
+if ($campaign['blacklisting']) {
     $blacklistingYes = "checked";
     $blacklistingNo = "";
 } else {
     $blacklistingNo = "checked";
     $blacklistingYes = "";
 }
-//$publishers= mysql_query("SELECT `publisher_id` FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*' AND (`bid_adjustment` = 0 OR`bid_adjustment` = 100 )  ");
+
 $sql_pubs_filter = "";
-if ($campaign[publishertargeting] == '1') {
+if ($campaign['publishertargeting'] == '1') {
     $sql_pubs_filter = " `bid_adjustment` > 0  ";
 }
-if ($campaign[publishertargeting] == '0') {
+if ($campaign['publishertargeting'] == '0') {
     $sql_pubs_filter = " `bid_adjustment` = 0  ";
 }
 /// 
@@ -2752,7 +2755,6 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <?php
                                     $ids = join(',', array_map('intval', $categoryarr));
-                                    $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
                                     $countpub = 0;
                                     $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
                                     $publishers = mysql_query($sql_pubs);
@@ -2810,7 +2812,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                                 /*        echo "<pre>";
                                             print_r($ids);*/
                                                 /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
-                                                $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
+                                                $result = mysql_query("SELECT publiser_id FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
                                                 //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
                                                 $countpub = 0;
                                                 $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
