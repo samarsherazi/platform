@@ -424,7 +424,7 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
                                             }
                                         }
                                         foreach ($domains as $key => $value) {
-                                            if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,6}$/", rtrim($value))) {
+                                            if (!preg_match("/^(?:[-A-Za-z0-9]+\.)+[A-Za-z]{2,16}$/", rtrim($value))) {
                                                 $domainErrors .= "<div class='alert alert-warning alert-dismissable'><button type='button' class='close' data-dismiss='alert' aria-hidden='true'>&times;</button>
                                         <h4><i class='fa fa-warning'></i> Warning!</h4>
                                         <p> " . $value . " is not a valid domain.</p>
