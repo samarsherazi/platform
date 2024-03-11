@@ -4,25 +4,17 @@
 //     die('Please note our scheduled Network Maintenance window January 18 to 19th during which periodic downtime could be experienced.');
 // }
 // die('Please note our scheduled Network Maintenance window January 18 to 19th during which periodic downtime could be experienced.');
-require_once 'config.php';
-require_once 'function.php';
-require_once '_admz/helper.php';
-require_once 'os-and-browsers.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/_admz/helper.php';
+require_once __DIR__ . '/os-and-browsers.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
 header('Access-Control-Allow-Origin: *');
-if (!(isset($_COOKIE['Plogged']))) {
-    header('location: logout.php');
-    die();
-}
-if ($_COOKIE['Plogged'] == '') {
-    header('location: logout.php');
-    die();
-}
-if (empty($_COOKIE['PuTlogged'])) {
-    $user = base64_decode($_COOKIE['Plogged']);
-} else {
-    $user = base64_decode($_COOKIE['PuTlogged']);
-}
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
 $isMyDSP = $q["myDSP"];
 $isCouponCategory = $q['couponCategory'];
 //Get the advertiser_id that will be used in $ Funds link in the common_munue
@@ -331,7 +323,7 @@ $yeesshhToken = creatToken();
                                                         $query1 = mysql_query("SELECT * FROM `campaigns` where `id`= '$id'");
                                                         $row1 = mysql_fetch_assoc($query1);
                                                         $explodeurl = preg_split("/[?,&]/", $row1['url']);
-                                                    }
+                                                    } else $row1 = array();
                                                     // get campaign name
                                                     $campaing_name = ($row1['title'] != null) ? $row1['title'] . ' - CLONE' : '';
                                                     $dailybudget = $row1['daily_budget_limit'];
@@ -417,7 +409,7 @@ $yeesshhToken = creatToken();
                                                     <p class="error c_name_erro"></p>
                                                 </div>
                                                 <div class="option_sec pushorpopwrapper" style="opacity: 0; height: 0;">
-                                                    <h5>Choose add format</h5>
+                                                    <h5>Choose ad format</h5>
                                                     <div class="d-flex align-items-center">
                                                         <div class="option_item">
                                                             <label class="opt_selt">Push (Classic)
@@ -482,7 +474,7 @@ $yeesshhToken = creatToken();
                                                         <div class="option_item">
                                                             <label class="opt_selt">Desktop
                                                                 <input id="traffic_from_d"
-                                                                       type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2") ? 'checked' : ''; ?>
+                                                                       type="radio" <?= ($row1['devices'] == 2 || $row1['devices'] == "2" || empty($row1)) ? 'checked' : ''; ?>
                                                                        class="coselected dis" name="traffic_from"
                                                                        value="desktop" required>
                                                                 <span class="checkmark"></span>
