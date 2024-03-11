@@ -2337,10 +2337,11 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
                                         <div class="col-md-8">
                                             <div class="radio radio-inline" style="width:35%">
                                                 <input id=dvall type="radio" name="dv" value="2"
-                                                       style="float:left;" <?php if (in_array('2', $devicetypearr)) {
+                                                       style="float:left;"
+                                                <?php if (in_array('2', $devicetypearr)) {
                                                     echo 'checked';
                                                 }
-                                                if ($deviceType == '') {
+                                                if (in_array($deviceType, ['2', ''])) {
                                                     echo 'checked';
                                                 } ?> autocomplete=off class="device_type_selection"/>
                                                 <label for=dvall style="font-weight:400; margin-right:10px;">
@@ -2349,9 +2350,17 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
                                             </div>
                                             <div class="radio radio-inline radio-success" style="width:50%">
                                                 <input id=dvselected type="radio" name="dv" value="4"
-                                                       style="float:left;" <?php if (in_array('4', $devicetypearr)) {
-                                                    echo 'checked';
-                                                } ?> autocomplete=off class="device_type_selection"/>
+                                                       style="float:left;"
+                                                <?php
+                                                    if (in_array('4', $devicetypearr)) {
+                                                        echo 'checked';
+                                                    }
+
+                                                    if ($deviceType == '4') {
+                                                        echo 'checked';
+                                                    }
+                                                    ?>
+                                                       autocomplete=off class="device_type_selection"/>
                                                 <label for=dvselected style="font-weight:400;margin-left:10px;"
                                                        data-toggle="tooltip">
                                                     Mobile
