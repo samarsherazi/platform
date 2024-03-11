@@ -724,7 +724,7 @@ $targetingSetDefault = 50;
                     type: "jsonp",
                     transport: {
                         read:  {
-                            url: "https://mydsp.yeesshh.com/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=3',
                             dataType: "jsonp"
                         }
                     }
