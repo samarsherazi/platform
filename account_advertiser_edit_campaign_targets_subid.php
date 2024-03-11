@@ -739,7 +739,7 @@ if( ($subidQueryBlackResult)){
                     type: "jsonp",
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=2',
                             dataType: "jsonp"
                         }
                     }
