@@ -14,12 +14,14 @@ $type=$_REQUEST['type'];
 if($id<'1'){ die(); }
 if($bid<'0'){ die(); }
 
+$option = isset($_GET['option']) ? $_GET['option'] : 1;
+
 $strJSON = "";
 
 // $pubs_sql = "SELECT p.*, cp.bid_adjustment FROM `publishers` p left JOIN campaign_publisher cp on p.id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`status`='active'";
 
 if($type == 'campaign_publisher'){
-	$pubs_sql = "SELECT * from campaign_publisher_subids where campaign_id = {$id}  AND  publisher_id != '*' AND  publisher_subid = '*' AND bid_adjustment != '0' AND bid_adjustment != '100' ";
+	$pubs_sql = "SELECT publisher_id, bid_adjustment from campaign_publisher_subids where campaign_id = {$id}  AND  publisher_id != '*' AND  publisher_subid = '*' AND bid_adjustment != '0' AND bid_adjustment != '100' ";
 	$result = mysql_query($pubs_sql);
 
 	while ($row = mysql_fetch_assoc($result)) {
@@ -28,16 +30,16 @@ if($type == 'campaign_publisher'){
 	    $strJSON.= '{"PublisherID":"'.$row[publisher_id].'","PublisherID":"'.$row[publisher_id].'","Enabled":"1","BidAdjustment":"'.$BidAdjustment.'","CalculatedBid":"'.number_format($CalculatedBid,2).'"},';
 	}
 }else if($type == 'category_publisher'){
-	$result = mysql_query("SELECT p.*, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`");
+	$result = mysql_query("SELECT p.publiser_id, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`, cp.bid_adjustment");
 	while ($row = mysql_fetch_assoc($result)) {
 		if(is_null($row[bid_adjustment])){ $BidAdjustment = 100; $isEnabled = 0;}
 		else{ $BidAdjustment = $row[bid_adjustment]; $isEnabled = 1;}
 
-		if(($row[bid_adjustment] != 100 && $row[bid_adjustment] != 0) || $row[bid_adjustment] == null ){
+//		if( ($row[bid_adjustment] != 100 && $row[bid_adjustment] != 0) || $row[bid_adjustment] == null ){
 			
 		$CalculatedBid = ($bid * $BidAdjustment)/100;
 	    $strJSON.= '{"PublisherID":'.$row[publiser_id].',"Enabled":"'.$isEnabled.'","BidAdjustment":"'.$BidAdjustment.'","CalculatedBid":"'.number_format($CalculatedBid,2).'"},';
-		}
+//		}
 	}
 }else {
 	$pubs_sql = "SELECT p.*, cp.bid_adjustment FROM `publishers` p left JOIN campaign_publisher_subids cp on p.id = cp.publisher_id and cp.campaign_id = {$id} WHERE p.`status`='active' AND bid_adjustment != '0' AND bid_adjustment != '100'";

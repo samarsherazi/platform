@@ -5,15 +5,13 @@ header('Content-Type: application/x-javascript; charset=utf-8');
 header('Access-Control-Allow-Headers: accept, x-requested-with');
 header('Access-Control-Allow-Methods: GET,OPTIONS');
 echo $_GET["callback"];
-require_once '../config.php';
-if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
-if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
-$user = base64_decode($_COOKIE['PuTlogged']);
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
-$p = mysql_fetch_assoc(mysql_query("SELECT * FROM `users_profile` WHERE `username`='$user' LIMIT 1"));
-if($q[id]=='') { header('location: logout.php'); die(); }
-if($p[id]=='') { header('location: account_just_registered.php'); die(); }
-if($q[status]=='Banned') { header('location: logout.php'); die(); }
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
 $id=(int)$_REQUEST['cid'];
 $bid=number_format($_REQUEST['bid'], 2);
 if($id<'1'){ die(); }

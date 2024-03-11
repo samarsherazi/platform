@@ -230,9 +230,7 @@ if( ($subidQueryBlackResult)){
                                 $bid_adjustment = $subidtargetingpost == '0' ? 0 : $eachPublisher[1];
 
                             if($eachList[0] >0 && $eachList[1]!="" && $bid_adjustment !=100){
-                                
-                                $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, publisher_subid, bid_adjustment) values ($id, ".$eachList[0].", '".$eachList[1]."', ".$bid_adjustment.");"; 
-
+                                $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, publisher_subid, bid_adjustment, date_created, date_updated) values ($id, ".$eachList[0].", '".$eachList[1]."', ".$bid_adjustment.", now(), now());";
                                 mysql_query($pub_camp_sql);
                             }
                         }
@@ -243,9 +241,9 @@ if( ($subidQueryBlackResult)){
 
 
                         if(!$subidQueryTonResult){
-                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','100')"); 
+                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
                         }else{
-                             mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','*','*','0')");
+                             mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','0', now(), now())");
                         }  
 
 
