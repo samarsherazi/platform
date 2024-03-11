@@ -1,9 +1,6 @@
 # Disable logs
 *.log
 
-# Disable etl folder
-etl/
-
 # Disable .csv files from logs folder
 logs/*.csv
 
