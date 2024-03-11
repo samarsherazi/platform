@@ -1,6 +1,9 @@
 ;jQuery(document).ready(function ($) {
     // Advertiser
-    $("#advertiser").change(function (e) {
+    var oSelect2 = $("#advertiser").select2({
+        allowClear: true
+    });
+    oSelect2.on( 'change', function (e) {
         const $this = $(this), isVIP = $this.find(':selected').data('isvip');
         if (isVIP) {
             $("#ad-format").val(116).change();
@@ -8,6 +11,7 @@
             $("#ad-format").val(1).change();
         }
     });
+
     // Ad format
     $("#ad-format").select2().change(function (e) {
         const $this = $(this), adFormat = parseInt($this.val()),
@@ -55,14 +59,12 @@ function onSubmitForm() {
     $('div.alert.alert-success').removeClass('alert-success');
     $('div.alert.alert-dismissable').hide();
 
-
     var adFormat = $("#ad-formats > input[name='ad_format']").val();
 
     var trafficTypeValue = $('#traffic-type').select2('data');
     var domainValue = $("textarea[name='domain_targeted']").val();
     var domainRadioValue = $('input[name="dt"]:checked').val();
 
-    console.log( "Domain: " + domainValue + '|' + adFormat  + '|' + domainRadioValue );
     if (adFormat == 116) {
         if ( trafficTypeValue == '') {
             // $('div.alert-traffic-type').show();
@@ -83,6 +85,15 @@ function onSubmitForm() {
             oAlertMessage.html('Select at least one domain');
             oAlert.find('input').focus();
         }
+    }
+
+    var oAdvertiser = $("#advertiser").select2('data');
+    if (oAdvertiser == null) {
+        error = true;
+
+        oAlert.addClass('alert-warning');
+        oAlertMessage.html('Select an advertiser');
+        oAlert.find('input').focus();
     }
 
     return !error;
