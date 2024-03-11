@@ -925,29 +925,30 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
                                     ?>
                                     <div class="row form-group">
                                         <div class="col-md-3 cmntext">
+                                            <label for="advertiser">Advertiser :</label>
+                                        </div>
+                                        <div class="col-md-5">
+                                            <select class="form-control select2" name="advertiser" id="advertiser"
+                                                    autocomplete=off data-placeholder="SELECT ADVERTISER">
+                                                <option></option>
+                                                <?php foreach( $arAdvertiserList as $rowAd ) { ?>
+                                                    <option value="<?php echo $rowAd['username']; ?>"
+                                                        <?php if ($rowAd['username'] == $selected_advertiser) {
+                                                            echo 'selected';
+                                                        } ?>
+                                                            data-isvip="<?php echo $rowAd['myDSP'] == 1 && $rowAd['couponCategory'] == 1 ? 1 : 0; ?>"> <?php echo $rowAd['username']; ?> (<?php echo $rowAd['id']; ?>)</option>
+                                                <?php } ?>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row form-group">
+                                        <div class="col-md-3 cmntext">
                                             <label>Campaign Name :</label>
                                         </div>
                                         <div class="col-md-5">
                                             <input type="text" name="title" class="form-control"
                                                    placeholder="Campaign title"
                                                    value="<?= htmlspecialchars($_REQUEST['title'], ENT_QUOTES); ?>">
-                                        </div>
-                                    </div>
-                                    <div class="row form-group">
-                                        <div class="col-md-3 cmntext">
-                                            <label for="advertiser">Advertiser :</label>
-                                        </div>
-                                        <div class="col-md-5">
-                                            <select class="form-control" name="advertiser" id="advertiser"
-                                                    autocomplete=off>
-                                                <?php foreach( $arAdvertiserList as $rowAd ) { ?>
-                                                    <option value="<?php echo $rowAd['username']; ?>"
-                                                        <?php if ($rowAd['username'] == $selected_advertiser) {
-                                                            echo 'selected';
-                                                        } ?>
-                                                            data-isvip="<?php echo $rowAd['myDSP'] == 1 && $rowAd['couponCategory'] == 1 ? 1 : 0; ?>"> <?php echo $rowAd['username']; ?></option>
-                                                <?php } ?>
-                                            </select>
                                         </div>
                                     </div>
                                     <div class="row form-group">
