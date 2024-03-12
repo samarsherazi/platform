@@ -394,7 +394,7 @@ $targetingSetDefault = 50;
         var targetSetDefault = "<?php echo $targetingSetDefault; ?>";
         var category = "<?php echo $cat; ?>";
     </script>
-    <script src="js/account_advertiser_edit_campaign_targets.js"></script>
+    <script src="/js/account_advertiser_edit_campaign_targets.js"></script>
 
 </body>
 </html>

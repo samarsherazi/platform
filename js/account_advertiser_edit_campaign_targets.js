@@ -277,7 +277,7 @@ function categoryDropDownEditor(container, options) {
                 type: "jsonp",
                 transport: {
                     read:  {
-                        url: "/services/campaign_publishers.php?type=category_publisher&cat=" + category + "&cid=" + campaignId  + "&bid=" + campaignBid,
+                        url: "/services/campaign_publishers.php?type=category_publisher&cat=" + category + "&cid=" + campaignId  + "&bid=" + campaignBid + '&option=1',
                         dataType: "jsonp"
                     }
                 }

@@ -109,7 +109,161 @@ if(isset($_POST['dosub'])){
         $oCookie = new SecureCookie();
 //        $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
         $oCookie->create( 'platsPlogged', [$username], $rtime );
+		
+		
 		$ip = $_SERVER['REMOTE_ADDR'];
+		
+		$systemUsed=$_SERVER["HTTP_SEC_CH_UA_PLATFORM"];
+
+		
+		$existingIP=strval($user_details["ip"]);
+
+		$userDetails = $user_details;
+
+			//suspicious login attempt check
+
+			//----------------GET REQUEST'S ORIGIN COUNTRY-------------------
+
+
+			try{
+				// Make the API call to ipinfo.io
+				$responseNewLocation = file_get_contents("https://ipinfo.io/{$ip}/json");
+				//
+
+				if ($responseNewLocation === false  ) {  
+					echo "Error fetching data\n";
+				} else {
+					// new location details
+					$newDetails = json_decode($responseNewLocation);
+					$currentCountry = $newDetails->country;
+					echo "Request Country: $currentCountry\n";
+				}
+			}catch(Exception $e){
+				echo "An error occurred: " . $e->getMessage();
+
+				}
+
+
+			//-----------------------------------------------------
+
+			//INSERT THE REQUISITE DATA IN THE TABLE (if the user already has more than 5 entries delete his Oldest entry , Maximum 5 latest entries are kept )
+			$maxEntriesForUser = 10;
+
+			$result4 = mysql_query("SELECT * FROM `login_info` WHERE `user_id` = {$userDetails["id"]} ");
+			
+
+			if( mysql_num_rows($result4) >= $maxEntriesForUser) {
+
+
+
+				$oldestEntryId = mysql_fetch_array(mysql_query("SELECT MIN(id) FROM `login_info` WHERE `user_id` = '{$userDetails["id"]}' "));
+				$oldestEntryId = intval($oldestEntryId[0]); // Assuming the result is in the first element of the array
+
+				
+
+				mysql_query("DELETE FROM `login_info` WHERE `id`='{$oldestEntryId}'");
+
+
+				mysql_query("INSERT INTO `login_info`( `user_id`, `ip`, `location`, `system_used`) 
+				VALUES ('$userDetails[id]','$ip','$currentCountry','$systemUsed')");
+
+
+			}else{
+
+				mysql_query("INSERT INTO `login_info`( `user_id`, `ip`, `location`, `system_used`) 
+				VALUES ('$userDetails[id]','$ip','$currentCountry','$systemUsed')");
+			}
+
+			//
+
+			/*if the the current IP location != any of thr 5 last locations 
+			if the the current system used !=   of the 5 last systems last locations
+			if any of these values is correct we declare that login attempt as suspicious
+			*/
+
+			$countryFlag  = false;
+			$systemFlag = false;
+
+			//number of entries before a user is checked
+			$exceptionAttempts = 3;
+
+				// /var_dump($result);
+			if(mysql_num_rows($result4)>$exceptionAttempts){
+				//check country of attempt
+				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}'"));
+				
+				//check system of attempt
+				$dataSystem = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `system_used`='{$systemUsed}'"));
+				
+				if(intval($dataCountry["count(*)"]) == 1){
+					$systemFlag = true;
+					echo 'country is suspicious';
+				}
+
+				if(intval($dataSystem["count(*)"] == 1 ) ){
+					$countryFlag = true;
+					echo 'system is  suspicious';
+				}
+
+
+			}
+				
+				
+
+			//country Flag means country is suspicious, System flag means system is suspicious
+
+
+
+			//if attempt is suspicious based on our criteria
+			if ($countryFlag == true || $systemFlag == true ) {
+
+				
+				
+				// /$systemUsed = $systemUsed;
+				$advName = $userDetails["username"];
+				$to = 'fabricio@yeesshh.com';
+
+
+				$dbEmail = mysql_fetch_array(mysql_query("SELECT * FROM `transactional_email_content` WHERE e_slug ='suspicious_login'"));
+
+				// /var_dump($dbEmail);
+
+				$readyEmail = str_replace('{SYSTEM}', $systemUsed, $dbEmail);
+				$readyEmail = str_replace('{IP}', $ip, $readyEmail);
+				$readyEmail = str_replace('{ADVERTISER_NAME}', $advName, $readyEmail);
+				$readyEmail = str_replace('{id}', $userDetails["id"],$readyEmail);
+				$readyEmail = str_replace('{username}', $userDetails["username"],$readyEmail);
+
+
+
+				$contentsEmail = strval($readyEmail["e_content"]);	
+				echo $contentsEmail;
+
+			    $eq_username = $advName;
+				$eq_campaign_id = NULL;
+				$eq_slug = $dbEmail['e_slug'];
+				$eq_subject = strval( $dbEmail['e_subject']);
+				$eq_platform = strval( $dbEmail['e_platform']) ? : 'myDSP';
+				//$eq_platform = null;
+				$eq_content = mysql_real_escape_string( $contentsEmail);
+				$eq_to_email = $to;
+				$eq_from_email = $dbEmail['e_from'] ? : NULL;
+				$eq_from_name =  $dbEmail['e_from_name'];
+				$eq_bcc_email =  $dbEmail['e_bcc'] ? : NULL;
+				$eq_reply_to_email = $dbEmail['e_reply_to'] ? : NULL;
+
+
+				$result  =  mysql_query("INSERT INTO `email_queue` (`eq_username`, `eq_campaign_id`, `eq_platform`,  `eq_slug`, `eq_subject`, `eq_content`, `eq_to_email`, `eq_from_email`, `eq_from_name`, `eq_bcc_email`, `eq_reply_to_email`, `eq_status`,`eq_cc_email`)
+				 VALUES ('$eq_username','$eq_campaign_id','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0,'mahsam@yeesshh.com')");
+			
+				if (!$result) {
+				die('Error: ' . mysql_error());
+				}
+
+			}
+
+
+
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
 
 
