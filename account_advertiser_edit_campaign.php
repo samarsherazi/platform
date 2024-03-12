@@ -474,10 +474,6 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     $adult_content = (int)$_REQUEST['adult_content'];
                                     $minbid = htmlspecialchars(strip_tags($_REQUEST['minbid']), ENT_QUOTES);
                                     $maxbid = htmlspecialchars(strip_tags($_REQUEST['maxbid']), ENT_QUOTES);
-                                    // Check to save a correct value for coupon categories
-                                    if ($maxbid && in_array(116, $categoryarr)) {
-                                        $maxbid *= 1000;
-                                    }
                                     $daily_limit = (int)htmlspecialchars(strip_tags($_REQUEST['daily_limit']), ENT_QUOTES);
                                     $dlimit = htmlspecialchars(strip_tags($_REQUEST['dlimit']), ENT_QUOTES);
                                     /* if(is_null($campaign['budget'])){
@@ -1338,7 +1334,13 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                             $campaign_budget = 1;
                                         }
                                         $url = htmlspecialchars_decode($url);
-                                        $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbid',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '" . $q["auto_cloaker"] . "' ,`previous_status` = '" . $campaign["status"] . "' , `publishertargeting_all` = '" . $publishertargeting_all . "', `budget` = '{$budget}'  WHERE `id`='$id'";
+
+                                        // Check to save a correct value for coupon categories
+                                        if ($maxbid && in_array(116, $categoryarr)) {
+                                            $maxbidToSave = $maxbid * 1000;
+                                        } else $maxbidToSave = $maxbid;
+
+                                        $camp_sql = "UPDATE `campaigns` SET `title` = '$title', `url`='$url',`status`='$status', `allow_adult`='$allow_adult', `adult_content`='$adult_content', `daily_limit`='$daily_limit', `daily_budget_limit`='$daily_budget_limit',  `country`='$countrypost',`category`='$categorypost',`browser`='$browserpost',`os`='$opsyspost',`origin`='$originpost',`keyword`='$keywordpost',`cpm`='$maxbidToSave',`blocked`='$blockedpost',`domain_targeted`='',`start_date` = '$start_date',`end_date` = '$end_date',`delivery_speed` = '$dspeed',`frequency_value`='$frequency',`frequency_interval`='$frequencyperiod',`dayparting`='$dayparting',`devices`='$dvpost',`devicebrand`='$devicebrandpost',`connectiontype`='$connectiontypepost',`mobilecarrier`='$mobilecarrierpost',`publishertargeting`='$publisherstargetingpost', `subidtargeting` = '0' , `synched` = '0' ,`blacklisting` = '$blacklisting_value', `cloaking` = '" . $q["auto_cloaker"] . "' ,`previous_status` = '" . $campaign["status"] . "' , `publishertargeting_all` = '" . $publishertargeting_all . "', `budget` = '{$budget}'  WHERE `id`='$id'";
                                         // print_r($browserpost);
                                         // if($publisherspost){
                                         //     foreach ($publisherspost as $key => $publisher_ids) {
