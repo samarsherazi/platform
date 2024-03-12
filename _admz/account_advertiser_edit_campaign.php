@@ -2114,7 +2114,7 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                     /*        echo "<pre>";
                                             print_r($ids);*/
                                           /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
-                                            $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
+                                            $result = mysql_query("SELECT publiser_id FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
                                             //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
                                                 $countpub = 0;
 
