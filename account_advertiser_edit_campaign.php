@@ -629,7 +629,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     if ($pt == 'selectedexec') {
                                         $publisherstargetingpost = '0';
                                     }
-                                    $campaign[publishertargeting] = $pt;
+//                                    $campaign[publishertargeting] = $pt;
                                     // SUBID WHITLISTING/BLACKLISTING TARGETING 
                                     $st = htmlspecialchars($_REQUEST['st'], ENT_QUOTES);
                                     if ($st == 'all') {
