@@ -142,7 +142,7 @@
 
             $.ajax('/ajax_set_publisher_by_subid.php', {
                 type: 'POST',  // http method
-                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', value: value},  // data to submit
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', value: 0},  // data to submit
                 success: function (data, status, xhr) {
                     // ** Done.
                 },

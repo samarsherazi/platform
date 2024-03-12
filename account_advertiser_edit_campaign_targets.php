@@ -164,10 +164,8 @@ $targetingSetDefault = 50;
                             $bid_adjustment = $subidtargetingpost == '0' ? 0 : (int)$eachPublisher[1];
 
                             if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
-                                            
-                                $pub_camp_sql = "insert into campaign_publisher_subids (campaign_id, publisher_id, bid_adjustment,publisher_subid) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.",'*');"; 
+                                $pub_camp_sql = "replace into campaign_publisher_subids (campaign_id, publisher_id, bid_adjustment,publisher_subid, date_created, date_updated) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.",'*', now(), now());";
                                 mysql_query($pub_camp_sql);
-
                             }
                         }
 
@@ -176,7 +174,7 @@ $targetingSetDefault = 50;
                         // $subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));  
 
 
-                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`bid_adjustment`,`publisher_subid`) VALUES('$id','*','0','*')"); 
+                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`bid_adjustment`,`publisher_subid`, date_created, date_updated) VALUES('$id','*','0','*', now(), now())");
 
                         // if(!$subidQueryTonResult){
                         //     //mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$id','*','100')"); 

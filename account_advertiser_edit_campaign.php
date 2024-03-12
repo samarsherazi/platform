@@ -207,6 +207,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
     <link rel="stylesheet" href="fnon.min.css">
+    <link rel="stylesheet" href="/css/account_advertiser_edit_campaign.css">
     <style>
         .row .col-md-6 div.box {
             width: 125% !important;
@@ -4942,7 +4943,9 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
         }
     });
     $("#country").select2();
-    $("#publishers").select2();
+    $("#publishers").select2({
+        sorter: data => data.sort((a, b) => a.text.localeCompare(b.text)),
+    });
     $("#browser").select2();
     var catid = $('#techid').val();
     if (catid == '109') {

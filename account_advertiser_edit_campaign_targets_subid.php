@@ -186,7 +186,7 @@ if( ($subidQueryBlackResult)){
                     $checkArray = array_unique($uniqueArray);
 
                    
-    				if($publishersubidcampaigns==""){
+    				if($publishersubidcampaigns=="" && false){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Campaigns need to target at least one publisher.</p>
@@ -389,7 +389,8 @@ if( ($subidQueryBlackResult)){
                 
 				</div>
 				<div class="box-footer" align=right>
-				    <a href="account_advertiser_edit_campaign.php?id=<?=$id?>" class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a>
+<!--				    <a href="account_advertiser_edit_campaign.php?id=<?=$id?>" class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a> -->
+                    <a href="#" class="btn btn-danger" onclick="window.close();">Close</a>
 					<button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
 				</div>
 				</form>
