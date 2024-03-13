@@ -195,7 +195,7 @@ $user = $username;  // ** Todo: remove;
 
             $platform_name = ($value['platform'] == "dsp") ? "Mydsp" : (($value['platform'] == "yes") ? "Yessshh" : "Eurekka");
 
-            $platform_url = ($value['platform'] == "dsp") ? "/account_advertiser_campaigns.php" : (($value['platform'] == "yes") ? "https://dsp.yeesshh.com/advertiser/campaigns" : "https://push.eureekkaa.com/advertiser/campaigns");
+            $platform_url = ($value['platform'] == "dsp") ? "https://{$myDspYeesshhDomain}/account_advertiser_campaigns.php" : (($value['platform'] == "yes") ? "https://dsp.yeesshh.com/advertiser/campaigns" : "https://push.eureekkaa.com/advertiser/campaigns");
 
 
             if ($value['platform'] == "yes") {
@@ -219,9 +219,9 @@ $user = $username;  // ** Todo: remove;
                                                                    target="dsp_window"><span class="tooltip_dsp">view all campaigns on DSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else if ($value['platform'] == "dsp") { ?> <a class="customtooltip"
                                                                                   href="<?php echo $newredirect; ?>"
-                                                                                  target="platform_window"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
+                                                                                  target="mydsp_window"><span class="tooltip_dsp">view all campaigns on myDSP</span><?php echo $value['platform_image']; ?>
                         </a><?php } else { ?> <a href="<?php echo $newredirect; ?>" class="customtooltip"
-                                                 target="_blank"><span
+                                                 target="eur_window"><span
                                 class="tooltip_dsp">view all campaigns on Eureekkaa</span><?php echo $value['platform_image']; ?>
                     </a>  <?php } ?>
 
@@ -241,7 +241,7 @@ $user = $username;  // ** Todo: remove;
                     ?>
                     <td class="camapign_row actBtns nametab">
 
-                        <a target="_blank" class="btn yeesshhYellowBtn11"
+                        <a target="dsp_window" class="btn yeesshhYellowBtn11"
                            href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
@@ -250,23 +250,23 @@ $user = $username;  // ** Todo: remove;
                            href="/wizard.php?id=<?php echo $value['id'] ?>&platform=dsp"><i
                                     class="fa fa-copy fa-fw"></i></a>
 
-                        <a target="_blank" class="btn yeesshhBlueBtn11 img_manage"
+                        <a target="dsp_window" class="btn yeesshhBlueBtn11 img_manage"
                            href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $statUrl; ?>"><i
                                     class="fa fa-bar-chart" width="18px"></i></a>
 
 
                     </td>
                 <?php } else if ($value['platform'] == "dsp") {
-                    $platrurl = "https://mydsp.yeesshh.com/account_advertiser_edit_campaign.php?id=" . $value['id'];
+                    $platrurl = "https://{$myDspYeesshhDomain}/account_advertiser_edit_campaign.php?id=" . $value['id'];
                     $finaslurl = urlencode($platrurl);
-                    $statUrl = "https://mydsp.yeesshh.com/account_advertiser_reports.php?&cid=" . $value['id'] . "&auto=ok";
+                    $statUrl = "https://{$myDspYeesshhDomain}/account_advertiser_reports.php?&cid=" . $value['id'] . "&auto=ok";
                     $deleteurl = "#";
                     $cloneurl = "#";
 
                     ?>
                     <td class="camapign_row actBtns nametab">
 
-                        <a target="_blank" class="btn yeesshhYellowBtn11" data-toggle="tooltip" data-placement="top"
+                        <a target="mydsp_window" class="btn yeesshhYellowBtn11" data-toggle="tooltip" data-placement="top"
                            data-custom-class="tooltip-primary" title="Edit" href="<?php echo $platrurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
@@ -274,7 +274,7 @@ $user = $username;  // ** Todo: remove;
                            title="Clone" href="/wizard.php?id=<?php echo $value['id'] ?>&platform=myDsp"><i
                                     class="fa fa-copy fa-fw"></i></a>
 
-                        <a target="_blank" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
+                        <a target="mydsp_window" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
                            title="Stats" class="btn yeesshhBlueBtn11 img_manage" href="<?php echo $statUrl; ?>"><i
                                     class="fa fa-bar-chart" width="18px"></i></a>
                         <!--  <a class="btn btn-sm btn-default11 js-btn-tooltip" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="" style="    href="<?php echo $deleteurl; ?>" data-original-title="Delete"><i class="fa fa-bar-chart" aria-hidden="true"></i>
@@ -292,13 +292,13 @@ $user = $username;  // ** Todo: remove;
                     ?>
                     <td class="camapign_row actBtns nametab">
 
-                        <a target="_blank" class="btn yeesshhYellowBtn11"
+                        <a target="eur_window" class="btn yeesshhYellowBtn11"
                            href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
                         <a class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
                            title="Clone" href="/wizard.php?id=<?php echo $value['id'] ?>&platform=eureka"><i
                                     class="fa fa-copy fa-fw"></i></a>
-                        <a target="_blank" class="btn yeesshhBlueBtn11 img_manage"
+                        <a target="eur_window" class="btn yeesshhBlueBtn11 img_manage"
                            href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $statUrl; ?>"><i
                                     class="fa fa-bar-chart" width="18px"></i></a>
 
@@ -322,7 +322,7 @@ $user = $username;  // ** Todo: remove;
                         data-id="<?php echo $value['id']; ?>" data-platform="<?php echo $value['platform']; ?>"
                         style="cursor:pointer;"><a
                                 href="/redirects_login.php?type=yeesshh&redirectUrl=<?php echo $finaslurl; ?>"
-                                target="_blank" style="text-decoration: underline;"> <?php
+                                target="dsp_window" style="text-decoration: underline;"> <?php
                             //  echo substr($value['name'], 0,18);
                             echo $value['name'];
                             ?></a><span><?php
@@ -330,16 +330,16 @@ $user = $username;  // ** Todo: remove;
                             ?></span></td>
 
                 <?php } else if ($value['platform'] == "dsp") {
-                    $platrurl = "https://mydsp.yeesshh.com/account_advertiser_edit_campaign.php?id=" . $value['id'];
+                    $platrurl = "https://{$myDspYeesshhDomain}/account_advertiser_edit_campaign.php?id=" . $value['id'];
                     $finaslurl = urlencode($platrurl);
-                    $statUrl = "https://mydsp.yeesshh.com/account_advertiser_reports.php?&cid=" . $value['id'] . "&auto=ok";
+                    $statUrl = "https://{$myDspYeesshhDomain}/account_advertiser_reports.php?&cid=" . $value['id'] . "&auto=ok";
 
                     ?>
 
 
                     <td class="camapign_row nametab" title="<?php echo $value['name']; ?>"
                         data-id="<?php echo $value['id']; ?>" data-platform="<?php echo $value['platform']; ?>"
-                        style="cursor:pointer;"><a href="<?php echo $platrurl; ?>" target="_blank"
+                        style="cursor:pointer;"><a href="<?php echo $platrurl; ?>" target="mydsp_window"
                                                    style="text-decoration: underline;"> <?php
                             // echo substr($value['name'], 0,18);
                             echo $value['name'];
@@ -359,7 +359,7 @@ $user = $username;  // ** Todo: remove;
                     <td class="camapign_row" title="<?php echo $value['name']; ?>" data-id="<?php echo $value['id']; ?>"
                         data-platform="<?php echo $value['platform']; ?>" style="cursor:pointer;"><a
                                 href="/redirects_login.php?type=eurreka&redirectUrl=<?php echo $finaslurl; ?>"
-                                target="_blank"
+                                target="eur_window"
                                 style="text-decoration: underline;"><?php echo substr($value['name'], 0, 18); ?></a></td>
 
                 <?php } ?>
