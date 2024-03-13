@@ -88,7 +88,7 @@ class AutoApproverV4
 
         // Check if the log file exists, if not, create it
         if (!file_exists($logFilePath)) {
-            $logFile = fopen($logFilePath, "w") or die("Unable to create log file!");
+            $logFile = fopen($logFilePath, "w");
             fclose($logFile);
         }
 
