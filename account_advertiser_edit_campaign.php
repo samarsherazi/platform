@@ -2778,7 +2778,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                                    style="float:left;" <? if (empty($publishersarr) || $campaign['publishertargeting_all'] == 1 || $_REQUEST['pt'] == 'all') {
                                                 echo 'checked';
                                             } ?> autocomplete=off
-                                                   onchange="document.getElementById('pts').style.display='none';decrminbid(0.30);"/>
+                                                   onchange="setPubliserBaW('all');"/>
                                             <label for=ptall style="font-weight:400; margin-right:10px;">
                                                 All publishers
                                             </label>
@@ -2789,7 +2789,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                                    style="float:left;" <? if (!empty($publishersarr) && $campaign['publishertargeting'] == '1' || $_REQUEST['pt'] == 'selected') {
                                                 echo 'checked';
                                             } ?> autocomplete=off
-                                                   onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                                   onchange="setPubliserBaW(100);"/>
                                             <label for=ptselected style="font-weight:400;margin-left:10px;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/ ?> >
                                                 Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
@@ -2799,7 +2799,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                                    style="float:left;" <? if (!empty($publishersarr) && $campaign['publishertargeting'] == 0 || $_REQUEST['pt'] == 'selectedexec') {
                                                 echo 'checked';
                                             } ?> autocomplete=off
-                                                   onchange="document.getElementById('pts').style.display='';incrminbid(0.30);"/>
+                                                   onchange="setPubliserBaW(0);"/>
                                             <label for=ptselectedexc style="font-weight:400;margin-left:10px;"
                                                    data-toggle="tooltip">
                                                 Blacklist publishers

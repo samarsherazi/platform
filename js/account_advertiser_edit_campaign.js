@@ -145,6 +145,13 @@
                 data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', value: 0},  // data to submit
                 success: function (data, status, xhr) {
                     // ** Done.
+                    var oData = $.parseJSON(data);
+                    var status = oData.status;
+                    if ( typeof status == "string" && status == 'success' ) {
+                        $("#ptall").prop("checked", true);
+                        $("#ptall").focus();
+                        setTimeout( function () { $("#pts").hide(); }, 100 );
+                    }
                 },
                 error: function (jqXhr, textStatus, errorMessage) {
                     console.log('Error' + errorMessage);
@@ -161,3 +168,28 @@
     });
 
 });
+
+function setPubliserBaW(option) {
+    if (option == 'all') {
+        document.getElementById('pts').style.display='none';
+        decrminbid(0.30);
+    } else {
+        document.getElementById('pts').style.display = '';
+        incrminbid(0.30);
+    }
+
+    $.ajax('/ajax_set_publisher_by_subid.php', {
+        type: 'POST',  // http method
+        data: {publisherId: 'all', campaignId: campaignId, actionId: 'switch', value: option},  // data to submit
+        success: function (data, status, xhr) {
+            // ** Done.
+            if (option == 'all') {
+                $("#publishers").empty();
+            }
+        },
+        error: function (jqXhr, textStatus, errorMessage) {
+            console.log('Error' + errorMessage);
+        }
+    });
+
+}
