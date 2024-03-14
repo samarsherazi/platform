@@ -798,17 +798,17 @@ $deviceType = isset($_REQUEST['dv']) ? htmlspecialchars($_REQUEST['dv'], ENT_QUO
 
                                             if ($selected_ad_format == 116) {
                                                 $maxbidToSave = ($maxbid * 1000);
-                                                $categorypostToSave = "116;";
+                                                $categoryToSave = "116;";
                                             } else {
                                                 $maxbidToSave = $maxbid;
-                                                $categorypostToSave = $categorypost;
+                                                $categoryToSave = $categorypost;
                                             }
 
                                             $camp_sql = "INSERT INTO `campaigns` (`username`,`title`,`url`,`country`,`category`,`ad_format`,`browser`,`os`,`origin`,`keyword`,`cpm`,`status`,`allowed`,
                             `domain_targeted`,`adult_content`,`allow_adult`,`start_date`,`end_date`,`delivery_speed`,`frequency_value`,`frequency_interval`,`dayparting`,`devices`,
                             `devicebrand`,`connectiontype`,`mobilecarrier`,`publishertargeting`, `subidtargeting`, `daily_limit` , `daily_budget_limit`,`blacklisting`,
                             `last_budget_applied`,`cloaking`, `previous_status`,`publishertargeting_all`,`campaign_budget`, `user_created`) 
-                            VALUES('$advertiserValue','$title','$url','$countrypost','{$categorypostToSave}','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','{$maxbidToSave}','Pending','2',
+                            VALUES('$advertiserValue','$title','$url','$countrypost','{$categoryToSave}','$selected_ad_format','$browserpost','$opsyspost','$originpost','$keywordpost','{$maxbidToSave}','Pending','2',
                             '','$adult_content','$allow_adult','$start_date','$end_date','$dspeed','$frequency','$frequencyperiod','$dayparting','$dvpost','$devicebrandpost','$connectiontypepost',
                             '$mobilecarrierpost','$publisherstargetingpost','$subidstargetingpost','$daily_limit', '$daily_budget_limit','$blacklisting_value','$time:$budget',
                             '" . $q["auto_cloaker"] . "', 'New','$publishertargeting_all', '$campaign_budget', '$user')";
