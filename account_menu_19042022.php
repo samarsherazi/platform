@@ -128,7 +128,7 @@ a.yesshbdash{
                 <li class="dropdown">
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown">Campaigns <span class="caret"></span></a>
                   <ul class="dropdown-menu" role="menu">
-                  <li><a href="https://platform.yeesshh.com/wizard.php">New campaign</a></li>
+                  <li><a href="https://{$platformYeesshhSubDomain}/wizard.php">New campaign</a></li>
                     <!-- <li><a href="#" id="ncamp">New campaign</a></li> -->
                     <li><a href="account_advertiser_campaigns.php">Campaigns</a></li>
                     <!-- <li><a href="account_advertiser_campaign_pendings.php">Pending campaigns</a></li> -->
@@ -157,7 +157,7 @@ a.yesshbdash{
               <div class="navbar-custom-menu">
                 <ul class="nav navbar-nav">
                   <!-- User Account Menu -->
-                  <li><a href="https://platform.yeesshh.com/dashboard.php" target="_blank" class="yesshbdash">Account overview</a></li>
+                  <li><a href="https://{$platformYeesshhSubDomain}/dashboard.php" target="_blank" class="yesshbdash">Account overview</a></li>
                   <li class="dropdown user user-menu">
                     <!-- Menu Toggle Button -->
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
@@ -181,11 +181,11 @@ a.yesshbdash{
                           <a href="account_profile.php" class="btn btn-default btn-flat">Profile</a>
                           <? /* if($q[username]=='tgves'){ */ ?>
                           <? if($q["usertype"]=='admin'){ ?>
-                          <a href="https://mydsp.yeesshh.com/_admz/" class="btn btn-default btn-flat">Admin</a>
+                          <a href="https://{$myDspYeesshhDomain}/_admz/" class="btn btn-default btn-flat">Admin</a>
                           <? } ?>
                         </div>
                         <div class="pull-right">
-                          <a href="https://platform.yeesshh.com/logout.php" class="btn btn-default btn-flat">Sign out</a>
+                          <a href="https://{$platformYeesshhSubDomain}/logout.php" class="btn btn-default btn-flat">Sign out</a>
                         </div>
                       </li>
                     </ul>
