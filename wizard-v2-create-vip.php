@@ -1,12 +1,19 @@
 <?php
+ob_clean();
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
+
+$q = $user_details; // ** Todo: remove;
+$p = $user_profile; // ** Todo: remove;
+$user = $username;  // ** Todo: remove;
+
+
 // echo "cookie : ".$_COOKIE['PuTlogged'];
 // exit;
 // ini_set('display_errors', 1);
 // ini_set('display_startup_errors', 1);
 // error_reporting(E_ALL);
-ob_clean();
-require_once 'config.php';
-require_once 'function.php';
 file_put_contents('camp_data.txt', json_encode($_POST));
 // if(!(isset($_COOKIE['PuTlogged']))){ header('location: logout.php'); die(); }
 // if($_COOKIE['PuTlogged']==''){ header('location: logout.php'); die(); }
@@ -15,12 +22,6 @@ if (isset($_POST['status_after_approval']) && !empty($_POST['status_after_approv
 } else {
     $statusAfterApproval = NULL;
 }
-if (empty($_COOKIE['PuTlogged'])) {
-    $user = base64_decode($_COOKIE['Plogged']);
-} else {
-    $user = base64_decode($_COOKIE['PuTlogged']);
-}
-$q = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$user' LIMIT 1"));
 // print_r($q);
 function unset_cookie()
 {
@@ -75,6 +76,7 @@ if ($_POST['platformType'] == "yeessh") {
                 $maxbid = 0.01;
             }
             $as = strtoupper($_POST['device_types']);
+            if (!in_array($as, ['MOBILE', 'DESKTOP'])) $as = 'MOBILE';
 
              //Saving the data in campaign_adk table
 
