@@ -2973,7 +2973,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" target="_yeAux"
+                                            <a class="btn btn-info btn-outline" target="mydsp_window_aux"
                                                href="account_advertiser_edit_campaign_targets.php?id=<?php echo $id; ?>">
                                                 Publisher Specialization
                                             </a>
@@ -2981,7 +2981,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" target="_yeAux"
+                                            <a class="btn btn-info btn-outline" target="mydsp_window_aux"
                                                href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">
                                                 Subid Bid Specialization
                                             </a>
@@ -2989,7 +2989,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                     </div>
                                     <div class="col-md-2">
                                         <div>
-                                            <a class="btn btn-info btn-outline" target="_yeAux"
+                                            <a class="btn btn-info btn-outline" target="mydsp_window_aux"
                                                href="account_advertiser_edit_campaign_targets_domain.php?id=<?php echo $id; ?>">
                                                 Domain Bid Specialization
                                             </a>

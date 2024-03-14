@@ -108,94 +108,35 @@ $targetingSetDefault = 50;
                                 <form action="account_advertiser_edit_campaign_targets.php?id=<?=$id;?>" method=post>
                                     <div class="box-body">
                                         <?php 
-                
+
+                // ** Update values
                 if(isset($_POST['dosub'])){
-//                    $pref = $_SERVER['HTTP_REFERER'];
-//                    if(!preg_match("/yeesshh.com\/account_advertiser_edit_campaign_targets.php/i",$pref)){ die(); }
-                    $publishercampaigns = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
-                    $publishercampaigns = ltrim(rtrim($publishercampaigns, "}"), "{");
-                     $quer = "SELECT * FROM publishers where status = 'active' order by id asc";
-                    $publishersResult = mysql_query($quer);
-                    $publishersAll  = array();
-                    while($row = mysql_fetch_array($publishersResult))
+                    $query = "select publisher_id from campaign_publisher_subids where campaign_id = {$id} and publisher_id > 0 and publisher_subid = '*'";
+                    $oPublishersResult = mysql_query($query);
+                    while($row = mysql_fetch_array($oPublishersResult))
                     {
-                        $publishersAll[] = $row['id'];
+                        $publishersAll[] = $row['publisher_id'];
+
+                        // ** Restore default values
+                        $query = "update campaign_publisher_subids set bid_adjustment = 100, date_updated = now() where campaign_id = {$id} and publisher_id = {$row['publisher_id']} and publisher_subid = '*' and bid_adjustment != 100 ";
+                        mysql_query($query);
                     }
 
-                    $bidExceedError = false;
-                    $eachPublisher = explode(",", $publishercampaigns);
-                    foreach ($eachPublisher as $key => $value){
-                        $value = explode(":", $value);
-//                        if($value[1] == '100'){
-//                            $bidExceedError = true;
-//                        }
-                    }
+                    $sSelectedPublishers = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
+                    $sSelectedPublishers = ltrim(rtrim($sSelectedPublishers, "}"), "{");
+                    $arSelectedPublishers = explode(',', $sSelectedPublishers);
 
+                    foreach ($arSelectedPublishers as $eachPubCampaign) {
+                        $eachPublisher = explode(":", $eachPubCampaign);
+                        $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);
+                        $eachPublisher[1] =  str_replace('&quot;', '', $eachPublisher[1]);
+                        $bid_adjustment = $subidtargetingpost == '0' ? 0 : (int)$eachPublisher[1];
 
-    				if($publishercampaigns==""){
-                        echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Campaigns need to target at least one publisher.</p></div>';
-                    }else{
-                        $publishercampaigns = explode(",", $publishercampaigns); 
-                        $pub_camp_sql = "";
-                        $time = time();
-                        if($bidExceedError == true){      
-                            echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-warning"></i> Warning!</h4><p>Bid adjustment Value must not be equal to 100</p></div>';
-                        }else{
-
-                        
-                        //first we delete all the previous mappings
-                        $camp_sql = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND `publisher_subid`='*' AND bid_adjustment != '100' AND bid_adjustment != '0' ";
-                        mysql_query($camp_sql);
-
-                        /*
-                        //now we update the targting type
-                        $pt = htmlspecialchars($_REQUEST['pt'],ENT_QUOTES);
-                        if($pt=='selected'){$publisherstargetingpost='1';} 
-                        if($pt=='selectedexec'){$publisherstargetingpost='0';} 
-                        */
-                       
-                        // echo $_REQUEST['publishersubidcampaigns'];
-                        //now we remap
-                        foreach ($publishercampaigns as $eachPubCampaign) {
-
-                            $eachPublisher = explode(":", $eachPubCampaign); 
-                            $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);
-                            $eachPublisher[1] =  str_replace('&quot;', '', $eachPublisher[1]);                          
-                            $bid_adjustment = $subidtargetingpost == '0' ? 0 : (int)$eachPublisher[1];
-
-                            if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
-                                $pub_camp_sql = "replace into campaign_publisher_subids (campaign_id, publisher_id, bid_adjustment,publisher_subid, date_created, date_updated) values ($id, ".$eachPublisher[0].", ".$bid_adjustment.",'*', now(), now());";
-                                mysql_query($pub_camp_sql);
-                            }
+                        if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
+                            $query = "update campaign_publisher_subids set bid_adjustment = {$bid_adjustment}, date_updated = now() where campaign_id = {$id} and publisher_id = {$eachPublisher[0]} and publisher_subid = '*' and bid_adjustment = 100 ";
+                            mysql_query($query);
                         }
-
-                        // $subidQueryTon = "SELECT * FROM `campaign_publisher` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND  `bid_adjustment` = '100'";
-
-                        // $subidQueryTonResult = mysql_fetch_assoc(mysql_query($subidQueryTon));  
-
-
-                        mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`bid_adjustment`,`publisher_subid`, date_created, date_updated) VALUES('$id','*','0','*', now(), now())");
-
-                        // if(!$subidQueryTonResult){
-                        //     //mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$id','*','100')"); 
-                        // }else{
-                        //     mysql_query("INSERT INTO `campaign_publisher` (`campaign_id`,`publisher_id`,`bid_adjustment`) VALUES('$id','*','0')"); 
-                        // }  
-
-                        
-
-
-                       //$camp_sql = "UPDATE `campaigns` SET `publishertargeting`='$publisherstargetingpost' WHERE `id`='$id'";
-                       //mysql_query($camp_sql);
-
-
-                        mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign targeting','Your campaign targetings have been successfully modified.','success','$time','1')");
-
-                        echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
-
                     }
-                    }
-    				
                 }
 
 

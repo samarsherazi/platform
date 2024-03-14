@@ -193,7 +193,7 @@ $(document).ready(function() {
                 attributes: {
                     style: "text-align:right;"
                 },
-                editor: categoryDropDownEditor
+                editor: PublisherDropDownEditor
             },
             { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
             { field: "BidAdjustment",
@@ -264,9 +264,8 @@ function isEmpty(obj) {
 
 
 
-function categoryDropDownEditor(container, options) {
+function PublisherDropDownEditor(container, options) {
 
-    // alert("https://mydsp.yeesshh.com/services/campaign_publishers.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>");
     $('<input required name="' + options.field + '"/>')
         .appendTo(container)
         .kendoDropDownList({
@@ -277,7 +276,7 @@ function categoryDropDownEditor(container, options) {
                 type: "jsonp",
                 transport: {
                     read:  {
-                        url: "/services/campaign_publishers.php?type=category_publisher&cat=" + category + "&cid=" + campaignId  + "&bid=" + campaignBid + '&option=1',
+                        url: "/services/campaign_publishers.php?type=publisher_whitelisted&cid=" + campaignId + "&option=1",
                         dataType: "jsonp"
                     }
                 }
