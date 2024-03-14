@@ -1,3 +1,7 @@
+<?php
+$acumtimp = time();
+mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
+?>
 <!-- Start of HubSpot Embed Code -->
 <script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/4458590.js"></script>
 <!-- End of HubSpot Embed Code -->
@@ -17,10 +21,6 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/89472561" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<?
-$acumtimp = time();
-mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
-?>
 <style type="text/css">
     .custom-background-color {
         background: -webkit-linear-gradient(110deg, #ffffff 80%, <?php echo $appBackgroundColor; ?> 20%);
@@ -128,7 +128,7 @@ a.yesshbdash{
                 <li class="dropdown">
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown">Campaigns <span class="caret"></span></a>
                   <ul class="dropdown-menu" role="menu">
-                  <li><a href="https://{$platformYeesshhSubDomain}/wizard.php">New campaign</a></li>
+                  <li><a href="https://<?=$platformYeesshhSubDomain?>/wizard.php">New campaign</a></li>
                     <!-- <li><a href="#" id="ncamp">New campaign</a></li> -->
                     <li><a href="account_advertiser_campaigns.php">Campaigns</a></li>
                     <!-- <li><a href="account_advertiser_campaign_pendings.php">Pending campaigns</a></li> -->
@@ -157,7 +157,7 @@ a.yesshbdash{
               <div class="navbar-custom-menu">
                 <ul class="nav navbar-nav">
                   <!-- User Account Menu -->
-                  <li><a href="https://{$platformYeesshhSubDomain}/dashboard.php" target="_blank" class="yesshbdash">Account overview</a></li>
+                  <li><a href="https://<?=$platformYeesshhSubDomain?>/dashboard.php" target="_blank" class="yesshbdash">Account overview</a></li>
                   <li class="dropdown user user-menu">
                     <!-- Menu Toggle Button -->
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
@@ -179,13 +179,12 @@ a.yesshbdash{
                       <li class="user-footer">
                         <div class="pull-left">
                           <a href="account_profile.php" class="btn btn-default btn-flat">Profile</a>
-                          <? /* if($q[username]=='tgves'){ */ ?>
-                          <? if($q["usertype"]=='admin'){ ?>
-                          <a href="https://{$myDspYeesshhDomain}/_admz/" class="btn btn-default btn-flat">Admin</a>
+                          <?php if($q["usertype"]=='admin'){ ?>
+                          <a href="https://<?=$myDspYeesshhDomain?>/_admz/" class="btn btn-default btn-flat">Admin</a>
                           <? } ?>
                         </div>
                         <div class="pull-right">
-                          <a href="https://{$platformYeesshhSubDomain}/logout.php" class="btn btn-default btn-flat">Sign out</a>
+                          <a href="https://<?=$platformYeesshhSubDomain?>/logout.php" class="btn btn-default btn-flat">Sign out</a>
                         </div>
                       </li>
                     </ul>

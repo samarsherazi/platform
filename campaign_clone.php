@@ -7,7 +7,7 @@ $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
-$source = isset($_GET['platform']) ? $_GET['platform'] : 'myDsp';
+$source = isset($_GET['source']) ? $_GET['source'] : '';
 if ($source == 'admin') {
     if($user_details['usertype']!='admin'){ header('location: /logout.php'); die(); }
     if($user_details['ip']!=$_SERVER['REMOTE_ADDR']) { header('location: /logout.php'); die(); }
@@ -33,5 +33,5 @@ if ($status !== 'Success') die('Error');
 $newCampaignId = isset($arResponse['data']['id']) ? $arResponse['data']['id'] : false;
 if (!$newCampaignId) die('Error 2');
 
-if ($source == 'admin') header('location: /_admz/account_advertiser_edit_campaign.php?id=' . $newCampaignId);
+if ($source == 'admin') header('location: /_admz/account_advertiser_edit_campaign.php?id=' . $newCampaignId . '&cloned=true');
 else header('location: /account_advertiser_edit_campaign.php?id=' . $newCampaignId);
