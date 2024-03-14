@@ -1361,35 +1361,6 @@ $activecamp = ($explodeurl[1]);
 
     $(document).ajaxStop(function () {
         $(".deascuns").parent().hide();
-
-        $(".b10").click(function (e) {
-
-            // vle = $(this).attr('valid');
-            vle = $(this).find("input[type=hidden]").val();
-
-            $("#loader").html('<div align=center><img style="margin:50px;" src=images/loading2.gif></div>');
-            e.preventDefault();
-
-
-            var actionurl = "clone_campaign.php";
-            $.ajax({
-                url: actionurl,
-                type: 'post',
-                data: {
-                    id: vle
-                },
-                success: function (data) {
-                    $("#loader").html(data);
-                    window.location.replace(data);
-
-                },
-                error: function () {
-                    $("#loader").html('<div class="alert alert-danger" align=left><i class="clip-warning"></i> &nbsp; There was an error fetching your reports.</div>');
-                }
-            });
-
-        });
-
     });
 
     $(document).ready( function () {

@@ -389,7 +389,7 @@ $columns = array(
 
         return '<div class="actiontblbtns">
                         <a class="btn btn-sm btn-default js-btn-tooltip editbtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Edit" href="account_advertiser_edit_campaign.php?id=' . $row["id"] . '"><i class="fa fa-pencil fa-fw"></i></a>
-                        <a  class="btn btn-sm btn-default b10 js-btn-tooltip copybtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Clone"  href="#"><input type="hidden" value="' . $row["id"] . '" />  <i class="fa fa-copy fa-fw"></i></a>
+                        <a  class="btn btn-sm btn-default b10 js-btn-tooltip copybtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Clone"  href="/campaign_clone.php?id=' . $row["id"] . '&platform=myDsp&source=admin"><input type="hidden" value="' . $row["id"] . '" />  <i class="fa fa-copy fa-fw"></i></a>
                         <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="right" data-custom-class="tooltip-primary" title="Shows who and when the campaign was edited" href="/_admz/campaigns_logs.php?cid=' . $row["id"] . '"><i class="fa fa-bullseye fa-fw"></i></a>
 
                         <a class="btn btn-sm btn-default js-btn-tooltip deletebtn" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary" title="Delete" href="/action_campaign_delete.php?id=' . $row["id"] . '"><i style="color:#f14444;" class="fa fa-times fa-fw"></i></a>
