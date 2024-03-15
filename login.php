@@ -190,10 +190,10 @@ if(isset($_POST['dosub'])){
 				// /var_dump($result);
 			if(mysql_num_rows($result4)>$exceptionAttempts){
 				//check country of attempt
-				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}'"));
+				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}' AND `user_id` ='{$userDetails["id"]}' "));
 				
 				//check system of attempt
-				$dataSystem = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `system_used`='{$systemUsed}'"));
+				$dataSystem = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `system_used`='{$systemUsed}' AND `user_id` ='{$userDetails["id"]}'"));
 				
 				if(intval($dataCountry["count(*)"]) == 1){
 					$systemFlag = true;
