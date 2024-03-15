@@ -5,7 +5,7 @@ $cookieSecretKey = '2v1XpALOJ3EiUa3RCI9ubDtCEZspwnzr';
 
 $yeesshhDomain = 'staging.www.yeesshh.com';
 $platformYeesshhSubDomain = 'staging.platform.yeesshh.com';
-$myDspYeesshhDomain = 'staging.mydsp.yeesshh.com';
+$myDspYeesshhDomain = 'staging.platform.yeesshh.com';
 $yeesshhDomainOnly = 'yeesshh.com';
 $popEyeAdsDomainOnly = 'popeyeads.net';
 
@@ -24,3 +24,5 @@ $dbName = $sql_details['db'];
 
 $appAdminBackgroundColor = '#00aa00';
 $appBackgroundColor = '#00aa00';
+
+defined('__YEESSHH_API_V2_DOMAIN') or define('__YEESSHH_API_V2_DOMAIN', 'staging.services.yeesshh.com');

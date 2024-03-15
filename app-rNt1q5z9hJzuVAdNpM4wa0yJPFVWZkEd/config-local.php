@@ -24,3 +24,5 @@ $dbName = $sql_details['db'];
 
 $appAdminBackgroundColor = '#00FF00';
 $appBackgroundColor = '#00FF00';
+
+defined('__YEESSHH_API_V2_DOMAIN') or define('__YEESSHH_API_V2_DOMAIN', 'api-v2.yeesshh.int');
