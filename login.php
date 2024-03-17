@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/function.php';
-if(isset($_COOKIE['PuTlogged'])){ header('location: /dashboard.php'); die(); }
+if(isset($_COOKIE['platsPlogged'])){ header('location: /dashboard.php'); die(); }
 
 if(isset($_POST['dosub'])){
     // Unset all session variables and destroy the session

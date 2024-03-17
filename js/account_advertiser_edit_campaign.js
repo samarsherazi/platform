@@ -118,7 +118,7 @@
 
             $.ajax('/ajax_set_publisher_by_subid.php', {
                 type: 'POST',  // http method
-                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'add', value: value},  // data to submit
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'add', blackOrWhiteSelected: value, uniqueId: uniqueId},  // data to submit
                 success: function (data, status, xhr) {
                     // ** Done.
                 },
@@ -142,7 +142,7 @@
 
             $.ajax('/ajax_set_publisher_by_subid.php', {
                 type: 'POST',  // http method
-                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', value: 0},  // data to submit
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', blackOrWhiteSelected: 'undefined', uniqueId: uniqueId},  // data to submit
                 success: function (data, status, xhr) {
                     // ** Done.
                     var oData = $.parseJSON(data);
@@ -180,11 +180,26 @@ function setPubliserBaW(option) {
 
     $.ajax('/ajax_set_publisher_by_subid.php', {
         type: 'POST',  // http method
-        data: {publisherId: 'all', campaignId: campaignId, actionId: 'switch', value: option},  // data to submit
+        data: {publisherId: 'all', campaignId: campaignId, actionId: 'switch', blackOrWhiteSelected: option, uniqueId: uniqueId},  // data to submit
+        dataType: 'json',
         success: function (data, status, xhr) {
             // ** Done.
             if (option == 'all') {
-                $("#publishers").empty();
+                $('#publishers').val(null).trigger('change');
+            } else {
+                $('#publishers').val(null).trigger('change');
+                var publisherList = $('#publishers').find("option");
+                $('#publishers').empty();
+                $.each( publisherList, function (indexPublisher, oItemPublisher) {
+                    var selectedItem = false;
+                    $.each( data.items, function( index, oItem ) {
+                        if (selectedItem) return;
+                        if ( oItem.id == $(oItemPublisher).html() ) selectedItem = true;
+                    });
+
+                    var option = new Option($(oItemPublisher).html(), $(oItemPublisher).html(), false, selectedItem);
+                    $("#publishers").append(option);
+                });
             }
         },
         error: function (jqXhr, textStatus, errorMessage) {

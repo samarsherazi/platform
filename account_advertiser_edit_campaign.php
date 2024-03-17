@@ -1,5 +1,6 @@
 <?
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
 require_once __DIR__ . '/os-and-browsers.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 require_once __DIR__ . '/functions/account_advertiser_edit_campaign.php';
@@ -186,6 +187,9 @@ $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     $available_sub_categories[(int)$row['sub_category_id']] = $row;
 }
+
+$uniqueId = myUniqId();
+
 ?><!DOCTYPE html>
 <html>
 <head>
@@ -436,6 +440,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     </script>
     <script>
         window.yeesshhOSBrowsers = JSON.parse('<?php echo json_encode($yeesshhOSBrowsers); ?>');
+        var uniqueId = '<?php echo $uniqueId; ?>';
     </script>
 </head>
 <!-- ADD THE CLASS layout-top-nav TO REMOVE THE SIDEBAR. -->
