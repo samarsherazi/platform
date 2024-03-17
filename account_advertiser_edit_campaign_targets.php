@@ -344,7 +344,6 @@ $targetingSetDefault = 50;
     <script>
         var campaignCPM = <?php echo$campaign[cpm]?>;
         var campaignId = <?php echo $campaign[id]?>;
-        var campaignBid = <?php echo$campaign[cpm]?>;
         //prefilling array containging all current selected publisher_campaigns
         var selectedPublisherCampaigns = {
             <?php echo $strArray?>

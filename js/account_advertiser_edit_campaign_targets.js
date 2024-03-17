@@ -3,7 +3,6 @@ function lscript(url) {
 }
 
 function onClick(e) {
-
     var grid = $("#publishers_view").data("kendoGrid");
     var row = $(e.target).closest("tr");
     var dataItem = grid.dataItem(row);
@@ -22,7 +21,6 @@ function onClick(e) {
             //this id is not in the array so we proceed to add it
             selectedPublisherCampaigns[objectID] = dataItem.BidAdjustment;
             console.log("444");
-
         }
     }
 
@@ -112,7 +110,7 @@ $(document).ready(function() {
             pageSize: 30,
             transport: {
                 read:  {
-                    url: "/services/campaign_publishers.php?type=campaign_publisher&cid=" + campaignId + "&bid=" + campaignBid,
+                    url: "/services/campaign_publishers.php?type=campaign_publisher&cid=" + campaignId + "&bid=" + campaignCPM + "&option=4",
                     dataType: "jsonp"
                 }
             },
@@ -158,7 +156,6 @@ $(document).ready(function() {
 
             var grid = this;
             var rows = grid.items();
-
             $(rows).each(function(e) {
                 var row = this;
                 var dataItem = grid.dataItem(row);
@@ -195,7 +192,7 @@ $(document).ready(function() {
                 },
                 editor: PublisherDropDownEditor
             },
-            { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{style:"text-align:center;"}},
+            { field: "Enabled", headerTemplate:'<b>Enabled</b>', selectable: true, width: "50px",attributes:{class:"checkbox2", style:"text-align:center;"}},
             { field: "BidAdjustment",
                 headerTemplate:'<center>Bid Adjustment</center>',
                 template: '#=kendo.format("{0:p0}", BidAdjustment / 100)#',
@@ -220,7 +217,6 @@ $(document).ready(function() {
             },
             { field: "CalculatedBid",
                 editor: function(cont, options) {
-
                     $("<span>" + options.model.CalculatedBid + "</span>").appendTo(cont);
                 }, headerTemplate:'<center>Calculated Bid</center>',template: '#=kendo.format("{0:c2}", CalculatedBid )#',attributes:{style:"text-align:right;"}}],
         /**/
@@ -244,6 +240,13 @@ $(document).ready(function() {
     var grid = $("#publishers_view").data("kendoGrid");
     grid.tbody.on("click", ".k-checkbox", onClick);
     document.getElementById('publishercampaigns').value = selectedPublisherCampaigns;
+
+    // ** By default, all selected.
+    setTimeout( function() {
+        $('.checkbox2 > input').each( function () {
+            $(this).trigger('click');
+        });
+    }, 100)
 });
 
 
@@ -251,7 +254,6 @@ function isEditable(e) {
     var dataSource = $("#publishers_view").data("kendoGrid").dataSource;
     // If the id(ProductID) is null, then it is editable.
     return isEmpty(e.PublisherID);
-
 }
 
 function isEmpty(obj) {

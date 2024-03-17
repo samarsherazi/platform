@@ -33,10 +33,10 @@ if($type == 'publisher_whitelisted' && $option == 1) {
         $result = mysql_query($pubs_sql);
     } else {
         $pubs_sql = "select publisher_id
-                        from campaign_publisher_subid
+                        from campaign_publisher_subids
                         where campaign_id = {$campaignId}
                             and publisher_id != '*'
-                            and bid_adjustment > 0
+                            and bid_adjustment = 100
                         group by publisher_id ";
         $result = mysql_query($pubs_sql);
     }
