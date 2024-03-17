@@ -200,7 +200,7 @@ if(isset($_POST['dosub'])){
 					echo 'country is suspicious';
 				}
 
-				if(intval($dataSystem["count(*)"] == 1 ) ){
+				if(intval($dataSystem["count(*)"] == 1 && isset($systemUsed)) ){
 					$countryFlag = true;
 					echo 'system is  suspicious';
 				}
