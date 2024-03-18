@@ -2983,7 +2983,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-2" <?php if ($campaign['ad_format'] == 116) { ?>style="display:none;"<?php } ?>>
                                         <div>
                                             <a class="btn btn-info btn-outline"
                                                href="account_advertiser_edit_campaign_targets_domain.php?id=<?php echo $id; ?>">
