@@ -2812,37 +2812,39 @@ $uniqueId = myUniqId();
                                         <label>Subid :</label>
                                     </div>
                                     <div class="col-md-8">
-                                        <div class="radio radio-inline" style="width:35%">
+                                        <div class="radio radio-inline" style="width:32%">
                                             <input id=stall type="radio" name="st" value="all"
                                                    style="float:left;" <? if ((!$subidQueryWhiteResult && !$subidQueryBlackResult) || $_REQUEST['st'] == 'all') {
                                                 echo 'checked';
                                             } ?> autocomplete=off
                                                    onchange="document.getElementById('sts').style.display='none';"/>
-                                            <label for=stall style="font-weight:400; margin-right:10px;">
+                                            <label for=stall style="font-weight:400;">
                                                 All publishers subid's
                                             </label>
                                         </div>
-                                        <div class="radio radio-inline radio-success" style="width:60%;">
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=stselected type="radio" name="st" value="selected"
                                                    style="float:left;" <? if ($subidQueryWhiteResult || $_REQUEST['st'] == 'selected') {
                                                 echo 'checked';
                                             } ?> autocomplete=off
                                                    onchange="document.getElementById('sts').style.display='';"/>
-                                            <label for=stselected style="font-weight:400;margin-left:10px;"
+                                            <label for=stselected style="font-weight:400;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/ ?> >
                                                 Whitelist publishers subid's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                             </label>
+                                        </div>
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=stselectedexc type="radio" name="st" value="selectedexec"
                                                    style="float:left;" <? if ($subidQueryBlackResult || ($_REQUEST['st'] == 'selectedexec')) {
                                                 echo 'checked';
                                             } ?> autocomplete=off
                                                    onchange="document.getElementById('sts').style.display='';"/>
-                                            <label for=stselectedexc style="font-weight:400;margin-left:10px;"
+                                            <label for=stselectedexc style="font-weight:400;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD" */ ?> >
                                                 Blacklist publishers subid's
                                             </label>
                                             <i class="fa fa-info-circle fa-fw"
-                                               style="line-height:16px;margin-top: 12px;" data-toggle="tooltip" title="Format: publisherid.subid Enter one entry per line: 
+                                               style="line-height:16px;float:right;" data-toggle="tooltip" title="Format: publisherid.subid Enter one entry per line:
                                                     1011.test "></i>
                                         </div>
                                         <?php
@@ -2871,7 +2873,7 @@ $uniqueId = myUniqId();
                                         <label>Domain targeting :</label>
                                     </div>
                                     <div class="col-md-8">
-                                        <div class="radio radio-inline" style="width:35%">
+                                        <div class="radio radio-inline" style="width:32%">
                                             <input id=dtall type="radio" name="dt" value="all"
                                                    style="float:left;" <?php if ($domainQueryAllResult && !$domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryOtherResult) {
                                                 echo 'checked';
@@ -2881,27 +2883,29 @@ $uniqueId = myUniqId();
                                                 All Domain's
                                             </label>
                                         </div>
-                                        <div class="radio radio-inline radio-success" style="width:60%;">
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=dtselected type="radio" name="dt" value="selected"
                                                    style="float:left;" <?php if (!$domainQueryAllResult && $domainQueryWhiteResult && !$domainQueryBlackResult || $domainQueryWhiteResult && !$domainQueryBlackResult) {
                                                 echo 'checked';
                                             } ?> autocomplete=off
                                                    onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselected style="font-weight:400;margin-left:10px;"
+                                            <label for=dtselected style="font-weight:400;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/ ?> >
                                                 Whitelist Domain's &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                             </label>
+                                        </div>
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=dtselectedexc type="radio" name="dt" value="selectedexec"
                                                    style="float:left;" <?php if (($domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult) || (!$domainQueryAllResult && !$domainQueryWhiteResult && $domainQueryBlackResult)) {
                                                 echo 'checked';
                                             } ?> autocomplete=off
                                                    onchange="document.getElementById('dts').style.display='';"/>
-                                            <label for=dtselectedexc style="font-weight:400;margin-left:10px;"
+                                            <label for=dtselectedexc style="font-weight:400;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD" */ ?> >
                                                 Blacklist Domain's
                                             </label>
                                             <i class="fa fa-info-circle fa-fw"
-                                               style="line-height:16px;margin-top: 12px;" data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com
+                                               style="line-height:16px;float:right;" data-toggle="tooltip" title="Format: yeesshh.com or www.yeesshh.com Enter one entry per line: yeesshh.com
                                             www.yeesshh.com."></i>
                                         </div>
                                         <?php
