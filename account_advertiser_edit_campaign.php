@@ -960,33 +960,33 @@ $uniqueId = myUniqId();
                                         $subiddd = explode("\n", $_REQUEST['publisher_subid']);
                                         $subiddd = array_filter($subiddd, 'trim');
                                         $pt1 = htmlspecialchars($_REQUEST['pt'], ENT_QUOTES);
-                                        if ($pt1 == 'selected' && $st == 'selectedexec') {
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (!in_array($pubidsnew, $publishersIdscheck)) {
-                                                    $allSubIDsAreAlreadyBlacklistedError = true;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        if ($pt1 == 'selectedexec' && $st == 'selected') {
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (in_array($pubidsnew, $publishersIdscheck)) {
-                                                    $allSubIDsAreAlreadyWhitelistedError = true;
-                                                    break;
-                                                }
-                                            }
-                                        }
-                                        if ($pt1 == 'selectedexec' && $st == 'selectedexec') {
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (in_array($pubidsnew, $publishersIdscheck)) {
-                                                    $parentBlacklistedChildBlacklistError = true;
-                                                    break;
-                                                }
-                                            }
-                                        }
+//                                        if ($pt1 == 'selected' && $st == 'selectedexec') {
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (!in_array($pubidsnew, $publishersIdscheck)) {
+//                                                    $allSubIDsAreAlreadyBlacklistedError = true;
+//                                                    break;
+//                                                }
+//                                            }
+//                                        }
+//                                        if ($pt1 == 'selectedexec' && $st == 'selected') {
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (in_array($pubidsnew, $publishersIdscheck)) {
+//                                                    $allSubIDsAreAlreadyWhitelistedError = true;
+//                                                    break;
+//                                                }
+//                                            }
+//                                        }
+//                                        if ($pt1 == 'selectedexec' && $st == 'selectedexec') {
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (in_array($pubidsnew, $publishersIdscheck)) {
+//                                                    $parentBlacklistedChildBlacklistError = true;
+//                                                    break;
+//                                                }
+//                                            }
+//                                        }
 //                                        if ($pt1 == 'selected' && $st == 'selected') {
 //                                            foreach ($subiddd as $subb) {
 //                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));

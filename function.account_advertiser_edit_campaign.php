@@ -51,7 +51,7 @@ function calculateSubidList($campaignId) {
         $arSubidFromEdit[$publisherId][$subid] = [
             'publisher_id' => $publisherId,
             'subid' => $subid,
-            'bid_adjustment' => $bidAdjustment,
+            'bid_adjustment' => $bidAdjustmentFromEdit,
             'edit' => 1,
         ];
         $arSubidResponseList[$publisherId.'.'.$subid] = $publisherId.'.'.$subid;
