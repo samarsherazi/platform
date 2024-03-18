@@ -556,7 +556,12 @@ if( ($subidQueryBlackResult)){
         })
         //prefilling array containging all current selected publisher_campaigns
         var selectedPublisherSubidCampaigns = {<?php echo $strArray?>};
+        <?php if ( $campaign['ad_format'] == 116 ) { ?>
+        var campaignCPM = <?php echo ($campaign[cpm] / 1000) ?>;
+        <?php } else {  ?>
         var campaignCPM = <?php echo$campaign[cpm]?>;
+        <?php } ?>
+
 
         $(document).ready(function () {
             $("#publishers_view").kendoGrid({
@@ -564,7 +569,7 @@ if( ($subidQueryBlackResult)){
                     pageSize: 30,
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo $campaign[cpm]?>",
                             dataType: "jsonp"
                         }
                     },

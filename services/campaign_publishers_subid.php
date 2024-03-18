@@ -12,16 +12,26 @@ $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
-$id=(int)$_REQUEST['cid'];
+$campaignId = $id=(int)$_REQUEST['cid'];
 $bid=number_format($_REQUEST['bid'], 2);
 if($id<'1'){ die(); }
 if($bid<'0'){ die(); }
 
 $strJSON = "";
 
+$isAdminUser = ($user_details['usertype'] == 'admin');
+if (!$isAdminUser) $extra_condition = " AND `username`='$username' ";
+
+$query = "SELECT * FROM `campaigns` WHERE `id`='{$campaignId}' {$extra_condition} ";
+$arCampaign = mysql_fetch_assoc(mysql_query($query));
+if (!$arCampaign) throw new Exception('Bad request', 400);
+
+
 $pubs_sql = "SELECT * from campaign_publisher_subids where campaign_id = {$id} AND publisher_subid != '*' AND  publisher_id != '*' AND bid_adjustment != '0' AND bid_adjustment != '100'";
 $result = mysql_query($pubs_sql);
 
+$bid = $arCampaign['cpm'];
+if ($arCampaign['ad_format'] == 116) $bid /= 1000;
 while ($row = mysql_fetch_assoc($result)) {
 	$BidAdjustment = $row[bid_adjustment];
 	$CalculatedBid = ($bid * $BidAdjustment)/100;

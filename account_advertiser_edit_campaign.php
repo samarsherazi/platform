@@ -2951,7 +2951,7 @@ $uniqueId = myUniqId();
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="col-md-2" style="display: none;">
+                                    <div class="col-md-2">
                                         <div>
                                             <a class="btn btn-info btn-outline" target="mydsp_window_aux"
                                                href="account_advertiser_edit_campaign_targets_subid.php?id=<?php echo $id; ?>">

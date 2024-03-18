@@ -342,7 +342,11 @@ $targetingSetDefault = 50;
     $("select").select2();
     </script>
     <script>
+        <?php if ( $campaign['ad_format'] == 116 ) { ?>
+        var campaignCPM = <?php echo ($campaign[cpm] / 1000) ?>;
+        <?php } else {  ?>
         var campaignCPM = <?php echo$campaign[cpm]?>;
+        <?php } ?>
         var campaignId = <?php echo $campaign[id]?>;
         //prefilling array containging all current selected publisher_campaigns
         var selectedPublisherCampaigns = {
