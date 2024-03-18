@@ -5,7 +5,7 @@ $cookieSecretKey = '2v1XpALOJ3EiUa3RCI9ubDtCEZspwnzr';
 
 $yeesshhDomain = 'staging.www.yeesshh.com';
 $platformYeesshhSubDomain = 'staging.platform.yeesshh.com';
-$myDspYeesshhDomain = 'staging.platform.yeesshh.com';
+$myDspYeesshhDomain = 'staging.mydsp.yeesshh.com';
 $yeesshhDomainOnly = 'yeesshh.com';
 $popEyeAdsDomainOnly = 'popeyeads.net';
 

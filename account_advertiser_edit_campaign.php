@@ -1,6 +1,7 @@
 <?
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/function.account_advertiser_edit_campaign.php';
 require_once __DIR__ . '/os-and-browsers.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 require_once __DIR__ . '/functions/account_advertiser_edit_campaign.php';
@@ -857,19 +858,19 @@ $uniqueId = myUniqId();
                                     $subiddd = explode("\n", $_REQUEST['publisher_subid']);
                                     $subiddd = array_filter($subiddd, 'trim');
                                     $uniqueSubidArray = [];
-                                    $duplicateArrayCheck = false;
-                                    foreach ($subiddd as $a) {
-                                        $newId = strtolower(str_replace(" ", "", $a));
-                                        $newId = str_replace(" ", "", $a);
-                                        $newId = trim($newId);
-                                        $uniqueSubidArray[] = $newId;
-                                    }
-                                    $checkArray = array_unique($uniqueSubidArray);
-                                    if (count($checkArray) != count($uniqueSubidArray)) {
-                                        $duplicateArrayCheck = true;
-                                    } else {
-                                        $subiddd = $uniqueSubidArray;
-                                    }
+//                                    $duplicateArrayCheck = false;
+//                                    foreach ($subiddd as $a) {
+//                                        $newId = strtolower(str_replace(" ", "", $a));
+//                                        $newId = str_replace(" ", "", $a);
+//                                        $newId = trim($newId);
+//                                        $uniqueSubidArray[] = $newId;
+//                                    }
+//                                    $checkArray = array_unique($uniqueSubidArray);
+//                                    if (count($checkArray) != count($uniqueSubidArray)) {
+//                                        $duplicateArrayCheck = true;
+//                                    } else {
+//                                        $subiddd = $uniqueSubidArray;
+//                                    }
                                     if ($subid != 'all') {
                                         foreach ($subiddd as $subidcheck) {
                                             $subidnegative_positive = explode(' ', $subidcheck);
@@ -986,15 +987,15 @@ $uniqueId = myUniqId();
                                                 }
                                             }
                                         }
-                                        if ($pt1 == 'selected' && $st == 'selected') {
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (in_array($pubidsnew, $publishersIdscheck)) {
-                                                    $parentWhitelistedChildWhitelistError = true;
-                                                    break;
-                                                }
-                                            }
-                                        }
+//                                        if ($pt1 == 'selected' && $st == 'selected') {
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (in_array($pubidsnew, $publishersIdscheck)) {
+//                                                    $parentWhitelistedChildWhitelistError = true;
+//                                                    break;
+//                                                }
+//                                            }
+//                                        }
                                     }
                                     //------------------ Coupon Category -------------------------------
                                     $isCoupon = false;
@@ -1370,12 +1371,11 @@ $uniqueId = myUniqId();
                                     </div>';
                                             die();
                                         }
-                                        $subiddd = explode("\n", $_REQUEST['publisher_subid']);
-                                        $subiddd = array_filter($subiddd, 'trim');
 
-
-
-
+                                        $arDataResponseFunc = calculateSubidList($campaignId);
+                                        foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
+                                        $sSubidResponseList = implode("\n", $arSubidResponseList);
+//                                        $_REQUEST['publisher_subid'] = $sSubidResponseList;
 
                                         /*  print_r($subiddd);exit;
                               //echo $subid;*/
@@ -2854,17 +2854,14 @@ $uniqueId = myUniqId();
                                         }
                                         // $textAresSubids
                                         $textAresSubidsFinala = trim($textAresSubids);
+
+                                        if (isset($sSubidResponseList)) $textAresSubidsFinala = $sSubidResponseList;
+                                        else if (isset($_REQUEST['publisher_subid'])) $textAresSubidsFinala = $_REQUEST['publisher_subid'];
                                         ?>
                                         <textarea id="sts" name="publisher_subid"
                                                   style="width:100%; display: <?php echo $dis; ?>;"
                                                   data-toggle="tooltip"
-                                                  title="Format: publisherid.subid"><?php if (isset($_REQUEST['publisher_subid'])) {
-                                                echo $_REQUEST['publisher_subid'];
-                                            } else {
-                                                echo
-                                                $textAresSubidsFinala;
-                                            }
-                                            ?></textarea>
+                                                  title="Format: publisherid.subid"><?php echo $textAresSubidsFinala; ?></textarea>
                                     </div>
                                 </div>
                                 <!--  DOMAIN TARGETING CODE STARTS HERE  -->
