@@ -1,12 +1,13 @@
 <?
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.account_advertiser_edit_campaign_targets_subid.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
-$id=(int)$_REQUEST['id'];
+$campaingId = $id=(int)$_REQUEST['id'];
 if($id<'1'){ die(); }
 
 $extra_condition = "";
@@ -203,7 +204,12 @@ if( ($subidQueryBlackResult)){
                         <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
                         }else{
-                        $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
+                            $arDataResponseFunc = calculateSubidList($campaignId);$arDataResponseFunc = calculateSubidList($campaignId);
+                            foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
+                            $sSubidResponseList = implode("\n", $arSubidResponseList);
+
+/*
+                        $publishersubidcampaigns = explode(",", $publishersubidcampaigns);
                         $pub_camp_sql = "";
                         $time = time();
 
@@ -254,7 +260,7 @@ if( ($subidQueryBlackResult)){
                         mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign targeting','Your campaign targetings have been successfully modified.','success','$time','1')");
 
                         echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
-
+*/
                     }
                     }
                 }
