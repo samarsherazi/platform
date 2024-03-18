@@ -208,3 +208,39 @@ function setPubliserBaW(option) {
     });
 
 }
+
+function onSubmitForm() {
+    var error = false;
+
+    var oAlert = $('div.container > div.alert.alert-container');
+    var oAlertMessage = oAlert.find('p.alert-message');
+    var oAlertTitleWarning = oAlert.find('alert-title-warning');
+    var oAlertTitleSuccess = oAlert.find('alert-title-success');
+
+    $('div.alert.alert-warning').removeClass('alert-warning');
+    $('div.alert.alert-success').removeClass('alert-success');
+    $('div.alert.alert-dismissable').hide();
+
+
+    var adFormat = $("#ad-formats > input[name='ad_format']").val();
+
+    if (adFormat == 116) {
+    }
+
+    return !error;
+}
+
+function showErrorMessage(message) {
+    var oAlert = $('div.container > div.alert.alert-container');
+    var oAlertMessage = oAlert.find('p.alert-message');
+    var oAlertTitleWarning = oAlert.find('alert-title-warning');
+    var oAlertTitleSuccess = oAlert.find('alert-title-success');
+
+    $('div.alert.alert-warning').removeClass('alert-warning');
+    $('div.alert.alert-success').removeClass('alert-success');
+    $('div.alert.alert-dismissable').hide();
+
+    oAlert.addClass('alert-warning');
+    oAlertMessage.html(message);
+    oAlert.find('input').focus();
+}

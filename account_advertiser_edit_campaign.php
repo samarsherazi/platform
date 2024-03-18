@@ -471,7 +471,7 @@ $uniqueId = myUniqId();
             <!-- Main content -->
             <section class="content">
                 <div class="">
-                    <form action="account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
+                    <form action="account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post onsubmit="return onSubmitForm();">
                         <div class="box box-danger">
                             <div class="box-header with-border">
                                 <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
@@ -1385,6 +1385,10 @@ $uniqueId = myUniqId();
                                         foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
                                         $sSubidResponseList = implode("\n", $arSubidResponseList);
 //                                        $_REQUEST['publisher_subid'] = $sSubidResponseList;
+
+                                        if (isset($errorDuplicateSubidList) && $errorDuplicateSubidList) $errorMessage = 'Duplicate subids not allowed.';
+                                        if (isset($errorMalformedSubidList) && $errorMalformedSubidList) $errorMessage = 'Subid list is malformed.';
+                                        if (isset($errorNotBlackWhiteSubidList) && $errorNotBlackWhiteSubidList) $errorMessage = 'SubID is already Whitelisted/Blacklisted.';
 
                                         /*  print_r($subiddd);exit;
                               //echo $subid;*/
@@ -5481,6 +5485,11 @@ $uniqueId = myUniqId();
     });
 </script>
 <script src="/js/account_advertiser_edit_campaign.js"></script>
+<?php if (isset($errorMessage) && $errorMessage) { ?>
+<script>
+    showErrorMessage('<?php echo $errorMessage ?>');
+</script>
+<?php } ?>
 </body>
 </html>
 <?php
