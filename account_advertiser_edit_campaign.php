@@ -1388,7 +1388,7 @@ $uniqueId = myUniqId();
 
                                         if (isset($errorDuplicateSubidList) && $errorDuplicateSubidList) $errorMessage = 'Duplicate subids not allowed.';
                                         if (isset($errorMalformedSubidList) && $errorMalformedSubidList) $errorMessage = 'Subid list is malformed.';
-                                        if (isset($errorNotBlackWhiteSubidList) && $errorNotBlackWhiteSubidList) $errorMessage = 'SubID is already Whitelisted/Blacklisted.';
+                                        if (isset($errorNotBlackWhiteSubidList) && $errorNotBlackWhiteSubidList) $errorMessage = 'Publisher from this subID is already Whitelisted/Blacklisted.';
 
                                         /*  print_r($subiddd);exit;
                               //echo $subid;*/
