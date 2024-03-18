@@ -1370,97 +1370,53 @@ $uniqueId = myUniqId();
                                     </div>';
                                             die();
                                         }
-                                        $camp_sql_delete_pub = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND (bid_adjustment = 0  OR bid_adjustment = 100);";
-                                        /* if($pt == 'selected'){
-                            $camp_sql_delete_pub = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' ;";
-                        }else{
-                            $camp_sql_delete_pub = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND (bid_adjustment = 0  OR bid_adjustment = 100);";   
-                        }*/
-                                        mysql_query($camp_sql_delete_pub);
-                                        // print_r($publisherspre);exit;
-                                        $publishersIds = array();
-                                        if ($pt == 'all') {
-                                            /*$ids = join(',', array_map('intval', $categorypre));
-                            $query = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids.") GROUP BY `publiser_id`");
-                            while ($row = mysql_fetch_assoc($query)) {
-                                if(!isset($publishersarr_values[$row[publiser_id]]) || $publishersarr_values[$row[publiser_id]] == 0 || $publishersarr_values[$row[publiser_id]] == 100){   
-                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`) VALUES('$id','$row[publiser_id]','*','100')");  
-                                }
-                            }*/
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
-                                        } elseif ($pt == 'selected') {
-                                            foreach ($publisherspre as $key => $publisher_ids) {
-                                                $bid_value = 100;
-                                                if (!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100) {
-                                                    $bid_value = 100;
-                                                }
-                                                if (isset($publishersarr_values[$publisher_ids]) && $publishersarr_values[$publisher_ids] <> 0 && $publishersarr_values[$publisher_ids] <> 100) {
-                                                    $bid_value = $publishersarr_values[$publisher_ids];
-                                                }
-                                                $publishersIds[] = $publisher_ids;
-                                                mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$publisher_ids','*','100', now(), now())");
-                                            }
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','0', now(), now())");
-                                        } elseif ($pt == 'selectedexec') {
-                                            foreach ($publisherspre as $key => $publisher_ids) {
-                                                if (!isset($publishersarr_values[$publisher_ids]) || $publishersarr_values[$publisher_ids] == 0 || $publishersarr_values[$publisher_ids] == 100) {
-                                                    mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$publisher_ids','*','0', now(), now())");
-                                                }
-                                            }
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
-                                            // print_r("BLACK");exit;         
-                                        }
-                                        /* print_r($publishersIds);
-   exit();*/
-                                        //$camp_sql_delete = "delete from campaign_publisher_subids WHERE `campaign_id`='$id' AND  ( `publisher_id`='*' OR `publisher_subid`='*' OR (`bid_adjustment` = '0') OR (`bid_adjustment` = '100')) ;";
-                                        //  mysql_query($camp_sql_delete);
                                         $subiddd = explode("\n", $_REQUEST['publisher_subid']);
                                         $subiddd = array_filter($subiddd, 'trim');
                                         /*  print_r($subiddd);exit;
                               //echo $subid;*/
-                                        if ($subid == 'all') {
-                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
-                                        } elseif ($subid == 'white') {
-                                            $subiidArray = array_filter($subiddd, 'trim');
-                                            $subiiid = array_map('trim', $subiidArray);
-                                            $subiddd = array_unique($subiiid);
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (in_array($pubidsnew, $publishersIds)) {
-                                                    $updatewhitelist = "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
-                                                    mysql_query($updatewhitelist);
-                                                } else {
-                                                    $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','*','0', now(), now())";
-                                                    mysql_query($updatewhitelist);
-                                                }
-                                                $subidnew1 = substr($subb, strpos($subb, '.'));
-                                                $subidnew = trim(ltrim($subidnew1, '.'));
-                                                mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','$subidnew','100', now(), now())");
-                                            }
-                                            if ($pt == 'all') {
-                                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','0', now(), now())");
-                                            }
-                                        } elseif ($subid == 'black') {
-                                            $subiidArray = array_filter($subiddd, 'trim');
-                                            $subiiid = array_map('trim', $subiidArray);
-                                            $subiddd = array_unique($subiiid);
-                                            foreach ($subiddd as $subb) {
-                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
-                                                if (in_array($pubidsnew, $publishersIds)) {
-                                                    $updateblacklist = "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 100 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
-                                                    mysql_query($updateblacklist);
-                                                } else {
-                                                    $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','*','100', now(), now())";
-                                                    mysql_query($updateblacklist);
-                                                }
-                                                $subidnew1 = substr($subb, strpos($subb, '.'));
-                                                $subidnew = trim(ltrim($subidnew1, '.'));
-                                                mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','$subidnew','0', now(), now())");
-                                            }
-                                            if ($pt == 'all') {
-                                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
-                                            }
-                                        }
+//                                        if ($subid == 'all') {
+////                                            mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
+//                                        } elseif ($subid == 'white') {
+//                                            $subiidArray = array_filter($subiddd, 'trim');
+//                                            $subiiid = array_map('trim', $subiidArray);
+//                                            $subiddd = array_unique($subiiid);
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (in_array($pubidsnew, $publishersIds)) {
+//                                                    $updatewhitelist = "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 0 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
+//                                                    mysql_query($updatewhitelist);
+//                                                } else {
+//                                                    $updatewhitelist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','*','0', now(), now())";
+//                                                    mysql_query($updatewhitelist);
+//                                                }
+//                                                $subidnew1 = substr($subb, strpos($subb, '.'));
+//                                                $subidnew = trim(ltrim($subidnew1, '.'));
+//                                                mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','$subidnew','100', now(), now())");
+//                                            }
+//                                            if ($pt == 'all') {
+//                                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','0', now(), now())");
+//                                            }
+//                                        } elseif ($subid == 'black') {
+//                                            $subiidArray = array_filter($subiddd, 'trim');
+//                                            $subiiid = array_map('trim', $subiidArray);
+//                                            $subiddd = array_unique($subiiid);
+//                                            foreach ($subiddd as $subb) {
+//                                                $pubidsnew = substr($subb, 0, strpos($subb, '.'));
+//                                                if (in_array($pubidsnew, $publishersIds)) {
+//                                                    $updateblacklist = "UPDATE `campaign_publisher_subids` SET `bid_adjustment` = 100 WHERE `campaign_id` = '$id' AND `publisher_id` = '$pubidsnew' AND `publisher_subid` = '*' ";
+//                                                    mysql_query($updateblacklist);
+//                                                } else {
+//                                                    $updateblacklist = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','*','100', now(), now())";
+//                                                    mysql_query($updateblacklist);
+//                                                }
+//                                                $subidnew1 = substr($subb, strpos($subb, '.'));
+//                                                $subidnew = trim(ltrim($subidnew1, '.'));
+//                                                mysql_query("INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','$pubidsnew','$subidnew','0', now(), now())");
+//                                            }
+//                                            if ($pt == 'all') {
+//                                                mysql_query("REPLACE INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`, date_created, date_updated) VALUES('$id','*','*','100', now(), now())");
+//                                            }
+//                                        }
                                         // CODE TO UPDATE DOMAIN TARGETING STARTS HERE
                                         $domain_sql_delete = "delete from campaign_domains  WHERE `campaign_id`='$id' AND  ( `domain`='*' OR (`bid_adjustment` = '0') OR (`bid_adjustment` = '100')) ;";
                                         mysql_query($domain_sql_delete);
@@ -2763,26 +2719,24 @@ $uniqueId = myUniqId();
                                         ?>
                                     </div>
                                     <?php
-                                    $ids = join(',', array_map('intval', $categoryarr));
-                                    $countpub = 0;
-                                    $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
-                                    $publishers = mysql_query($sql_pubs);
-                                    $publishersarrs = array();
-                                    while ($row = mysql_fetch_assoc($publishers)) {
-                                        if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '1' && $row["bid_adjustment"] > 0) {
-                                            $publishersarrs[] = $row['publisher_id'];
-                                        }
-                                        if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '0' && $row["bid_adjustment"] == '0') {
-                                            $publishersarrs[] = $row['publisher_id'];
-                                        }
+                                    $blackOrWhite = $campaign['publishertargeting'];
+                                    $arWhite = $arBlack = $publishersarrs = [];
+                                    $query = "SELECT `publisher_id`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*' and publisher_subid = '*' ";
+                                    $oRecorsetPublishers = mysql_query($query);
+                                    while ($row = mysql_fetch_assoc($oRecorsetPublishers)) {
+                                        if ($row['bid_adjustment'] == 100) $arWhite[$row['publisher_id']] = $row['bid_adjustment'];
+                                        else if ( $row['bid_adjustment'] == 0 ) $arBlack[$row['publisher_id']] = $row['bid_adjustment'];
+                                        $publishersarrs[$row['publisher_id']] = $row['bid_adjustment'];
                                     }
+                                    $allPublisherSelected = (empty($arBlack) && empty($arWhite) && $blackOrWhite);
+
                                     ?>
                                     <div class="col-md-8">
                                         <div class="radio radio-inline" style="width:35%">
                                             <input id=ptall type="radio" name="pt" value="all"
-                                                   style="float:left;" <? if (empty($publishersarr) || $campaign['publishertargeting_all'] == 1 || $_REQUEST['pt'] == 'all') {
-                                                echo 'checked';
-                                            } ?> autocomplete=off
+                                                   style="float:left;"
+                                                <? if (empty($arBlack) && empty($arWhite) && $blackOrWhite && $allPublisherSelected) { echo 'checked'; } ?>
+                                                   autocomplete=off
                                                    onchange="setPubliserBaW('all');"/>
                                             <label for=ptall style="font-weight:400; margin-right:10px;">
                                                 All publishers
@@ -2791,9 +2745,9 @@ $uniqueId = myUniqId();
                                         <div class="radio radio-inline radio-success" style="width:60%;">
                                             <input id=ptselected class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selected"
-                                                   style="float:left;" <? if (!empty($publishersarr) && $campaign['publishertargeting'] == '1' || $_REQUEST['pt'] == 'selected') {
-                                                echo 'checked';
-                                            } ?> autocomplete=off
+                                                   style="float:left;"
+                                                <? if (!empty($arWhite) && $blackOrWhite) { echo 'checked'; } ?>
+                                                   autocomplete=off
                                                    onchange="setPubliserBaW(100);"/>
                                             <label for=ptselected style="font-weight:400;margin-left:10px;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/ ?> >
@@ -2801,47 +2755,39 @@ $uniqueId = myUniqId();
                                             </label>
                                             <input id=ptselectedexc class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selectedexec"
-                                                   style="float:left;" <? if (!empty($publishersarr) && $campaign['publishertargeting'] == 0 || $_REQUEST['pt'] == 'selectedexec') {
-                                                echo 'checked';
-                                            } ?> autocomplete=off
+                                                   style="float:left;"
+                                                <? if (!empty($arBlack) && !$blackOrWhite) { echo 'checked'; } ?>
+                                                   autocomplete=off
                                                    onchange="setPubliserBaW(0);"/>
                                             <label for=ptselectedexc style="font-weight:400;margin-left:10px;"
                                                    data-toggle="tooltip">
                                                 Blacklist publishers
                                             </label>
                                         </div>
-                                        <div id="pts" <? if (($checkslected == 0 && $campaign['publishertargeting_all'] == 1) || $_REQUEST['pt'] == 'all') {
-                                            echo 'style="display:none;"';
-                                        } ?>>
+                                        <div id="pts" <? if ($allPublisherSelected) { echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
                                             <select size="3" class="select2" name="publishers[]" id="publishers"
                                                     multiple autocomplete=off>
                                                 <?php
-                                                $ids = join(',', array_map('intval', $categoryarr));
-                                                /*        echo "<pre>";
-                                            print_r($ids);*/
-                                                /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
-                                                $result = mysql_query("SELECT publiser_id FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
-                                                //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
-                                                $countpub = 0;
-                                                $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
-                                                $publishers = mysql_query($sql_pubs);
-                                                $publishersarr = array();
-                                                while ($row = mysql_fetch_assoc($publishers)) {
-                                                    if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '1' && $row["bid_adjustment"] == '100') {
-                                                        $publishersarr[] = $row['publisher_id'];
-                                                    }
-                                                    if ($row['publisher_subid'] == '*' && $campaign['publishertargeting'] == '0' && $row["bid_adjustment"] == '0') {
-                                                        $publishersarr[] = $row['publisher_id'];
-                                                    }
-                                                }
+                                                $pubs_sql = "select pc.publiser_id as publisher_id
+                                                    from campaign_sub_categories csc, publisher_categories pc
+                                                    where csc.campaign_id = {$campaignId}
+                                                      and csc.category_id = pc.category_id
+                                                      and csc.specialization = 100
+                                                    group by pc.publiser_id ";
+                                                $result = mysql_query($pubs_sql);
+
                                                 while ($row = mysql_fetch_assoc($result)) {
-                                                    if ($row["publiser_id"] > 0) {
-                                                        echo '<option value="' . $row["publiser_id"] . '"';
-                                                        if (in_array($row["publiser_id"], $publishersarrs)) {
+                                                    $isSet = isset($publishersarrs[$row["publisher_id"]]);
+                                                    $selectedWhite = ( $isSet && $publishersarrs[$row["publisher_id"]] > 0 && $blackOrWhite);
+                                                    $selectedBlack = ( $isSet && $publishersarrs[$row["publisher_id"]] == 0 && !$blackOrWhite);
+
+                                                    if ($row["publisher_id"] > 0) {
+                                                        echo '<option value="' . $row["publisher_id"] . '"';
+                                                        if ( !$allPublisherSelected && ($selectedWhite || $selectedBlack) ) {
                                                             echo 'selected';
                                                         }
-                                                        echo '>' . $row["publiser_id"] . '</option>';
+                                                        echo '>' . $row["publisher_id"] . '</option>';
                                                     }
                                                     $countpub++;
                                                 }

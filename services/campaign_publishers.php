@@ -62,14 +62,7 @@ if($type == 'publisher_whitelisted' && $option == 1) {
 
 	    $strJSON.= '{"PublisherID":"'.$row['publisher_id'].'","Enabled":"1","BidAdjustment":"'.$BidAdjustment.'","CalculatedBid":"'.number_format($CalculatedBid,2).'"},';
 	}
-}else if($type == 'category_publisher'){
-    $id=(int)$_REQUEST['cid'];
-    $bid=number_format($_REQUEST['bid'], 2);
-    $cat=$_REQUEST['cat'];
-    $type=$_REQUEST['type'];
-    if($id<'1'){ die(); }
-    if($bid<'0'){ die(); }
-
+}else if($type == 'category_publisher' && $option == 2){
     $arPublisher = [];
 	$result = mysql_query("SELECT p.publiser_id, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`, cp.bid_adjustment");
 	while ($row = mysql_fetch_assoc($result)) {
