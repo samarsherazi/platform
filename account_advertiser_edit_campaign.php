@@ -1372,6 +1372,11 @@ $uniqueId = myUniqId();
                                         }
                                         $subiddd = explode("\n", $_REQUEST['publisher_subid']);
                                         $subiddd = array_filter($subiddd, 'trim');
+
+
+
+
+
                                         /*  print_r($subiddd);exit;
                               //echo $subid;*/
 //                                        if ($subid == 'all') {
@@ -2732,7 +2737,7 @@ $uniqueId = myUniqId();
 
                                     ?>
                                     <div class="col-md-8">
-                                        <div class="radio radio-inline" style="width:35%">
+                                        <div class="radio radio-inline" style="width:32%">
                                             <input id=ptall type="radio" name="pt" value="all"
                                                    style="float:left;"
                                                 <? if (empty($arBlack) && empty($arWhite) && $blackOrWhite && $allPublisherSelected) { echo 'checked'; } ?>
@@ -2742,24 +2747,26 @@ $uniqueId = myUniqId();
                                                 All publishers
                                             </label>
                                         </div>
-                                        <div class="radio radio-inline radio-success" style="width:60%;">
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=ptselected class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selected"
                                                    style="float:left;"
                                                 <? if (!empty($arWhite) && $blackOrWhite) { echo 'checked'; } ?>
                                                    autocomplete=off
                                                    onchange="setPubliserBaW(100);"/>
-                                            <label for=ptselected style="font-weight:400;margin-left:10px;"
+                                            <label for=ptselected style="font-weight:400;"
                                                    data-toggle="tooltip" <?php /* title="Publisher targeting increases the minimum bid by $0.30 USD"*/ ?> >
                                                 Whitelist publishers &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
                                             </label>
+                                        </div>
+                                        <div class="radio radio-inline radio-success" style="width:32%;">
                                             <input id=ptselectedexc class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selectedexec"
                                                    style="float:left;"
                                                 <? if (!empty($arBlack) && !$blackOrWhite) { echo 'checked'; } ?>
                                                    autocomplete=off
                                                    onchange="setPubliserBaW(0);"/>
-                                            <label for=ptselectedexc style="font-weight:400;margin-left:10px;"
+                                            <label for=ptselectedexc style="font-weight:400;"
                                                    data-toggle="tooltip">
                                                 Blacklist publishers
                                             </label>

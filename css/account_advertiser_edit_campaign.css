@@ -5,3 +5,11 @@
 .select2-results__option--selected {
     /*height: 1px;*/
 }
+
+.radio {
+    margin-top: 0px;
+}
+
+.radio label {
+    padding-left: 0px;
+}
