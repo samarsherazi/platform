@@ -335,10 +335,20 @@ if( ($subidQueryBlackResult)){
                 <!-- Start CPM -->
                 <div class="row form-group">
                 <div class="col-md-3 cmntext">
-                <label>Bid per thousand impressions :</label>
+                <label>
+                    <?php if ($campaign['ad_format'] == 116) { ?>
+                        <label>Cost per click :</label>
+                    <?php } else { ?>
+                        <label>Bid per thousand impressions :</label>
+                    <?php } ?>
+                </label>
                 </div>
                 <div class="col-md-8">
-                    $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
+                    <?php if ($campaign['ad_format'] == 116) { ?>
+                        $<?=htmlspecialchars_decode($campaign[cpm] / 1000,ENT_QUOTES);?>
+                    <?php } else { ?>
+                        $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
+                    <?php } ?>
                 </div>
                 </div>
                 <!-- END CPM -->
@@ -740,7 +750,7 @@ if( ($subidQueryBlackResult)){
                     type: "jsonp",
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=2',
+                            url: "/services/campaign_publishers.php?type=publisher_whitelisted&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=5',
                             dataType: "jsonp"
                         }
                     }

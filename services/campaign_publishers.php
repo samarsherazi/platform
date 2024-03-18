@@ -20,7 +20,7 @@ if (!$arCampaign) throw new Exception('Bad request', 400);
 
 $strJSON = "";
 
-if($type == 'publisher_whitelisted' && $option == 1) {
+if($type == 'publisher_whitelisted' && in_array($option, [1,5])) {
     $arPublisher = [];
     if ($arCampaign['publishertargeting_all'] || !$arCampaign['publishertargeting']) {
         $pubs_sql = "select pc.publiser_id as publisher_id
@@ -32,11 +32,15 @@ if($type == 'publisher_whitelisted' && $option == 1) {
                         group by pc.publiser_id ";
         $result = mysql_query($pubs_sql);
     } else {
+        if ($option == 1) $filterBidAdjustment = 'and bid_adjustment = 100';
+        else if ($option == 5) $filterBidAdjustment = 'and bid_adjustment > 0';
+
         $pubs_sql = "select publisher_id
                         from campaign_publisher_subids
                         where campaign_id = {$campaignId}
                             and publisher_id != '*'
-                            and bid_adjustment = 100
+                            and publisher_subid = '*'
+                            {$filterBidAdjustment}
                         group by publisher_id ";
         $result = mysql_query($pubs_sql);
     }
@@ -64,6 +68,9 @@ if($type == 'publisher_whitelisted' && $option == 1) {
 	}
 }else if($type == 'category_publisher' && $option == 2){
     $arPublisher = [];
+
+
+
 	$result = mysql_query("SELECT p.publiser_id, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`, cp.bid_adjustment");
 	while ($row = mysql_fetch_assoc($result)) {
 	    $publisherId = $row['publiser_id'];
