@@ -2740,7 +2740,7 @@ $uniqueId = myUniqId();
                                         <div class="radio radio-inline" style="width:32%">
                                             <input id=ptall type="radio" name="pt" value="all"
                                                    style="float:left;"
-                                                <? if (empty($arBlack) && empty($arWhite) && $blackOrWhite && $allPublisherSelected) { echo 'checked'; } ?>
+                                                <?php if (empty($arBlack) && empty($arWhite) && $blackOrWhite && $allPublisherSelected) { echo 'checked'; } ?>
                                                    autocomplete=off
                                                    onchange="setPubliserBaW('all');"/>
                                             <label for=ptall style="font-weight:400; margin-right:10px;">
@@ -2751,7 +2751,7 @@ $uniqueId = myUniqId();
                                             <input id=ptselected class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selected"
                                                    style="float:left;"
-                                                <? if (!empty($arWhite) && $blackOrWhite) { echo 'checked'; } ?>
+                                                <?php if (!empty($arWhite) && $blackOrWhite) { echo 'checked'; } ?>
                                                    autocomplete=off
                                                    onchange="setPubliserBaW(100);"/>
                                             <label for=ptselected style="font-weight:400;"
@@ -2763,7 +2763,7 @@ $uniqueId = myUniqId();
                                             <input id=ptselectedexc class="publisher_remove_all_selected" type="radio"
                                                    name="pt" value="selectedexec"
                                                    style="float:left;"
-                                                <? if (!empty($arBlack) && !$blackOrWhite) { echo 'checked'; } ?>
+                                                <?php if (!empty($arBlack) && !$blackOrWhite) { echo 'checked'; } ?>
                                                    autocomplete=off
                                                    onchange="setPubliserBaW(0);"/>
                                             <label for=ptselectedexc style="font-weight:400;"
@@ -2771,7 +2771,7 @@ $uniqueId = myUniqId();
                                                 Blacklist publishers
                                             </label>
                                         </div>
-                                        <div id="pts" <? if ($allPublisherSelected) { echo 'style="display:none;"'; } ?>>
+                                        <div id="pts" <?php if ($allPublisherSelected) { echo 'style="display:none;"'; } ?>>
                                             <div class="clearfix" style="margin-bottom:5px;"></div>
                                             <select size="3" class="select2" name="publishers[]" id="publishers"
                                                     multiple autocomplete=off>
