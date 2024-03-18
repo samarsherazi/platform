@@ -212,7 +212,8 @@ $uniqueId = myUniqId();
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
     <link rel="stylesheet" href="fnon.min.css">
-    <link rel="stylesheet" href="/css/account_advertiser_edit_campaign.css">
+    <link rel="stylesheet" href="/css/platform.css?v=2"/>
+    <link rel="stylesheet" href="/css/account_advertiser_edit_campaign.css?v=2">
     <style>
         .row .col-md-6 div.box {
             width: 125% !important;
@@ -452,7 +453,15 @@ $uniqueId = myUniqId();
     <!-- Full Width Column -->
     <div class="content-wrapper">
         <div class="container">
-            <!-- Content Header (Page header) -->
+            <div class="alert alert-container tabindex="0">
+                <input id="alertInput" type="text" value="" style="" />
+                <div class="close-hide">&times;</div>
+                <h4 class="alert-title-warning"><i class="fa fa-warning"></i> Warning!</h4>
+                <h4 class="alert-title-success"><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p class="alert-message"></p>
+            </div>
+
+        <!-- Content Header (Page header) -->
             <section class="content-header">
                 <h1>
                     Edit campaign
