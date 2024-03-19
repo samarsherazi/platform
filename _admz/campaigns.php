@@ -832,20 +832,22 @@ $activecamp = ($explodeurl[1]);
                 <!-- Inner Table -->
                 <div class="content">
                     <?php
+                    session_start();
                     $stat = $_REQUEST['stat'];
-
                     if (isset($_REQUEST['searchQuery'])) {
                         $searchQuery = $_REQUEST['searchQuery'];
                         //echo '<h1>'.$searchQuery .'</h1>';
                     } else {
                         $searchQuery = 'empty';
                     }
-
                     $stat = explode('?', $stat);
                     $stat = $stat[0];
-
-                    if ($stat != 'Active' && $stat != 'Paused' && $stat != 'Pending' && $stat != 'InActive' && $stat != 'Denied' && $stat != 'Out of funds' && $stat != 'daily limit reached' && $stat != 'advertiser limit reached' && $stat != 'Campaign Budget Reached' && $stat != 'Advertiser Budget Reached' && $stat != 'Daily Impression Cap Reached' && $stat != 'Daily Budget Cap Reached') {
+                    if (!in_array($stat, ['Active', 'Paused', 'Pending', 'InActive', 'Denied', 'Out of funds', 'daily limit reached', 'advertiser limit reached', 'Campaign Budget Reached', 'Advertiser Budget Reached', 'Daily Impression Cap Reached', 'Daily Budget Cap Reached'])) {
                         $stat = 'Active';
+                    }
+                    // If created a new campaign then open a Disabled tab instead.
+                    if (!empty($_SESSION['_admz']) && !empty($_SESSION['_admz']['create_campaign']) && $_SESSION['_admz']['create_campaign']['message']) {
+                        $stat = "InActive";
                     }
                     ?>
                     <div class="nav-tabs-custom">
@@ -861,23 +863,33 @@ $activecamp = ($explodeurl[1]);
 
                         <div class="tab-content" id="websites_wrapper">
                             <div id="tab1">
-                                <div class="col-md-12 table-responsive maincampgnpge">
-                                    <?php
-                                    session_start();
-                                    if ($_SESSION['message']) {
-                                        ?>
-                                        <div class="alert alert-warning alert-dismissable">
-                                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">
-                                                &times;
-                                            </button>
-                                            <h4><i class="fa fa-warning"></i> Warning!</h4>
-                                            <p><? echo $_SESSION['message']; ?></p>
-                                        </div>
-
-                                        <?
-                                        unset($_SESSION['message']);
-                                    }
+                                <?php
+                                if ($_SESSION['message']) {
                                     ?>
+                                    <div class="alert alert-warning alert-dismissable">
+                                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">
+                                            &times;
+                                        </button>
+                                        <h4><i class="fa fa-warning"></i> Warning!</h4>
+                                        <p><? echo $_SESSION['message']; ?></p>
+                                    </div>
+
+                                    <?
+                                    unset($_SESSION['message']);
+                                }
+                                if (!empty($_SESSION['_admz']) && !empty($_SESSION['_admz']['create_campaign'])) {
+                                    if ($_SESSION['_admz']['create_campaign']['message']) {
+                                        ?>
+                                        <div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+                                            <h4><i class="fa fa-check-square-o"></i> Success!</h4>
+                                            <p><?php echo $_SESSION['_admz']['create_campaign']['message']; ?></p>
+                                        </div>
+                                        <?php
+                                        $_SESSION['_admz']['create_campaign'] = [];
+                                    }
+                                }
+                                ?>
+                                <div class="col-md-12 table-responsive maincampgnpge">
                                     <div class="custom-content-button">
                                         <a class="btn btn-danger" href="create_campaigns.php">New campaign</a>
                                     </div>
