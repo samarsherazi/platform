@@ -1323,7 +1323,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                             //                 <h4><i class="fa fa-check-square-o"></i> Success!</h4>
                                             //                 <p>You have successfully modified your campaign.</p>
                                             //                 </div>';
-                                            header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
+                                            header("Location: /account_advertiser_campaigns.php?msg=success");
                                             // echo'<div id="modifiedsuccessfully" class="modified"></div>';
                                         }
                                         $time = time();
