@@ -270,7 +270,7 @@ $user = $username;  // ** Todo: remove;
                            data-custom-class="tooltip-primary" title="Edit" href="<?php echo $platrurl; ?>"><i
                                     class="fa fa-pencil-square-o" aria-hidden="true"></i></a>
 
-                        <a target="mydsp_window" class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
+                        <a class="btn btn-sm" data-toggle="tooltip" data-placement="top" data-custom-class="tooltip-primary"
                            title="Clone" href="/campaign_clone.php?id=<?php echo $value['id'] ?>&platform=myDsp"><i
                                     class="fa fa-copy fa-fw"></i></a>
 

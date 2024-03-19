@@ -21,6 +21,7 @@ if (!$campaign) {
     echo "Unknown campaign, unable to edit it";
     die();
 }
+session_start();
 $adv = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='{$campaign['username']}' LIMIT 1"));
 if ($campaign['blacklisting']) {
     $blacklistingYes = "checked";
@@ -184,6 +185,7 @@ $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     $available_sub_categories[(int)$row['sub_category_id']] = $row;
 }
+ob_start();
 ?><!DOCTYPE html>
 <html>
 <head>
@@ -204,6 +206,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
     <link rel="stylesheet" href="fnon.min.css">
+    <link href="css/account_advertiser_edit_campaign.min.css" rel="stylesheet" type="text/css"/>
     <style>
         .row .col-md-6 div.box {
             width: 125% !important;
@@ -453,6 +456,13 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
             <section class="content">
                 <div class="">
                     <form action="account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
+                        <?php if (isset($_SESSION['client']) && isset($_SESSION['client']['clone_campaign']) && !empty($_SESSION['client']['clone_campaign']['id'])) { ?>
+                            <input type="hidden" name="cloned_just_now"
+                                   value="<?php echo $_SESSION['client']['clone_campaign']['id']; ?>">
+                            <?php
+                            $cloned_just_now = true;
+                            unset($_SESSION['client']['clone_campaign']);
+                        } ?>
                         <div class="box box-danger">
                             <div class="box-header with-border">
                                 <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
@@ -1561,7 +1571,14 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                                             $blacklistingYes = "";
                                         }
                                     }
+                                    // If cloned just now
+                                    if (!empty($_POST['cloned_just_now'])) {
+                                        // Redirect to dashboard
+                                        header('Location: /dashboard.php');
+                                        exit();
+                                    }
                                 }
+                                echo ob_get_clean();
                                 ?>
                                 <?php if (is_null($campaign['budget'])) { ?>
                                     <div class="row form-group">
@@ -3828,8 +3845,11 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                             </div>
                         </div>
                         <div class="">
-                            <div class="box-footer" align=right>
+                            <div class="box-footer <?php echo isset($cloned_just_now) && $cloned_just_now ? 'yeesshh-box-footer' : ''; ?>" align=right>
                                 <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
+                                <?php if (isset($cloned_just_now) && $cloned_just_now) { ?>
+                                    <a href="/dashboard.php" class="btn btn-danger" onclick="return confirm('If you have any changes will be lost. Are you sure you want to leave the page?')">Close</a>
+                                <?php } ?>
                             </div>
                         </div>
                     </form>
