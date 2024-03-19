@@ -168,7 +168,7 @@ if (isset($_POST['dosub'])) {
     yeesshh_update_campaign($campaign, $_POST, 'account_advertiser_edit_campaign');
 }
 // Get campaign sub categories
-$campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ";");
+$campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . " and sub_category_id != '*';");
 $campaign_sub_categories_ids = [];
 while ($row = mysql_fetch_assoc($campaign_sub_categories_query)) {
     $campaign_sub_categories_ids[] = $row['sub_category_id'];
@@ -180,7 +180,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
     $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
 }
 // Traffic types
-$available_sub_categories_ids = [3, 5, 6, 8];
+$available_sub_categories_ids = [3, 5, 6, 8, 0];
 $available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
 $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
@@ -1336,7 +1336,7 @@ $uniqueId = myUniqId();
                                             //                 <h4><i class="fa fa-check-square-o"></i> Success!</h4>
                                             //                 <p>You have successfully modified your campaign.</p>
                                             //                 </div>';
-                                            header("Location:https://platform.yeesshh.com/account_advertiser_campaigns.php?msg=success");
+                                            header("Location: /account_advertiser_campaigns.php?msg=success");
                                             // echo'<div id="modifiedsuccessfully" class="modified"></div>';
                                         }
                                         $time = time();

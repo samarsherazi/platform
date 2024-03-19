@@ -26,7 +26,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
 }
 $selected_ad_format = isset($_REQUEST['ad_format']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['ad_format'] : 1;
 // Traffic types
-$available_sub_categories_ids = [3, 5, 6, 8];
+$available_sub_categories_ids = [3, 5, 6, 8, 0];
 $available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
 $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
