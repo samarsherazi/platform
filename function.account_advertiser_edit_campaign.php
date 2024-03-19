@@ -111,7 +111,7 @@ function calculateSubidList($campaignId) {
     $arDataResponse = [
         'allSubidList' => $allSubid,
         'blackOrWhiteSubidList' => $blackOrWhiteSubid,
-        'errorDuplicateSubidList' => errorDuplicated,
+        'errorDuplicateSubidList' => $errorDuplicated,
         'errorMalformedSubidList' => $errorMalformed,
         'errorNotBlackWhiteSubidList' => $errorNotBlackWhite,
         'arSubidResponseList' => $arSubidResponseList,
