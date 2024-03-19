@@ -432,7 +432,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
                         </div>
-                        <form action="/account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
+                        <form action="/_admz/account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
                             <div class="box-body">
                                 <?php
                                 if (isset($_POST['dosub'])) {
