@@ -105,4 +105,145 @@
         // Trigger to update list of items
         $('#browser').trigger('change.select2');
     }
+
+    // ** REF: https://select2.org/programmatic-control/events
+    $("#publishers").on('select2:select', function (e) {
+        var data = e.params.data;
+        var publisherId = data.id;
+        var radioValue = $('[name="pt"]:checked').val();
+        if (radioValue == 'selectedexec') var value = 0;
+        else var value = 100;
+
+        setTimeout( function () {
+
+            $.ajax('/ajax_set_publisher_by_subid.php', {
+                type: 'POST',  // http method
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'add', blackOrWhiteSelected: value, uniqueId: uniqueId},  // data to submit
+                success: function (data, status, xhr) {
+                    // ** Done.
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    console.log('Error' + errorMessage);
+                }
+            });
+
+        }, 1);
+    });
+
+    // ** REF: https://stackoverflow.com/a/35807365
+    // ** REF: https://stackoverflow.com/a/41641826
+    $(".select2").on('select2:unselecting', function(e) {
+        $(this).data('unselecting', true);
+
+        var data = e.params.args.data;
+        var publisherId = data.id;
+        var radioValue = $('[name="pt"]:checked').val();
+        if (radioValue == 'selectedexec') var value = 0;
+        else var value = 100;
+
+        setTimeout( function () {
+
+            $.ajax('/ajax_set_publisher_by_subid.php', {
+                type: 'POST',  // http method
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', blackOrWhiteSelected: value, uniqueId: uniqueId},  // data to submit
+                success: function (data, status, xhr) {
+                    // ** Done.
+                    var oData = $.parseJSON(data);
+                    var allSelected = oData.allSelected;
+                    if ( typeof allSelected != "undefined" && allSelected == 1 ) {
+                        $("#ptall").prop("checked", true);
+                        $("#ptall").focus();
+                        setTimeout( function () { $("#pts").hide(); }, 100 );
+                    }
+                },
+                error: function (jqXhr, textStatus, errorMessage) {
+                    console.log('Error' + errorMessage);
+                }
+            });
+
+        }, 1);
+
+    }).on('select2:opening', function(e) {
+        if ($(this).data('unselecting')) {
+            $(this).removeData('unselecting');
+            e.preventDefault();
+        }
+    });
+
 });
+
+function setPubliserBaW(option) {
+    if (option == 'all') {
+        document.getElementById('pts').style.display='none';
+        decrminbid(0.30);
+    } else {
+        document.getElementById('pts').style.display = '';
+        incrminbid(0.30);
+    }
+
+    $.ajax('/ajax_set_publisher_by_subid.php', {
+        type: 'POST',  // http method
+        data: {publisherId: 'all', campaignId: campaignId, actionId: 'switch', blackOrWhiteSelected: option, uniqueId: uniqueId},  // data to submit
+        dataType: 'json',
+        success: function (data, status, xhr) {
+            // ** Done.
+            if (option == 'all') {
+                $('#publishers').val(null).trigger('change');
+            } else {
+                $('#publishers').val(null).trigger('change');
+                var publisherList = $('#publishers').find("option");
+                $('#publishers').empty();
+                $.each( publisherList, function (indexPublisher, oItemPublisher) {
+                    var selectedItem = false;
+                    $.each( data.items, function( index, oItem ) {
+                        if (selectedItem) return;
+                        if ( oItem.id == $(oItemPublisher).html() ) selectedItem = true;
+                    });
+
+                    var option = new Option($(oItemPublisher).html(), $(oItemPublisher).html(), false, selectedItem);
+                    $("#publishers").append(option);
+                });
+            }
+        },
+        error: function (jqXhr, textStatus, errorMessage) {
+            console.log('Error' + errorMessage);
+        }
+    });
+
+}
+
+function onSubmitForm() {
+    var error = false;
+
+    var oAlert = $('div.container > div.alert.alert-container');
+    var oAlertMessage = oAlert.find('p.alert-message');
+    var oAlertTitleWarning = oAlert.find('alert-title-warning');
+    var oAlertTitleSuccess = oAlert.find('alert-title-success');
+
+    $('div.alert.alert-warning').removeClass('alert-warning');
+    $('div.alert.alert-success').removeClass('alert-success');
+    $('div.alert.alert-dismissable').hide();
+
+
+    var adFormat = $("#ad-formats > input[name='ad_format']").val();
+
+    if (adFormat == 116) {
+    }
+
+    return !error;
+}
+
+function showErrorMessage(message) {
+    var oAlert = $('div.container > div.alert.alert-container');
+    var oAlertMessage = oAlert.find('p.alert-message');
+    var oAlertTitleWarning = oAlert.find('alert-title-warning');
+    var oAlertTitleSuccess = oAlert.find('alert-title-success');
+
+    $('div.alert.alert-warning').removeClass('alert-warning');
+    $('div.alert.alert-success').removeClass('alert-success');
+    $('div.alert.alert-dismissable').hide();
+
+    oAlert.addClass('alert-warning');
+    oAlertMessage.html(message);
+    oAlert.find('input').focus();
+}

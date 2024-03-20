@@ -1,12 +1,14 @@
 <?
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/function.account_advertiser_edit_campaign_targets_subid.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
-$id=(int)$_REQUEST['id'];
+$campaignId = $id=(int)$_REQUEST['id'];
 if($id<'1'){ die(); }
 
 $extra_condition = "";
@@ -15,7 +17,8 @@ if($q[usertype]!='admin'){$extra_condition = " AND `username`='$user' ";}
 $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id' $extra_condition "));
 if($campaign[id]==''){ die(); }
 
-
+session_start();
+$uniqueId = myUniqId();
 $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id'  "));
 
 
@@ -87,6 +90,7 @@ if( ($subidQueryBlackResult)){
     <link href="css/select2.css" rel="stylesheet"/>
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
+    <link rel="stylesheet" href="/css/platform.css?v=2"/>
     <style>
         .row .col-md-6 div.box{
             width:125% !important;
@@ -120,17 +124,19 @@ if( ($subidQueryBlackResult)){
     <div class="wrapper">
 
 <? require_once 'account_menu_19042022.php'; ?>      
-      
-      
-      
-      
-      
-      
-      
-      
+
       <!-- Full Width Column -->
       <div class="content-wrapper">
         <div class="container">
+            <div class="alert alert-container tabindex="0">
+                <input id="alertInput" type="text" value="" style="" />
+                <div class="close-hide">&times;</div>
+                <h4 class="alert-title-warning"><i class="fa fa-warning"></i> Warning!</h4>
+                <h4 class="alert-title-success"><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p class="alert-message"></p>
+            </div>
+
+
           <!-- Content Header (Page header) -->
           <section class="content-header">
             <h1>
@@ -174,10 +180,10 @@ if( ($subidQueryBlackResult)){
                       $uniqueArray[] = trim($pubsubid);
                       $bidVal = explode(":",$pubsubid);
 
-                      if($bidVal[1] == 100){
-                        $bidAdjustmentError = true;
-                        break;
-                      }
+//                      if($bidVal[1] == 100){
+//                        $bidAdjustmentError = true;
+//                        break;
+//                      }
                     }
 
 
@@ -186,7 +192,7 @@ if( ($subidQueryBlackResult)){
                     $checkArray = array_unique($uniqueArray);
 
                    
-    				if($publishersubidcampaigns==""){
+    				if($publishersubidcampaigns=="" && false){
                         echo '<div class="alert alert-warning alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
                         <h4><i class="fa fa-warning"></i> Warning!</h4>
                         <p>Campaigns need to target at least one publisher.</p>
@@ -203,7 +209,17 @@ if( ($subidQueryBlackResult)){
                         <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
                         }else{
-                        $publishersubidcampaigns = explode(",", $publishersubidcampaigns); 
+                            $arDataResponseFunc = calculateSubidList($campaignId);
+                            foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
+                            $sSubidResponseList = json_encode($arSubidResponseList);
+                            $_SESSION['lastInsertedSubidSpecialization'] = json_encode([
+                                'sList' => $sSubidResponseList,
+                                'uniqueId' => $uniqueId,
+                            ]);
+                            if (isset($bidAdjustmentError) && $bidAdjustmentError) $errorMessage = 'Bid adjustment Value must not be equal to 0 or 100.';
+
+/*
+                        $publishersubidcampaigns = explode(",", $publishersubidcampaigns);
                         $pub_camp_sql = "";
                         $time = time();
 
@@ -254,7 +270,7 @@ if( ($subidQueryBlackResult)){
                         mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$user','Campaign targeting','Your campaign targetings have been successfully modified.','success','$time','1')");
 
                         echo '<div class="alert alert-success alert-dismissable"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button><h4><i class="fa fa-check-square-o"></i> Success!</h4><p>You have successfully updated your campaign targeting.</p></div>';
-
+*/
                     }
                     }
                 }
@@ -335,10 +351,20 @@ if( ($subidQueryBlackResult)){
                 <!-- Start CPM -->
                 <div class="row form-group">
                 <div class="col-md-3 cmntext">
-                <label>Bid per thousand impressions :</label>
+                <label>
+                    <?php if ($campaign['ad_format'] == 116) { ?>
+                        <label>Cost per click :</label>
+                    <?php } else { ?>
+                        <label>Bid per thousand impressions :</label>
+                    <?php } ?>
+                </label>
                 </div>
                 <div class="col-md-8">
-                    $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
+                    <?php if ($campaign['ad_format'] == 116) { ?>
+                        $<?=htmlspecialchars_decode($campaign[cpm] / 1000,ENT_QUOTES);?>
+                    <?php } else { ?>
+                        $<?=htmlspecialchars_decode($campaign[cpm],ENT_QUOTES);?>
+                    <?php } ?>
                 </div>
                 </div>
                 <!-- END CPM -->
@@ -389,7 +415,8 @@ if( ($subidQueryBlackResult)){
                 
 				</div>
 				<div class="box-footer" align=right>
-				    <a href="account_advertiser_edit_campaign.php?id=<?=$id?>" class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a>
+<!--				    <a href="account_advertiser_edit_campaign.php?id=<?=$id?>" class="btn btn-danger"><i class="fa fa-reply"></i> Edit Campaign</a> -->
+                    <a href="#" class="btn btn-danger" onclick="window.close();">Close</a>
 					<button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
 				</div>
 				</form>
@@ -425,6 +452,7 @@ if( ($subidQueryBlackResult)){
     <link rel="stylesheet" href="css/default.min.css" />
     <link rel="stylesheet" href="css/default.mobile.min.css" />
     <script src="/js/kendo.all.min.js"></script>
+    <script src="/js/platform.js?v=1"></script>
 
     <script>
 	$("select").select2();
@@ -539,7 +567,12 @@ if( ($subidQueryBlackResult)){
         })
         //prefilling array containging all current selected publisher_campaigns
         var selectedPublisherSubidCampaigns = {<?php echo $strArray?>};
+        <?php if ( $campaign['ad_format'] == 116 ) { ?>
+        var campaignCPM = <?php echo ($campaign[cpm] / 1000) ?>;
+        <?php } else {  ?>
         var campaignCPM = <?php echo$campaign[cpm]?>;
+        <?php } ?>
+
 
         $(document).ready(function () {
             $("#publishers_view").kendoGrid({
@@ -547,7 +580,7 @@ if( ($subidQueryBlackResult)){
                     pageSize: 30,
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>",
+                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo $campaign[cpm]?>&uniqueId=<?php echo $uniqueId; ?>",
                             dataType: "jsonp"
                         }
                     },
@@ -739,7 +772,7 @@ if( ($subidQueryBlackResult)){
                     type: "jsonp",
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers.php?type=category_publisher&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=2',
+                            url: "/services/campaign_publishers.php?type=publisher_whitelisted&cat=<?php echo $cat; ?>&cid=<?php echo $campaign[id]?>&bid=<?php echo$campaign[cpm]?>" + '&option=5',
                             dataType: "jsonp"
                         }
                     }
@@ -747,6 +780,12 @@ if( ($subidQueryBlackResult)){
             });
     }
     </script>
+
+  <?php if (isset($errorMessage) && $errorMessage) { ?>
+      <script>
+          showErrorMessage('<?php echo $errorMessage ?>');
+      </script>
+  <?php } ?>
 
   </body>
 </html>
