@@ -1,5 +1,6 @@
 <?
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/function.php';
 require_once __DIR__ . '/function.account_advertiser_edit_campaign_targets_subid.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
@@ -7,7 +8,7 @@ $q = $user_details; // ** Todo: remove;
 $p = $user_profile; // ** Todo: remove;
 $user = $username;  // ** Todo: remove;
 
-$campaingId = $id=(int)$_REQUEST['id'];
+$campaignId = $id=(int)$_REQUEST['id'];
 if($id<'1'){ die(); }
 
 $extra_condition = "";
@@ -16,7 +17,8 @@ if($q[usertype]!='admin'){$extra_condition = " AND `username`='$user' ";}
 $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id' $extra_condition "));
 if($campaign[id]==''){ die(); }
 
-
+session_start();
+$uniqueId = myUniqId();
 $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='$id'  "));
 
 
@@ -175,10 +177,10 @@ if( ($subidQueryBlackResult)){
                       $uniqueArray[] = trim($pubsubid);
                       $bidVal = explode(":",$pubsubid);
 
-                      if($bidVal[1] == 100){
-                        $bidAdjustmentError = true;
-                        break;
-                      }
+//                      if($bidVal[1] == 100){
+//                        $bidAdjustmentError = true;
+//                        break;
+//                      }
                     }
 
 
@@ -204,9 +206,13 @@ if( ($subidQueryBlackResult)){
                         <p>Bid adjustment Value must not be equal to 100.</p>
                         </div>';
                         }else{
-                            $arDataResponseFunc = calculateSubidList($campaignId);$arDataResponseFunc = calculateSubidList($campaignId);
+                            $arDataResponseFunc = calculateSubidList($campaignId);
                             foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
-                            $sSubidResponseList = implode("\n", $arSubidResponseList);
+                            $sSubidResponseList = json_encode($arSubidResponseList);
+                            $_SESSION['lastInsertedSubidSpecialization'] = json_encode([
+                                'sList' => $sSubidResponseList,
+                                'uniqueId' => $uniqueId,
+                            ]);
 
 /*
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns);
@@ -569,7 +575,7 @@ if( ($subidQueryBlackResult)){
                     pageSize: 30,
                     transport: {
                         read:  {
-                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo $campaign[cpm]?>",
+                            url: "/services/campaign_publishers_subid.php?cid=<?php echo $campaign[id]?>&bid=<?php echo $campaign[cpm]?>&uniqueId=<?php echo $uniqueId; ?>",
                             dataType: "jsonp"
                         }
                     },
