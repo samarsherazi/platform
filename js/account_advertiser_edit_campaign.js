@@ -137,17 +137,20 @@
 
         var data = e.params.args.data;
         var publisherId = data.id;
+        var radioValue = $('[name="pt"]:checked').val();
+        if (radioValue == 'selectedexec') var value = 0;
+        else var value = 100;
 
         setTimeout( function () {
 
             $.ajax('/ajax_set_publisher_by_subid.php', {
                 type: 'POST',  // http method
-                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', blackOrWhiteSelected: 'undefined', uniqueId: uniqueId},  // data to submit
+                data: {publisherId: publisherId, campaignId: campaignId, actionId: 'remove', blackOrWhiteSelected: value, uniqueId: uniqueId},  // data to submit
                 success: function (data, status, xhr) {
                     // ** Done.
                     var oData = $.parseJSON(data);
-                    var status = oData.status;
-                    if ( typeof status == "string" && status == 'success' ) {
+                    var allSelected = oData.allSelected;
+                    if ( typeof allSelected != "undefined" && allSelected == 1 ) {
                         $("#ptall").prop("checked", true);
                         $("#ptall").focus();
                         setTimeout( function () { $("#pts").hide(); }, 100 );

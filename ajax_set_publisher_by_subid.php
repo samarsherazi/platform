@@ -87,82 +87,6 @@ try {
         $arItems = $oData->items;
     }
 
-
-
-
-
-
-/*
-    if ($actionId == 'remove') {
-        // ** Delete all black/whitelisted
-        $query = "delete from `campaign_publisher_subids` where campaign_id = '{$campaignId}' and publisher_id = '{$publisherId}' and publisher_subid = '*' and bid_adjustment in (0,100)";
-        mysql_query($query);
-
-        $query = "select count(*) as num from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' ";
-        $oResult = mysql_fetch_assoc(mysql_query($query));
-        $numRows = isset($oResult['num']) ? $oResult['num'] : null;
-        if ($numRows === "0") {
-            $query = "update campaigns set publishertargeting_all = 1, publishertargeting = 1 where id = {$campaignId} ";
-            mysql_query($query);
-
-            $query = "update campaign_publisher_subids set bid_adjustment = 100 where campaign_id = {$campaignId} and publisher_id = '*' and publisher_subid = '*' ";
-            mysql_query($query);
-        }
-    } else if ($actionId == 'add') {
-        $query = "INSERT INTO `campaign_publisher_subids` (`campaign_id`,`publisher_id`,`publisher_subid`,`bid_adjustment`,`date_created`,`date_updated`) VALUES('{$campaignId}','{$publisherId}','*','{$value}', now(), now())";
-        mysql_query($query);
-
-        $query = "update campaigns set publishertargeting_all = 0 where id = {$campaignId} ";
-        mysql_query($query);
-    } else  if ($actionId == 'switch') {
-        if ($value == 'all') {
-            $query = "delete from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' ";
-            mysql_query($query);
-
-            $query = "update campaign_publisher_subids set bid_adjustment = 100 where campaign_id = {$campaignId} and publisher_id = '*' and publisher_subid = '*' and bid_adjustment = 0 ";
-            mysql_query($query);
-
-            $query = "update campaigns set publishertargeting_all = 1 where id = {$campaignId} ";
-            mysql_query($query);
-        } else {
-            $query = "select count(*) as num from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' ";
-            $oResult = mysql_fetch_assoc(mysql_query($query));
-            $numRows = isset($oResult['num']) ? $oResult['num'] : null;
-            if ($numRows > 0) {
-                $subvalue = 1;      // ** Default.
-                if ($value == 100) {
-                    $query = "update campaign_publisher_subids set bid_adjustment = 100 where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' and bid_adjustment = 0 ";
-                    mysql_query($query);
-
-                    $query = "update campaign_publisher_subids set bid_adjustment = 0 where campaign_id = {$campaignId} and publisher_id = '*' and publisher_subid = '*' and bid_adjustment = 100 ";
-                    mysql_query($query);
-
-                    $subvalue = 1;
-                } else if ($value == 0) {
-                    $query = "update campaign_publisher_subids set bid_adjustment = 0 where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' and bid_adjustment != 0 ";
-                    mysql_query($query);
-
-                    $query = "delete from `campaign_publisher_subids` where campaign_id = '{$campaignId}' and publisher_id != '*' and bid_adjustment != 0 ";
-                    mysql_query($query);
-
-                    $query = "update campaign_publisher_subids set bid_adjustment = 100 where campaign_id = {$campaignId} and publisher_id = '*' and publisher_subid = '*' and bid_adjustment = 0 ";
-                    mysql_query($query);
-
-                    $subvalue = 0;
-                }
-
-                $query = "select count(*) as num from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' ";
-                $oResult = mysql_fetch_assoc(mysql_query($query));
-                $numRows = isset($oResult['num']) ? $oResult['num'] : null;
-                if ($numRows !== "0") {
-                    $query = "update campaigns set publishertargeting_all = 0, publishertargeting = {$subvalue} where id = {$campaignId} ";
-                    mysql_query($query);
-                }
-            }
-        }
-    }
-*/
-
 //    $arDataToSave = [
 //        'allSelected' => $allSelected,
 //        'blackOrWhite' => $blackOrWhite,
@@ -214,6 +138,8 @@ try {
 //    unset($arItems['*']);
     $arResponse['status'] = 'success';
     $arResponse['items'] = $arItems;
+    $arResponse['allSelected'] = $allSelected;
+    $arResponse['blackOrWhite'] = $blackOrWhite;
     echo json_encode($arResponse);
 } catch (\Throwable $e) {
     $arResponse['message'] = $e->getMessage();
@@ -388,7 +314,7 @@ function removeNewSelection( $arCampaignPublisherSubidBefore, $blackOrWhite, $al
 
             // ** All as before.
             $arCampaignPublisherSubid[$publisherId][$subid] = $bid_adjustment;
-            if ($subid == '*' && $bid_adjustment == 0) $counter++;
+            if ($subid == '*' && in_array($bid_adjustment, [0, 100])) $counter++;
         }
     }
     $arCampaignPublisherSubid['*']['*'] = $blackOrWhite ? 0 : 100;
