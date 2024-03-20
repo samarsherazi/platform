@@ -4,7 +4,9 @@ function calculateSubidList($campaignId) {
     $errorDuplicated = 0;
     $errorMalformed = 0;
     $errorNotBlackWhite = 0;
+    $errorPublisherNotAvailable = 0;
     $arSubidResponseList = [];
+    $arAvailablePublisherList = getAvailablePublisherListByCampaign($campaignId);
 
     $arSubidFromDb = $arPublisherFromDB = [];
     $query = "select publisher_id, publisher_subid, bid_adjustment from campaign_publisher_subids where campaign_id = {$campaignId} ";
@@ -48,6 +50,13 @@ function calculateSubidList($campaignId) {
 
         $publisherId = $arTmp3[0];
         $subid = $arTmp3[1];
+
+        if (!in_array($publisherId, $arAvailablePublisherList)) {
+            $errorPublisherNotAvailable = 1;
+            $arSubidResponseList[$publisherId . '.' . $subid] = "Error: " . $publisherId . '.' . $subid;
+            continue;
+        }
+
         $arSubidFromEdit[$publisherId][$subid] = [
             'publisher_id' => $publisherId,
             'subid' => $subid,
@@ -113,8 +122,26 @@ function calculateSubidList($campaignId) {
         'blackOrWhiteSubidList' => $blackOrWhiteSubid,
         'errorDuplicateSubidList' => $errorDuplicated,
         'errorMalformedSubidList' => $errorMalformed,
+        'errorPublisherNotAvailable' => $errorPublisherNotAvailable,
         'errorNotBlackWhiteSubidList' => $errorNotBlackWhite,
         'arSubidResponseList' => $arSubidResponseList,
     ];
     return $arDataResponse;
+}
+
+function getAvailablePublisherListByCampaign( $campaignId ) {
+    $arPublisherList = [];
+    $pubs_sql = "select pc.publiser_id as publisher_id
+                        from campaign_sub_categories csc, publisher_categories pc
+                        where csc.campaign_id = {$campaignId}
+                          and csc.category_id = pc.category_id
+                          and csc.specialization = 100
+                        group by pc.publiser_id ";
+    $oRecorset = mysql_query($pubs_sql);
+    while ($row = mysql_fetch_assoc($oRecorset)) {
+        $publisherId = $row['publisher_id'];
+        $arPublisherList[$publisherId] = $publisherId;
+    }
+
+    return $arPublisherList;
 }
