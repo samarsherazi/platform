@@ -194,7 +194,7 @@ jQuery(document).ready(function ($) {
                 headerData.push(text);
             }
         });
-        csv.push(headerData.join(','));
+        csv.push(headerData.join(';'));
         // Get data
         let rows = [], checkedItems = $table.find('tbody input[type="checkbox"]:checked');
         if (checkedItems.length) {
@@ -216,7 +216,7 @@ jQuery(document).ready(function ($) {
                     }
                 }
             });
-            csv.push(rowData.join(','));
+            csv.push(rowData.join(';'));
         });
         // Download CSV
         const csvContent = "data:text/csv;charset=utf-8," + csv.join('\n');
