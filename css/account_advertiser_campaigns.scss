@@ -38,3 +38,16 @@
     }
   }
 }
+
+#sndmenu {
+  .campaigns {
+    &-tools {
+      order: -1;
+      margin-left: 0;
+      margin-right: 10px;
+      position: relative;
+      top: 3px;
+      margin-top: -3px;
+    }
+  }
+}

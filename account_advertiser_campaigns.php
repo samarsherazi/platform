@@ -1026,6 +1026,9 @@ $main_sub_categories = [
                                                        class="pull-right btn btn-danger"> New Campaign</a>
                                                     <!-- <a href="#" class="pull-right btn btn-danger" id="ncamp"> New Campaign</a> -->
                                                 </div>
+                                                <div class="campaigns-tools">
+                                                    <button id="export-to-csv" class="pull-right btn btn-danger">Export to CSV</button>
+                                                </div>
                                             </div>
                                         </div>
                                         <?php
