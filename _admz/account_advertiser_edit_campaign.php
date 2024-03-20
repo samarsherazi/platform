@@ -173,7 +173,7 @@ if (isset($_POST['dosub'])) {
     yeesshh_update_campaign($campaign, $_POST, '_admz-account_advertiser_edit_campaign');
 }
 // Get campaign sub categories
-$campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . ";");
+$campaign_sub_categories_query = mysql_query("SELECT `sub_category_id` FROM `campaign_sub_categories` WHERE `campaign_id`=" . $campaign['id'] . " and sub_category_id != '*'");
 $campaign_sub_categories_ids = [];
 while ($row = mysql_fetch_assoc($campaign_sub_categories_query)) {
     $campaign_sub_categories_ids[] = $row['sub_category_id'];
@@ -185,8 +185,8 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
     $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
 }
 // Traffic types
-$available_sub_categories_ids = [3, 5, 6, 8];
-$available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
+$available_sub_categories_ids = [3, 5, 6, 8, 0];
+$available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ")");
 $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     $available_sub_categories[(int)$row['sub_category_id']] = $row;
@@ -432,7 +432,7 @@ while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
                         <div class="box-header with-border">
                             <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
                         </div>
-                        <form action="account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
+                        <form action="/_admz/account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post>
                             <div class="box-body">
                                 <?php
                                 if (isset($_POST['dosub'])) {
@@ -1750,9 +1750,9 @@ UPDATE `campaigns` SET `allow_adult`='1', `adult_content`='0', `daily_limit`='0'
                                                 $ids = join(',', array_map('intval', $categoryarr));
                                                 /*        echo "<pre>";
                                             print_r($ids);*/
-                                                /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
-                                                $result = mysql_query("SELECT * FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
-                                                //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
+                                          /*  echo "SELECT * FROM `publisher_categories` WHERE `category_id` IN(".$ids,$cat_id.") GROUP BY `publiser_id`";*/
+                                            $result = mysql_query("SELECT publiser_id FROM `publisher_categories` WHERE `category_id` IN(" . $ids . ") GROUP BY `publiser_id`");
+                                            //$result = mysql_query("SELECT * FROM `publishers` WHERE `status`='active'");
                                                 $countpub = 0;
                                                 $sql_pubs = "SELECT `publisher_id`,`publisher_subid`,`bid_adjustment` FROM `campaign_publisher_subids` WHERE `campaign_id`='$id' AND `publisher_id` != '*'  AND ( {$sql_pubs_filter} )  ";
                                                 $publishers = mysql_query($sql_pubs);

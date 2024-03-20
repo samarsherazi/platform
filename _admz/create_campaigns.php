@@ -26,7 +26,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
 }
 $selected_ad_format = isset($_REQUEST['ad_format']) && !empty($_REQUEST['traffic_types']) ? $_REQUEST['ad_format'] : 1;
 // Traffic types
-$available_sub_categories_ids = [3, 5, 6, 8];
+$available_sub_categories_ids = [3, 5, 6, 8, 0];
 $available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ");");
 $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
@@ -62,7 +62,8 @@ ob_start();
     <link href="../css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="../checkbox.css"/>
     <link rel="stylesheet" href="css/newstyle.css"/>
-    <link rel="stylesheet" href="/_admz/css/create_campaigns.css?v=1"/>
+    <link rel="stylesheet" href="/css/platform.css?v=2"/>
+    <link rel="stylesheet" href="/_admz/css/create_campaigns.css?v=2"/>
     <!--[if lt IE 9]>
     <script src="librarii/html5shiv.min.js"></script>
     <script src="librarii/respond.min.js"></script>

@@ -29,7 +29,11 @@
             $('label.adFormat-class.adFormat-1').addClass('active');
         } else if (adFormat === 116) { // Branded
             // Select all traffic types by default and show the row
-            $trafficType.find('option').prop('selected', true);
+            $trafficType.find('option').each( function () {
+                var idOption = $(this).val();
+                if (idOption == 0) return;          // ** 'Other' option not by default.
+                $(this).prop('selected', true);
+            });
             $trafficType.trigger('change');
             $trafficTypeFieldRow.show();
             // Hide category row
