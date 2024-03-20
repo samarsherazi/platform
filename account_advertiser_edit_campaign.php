@@ -1987,7 +1987,7 @@ $uniqueId = myUniqId();
                                             </a>
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-2" <?php if ($campaign['ad_format'] == 116) { ?>style="display:none;"<?php } ?>>
                                         <div>
                                             <a class="btn btn-info btn-outline" target="mydsp_window_aux"
                                                href="account_advertiser_edit_campaign_targets_domain.php?id=<?php echo $id; ?>">
