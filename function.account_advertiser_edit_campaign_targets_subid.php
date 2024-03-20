@@ -1,6 +1,8 @@
 <?php
 
 function calculateSubidList($campaignId) {
+    $bidAdjustmentError = 0;
+
     $arSubidFromDb = $arPublisherFromDB = [];
     $query = "select publisher_id, publisher_subid, bid_adjustment from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid != '*' and bid_adjustment not in (0,100) ";
     $oRecorsetSubid = mysql_query($query);

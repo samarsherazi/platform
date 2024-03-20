@@ -90,6 +90,7 @@ if( ($subidQueryBlackResult)){
     <link href="css/select2.css" rel="stylesheet"/>
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
+    <link rel="stylesheet" href="/css/platform.css?v=2"/>
     <style>
         .row .col-md-6 div.box{
             width:125% !important;
@@ -123,17 +124,19 @@ if( ($subidQueryBlackResult)){
     <div class="wrapper">
 
 <? require_once 'account_menu_19042022.php'; ?>      
-      
-      
-      
-      
-      
-      
-      
-      
+
       <!-- Full Width Column -->
       <div class="content-wrapper">
         <div class="container">
+            <div class="alert alert-container tabindex="0">
+                <input id="alertInput" type="text" value="" style="" />
+                <div class="close-hide">&times;</div>
+                <h4 class="alert-title-warning"><i class="fa fa-warning"></i> Warning!</h4>
+                <h4 class="alert-title-success"><i class="fa fa-check-square-o"></i> Success!</h4>
+                <p class="alert-message"></p>
+            </div>
+
+
           <!-- Content Header (Page header) -->
           <section class="content-header">
             <h1>
@@ -213,6 +216,7 @@ if( ($subidQueryBlackResult)){
                                 'sList' => $sSubidResponseList,
                                 'uniqueId' => $uniqueId,
                             ]);
+                            if (isset($bidAdjustmentError) && $bidAdjustmentError) $errorMessage = 'Bid adjustment Value must not be equal to 0 or 100.';
 
 /*
                         $publishersubidcampaigns = explode(",", $publishersubidcampaigns);
@@ -448,6 +452,7 @@ if( ($subidQueryBlackResult)){
     <link rel="stylesheet" href="css/default.min.css" />
     <link rel="stylesheet" href="css/default.mobile.min.css" />
     <script src="/js/kendo.all.min.js"></script>
+    <script src="/js/platform.js?v=1"></script>
 
     <script>
 	$("select").select2();
@@ -775,6 +780,12 @@ if( ($subidQueryBlackResult)){
             });
     }
     </script>
+
+  <?php if (isset($errorMessage) && $errorMessage) { ?>
+      <script>
+          showErrorMessage('<?php echo $errorMessage ?>');
+      </script>
+  <?php } ?>
 
   </body>
 </html>
