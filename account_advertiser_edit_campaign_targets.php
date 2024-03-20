@@ -127,7 +127,7 @@ $targetingSetDefault = 50;
                         $publisherId = $row['publisher_id'];
                         if (isset($arPublisherSpezializedList[$publisherId])) {
                             $bid_adjustment = $arPublisherSpezializedList[$publisherId]['bid_adjustment'];
-                            $query = "update campaign_publisher_subids set bid_adjustment = 100, date_updated = now() where campaign_id = {$campaignId} and publisher_id = {$row['publisher_id']} and publisher_subid = '*' and bid_adjustment != {$bid_adjustment} ";
+                            $query = "update campaign_publisher_subids set bid_adjustment = {$bid_adjustment}, date_updated = now() where campaign_id = {$campaignId} and publisher_id = '{$row['publisher_id']}' and publisher_subid = '*' and bid_adjustment != {$bid_adjustment} ";
                             mysql_query($query);
                             $arPublisherSpezializedList[$publisherId]['updated'] = 1;
                         } else if ( !in_array($row['bid_adjustment'], [0, 100]) ) {
