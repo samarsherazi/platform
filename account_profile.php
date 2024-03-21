@@ -172,6 +172,12 @@ if (!empty($profile_data) || $profile_data  == 'profile_data') {
   $phone = htmlspecialchars($_REQUEST['phone'],ENT_QUOTES);
   $im_type = htmlspecialchars($_REQUEST['im_type'],ENT_QUOTES);
   $im_id = htmlspecialchars($_REQUEST['im_id'],ENT_QUOTES);
+
+  $userId = htmlspecialchars($_REQUEST['user_id'],ENT_QUOTES); 
+  $twoFactorAuth = htmlspecialchars($_REQUEST['auth_enabled'],ENT_QUOTES);
+  
+
+  $queryResult = mysql_query("UPDATE users SET two_factor_auth = '{$twoFactorAuth}' WHERE id = '{$userId}' AND `username`='$user'");
   if($f_name=='' || $l_name=='' || $address=='' || $city=='' || $state=='' || $zip=='' || $country=='' || $phone=='' || $im_type=='' || $im_id==''){
     echo '<div class="alert alert-warning alert-dismissable" id = "profile_error_message"><button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
     <h4><i class="fa fa-warning"></i> Warning!</h4>
@@ -854,6 +860,26 @@ mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type
                 <input type="text" name="im_id" class="form-control" placeholder="IM contact" value="<?=($_REQUEST['im_id']!=''?$_REQUEST['im_id']:$p[im_id]);?>">
                 </div>
                 </div>
+
+                <div class="row form-group">
+                  <div class="col-md-3 cmntext">
+                      <label>2-factor authentication:</label>
+                  </div>
+                  <div class="col-md-6">
+                      <label class="radio-label">
+                          <input style=" transform: scale(0.6);" type="radio" name="auth_enabled" value="1" <?php  echo ($q['two_factor_auth'] == '1' ? 'checked' : ''); ?>>
+                          <span class="radio-text">Enabled</span>
+                      </label>
+                      <label class="radio-label">
+                          <input style=" transform: scale(0.6);" type="radio" name="auth_enabled" value="0" <?php  echo ($q['two_factor_auth'] == '0' ? 'checked' : ''); ?>>
+                          <span class="radio-text">Disabled</span>
+                      </label>
+                  </div>
+              </div>
+
+
+                <input type="hidden" name="user_id" value="<?php echo ($q['id']) ?>" >
+
 
 				</div>
 				<div class="box-footer" align=right>

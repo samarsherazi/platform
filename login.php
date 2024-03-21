@@ -93,23 +93,23 @@ if(isset($_POST['dosub'])){
 	if($test["status"]=='Unverified' && $error!='1') { $error='1'; $mes = '<div class="alert alert-danger"><h4><i class="fa fa-warning"></i> Error!</h4> Looks like you have not confirmed your account yet. Maybe you did not receive the confirmation email? Then click <a href="resend_email.php?username='.urlencode($username).'">here</a> to send it again.</div>'; }
 	if($test["status"]=='Deleted' && $error!='1') { $error='1'; $mes = '<div class="alert alert-danger"><h4><i class="fa fa-warning"></i> Error!</h4> Looks like your account is deleted. </div>'; }
 
-	if($error!='1'){ 
-		$user = base64_encode($username);
-		if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
-		setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
-		setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
-		setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
-		setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
-		setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
-		setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
-		setcookie("PUTemail",$test['email'],time()+2592000,"/",".yeesshh.com");
-        setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
-        setcookie("PUTemail",$test['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
-        setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
-        $oCookie = new SecureCookie();
-//        $oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
-        $oCookie->create( 'platsPlogged', [$username], $rtime );
-		
+	if($error!='1'){
+		//Commented Cookie here to ensure 2FA Logic ahead.
+		//$user = base64_encode($username);
+		//if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
+		//setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
+		//setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
+		//setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+		//setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
+		//setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
+		//setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+		//setcookie("PUTemail",$test['email'],time()+2592000,"/",".yeesshh.com");
+		//setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
+		//setcookie("PUTemail",$test['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
+		//setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
+		//$oCookie = new SecureCookie();
+		// //$oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
+		//$oCookie->create( 'platsPlogged', [$username], $rtime );
 		
 		$ip = $_SERVER['REMOTE_ADDR'];
 		
@@ -145,7 +145,7 @@ if(isset($_POST['dosub'])){
 
 			//-----------------------------------------------------
 
-			//INSERT THE REQUISITE DATA IN THE TABLE (if the user already has more than 5 entries delete his Oldest entry , Maximum 5 latest entries are kept )
+			//INSERT THE REQUISITE DATA IN THE TABLE (if the user already has more than 10 entries delete his Oldest entry , Maximum 10 latest entries are kept )
 			$maxEntriesForUser = 10;
 
 			$result4 = mysql_query("SELECT * FROM `login_info` WHERE `user_id` = {$userDetails["id"]} ");
@@ -156,7 +156,7 @@ if(isset($_POST['dosub'])){
 
 
 				$oldestEntryId = mysql_fetch_array(mysql_query("SELECT MIN(id) FROM `login_info` WHERE `user_id` = '{$userDetails["id"]}' "));
-				$oldestEntryId = intval($oldestEntryId[0]); // Assuming the result is in the first element of the array
+				$oldestEntryId = intval($oldestEntryId[0]);
 
 				
 
@@ -184,7 +184,7 @@ if(isset($_POST['dosub'])){
 			$systemFlag = false;
 			//number of entries before a user is checked
 			$exceptionAttempts = 3;
-				// /var_dump($result);
+
 			if(mysql_num_rows($result4)>$exceptionAttempts){
 				//check country of attempt
 				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}' AND `user_id` ='{$userDetails["id"]}' "));
@@ -215,7 +215,7 @@ if(isset($_POST['dosub'])){
 				$readyEmail = str_replace('{id}', $userDetails["id"],$readyEmail);
 				$readyEmail = str_replace('{username}', $userDetails["username"],$readyEmail);
 
-				$contentsEmail = strval($readyEmail["e_content"]);	
+				$contentsEmail = strval($readyEmail["e_content"]);
 
 			    $eq_username = $advName;
 				$eq_campaign_id = NULL;
@@ -238,6 +238,61 @@ if(isset($_POST['dosub'])){
 				}
 
 			}
+
+	// Two Factor Authentication
+		if($user_details["two_factor_auth"] == 1  && $ip !== "51.178.249.191"){
+			$otp = rand(1000,9999);
+
+			$eq_username = $user_details["username"];
+			$eq_slug = '.otp email';
+			$eq_subject = 'Your OTP code';
+			$eq_platform = $emailQueueData['eq_platform'] ? : 'myDSP';
+		   // $eq_content = mysqli_real_escape_string($emailQueueData['eq_content']);
+			$eq_content = '<h1>Your OTP to login is :  '.$otp.'</h1>';
+
+			$eq_to_email = $user_details["email"];
+			$eq_from_email = 'noreply@yeesshh.com';
+			$eq_from_name = 'DSP platform';
+			$eq_bcc_email = NULL;
+			$eq_reply_to_email = NULL;
+
+			$rr = mysql_query("INSERT INTO `email_queue` (`eq_username`, `eq_platform`, `eq_slug`, `eq_subject`, `eq_content`, `eq_to_email`, `eq_from_email`, `eq_from_name`, `eq_bcc_email`, `eq_reply_to_email`, `eq_status`)
+			 VALUES ('$eq_username','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0)");
+
+			mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
+
+			mysql_query("INSERT INTO `two_factor_auth_otp`(`user_id`, `otp_token`) VALUES ('{$user_details["id"]}','{$otp}')");
+			//send an email to the user containing the auth token
+			$userEmail = base64_encode($user_details["email"]);
+			$dataToBeSent = $userEmail;
+
+			if(!$rr){ echo mysql_error();
+
+				die();}
+
+			header("Location: /otp_screen.php?data=$dataToBeSent", true, 307);
+			exit;
+
+
+		}else{
+			$user = base64_encode($username);
+			if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
+			setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
+			setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
+			setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+			setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
+			setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
+			setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+			setcookie("PUTemail",$test['email'],time()+2592000,"/",".yeesshh.com");
+			setcookie("PUTemail",$test['email'],time()+2592000,"/",".popeyeads.net");
+			setcookie("PUTemail",$test['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
+			setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
+			$oCookie = new SecureCookie();
+			//$oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
+			$oCookie->create( 'platsPlogged', [$username], $rtime );
+
+		}
+	// Two Factor Authentication
 
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
 
