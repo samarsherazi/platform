@@ -1774,10 +1774,6 @@ ob_start();
                                 <div class="row form-group">
                                     <div class="col-md-3" align=right>
                                         <label>Publishers :</label>
-                                        <?php /*echo $campaign['publishertargeting_all'];
-                                echo "<br>";
-                                echo $checkslected;*/
-                                        ?>
                                     </div>
                                     <?php
                                     $blackOrWhite = $campaign['publishertargeting'];
@@ -1832,13 +1828,18 @@ ob_start();
                                             <select size="3" class="select2" name="publishers[]" id="publishers"
                                                     multiple autocomplete=off>
                                                 <?php
-                                                $pubs_sql = "select pc.publiser_id as publisher_id
+                                                if ($campaign['ad_format'] == 116) {
+                                                    $pubs_sql = "select pc.publiser_id as publisher_id
                                                     from campaign_sub_categories csc, publisher_categories pc
                                                     where csc.campaign_id = {$campaignId}
                                                       and csc.category_id = pc.category_id
                                                       and csc.specialization = 100
                                                     group by pc.publiser_id ";
-                                                $result = mysql_query($pubs_sql);
+                                                    $result = mysql_query($pubs_sql);
+                                                } else {
+                                                    $query = "SELECT id as publisher_id FROM `publishers` WHERE `status`='active'";
+                                                    $result = mysql_query($query);
+                                                }
 
                                                 while ($row = mysql_fetch_assoc($result)) {
                                                     $isSet = isset($publishersarrs[$row["publisher_id"]]);

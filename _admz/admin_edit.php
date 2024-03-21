@@ -99,6 +99,17 @@ while($row1=mysql_fetch_array($a1)){
 			</div>';	
 
 
+		}else if ($row1[0] == 'two_factor_auth') {
+			$construct .= '<div class="row">
+				<div class="col-md-3">' . $row1[0] . '</div>
+				<div class="col-md-9">
+					<select name="' . $row1[0] . '"  id="" class="form-control">
+						<option value="1" ' . ($select[$row1[0]] == 1 || $select[$row1[0]] == '1'  ? "selected" : "") . '>Enable</option>
+						<option value="0" ' . ($select[$row1[0]] == 0 || $select[$row1[0]] == '0' ? "selected" : "") . '>Disable</option>
+					</select>
+				</div>
+				<div class="clearfix mb10"></div>
+			</div>';
 		}else {
 			$construct .= '<div class="row">
 			<div class="col-md-3">'.$row1[0].'</div>
