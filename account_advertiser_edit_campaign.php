@@ -1787,8 +1787,6 @@ $uniqueId = myUniqId();
                                 </div>
                                 <input type="hidden" name="countpub" value="<?php echo $countpub; ?> ">
                                 <!-- End Publisher Type -->
-                                <?php
-                                ?>
                                 <div class="row form-group">
                                     <div class="col-md-3" align=right>
                                         <label>Subid :</label>
