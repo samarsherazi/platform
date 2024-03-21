@@ -7,6 +7,104 @@ if ($user_details["myDSP"] && $user_details['couponCategory']) {
     $isVIP = 1;
 }
 
+if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
+    if (isset($_POST['filter'])) {
+        $separator = ";";
+        $inner_join_query = '';
+        $status_val = '';
+
+        if ($_POST['filter']['campaigns_option'] == 'Active') {
+            $status_val = " AND `campaigns`.`status`='Active'";
+        } else if ($_POST['filter']['campaigns_option'] == 'All Campaigns') {
+            $status_val = " AND `campaigns`.`status` != 'Denied'";
+        } else {
+            $status_val = "";
+        }
+
+        $query = "SELECT `campaigns`.* FROM `campaigns`{$inner_join_query} WHERE `campaigns`.`username`='$username'{$status_val} ORDER BY `campaigns`.`id` DESC;";
+        $a = mysql_query($query);
+        if($a){
+            $result = array();
+            $iterator = 0;
+            while($row = mysql_fetch_assoc($a)){
+                if(isset($_POST['filter']['ids'])){
+                   if (array_key_exists($row['id'], $_POST['filter']['ids'])) {
+                       $result[$iterator]['ID'] = $row['id'];
+                       $result[$iterator]['Status'] = $row['status'];
+                       foreach ($_POST['filter']['column_options'] as $key => $value) {
+                           if($value == 'true'){
+                               switch (true){
+                                   case $key == 'campaign':
+                                       $result[$iterator]['Campaign Name'] = $row['title'];
+                                       break;
+                                   case $key == 'url':
+                                       $result[$iterator]['URL'] = $row['url'];
+                                       break;
+                                   case $key == 'bid':
+                                       $result[$iterator]['Bid'] = '$'. number_format($row["cpm"], 2);
+                                       break;
+                                   case $key == 'viewtoday':
+                                       $result[$iterator]['Views Today'] =  number_format($row["imp"]);
+                                       break;
+                                   case $key == 'totalspent':
+                                       $result[$iterator]['Total Spent'] =   number_format($row["today_spent"], 2);
+                                       break;
+                                   default:
+                                       break;
+                               }
+                           }
+                       }
+                       $iterator++;
+                   }
+                }
+                else {
+                    $result[$iterator]['ID'] = $row['id'];
+                    $result[$iterator]['Status'] = $row['status'];
+                    foreach ($_POST['filter']['column_options'] as $key => $value) {
+                        if ($value == 'true') {
+                            switch (true) {
+                                case $key == 'campaign':
+                                    $result[$iterator]['Campaign Name'] = $row['title'];
+                                    break;
+                                case $key == 'url':
+                                    $result[$iterator]['URL'] = $row['url'];
+                                    break;
+                                case $key == 'bid':
+                                    $result[$iterator]['Bid'] = '$' . number_format($row["cpm"], 2);
+                                    break;
+                                case $key == 'viewtoday':
+                                    $result[$iterator]['Views Today'] = number_format($row["imp"]);
+                                    break;
+                                case $key == 'totalspent':
+                                    $result[$iterator]['Total Spent'] = number_format($row["today_spent"], 2);
+                                    break;
+                                default:
+                                    break;
+                            }
+                        }
+                    }
+                    $iterator++;
+                }
+
+            }
+        }
+        $csvContent = '';
+        $csvContent .= '"' . implode($separator, array_keys($result[0])) . '"' . "\n";
+        // Write data rows
+        foreach ($result as $row) {
+            $csvContent .= '"' . implode($separator, $row) . '"' . "\n";
+        }
+
+        // Step 3: Send headers
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="advertiser-campaigns.csv"');
+
+        // Step 4: Output CSV data
+        echo $csvContent;
+        exit;
+    }
+}
+
 $arSelectedIds = [];
 if (!empty($_GET['selectedid'])) {
     $selectedid = $_GET['selectedid'];

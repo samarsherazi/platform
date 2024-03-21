@@ -209,7 +209,7 @@ $main_sub_categories = [
         div#websites_filter {
             position: absolute;
             top: 6px;
-            left: 0px;
+            left: 150px;
             z-index: 9;
         }
         /*#websites thead tr th:nth-child(2) {
@@ -387,7 +387,7 @@ $main_sub_categories = [
             width: 100% !important;
             display: flex;
             flex-wrap: wrap;
-            padding: 10px 0 10px 197px;
+            padding: 10px 0 10px 350px;
             position: relative;
         }
         div#sndmenu::before {
@@ -401,7 +401,7 @@ $main_sub_categories = [
             max-width: 187px;
             content: "Search";
             position: absolute;
-            left: 0;
+            left: 150px;
             top: 6px;
             background: #fff;
             text-align: left;
@@ -615,8 +615,10 @@ $main_sub_categories = [
             margin-right: 10px;
         }
         .campaign_button {
-            margin-left: 20px;
-            margin-top: -3px;
+            margin-left: 10px;
+            margin-top: 8px;
+            position: absolute;
+            z-index: 9;
         }
         .enable_disable_select, .enable_disable_select_option {
             border: 1px solid #e7eaec;
@@ -983,23 +985,42 @@ $main_sub_categories = [
                                         unset($_SESSION['message']);
                                         ?>
                                         <div class="tabletopbtns">
-                                            <div id=sndmenu align=center>
-                                                <div class="pull-left record_text text-left">
-                                                    Selected: <span class="total_number_row_selected ">0</span> records
-                                                </div>
-                                                <div class="pull-left">
-                                                    <select id="campaignlist" class="pull-left enable_disable_select">
+
+                                            <div class="campaign_button pull-left">
+                                                <!-- <a href="/wizard.php" class="pull-right btn btn-danger"><i class="fa fa-plus fa-fw"></i> New Campaign</a> -->
+                                                <a href="/wizard.php"
+                                                   class="btn btn-danger"> + New Campaign</a>
+                                                <!-- <a href="#" class="pull-right btn btn-danger" id="ncamp"> New Campaign</a> -->
+                                            </div>
+                                            <div id="sndmenu" >
+
+                                                <div class="campaigns-tools pull-left">
+                                                    <select id="campaignlist" class="enable_disable_select">
                                                         <option>All Campaigns</option>
                                                         <option class="select_active_url">Active</option>
                                                         <option class="select_pause_url">Not Active</option>
+                                                        <!-- <option>Bulk Actions (0)</option>
+                                                        <option class="select_set_active">Set Active</option>
+                                                        <option class="select_pause">Pause</option>
+                                                        <option class="select_resume">Resume</option>
+                                                        <option class="select_delete">Delete</option>
+                                                        <option class="select_restore">Restore</option>
+                                                        -->
                                                     </select>
                                                 </div>
-                                                <!-- <a class="btn btn-sm btn-default pull-left disabled  top_deletete_button_for_array" style="margin-right:8px; background: #f098a2 !important;" onclick="deletefunction();" href=""><i style="color:#fff;" class="fa fa-times fa-fw"></i> Delete</a> -->
-                                                <a class="btn btn-sm btn-default pull-left disabled  top_deletete_button_for_array"
-                                                   style="margin-right:8px; background: #f098a2 !important;" href=""
-                                                   id="delfunct"><i style="color:#fff;" class="fa fa-times fa-fw"></i>
-                                                    Delete</a>
-                                                <div class="disabled pull-left">
+                                                <div class="campaigns-tools pull-left column_button">
+                                                    <button id="export-to-csv" class="btn btn-white">Export to CSV</button>
+                                                </div>
+
+                                                <div class="campaigns-tools pull-left">
+                                                    <a class="btn btn-sm btn-default disabled top_deletete_button_for_array"
+                                                       style="margin-right:8px; background: #f098a2 !important;"
+                                                       id="delfunct">
+                                                        <i style="color:#fff;" class="fa fa-times fa-fw"></i>
+                                                        Delete
+                                                    </a>
+                                                </div>
+                                                <div class="disabled">
                                                     <select id="ends" class="pull-left enable_disable_select_option"
                                                             disabled>
                                                         <option selected>Set Status</option>
@@ -1007,28 +1028,16 @@ $main_sub_categories = [
                                                         <option>Paused</option>
                                                     </select>
                                                 </div>
-                                                <div class="pull-left">
-                                                    <h5 id="selected_id_val" style="display:none;"></h5>
-                                                </div>
-                                                <!--  <a id="b6" class="btn btn-sm btn-default pull-right disabled" style="margin-right:3px;" href=""><i class="fa fa-pause fa-fw"></i> Pause</a>
-                                                  <a id="b5" class="btn btn-sm btn-default pull-right disabled" style="margin-right:3px;" href=""><i class="fa fa-play fa-fw"></i> Activate</a>
-                        
-                                                -->
-                                                <div class="column_button">
+                                                <div class="column_button pull-left">
                                                     <button type="button" class="btn btn-white" data-toggle="modal"
                                                             data-target="#exampleModal"><i class="fa fa-th-list"></i>
                                                         Columns
                                                     </button>
                                                 </div>
-                                                <div class="campaign_button">
-                                                    <!-- <a href="/wizard.php" class="pull-right btn btn-danger"><i class="fa fa-plus fa-fw"></i> New Campaign</a> -->
-                                                    <a href="https://platform.yeesshh.com/wizard.php"
-                                                       class="pull-right btn btn-danger"> New Campaign</a>
-                                                    <!-- <a href="#" class="pull-right btn btn-danger" id="ncamp"> New Campaign</a> -->
-                                                </div>
-                                                <div class="campaigns-tools">
-                                                    <button id="export-to-csv" class="pull-right btn btn-danger">Export to CSV</button>
-                                                </div>
+
+                                            </div>
+                                            <div class="pull-left record_text text-left">
+                                                Selected: <span class="total_number_row_selected ">0</span> records
                                             </div>
                                         </div>
                                         <?php
