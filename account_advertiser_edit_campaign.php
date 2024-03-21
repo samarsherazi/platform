@@ -1379,7 +1379,7 @@ $uniqueId = myUniqId();
                                             die();
                                         }
 
-                                        $arDataResponseFunc = calculateSubidList($campaignId);
+                                        $arDataResponseFunc = calculateSubidList($campaignId, $campaign['ad_format']);
                                         foreach ($arDataResponseFunc as $k=>$v) $$k = $v;
                                         $sSubidResponseList = implode("\n", $arSubidResponseList);
 
