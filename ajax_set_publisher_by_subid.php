@@ -102,7 +102,7 @@ try {
             if (isset($arCampaignPublisherSubid[$publisherId][$subid])) {
                 $newBitAdjustment = $arCampaignPublisherSubid[$publisherId][$subid];
                 if ($bid_adjustment != $newBitAdjustment) {   // ** Update
-                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBitAdjustment} where campaign_id = {$campaignId} and publisher_id = '{$publisherId}' and publisher_subid = '{$subid}' ";
+                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBitAdjustment}, date_updated = now() where campaign_id = {$campaignId} and publisher_id = '{$publisherId}' and publisher_subid = '{$subid}' ";
                     mysql_query($query);
                 }
                 unset($arCampaignPublisherSubid[$publisherId][$subid]);
