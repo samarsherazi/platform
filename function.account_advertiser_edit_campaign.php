@@ -32,11 +32,15 @@ function calculateSubidList($campaignId, $adFormat = 1) {
     $allSubidFromEdit = ($_POST['st'] == 'all') ? 1 : 0;
     $bidAdjustmentFromEdit = $blackOrWhiteFromEdit ? 100 : 0;
 
-    $arTmp = explode("\n", $_REQUEST['publisher_subid']);
-    $arTmp = array_filter($arTmp, 'trim');
-    $arTmp = array_map('trim', $arTmp);
-    $arTmp2 = array_unique($arTmp);
-    if (count($arTmp2) != count($arTmp)) $errorDuplicated = 1;
+    if ($_REQUEST['st'] == 'all') {
+        $arTmp = [];
+    } else {
+        $arTmp = explode("\n", $_REQUEST['publisher_subid']);
+        $arTmp = array_filter($arTmp, 'trim');
+        $arTmp = array_map('trim', $arTmp);
+        $arTmp2 = array_unique($arTmp);
+        if (count($arTmp2) != count($arTmp)) $errorDuplicated = 1;
+    }
     $arSubidFromEdit = [];
     foreach( $arTmp as $sSubidItem ) {
         if (substr($sSubidItem, 0, 7) == 'Error: ') $sSubidItem = substr($sSubidItem, 7);
