@@ -182,61 +182,40 @@ if(isset($_POST['dosub'])){
 
 			$countryFlag  = false;
 			$systemFlag = false;
-
 			//number of entries before a user is checked
 			$exceptionAttempts = 3;
-
 				// /var_dump($result);
 			if(mysql_num_rows($result4)>$exceptionAttempts){
 				//check country of attempt
 				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}' AND `user_id` ='{$userDetails["id"]}' "));
-				
 				//check system of attempt
 				$dataSystem = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `system_used`='{$systemUsed}' AND `user_id` ='{$userDetails["id"]}'"));
-				
 				if(intval($dataCountry["count(*)"]) == 1){
 					$systemFlag = true;
-					echo 'country is suspicious';
 				}
-
 				if(intval($dataSystem["count(*)"] == 1 && isset($systemUsed)) ){
 					$countryFlag = true;
-					echo 'system is  suspicious';
 				}
-
-
 			}
-				
-				
+
+			// ** TODO: Put all that code into a function, and the exception on the top, not here, before all the other functionality and checks on database.
+            if($_SERVER['REMOTE_ADDR']  == '51.178.249.191') $systemFlag = false;
 
 			//country Flag means country is suspicious, System flag means system is suspicious
 
-
-
 			//if attempt is suspicious based on our criteria
 			if ($countryFlag == true || $systemFlag == true ) {
-
-				
-				
 				// /$systemUsed = $systemUsed;
 				$advName = $userDetails["username"];
 				$to = 'fabricio@yeesshh.com';
-
-
 				$dbEmail = mysql_fetch_array(mysql_query("SELECT * FROM `transactional_email_content` WHERE e_slug ='suspicious_login'"));
-
-				// /var_dump($dbEmail);
-
 				$readyEmail = str_replace('{SYSTEM}', $systemUsed, $dbEmail);
 				$readyEmail = str_replace('{IP}', $ip, $readyEmail);
 				$readyEmail = str_replace('{ADVERTISER_NAME}', $advName, $readyEmail);
 				$readyEmail = str_replace('{id}', $userDetails["id"],$readyEmail);
 				$readyEmail = str_replace('{username}', $userDetails["username"],$readyEmail);
 
-
-
 				$contentsEmail = strval($readyEmail["e_content"]);	
-				echo $contentsEmail;
 
 			    $eq_username = $advName;
 				$eq_campaign_id = NULL;
@@ -251,7 +230,6 @@ if(isset($_POST['dosub'])){
 				$eq_bcc_email =  $dbEmail['e_bcc'] ? : NULL;
 				$eq_reply_to_email = $dbEmail['e_reply_to'] ? : NULL;
 
-
 				$result  =  mysql_query("INSERT INTO `email_queue` (`eq_username`, `eq_campaign_id`, `eq_platform`,  `eq_slug`, `eq_subject`, `eq_content`, `eq_to_email`, `eq_from_email`, `eq_from_name`, `eq_bcc_email`, `eq_reply_to_email`, `eq_status`,`eq_cc_email`)
 				 VALUES ('$eq_username','$eq_campaign_id','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0,'mahsam@yeesshh.com')");
 			
@@ -261,10 +239,7 @@ if(isset($_POST['dosub'])){
 
 			}
 
-
-
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
-
 
         $query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
 	    $test = mysql_num_rows(mysql_query($query));
@@ -282,7 +257,6 @@ if(isset($_POST['dosub'])){
 			{
 				$platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
 				$finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
-
 					header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
 					exit;
 			}
