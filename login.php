@@ -94,7 +94,7 @@ if(isset($_POST['dosub'])){
 	if($test["status"]=='Deleted' && $error!='1') { $error='1'; $mes = '<div class="alert alert-danger"><h4><i class="fa fa-warning"></i> Error!</h4> Looks like your account is deleted. </div>'; }
 
 	if($error!='1'){
-		//Commented Cookie here to ensure 2FA Logic ahead. 
+		//Commented Cookie here to ensure 2FA Logic ahead.
 		//$user = base64_encode($username);
 		//if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
 		//setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
@@ -136,7 +136,6 @@ if(isset($_POST['dosub'])){
 					// new location details
 					$newDetails = json_decode($responseNewLocation);
 					$currentCountry = $newDetails->country;
-					echo "Request Country: $currentCountry\n";
 				}
 			}catch(Exception $e){
 				echo "An error occurred: " . $e->getMessage();
@@ -157,7 +156,7 @@ if(isset($_POST['dosub'])){
 
 
 				$oldestEntryId = mysql_fetch_array(mysql_query("SELECT MIN(id) FROM `login_info` WHERE `user_id` = '{$userDetails["id"]}' "));
-				$oldestEntryId = intval($oldestEntryId[0]); 
+				$oldestEntryId = intval($oldestEntryId[0]);
 
 				
 
@@ -183,56 +182,40 @@ if(isset($_POST['dosub'])){
 
 			$countryFlag  = false;
 			$systemFlag = false;
-
 			//number of entries before a user is checked
 			$exceptionAttempts = 3;
 
 			if(mysql_num_rows($result4)>$exceptionAttempts){
 				//check country of attempt
 				$dataCountry = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `location`='{$currentCountry}' AND `user_id` ='{$userDetails["id"]}' "));
-				
 				//check system of attempt
 				$dataSystem = mysql_fetch_array(mysql_query( "SELECT count(*) from `login_info` WHERE `system_used`='{$systemUsed}' AND `user_id` ='{$userDetails["id"]}'"));
-				
 				if(intval($dataCountry["count(*)"]) == 1){
 					$systemFlag = true;
-					echo 'country is suspicious';
 				}
-
 				if(intval($dataSystem["count(*)"] == 1 && isset($systemUsed)) ){
 					$countryFlag = true;
-					echo 'system is  suspicious';
 				}
-
-
 			}
-				
-				
+
+			// ** TODO: Put all that code into a function, and the exception on the top, not here, before all the other functionality and checks on database.
+            if($_SERVER['REMOTE_ADDR']  == '51.178.249.191') $systemFlag = false;
 
 			//country Flag means country is suspicious, System flag means system is suspicious
 
-
-
 			//if attempt is suspicious based on our criteria
 			if ($countryFlag == true || $systemFlag == true ) {
-
-				
-				
+				// /$systemUsed = $systemUsed;
 				$advName = $userDetails["username"];
 				$to = 'fabricio@yeesshh.com';
-
-
 				$dbEmail = mysql_fetch_array(mysql_query("SELECT * FROM `transactional_email_content` WHERE e_slug ='suspicious_login'"));
-
 				$readyEmail = str_replace('{SYSTEM}', $systemUsed, $dbEmail);
 				$readyEmail = str_replace('{IP}', $ip, $readyEmail);
 				$readyEmail = str_replace('{ADVERTISER_NAME}', $advName, $readyEmail);
 				$readyEmail = str_replace('{id}', $userDetails["id"],$readyEmail);
 				$readyEmail = str_replace('{username}', $userDetails["username"],$readyEmail);
 
-
-
-				$contentsEmail = strval($readyEmail["e_content"]);	
+				$contentsEmail = strval($readyEmail["e_content"]);
 
 			    $eq_username = $advName;
 				$eq_campaign_id = NULL;
@@ -247,7 +230,6 @@ if(isset($_POST['dosub'])){
 				$eq_bcc_email =  $dbEmail['e_bcc'] ? : NULL;
 				$eq_reply_to_email = $dbEmail['e_reply_to'] ? : NULL;
 
-
 				$result  =  mysql_query("INSERT INTO `email_queue` (`eq_username`, `eq_campaign_id`, `eq_platform`,  `eq_slug`, `eq_subject`, `eq_content`, `eq_to_email`, `eq_from_email`, `eq_from_name`, `eq_bcc_email`, `eq_reply_to_email`, `eq_status`,`eq_cc_email`)
 				 VALUES ('$eq_username','$eq_campaign_id','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0,'mahsam@yeesshh.com')");
 			
@@ -257,7 +239,7 @@ if(isset($_POST['dosub'])){
 
 			}
 
-	// Two Factor Authentication 
+	// Two Factor Authentication
 		if($user_details["two_factor_auth"] == 1  && $ip !== "51.178.249.191"){
 			$otp = rand(1000,9999);
 
@@ -267,7 +249,7 @@ if(isset($_POST['dosub'])){
 			$eq_platform = $emailQueueData['eq_platform'] ? : 'myDSP';
 		   // $eq_content = mysqli_real_escape_string($emailQueueData['eq_content']);
 			$eq_content = '<h1>Your OTP to login is :  '.$otp.'</h1>';
-	
+
 			$eq_to_email = $user_details["email"];
 			$eq_from_email = 'noreply@yeesshh.com';
 			$eq_from_name = 'DSP platform';
@@ -275,7 +257,7 @@ if(isset($_POST['dosub'])){
 			$eq_reply_to_email = NULL;
 
 			$rr = mysql_query("INSERT INTO `email_queue` (`eq_username`, `eq_platform`, `eq_slug`, `eq_subject`, `eq_content`, `eq_to_email`, `eq_from_email`, `eq_from_name`, `eq_bcc_email`, `eq_reply_to_email`, `eq_status`)
-			 VALUES ('$eq_username','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0)"); 
+			 VALUES ('$eq_username','$eq_platform','$eq_slug','$eq_subject','$eq_content','$eq_to_email','$eq_from_email','$eq_from_name','$eq_bcc_email','$eq_reply_to_email', 0)");
 
 			mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
 
@@ -283,15 +265,15 @@ if(isset($_POST['dosub'])){
 			//send an email to the user containing the auth token
 			$userEmail = base64_encode($user_details["email"]);
 			$dataToBeSent = $userEmail;
-			
+
 			if(!$rr){ echo mysql_error();
-				
+
 				die();}
 
 			header("Location: /otp_screen.php?data=$dataToBeSent", true, 307);
 			exit;
 
-			
+
 		}else{
 			$user = base64_encode($username);
 			if($remember=='1') { $rtime = time()+2592000; } else { $rtime = time()+86400; }
@@ -307,20 +289,19 @@ if(isset($_POST['dosub'])){
 			setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
 			$oCookie = new SecureCookie();
 			//$oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
-			$oCookie->create( 'platsPlogged', [$username], $rtime );			
+			$oCookie->create( 'platsPlogged', [$username], $rtime );
 
 		}
 	// Two Factor Authentication
 
 		mysql_query("UPDATE `users` SET `ip`='$ip' WHERE `id`='$test[id]'");
 
-
         $query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
 	    $test = mysql_num_rows(mysql_query($query));
 
 	    if($test == '0' && $YessshhCampaigns == "" && @$user_details["usertype"]!='admin'){
   			header("Location: /wizard.php", true, 307 ); // 307 is temporary redirect
-
+            exit;
 		}else{
 			if($mydsp_val=="1" || @$user_details["usertype"]=='admin')
 			{
@@ -331,7 +312,6 @@ if(isset($_POST['dosub'])){
 			{
 				$platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
 				$finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
-
 					header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
 					exit;
 			}
