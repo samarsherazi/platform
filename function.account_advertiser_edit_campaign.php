@@ -103,7 +103,7 @@ function calculateSubidList($campaignId, $adFormat = 1) {
                 $oldBidAdjustment = $arSubidFromDb[$publisherId][$subid]['bid_adjustment'];
                 $newBidAdjustment = $arSubidFromEdit[$publisherId][$subid]['bid_adjustment'];
                 if ($oldBidAdjustment != $newBidAdjustment) {
-                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBidAdjustment} where campaign_id = {$campaignId} and publisher_id = {$publisherId} and publisher_subid = '{$subid}' ";
+                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBidAdjustment}, update_done = now() where campaign_id = {$campaignId} and publisher_id = {$publisherId} and publisher_subid = '{$subid}' ";
                     mysql_query($query);
                 }
                 unset($arSubidFromEdit[$publisherId][$subid]);
