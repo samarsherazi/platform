@@ -3821,11 +3821,11 @@ ob_start();
                             </div>
                         </div>
                         <div class="">
-                            <div class="box-footer <?php echo isset($cloned_just_now) && $cloned_just_now ? 'yeesshh-box-footer' : ''; ?>" align=right>
-                                <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
+                            <div class="box-footer" align=right>
                                 <?php if (isset($cloned_just_now) && $cloned_just_now) { ?>
                                     <a href="/dashboard.php" class="btn btn-danger" onclick="return confirm('If you have any changes will be lost. Are you sure you want to leave the page?')">Close</a>
                                 <?php } ?>
+                                <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
                             </div>
                         </div>
                     </form>
