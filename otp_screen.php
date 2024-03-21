@@ -15,81 +15,66 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 			$user_details = mysql_fetch_assoc($result);
 			if ($user_details) {
 				$userId = strval($user_details["id"]);
-				$result = mysql_query("SELECT * FROM `two_factor_auth_otp` WHERE `user_id`='{$userId}' AND `otp_token` = {$formOTP}");
+				$result = mysql_query("SELECT * FROM `two_factor_auth_otp` WHERE `user_id`='{$userId}' AND `otp_token` = {$formOTP} and STR_TO_DATE(created_at, '%Y-%m-%d %H:%i:%s') >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)");
 				$countValues = mysql_num_rows($result);
 				$row = mysql_fetch_assoc($result);
 				
 				if ($countValues == 1) {
-					$tokenCreationTime = strtotime($row['created_at'].'UTC'); 
-					$expirationPeriod = 15 * 60; 
-					$currentTimestamp = time(); 
+                    mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
 
-					if ($currentTimestamp - $tokenCreationTime < $expirationPeriod) {
-						mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
+                    // set cookies
+                    $user = base64_encode($user_details["username"]);
+                    $username = $user_details["username"];
 
-						// set cookies
-						$user = base64_encode($user_details["username"]);
-						$username = $user_details["username"];
+                    $rtime = time() + 86400;
+                    $user = base64_encode($user_details["username"]);
+                    $username = $user_details["username"];
 
-						$rtime = time() + 86400;
-						$user = base64_encode($user_details["username"]);
-						$username = $user_details["username"];
+                    $rtime = time()+86400;
+                    setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
+                    setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
+                    setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+                    setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
+                    setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
+                    setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
+                    setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".yeesshh.com");
+                    setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".popeyeads.net");
+                    setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
+                    setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
+                    $oCookie = new SecureCookie();
+                    //$oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
+                    $oCookie->create( 'platsPlogged', [$username], $rtime );
 
-						$rtime = time()+86400; 
-						setcookie("PuTlogged",$user,$rtime,"/",".popeyeads.net");
-						setcookie("PuTlogged",$user,$rtime,"/",".yeesshh.com");
-						setcookie("PuTlogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
-						setcookie("Plogged",$user,$rtime,"/",".popeyeads.net");
-						setcookie("Plogged",$user,$rtime,"/",".yeesshh.com");
-						setcookie("Plogged",$user,$rtime,"/",".{$yeesshhDomainOnly}");
-						setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".yeesshh.com");
-						setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".popeyeads.net");
-						setcookie("PUTemail",$user_details['email'],time()+2592000,"/",".{$yeesshhDomainOnly}");
-						setcookie("PuTSkip",$user,$rtime,"/",".popeyeads.net");
-						$oCookie = new SecureCookie();
-						//$oCookie->create( 'platsPlogged', [$username, $user_details['password']], $rtime  );
-						$oCookie->create( 'platsPlogged', [$username], $rtime );
-			
 
-						$mydsp_val = $user_details['myDSP'];
+                    $mydsp_val = $user_details['myDSP'];
 
-						// Redirect based on conditions
-						if ($error != '1') {
-							$query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
-							$test = mysql_num_rows(mysql_query($query));
-							
+                    // Redirect based on conditions
+                    if ($error != '1') {
+                        $query = "SELECT * FROM `campaigns` WHERE `username`='$username'";
+                        $test = mysql_num_rows(mysql_query($query));
 
-							if ($test == '0' && $YessshhCampaigns == "" && @$user_details["usertype"] != 'admin') {
-								header("Location: /wizard.php", true, 307); // 307 is temporary redirect
-							} else{ 
-							
-								if ($mydsp_val == "1" || @$user_details["usertype"] == 'admin') {
-									header("Location: /dashboard.php", true, 307); // 307 is temporary redirect
-									exit;
 
-								}else{
-									$platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
-									$finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
+                        if ($test == '0' && $YessshhCampaigns == "" && @$user_details["usertype"] != 'admin') {
+                            header("Location: /wizard.php", true, 307); // 307 is temporary redirect
+                        } else{
 
-									header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
-									exit;
-								}
-							}
-						}
-				
-					}else{
+                            if ($mydsp_val == "1" || @$user_details["usertype"] == 'admin') {
+                                header("Location: /dashboard.php", true, 307); // 307 is temporary redirect
+                                exit;
 
-					mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
+                            }else{
+                                $platrurl = urlencode("https://dsp.yeesshh.com/advertiser/campaigns");
+                                $finaslurl = "/redirects_login.php?type=yeesshh&redirectUrl=".$platrurl;
 
-					$error = '1';
-					$mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> OTP expired, Please login again </div>';
-				
-					}
+                                header("Location: $finaslurl", true, 307 ); // 307 is temporary redirect
+                                exit;
+                            }
+                        }
+                    }
 				} else {
-
 					mysql_query("DELETE from `two_factor_auth_otp` WHERE `user_id`= '{$user_details["id"]}'");
 					$error = '1';
-					$mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Incorrect OTP, Please Request OTP again</div>';
+					$mes = '<div class="alert alert-warning"><h4><i class="fa fa-warning"></i> Error!</h4> Incorrect OTP or expired, Please Request OTP again</div>';
 				}
 			} else {
 				$error = '1';
@@ -636,8 +621,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         if (<?php echo isset($error) ? $error : '0'; ?> == '1') {
             setTimeout(function() {
                 // Redirect to the login page
-                window.location.href = 'login.php';
-            }, 3000); 
+                window.location.href = '/login.php';
+            }, 5000);
         }
 
         document.addEventListener("DOMContentLoaded", function() {
