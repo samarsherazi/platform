@@ -2087,3 +2087,27 @@ function myUniqId($lenght = 13) {
     }
     return substr(bin2hex($bytes), 0, $lenght);
 }
+
+function getAvailablePublisherListByAdFormat( $adFormat, $categoryList = [] ) {
+    $arPublisherList = [];
+    if ($adFormat == 116) {
+        $query = "select p.id as publisher_id
+                    from publishers p
+                      left join publisher_categories pc on p.id = pc.publiser_id
+                    where pc.category_id = 116  
+                    group by p.id ";
+    } else {
+        $query = "select p.id as publisher_id
+                    from publishers p
+                      left join publisher_categories pc on p.id = pc.publiser_id
+                    where pc.category_id != 116  
+                    group by p.id ";
+    }
+    $oRecorset = mysql_query($query);
+    while ($row = mysql_fetch_assoc($oRecorset)) {
+        $publisherId = $row['publisher_id'];
+        $arPublisherList[$publisherId] = $publisherId;
+    }
+
+    return $arPublisherList;
+}
