@@ -136,7 +136,6 @@ if(isset($_POST['dosub'])){
 					// new location details
 					$newDetails = json_decode($responseNewLocation);
 					$currentCountry = $newDetails->country;
-					echo "Request Country: $currentCountry\n";
 				}
 			}catch(Exception $e){
 				echo "An error occurred: " . $e->getMessage();
@@ -272,7 +271,7 @@ if(isset($_POST['dosub'])){
 
 	    if($test == '0' && $YessshhCampaigns == "" && @$user_details["usertype"]!='admin'){
   			header("Location: /wizard.php", true, 307 ); // 307 is temporary redirect
-
+            exit;
 		}else{
 			if($mydsp_val=="1" || @$user_details["usertype"]=='admin')
 			{
