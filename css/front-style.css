@@ -122,10 +122,10 @@ table.table-bordered tbody th, table.table-bordered tbody td {
 		padding-left: 0;
 		padding-right: 0;
 	}
-	.acccount_adviser_dashboard #websites_wrapper {
+	/*.acccount_adviser_dashboard #websites_wrapper {
     	overflow: hidden;
     	overflow-x: auto;
-	}
+	}*/
 
 }
 
@@ -145,13 +145,10 @@ table.table-bordered tbody th, table.table-bordered tbody td {
     	padding-left: 8px;
     	padding-right: 8px;
 	}
-	.acccount_adviser_dashboard .table-responsive > div{
+	/*.acccount_adviser_dashboard .table-responsive > div{
     	overflow-x: auto;
     	overflow-y: hidden;
-	}
-	.acccount_adviser_dashboard #sndmenu{
-		width: 760px !important;
-	}
+	}*/
 
 	.fixed .content-wrapper, .fixed .right-side {
     	padding-top: 100px;

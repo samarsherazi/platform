@@ -39,19 +39,24 @@
   }
 }
 
-#sndmenu {
-  .campaigns {
-    &-tools {
-      order: -1;
-      margin-left: 0;
-      margin-right: 10px;
-      position: relative;
-      top: 3px;
-      margin-top: -3px;
+#export-to-csv{
+  background: white;
+}
+
+#websites_wrapper {
+  overflow-x: hidden;
+
+  .row {
+    &:first-of-type {
+      display: none;
+    }
+
+    .dataTables_filter {
+      text-align: left;
     }
   }
 }
 
-#export-to-csv{
-  background: white;
+.table-responsive {
+  overflow-x: unset;
 }

@@ -90,6 +90,10 @@ function fetchData(onlyOneId, forceAction) {
             refreshPaginatorEvents();
             // refreshRowEvents();
             $('#ends').val('Set Status');
+            // Add event for the custom search input
+            $('#search-in-datatable').keyup(function () {
+                $('#websites_filter input[type="search"]').val($(this).val()).keyup();
+            });
         }
     });
 

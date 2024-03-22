@@ -114,9 +114,9 @@ $main_sub_categories = [
             background: transparent;
             box-shadow: 0 0px 0px transparent;
         }
-        #websites_filter label input.form-control.input-sm {
+        /*#websites_filter label input.form-control.input-sm {
             height: 34px;
-        }
+        }*/
         .Campaigns-heading {
             border-bottom: 1px solid #e7eaec;
             border-top: 1px solid #e7eaec;
@@ -206,28 +206,28 @@ $main_sub_categories = [
         td.url a:hover + span {
             bottom: 34px;
         }
-        div#websites_filter {
+        /*div#websites_filter {
             position: absolute;
             top: 6px;
             left: 150px;
             z-index: 9;
-        }
+        }*/
         /*#websites thead tr th:nth-child(2) {
             width: 140px;
         }
         #websites thead tr th:nth-child(4) {
             width: 100px;
         }*/
-        .box-body .table-responsive {
+        /*.box-body .table-responsive {
             position: relative;
             padding-top: 0;
             margin-top: 20px;
-        }
+        }*/
         #websites_filter label {
             font-size: 0;
             font-weight: 600;
         }
-        #websites_filter label input.form-control.input-sm {
+        /*#websites_filter label input.form-control.input-sm {
             width: 100%;
             display: block;
             margin: 4px 0 0;
@@ -235,14 +235,14 @@ $main_sub_categories = [
             font-size: 14px;
             font-weight: 400;
             width: 187px;
-        }
-        #sndmenu .campaign_button {
+        }*/
+        /*#sndmenu .campaign_button {
             order: -1;
             margin-left: 0;
             margin-right: 10px;
             position: relative;
             top: 3px;
-        }
+        }*/
         .record_text,
         .enable_disable_select, .enable_disable_select_option,
         .column_button .btn {
@@ -278,12 +278,12 @@ $main_sub_categories = [
         #websites thead tr th:first-child {
             padding-right: 8px;
         }
-        .box-body .table-responsive {
+        /*.box-body .table-responsive {*/
             /*overflow-x: auto;*/
-            max-width: 100%;
-            width: 100%;
+            /*max-width: 100%;*/
+            /*width: 100%;*/
             /* overflow: hidden; */
-        }
+        /*}*/
         table.dataTable thead .sorting:after, table.dataTable thead .sorting_asc:after, table.dataTable thead .sorting_desc:after {
             top: 10px;
         }
@@ -376,21 +376,21 @@ $main_sub_categories = [
             top: 40px;
             z-index: 9;
         } */
-        .tabletopbtns {
+        /*.tabletopbtns {
             position: absolute;
             top: 0;
             left: 0;
             z-index: 9;
             width: 100%;
-        }
-        div#sndmenu {
+        }*/
+        /*div#sndmenu {
             width: 100% !important;
             display: flex;
             flex-wrap: wrap;
             padding: 10px 0 10px 350px;
             position: relative;
-        }
-        div#sndmenu::before {
+        }*/
+        /*div#sndmenu::before {
             width: 100%;
             display: block;
             margin: 4px 0 0;
@@ -407,11 +407,11 @@ $main_sub_categories = [
             text-align: left;
             padding: 6px 15px;
             color: #bbb;
-        }
-        #websites_wrapper .row:nth-child(2) > .col-sm-12 {
+        }*/
+        /*#websites_wrapper .row:nth-child(2) > .col-sm-12 {
             padding-top: 60px;
             overflow: hidden;
-        }
+        }*/
         td.url span {
             z-index: 9;
         }
@@ -419,15 +419,15 @@ $main_sub_categories = [
         #websites_wrapper .row:nth-child(2) > .col-sm-12 table#websites  {
             overflow: hidden !important;
         } */
-        .acccount_adviser_dashboard #websites_wrapper {
+        /*.acccount_adviser_dashboard #websites_wrapper {
             overflow: hidden !important;
-        }
-        #websites_wrapper > .row:nth-child(2) {
+        }*/
+        /*#websites_wrapper > .row:nth-child(2) {
             margin: 0;
         }
         #websites_wrapper > .row:nth-child(2) > div {
             padding: 0;
-        }
+        }*/
         .column_button .btn:focus {
             background: #fff !important;
             border-color: #ddd !important;
@@ -520,9 +520,9 @@ $main_sub_categories = [
             .skin-red-light .main-header .navbar .nav > li > a {
                 padding: 15px 7px;
             }
-            .enable_disable_select, .enable_disable_select_option {
+            /*.enable_disable_select, .enable_disable_select_option {
                 margin-right: 8px;
-            }
+            }*/
         }
         @media (max-width: 991px) {
             nav.navbar.navbar-static-top .container {
@@ -539,10 +539,10 @@ $main_sub_categories = [
             }
         }
         @media (max-width: 767px) {
-            div#sndmenu > div > select {
+            /*div#sndmenu > div > select {
                 width: 100%;
                 margin: 0;
-            }
+            }*/
             .record_text {
                 height: auto;
             }
@@ -597,34 +597,34 @@ $main_sub_categories = [
             }
         }
         @media (max-width: 320px) {
-            div#sndmenu button, div#sndmenu > div, div#sndmenu a, div#sndmenu select {
+            /*div#sndmenu button, div#sndmenu > div, div#sndmenu a, div#sndmenu select {
                 font-size: 12px !important;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 height: 30px;
-            }
-            #sndmenu .campaign_button a {
+            }*/
+            /*#sndmenu .campaign_button a {
                 font-size: 12px;
                 height: 30px;
-            }
+            }*/
         }
         .record_text {
             border: 1px solid #e7eaec;
             padding: 4px 10px;
             margin-right: 10px;
         }
-        .campaign_button {
+        /*.campaign_button {
             margin-left: 10px;
             margin-top: 8px;
             position: absolute;
             z-index: 9;
-        }
-        .enable_disable_select, .enable_disable_select_option {
+        }*/
+        /*.enable_disable_select, .enable_disable_select_option {
             border: 1px solid #e7eaec;
             padding: 4px 10px;
             margin-right: 10px;
-        }
+        }*/
         ul.nav li {
             display: inline-block;
         }
@@ -662,9 +662,9 @@ $main_sub_categories = [
         .acccount_adviser_dashboard .container section.content .box.box-danger {
             border: none;
         }
-        div#websites_wrapper .col-sm-6 {
-            position: static;
-        }
+        /*div#websites_wrapper .col-sm-6 {*/
+        /*    position: static;*/
+        /*}*/
         .rgtsidecontent .container {
             padding: 0 25px;
         }
@@ -692,93 +692,93 @@ $main_sub_categories = [
             .navbar-collapse.pull-left + .navbar-custom-menu {
                 position: static;
             }
-            #sndmenu > div {
+            /*#sndmenu > div {
                 flex: 0 0 auto;
                 text-align: left;
-            }
+            }*/
         }
         @media (max-width: 1010px) {
-            .acccount_adviser_dashboard .content .table-responsive {
+            /*.acccount_adviser_dashboard .content .table-responsive {
                 padding-top: 78px;
-            }
-            #sndmenu {
+            }*/
+            /*#sndmenu {
                 flex-wrap: wrap;
                 padding: 10px 0 !important;
                 float: left;
-            }
-            div#websites_filter {
+            }*/
+            /*div#websites_filter {
                 width: 100%;
                 top: 0px;
-            }
-            #websites_filter label {
+            }*/
+            /*#websites_filter label {
                 width: 100%;
-            }
-            div#sndmenu > div,
+            }*/
+            /*div#sndmenu > div,
             div#sndmenu > a {
                 width: calc(33.33% - 6px);
                 margin-bottom: 10px !important;
-            }
-            .campaign_button a.pull-right.btn.btn-danger {
+            }*/
+            /*.campaign_button a.pull-right.btn.btn-danger {
                 width: 100%;
-            }
-            div#sndmenu > div > select {
+            }*/
+            /*div#sndmenu > div > select {
                 width: 100%;
             }
             div#sndmenu > div > button.btn.btn-white {
                 width: 100%;
-            }
-            .box-danger a.top_deletete_button_for_array {
+            }*/
+            /*.box-danger a.top_deletete_button_for_array {
                 width: 50%;
                 margin: 0 !important;
-            }
-            div#sndmenu {
+            }*/
+            /*div#sndmenu {
                 justify-content: space-between;
                 margin: 40px 0 0;
-            }
+            }*/
             .record_text {
                 margin-right: 0;
             }
-            #sndmenu .campaign_button {
+            /*#sndmenu .campaign_button {
                 margin-right: 0;
-            }
-            #websites_filter label input.form-control.input-sm {
+            }*/
+            /*#websites_filter label input.form-control.input-sm {
                 max-width: 100%;
                 width: 100%;
-            }
-            div#sndmenu::before {
+            }*/
+            /*div#sndmenu::before {
                 max-width: 100%;
                 top: -40px;
                 padding: 7px 10px;
-            }
+            }*/
         }
         @media (max-width: 991px) {
-            .acccount_adviser_dashboard #sndmenu {
+            /*.acccount_adviser_dashboard #sndmenu {
                 width: 100% !important;
                 overflow: initial;
-            }
-            .acccount_adviser_dashboard .table-responsive > div {
+            }*/
+            /*.acccount_adviser_dashboard .table-responsive > div {
                 height: auto !important;
-            }
+            }*/
         }
         @media (max-width: 940px) {
             body a.yesshbdash {
                 padding: 15px 8px !important;
             }
-            div#sndmenu {
+            /*div#sndmenu {
                 overflow: inherit;
                 padding-bottom: 0 !important;
                 margin-bottom: 0 !important;
-            }
+            }*/
         }
         @media (max-width: 768px) {
-            .dataTables_wrapper .row:first-child {
+            /*.dataTables_wrapper .row:first-child {
                 display: block !important;
-            }
+            }*/
         }
         @media (max-width: 767px) {
-            .box-body .table-responsive {
+            /*.box-body .table-responsive {
                 border: none !important;
-            }
+            }*/
             .navbar-custom-menu ul.nav.navbar-nav li:first-child {
                 display: none;
             }
@@ -827,27 +827,27 @@ $main_sub_categories = [
             }
         }
         @media (max-width: 575px) {
-            div#sndmenu > div,
+            /*div#sndmenu > div,
             div#sndmenu > a {
                 width: calc(50% - 5px);
                 margin-bottom: 10px !important;
-            }
-            .acccount_adviser_dashboard .content .table-responsive {
+            }*/
+            /*.acccount_adviser_dashboard .content .table-responsive {
                 padding-top: 111px;
-            }
+            }*/
         }
         @media (max-width: 310px) {
-            div#sndmenu button, div#sndmenu > div, div#sndmenu a, div#sndmenu select {
+            /*div#sndmenu button, div#sndmenu > div, div#sndmenu a, div#sndmenu select {
                 font-size: 10px !important;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 height: 30px;
-            }
-            #sndmenu .campaign_button a {
+            }*/
+            /*#sndmenu .campaign_button a {
                 font-size: 10px;
                 height: 30px;
-            }
+            }*/
         }
         .toast {
             position: absolute;
@@ -984,59 +984,51 @@ $main_sub_categories = [
                                         }
                                         unset($_SESSION['message']);
                                         ?>
-                                        <div class="tabletopbtns">
-
+                                        <div id="sndmenu" class="tabletopbtns">
                                             <div class="campaign_button pull-left">
-                                                <!-- <a href="/wizard.php" class="pull-right btn btn-danger"><i class="fa fa-plus fa-fw"></i> New Campaign</a> -->
-                                                <a href="/wizard.php"
-                                                   class="btn btn-danger"> + New Campaign</a>
-                                                <!-- <a href="#" class="pull-right btn btn-danger" id="ncamp"> New Campaign</a> -->
+                                                <a href="/wizard.php" class="btn btn-danger">+ New Campaign</a>
                                             </div>
-                                            <div id="sndmenu" >
-
-                                                <div class="campaigns-tools pull-left">
-                                                    <select id="campaignlist" class="enable_disable_select">
-                                                        <option>All Campaigns</option>
-                                                        <option class="select_active_url">Active</option>
-                                                        <option class="select_pause_url">Not Active</option>
-                                                        <!-- <option>Bulk Actions (0)</option>
-                                                        <option class="select_set_active">Set Active</option>
-                                                        <option class="select_pause">Pause</option>
-                                                        <option class="select_resume">Resume</option>
-                                                        <option class="select_delete">Delete</option>
-                                                        <option class="select_restore">Restore</option>
-                                                        -->
-                                                    </select>
-                                                </div>
-                                                <div class="campaigns-tools pull-left column_button">
-                                                    <button id="export-to-csv" class="btn btn-white">Export to CSV</button>
-                                                </div>
-
-                                                <div class="campaigns-tools pull-left">
-                                                    <a class="btn btn-sm btn-default disabled top_deletete_button_for_array"
-                                                       style="margin-right:8px; background: #f098a2 !important;"
-                                                       id="delfunct">
-                                                        <i style="color:#fff;" class="fa fa-times fa-fw"></i>
-                                                        Delete
-                                                    </a>
-                                                </div>
-                                                <div class="disabled">
-                                                    <select id="ends" class="pull-left enable_disable_select_option"
-                                                            disabled>
-                                                        <option selected>Set Status</option>
-                                                        <option>Active</option>
-                                                        <option>Paused</option>
-                                                    </select>
-                                                </div>
-                                                <div class="column_button pull-left">
-                                                    <button type="button" class="btn btn-white" data-toggle="modal"
-                                                            data-target="#exampleModal"><i class="fa fa-th-list"></i>
-                                                        Columns
-                                                    </button>
-                                                </div>
-
+                                            <div class="campaign_button pull-left">
+                                                <input id="search-in-datatable" type="search" class="form-control input-sm" placeholder="Search" aria-controls="websites">
                                             </div>
-                                            <div class="pull-left record_text text-left">
+                                            <div class="campaigns-tools pull-left column_button">
+                                                <button id="export-to-csv" class="btn btn-white">Export to CSV</button>
+                                            </div>
+                                            <div class="campaigns-tools pull-left">
+                                                <select id="campaignlist" class="enable_disable_select">
+                                                    <option>All Campaigns</option>
+                                                    <option class="select_active_url">Active</option>
+                                                    <option class="select_pause_url">Not Active</option>
+                                                    <!-- <option>Bulk Actions (0)</option>
+                                                    <option class="select_set_active">Set Active</option>
+                                                    <option class="select_pause">Pause</option>
+                                                    <option class="select_resume">Resume</option>
+                                                    <option class="select_delete">Delete</option>
+                                                    <option class="select_restore">Restore</option> -->
+                                                </select>
+                                            </div>
+                                            <div class="campaigns-tools pull-left">
+                                                <a class="btn btn-sm btn-default disabled top_deletete_button_for_array"
+                                                   id="delfunct">
+                                                    <i style="color:#fff;" class="fa fa-times fa-fw"></i>
+                                                    Delete
+                                                </a>
+                                            </div>
+                                            <div class="campaigns-tools pull-left disabled">
+                                                <select id="ends" class="pull-left enable_disable_select_option"
+                                                        disabled>
+                                                    <option selected>Set Status</option>
+                                                    <option>Active</option>
+                                                    <option>Paused</option>
+                                                </select>
+                                            </div>
+                                            <div class="campaigns-tools column_button pull-left">
+                                                <button type="button" class="btn btn-white" data-toggle="modal"
+                                                        data-target="#exampleModal"><i class="fa fa-th-list"></i>
+                                                    Columns
+                                                </button>
+                                            </div>
+                                            <div class="pull-left record_text text-left" style="display: none;">
                                                 Selected: <span class="total_number_row_selected ">0</span> records
                                             </div>
                                         </div>
