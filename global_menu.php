@@ -37,16 +37,13 @@ mysql_query("UPDATE `users` SET `online`='$acumtimp' WHERE `username`='$user'");
       <header class="main-header">
         <nav class="navbar navbar-static-top custom-background-color">
           <div class="container">
-          <div class="col-md-12">
+              <?php $showTopMessage = true; /* Set true or false to show or hide the message. */ ?>
+              <?php $topMessage = "We're pleased to announce a new 2FA feature released to enhance your account
+                security. You can now activate it directly from your advertiser profile section. It's up to you!"; ?>
+              <?php include_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/partials/header/top-message.php'; ?>
+
+              <div class="col-md-12">
       
-              <div class="warning" style="padding: 5px 5px 3px 16px;text-align: center;font-weight: 700;background: transparent;color: #676a71;">
-                      <p style="background: yellow;
-                           display: none; /* comment this when we need to show the message */
-                      "><i class="fa fa-bullhorn"></i>
-                          <!-- Dear clients, we're working to fix the problem with our stats and reports to ensure accurate data for your decision-making. -->
-                          Dear clients, we are doing a maintenance of the stats. Please apologize for the inconvenience.
-                      </p>
-              </div>
           <div class="menu_box_res">
             <div class="navbar-header">
           <a class="navbar-brand" href="/dashboard.php" style="padding:5px 0px 0px 16px;"><img src="images/logo1.png" alt="myDSP" style="height:40px;"></a>
