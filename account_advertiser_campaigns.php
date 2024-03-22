@@ -170,10 +170,10 @@ $main_sub_categories = [
         .box-danger a.top_deletete_button_for_array:hover {
             color: #fff !important;
         }
-        .box-danger a.top_deletete_button_for_array {
+        /*.box-danger a.top_deletete_button_for_array {
             border: none;
             line-height: 23px;
-        }
+        }*/
         .view_columns_button {
             padding: 0px;
             list-style: none;
@@ -509,9 +509,9 @@ $main_sub_categories = [
                 max-width: 100%;
                 width: 100%;
             }
-            .rgtsidecontent .container {
+            /*.rgtsidecontent .container {
                 padding: 0 30px;
-            }
+            }*/
         }
         @media (max-width: 1024px) {
             body a.yesshbdash {
@@ -665,9 +665,9 @@ $main_sub_categories = [
         /*div#websites_wrapper .col-sm-6 {*/
         /*    position: static;*/
         /*}*/
-        .rgtsidecontent .container {
+        /*.rgtsidecontent .container {
             padding: 0 25px;
-        }
+        }*/
         th {
             white-space: nowrap;
         }
@@ -785,12 +785,14 @@ $main_sub_categories = [
             nav.navbar.navbar-static-top .container {
                 padding: 0 10px;
             }
+            /*
             .acccount_adviser_dashboard .container {
                 padding: 0 10px;
             }
             body:not(.noleftbar) .rgtsidecontent .container {
                 padding: 0 10px;
             }
+            */
             body:not(.noleftbar) .rgtsidecontent {
                 padding: 0;
             }
@@ -988,10 +990,10 @@ $main_sub_categories = [
                                             <div class="campaign_button pull-left">
                                                 <a href="/wizard.php" class="btn btn-danger">+ New Campaign</a>
                                             </div>
-                                            <div class="campaign_button pull-left">
-                                                <input id="search-in-datatable" type="search" class="form-control input-sm" placeholder="Search" aria-controls="websites">
+                                            <div class="campaign_button column_button pull-left">
+                                                <input id="search-in-datatable" type="search" placeholder="Search" aria-controls="websites">
                                             </div>
-                                            <div class="campaigns-tools pull-left column_button">
+                                            <div class="campaign_button column_button pull-left">
                                                 <button id="export-to-csv" class="btn btn-white">Export to CSV</button>
                                             </div>
                                             <div class="campaigns-tools pull-left">
@@ -1007,15 +1009,15 @@ $main_sub_categories = [
                                                     <option class="select_restore">Restore</option> -->
                                                 </select>
                                             </div>
-                                            <div class="campaigns-tools pull-left">
+                                            <div class="campaign_button column_button pull-left">
                                                 <a class="btn btn-sm btn-default disabled top_deletete_button_for_array"
                                                    id="delfunct">
                                                     <i style="color:#fff;" class="fa fa-times fa-fw"></i>
                                                     Delete
                                                 </a>
                                             </div>
-                                            <div class="campaigns-tools pull-left disabled">
-                                                <select id="ends" class="pull-left enable_disable_select_option"
+                                            <div class="campaigns-tools pull-left">
+                                                <select id="ends" class="enable_disable_select_option"
                                                         disabled>
                                                     <option selected>Set Status</option>
                                                     <option>Active</option>

@@ -88,11 +88,10 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
 
             }
         }
-        $csvContent = '';
-        $csvContent .= '"' . implode($separator, array_keys($result[0])) . '"' . "\n";
+        $csvContent = implode($separator, array_keys($result[0]))."\n";
         // Write data rows
         foreach ($result as $row) {
-            $csvContent .= '"' . implode($separator, $row) . '"' . "\n";
+            $csvContent .= implode($separator, $row)."\n";
         }
 
         // Step 3: Send headers
