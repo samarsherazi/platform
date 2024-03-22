@@ -83,25 +83,9 @@ a.yesshbdash{
       <header class="main-header">               
         <nav class="navbar navbar-static-top custom-background-color">
           <div class="container">
-          <div class="col-md-12">
-            <div class="warning" style="text-align: center;font-weight: 700;background: transparent;color: #676a71;">
-
-                  <style type="text/css">
-                    .content-wrapper{
-                      margin-top: 70px;
-                    }
-                  </style>
-                        <p style="
-                             display: none; 
-                            /* background: yellow; */
-                        "><i class="fa fa-bullhorn"></i> The scheduled migration has completed, we continue to validate data retroactively.  Please contact support should you encounter any problems as the change is completed.</p>
-            </div>
-          </div>
+              <?php $showTopMessage = true; /* Set true or false to show or hide the message. */ ?>
+              <?php include_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/partials/header/top-message.php'; ?>
           <div class="col-md-12 custom-header">
-
-              
-          
-          
             <div class="navbar-header">
           <a class="navbar-brand" href="account_advertiser_campaigns.php" style="padding:5px 15px 0px 16px;"><img src="https://platform.yeesshh.com/images/logo.png" alt="myDSP" style="height:40px;"></a>
               <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse">
