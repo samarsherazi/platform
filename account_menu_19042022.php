@@ -84,6 +84,8 @@ a.yesshbdash{
         <nav class="navbar navbar-static-top custom-background-color">
           <div class="container">
               <?php $showTopMessage = true; /* Set true or false to show or hide the message. */ ?>
+              <?php $topMessage = "We're pleased to announce a new 2FA feature released to enhance your account
+                security. You can now activate it directly from your advertiser profile section. It's up to you!"; ?>
               <?php include_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/partials/header/top-message.php'; ?>
           <div class="col-md-12 custom-header">
             <div class="navbar-header">
