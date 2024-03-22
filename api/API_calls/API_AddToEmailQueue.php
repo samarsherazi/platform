@@ -8,8 +8,8 @@
 	$dbclass = new DBClass();
 	$connection = $dbclass->getConnection();
     $data = json_decode(file_get_contents("php://input"));
-    
-      
+
+
    
 
 
@@ -43,7 +43,7 @@
             $payment_email_mismatch = getEmailContent(@$RESPONSES->slug);
            
             if($payment_email_mismatch){
-
+                @file_put_contents( __DIR__ . '/../../logs/API_AddToEmailQueue.log', json_encode(['date' => date("Y-m-d H:i:s"), 'data' => $data])."\n", FILE_APPEND );
 
                 $tmp=explode("-",$RESPONSES->CUSTOM);
                 $inv_ID=(int)$tmp[0];//"35471";
