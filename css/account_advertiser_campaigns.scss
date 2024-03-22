@@ -60,6 +60,10 @@
   }
 }
 
+#sndmenu > div {
+  flex: unset;
+}
+
 .table-responsive {
   overflow-x: unset;
 
@@ -68,8 +72,13 @@
     border-radius: 3px;
   }
 
-  .tabletopbtns > * {
-    margin: 5px;
+  .tabletopbtns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 20px 0;
   }
 
   .campaign_button{
@@ -80,6 +89,7 @@
       height: 34px;
       border: 1px solid #ddd;
       border-radius: 3px;
+      padding: 1px 10px;
     }
   }
   .campaign_tools{
