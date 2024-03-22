@@ -132,7 +132,7 @@ try {
         }
     }
 
-    $query = "update campaigns set publishertargeting_all = {$allSelected}, publishertargeting = {$blackOrWhite} where id = {$campaignId} ";
+    $query = "update campaigns set publishertargeting_all = {$allSelected}, publishertargeting = {$blackOrWhite} where id = {$campaignId} and (publishertargeting_all != {$allSelected} or publishertargeting != {$blackOrWhite}) ";
     mysql_query($query);
 
 //    unset($arItems['*']);
@@ -243,6 +243,7 @@ function switchToBlack( $arCampaignPublisherSubidBefore, $blackOrWhite, $allSele
 
             $arCampaignPublisherSubid[$publisherId][$subid] = $bid_adjustment;
 
+            if ($subid != '*') continue;    // ** Items only as publishers black or white, not their subids.
             // ** Only counts pure blacklisted
             if ($bid_adjustment == 0) {
                 $counter++;
