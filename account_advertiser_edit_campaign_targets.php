@@ -110,6 +110,7 @@ $targetingSetDefault = 50;
                     $sSelectedPublishers = ltrim(rtrim($sSelectedPublishers, "}"), "{");
                     $arSelectedPublishers = explode(',', $sSelectedPublishers);
                     foreach ($arSelectedPublishers as $sPublisher) {
+                        if (empty($sPublisher)) continue;
                         $arTmp = explode(":", $sPublisher);
                         $publisherId =  str_replace('&quot;', '', $arTmp[0]);
                         $bid_adjustment =  str_replace('&quot;', '', $arTmp[1]);
