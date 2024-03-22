@@ -1,6 +1,7 @@
 <?php
 echo $_GET["callback"];
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../function.php';
 require_once __DIR__ . '/../app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 
 $q = $user_details; // ** Todo: remove;
@@ -23,14 +24,7 @@ $strJSON = "";
 if($type == 'publisher_whitelisted' && in_array($option, [1,5])) {
     $arPublisher = [];
     if ($arCampaign['publishertargeting_all'] || !$arCampaign['publishertargeting']) {
-        $pubs_sql = "select pc.publiser_id as publisher_id
-                        from campaign_sub_categories csc, publisher_categories pc
-                        where csc.campaign_id = {$campaignId}
-                          and csc.category_id = pc.category_id
-                          and csc.specialization = 100
-                          and pc.publiser_id not in ( select cps.publisher_id from campaign_publisher_subids cps where csc.campaign_id = cps.campaign_id and cps.bid_adjustment != 100 )
-                        group by pc.publiser_id ";
-        $result = mysql_query($pubs_sql);
+        $arPublisher = getAvailablePublisherListByAdFormat( $arCampaign['ad_format'] );
     } else {
         if ($option == 1) $filterBidAdjustment = 'and bid_adjustment = 100';
         else if ($option == 5) $filterBidAdjustment = 'and bid_adjustment > 0';
@@ -43,10 +37,10 @@ if($type == 'publisher_whitelisted' && in_array($option, [1,5])) {
                             {$filterBidAdjustment}
                         group by publisher_id ";
         $result = mysql_query($pubs_sql);
-    }
-    while ($row = mysql_fetch_assoc($result)) {
-        $publisherId = $row['publisher_id'];
-        $arPublisher[$publisherId] = $publisherId;
+        while ($row = mysql_fetch_assoc($result)) {
+            $publisherId = $row['publisher_id'];
+            $arPublisher[$publisherId] = $publisherId;
+        }
     }
 
     ksort($arPublisher);
@@ -55,7 +49,7 @@ if($type == 'publisher_whitelisted' && in_array($option, [1,5])) {
         $strJSON.= '{"PublisherID":'.$publisherId.'},';
     }
 } else if($type == 'campaign_publisher'){
-	$pubs_sql = "SELECT publisher_id, bid_adjustment from campaign_publisher_subids where campaign_id = {$campaignId}  AND  publisher_id != '*' AND  publisher_subid = '*' AND bid_adjustment not in ( 0, 100 ) ";
+	$pubs_sql = "SELECT publisher_id, bid_adjustment from campaign_publisher_subids where campaign_id = {$campaignId}  AND  publisher_id != '*' AND  publisher_subid = '*' AND bid_adjustment not in ( 0 ) ";
 	$result = mysql_query($pubs_sql);
 
     $bid = $arCampaign['cpm'];
@@ -68,8 +62,6 @@ if($type == 'publisher_whitelisted' && in_array($option, [1,5])) {
 	}
 }else if($type == 'category_publisher' && $option == 2){
     $arPublisher = [];
-
-
 
 	$result = mysql_query("SELECT p.publiser_id, cp.bid_adjustment FROM `publisher_categories` p left JOIN campaign_publisher_subids cp on p.publiser_id = cp.publisher_id and cp.campaign_id = {$id} WHERE  p.`category_id` IN(".$cat.") GROUP BY p.`publiser_id`, cp.bid_adjustment");
 	while ($row = mysql_fetch_assoc($result)) {
