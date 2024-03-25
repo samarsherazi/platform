@@ -12,6 +12,7 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
         $separator = ";";
         $inner_join_query = '';
         $status_val = '';
+        $order_by = ' ORDER BY `campaigns`.`id` DESC';
 
         if ($_POST['filter']['campaigns_option'] == 'Active') {
             $status_val = " AND `campaigns`.`status`='Active'";
@@ -21,7 +22,15 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
             $status_val = "";
         }
 
-        $query = "SELECT `campaigns`.* FROM `campaigns`{$inner_join_query} WHERE `campaigns`.`username`='$username'{$status_val} ORDER BY `campaigns`.`id` DESC;";
+        if(isset($_POST['filter']['sorting'])){
+            if(isset($_POST['filter']['sorting']['asc'])){
+                $order_by = " ORDER BY `campaigns`.`".return_db_column($_POST['filter']['sorting']['asc'])."` ASC";
+            }elseif (isset($_POST['filter']['sorting']['desc'])) {
+                $order_by = " ORDER BY `campaigns`.`".return_db_column($_POST['filter']['sorting']['desc'])."` DESC";
+            }
+        }
+
+        $query = "SELECT `campaigns`.* FROM `campaigns`{$inner_join_query} WHERE `campaigns`.`username`='$username'{$status_val} $order_by;";
         $a = mysql_query($query);
         if($a){
             $result = array();
@@ -29,25 +38,25 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
             while($row = mysql_fetch_assoc($a)){
                 if(isset($_POST['filter']['ids'])){
                    if (array_key_exists($row['id'], $_POST['filter']['ids'])) {
-                       $result[$iterator]['ID'] = $row['id'];
-                       $result[$iterator]['Status'] = $row['status'];
+                       $result[$iterator]['ID'] = $row[return_db_column('ID')];
+                       $result[$iterator]['Status'] = $row[return_db_column('Status')];
                        foreach ($_POST['filter']['column_options'] as $key => $value) {
                            if($value == 'true'){
                                switch (true){
                                    case $key == 'campaign':
-                                       $result[$iterator]['Campaign Name'] = $row['title'];
+                                       $result[$iterator]['Campaign Name'] = $row[return_db_column($key)];
                                        break;
                                    case $key == 'url':
-                                       $result[$iterator]['URL'] = $row['url'];
+                                       $result[$iterator]['URL'] = $row[return_db_column($key)];
                                        break;
                                    case $key == 'bid':
-                                       $result[$iterator]['Bid'] = '$'. number_format($row["cpm"], 2);
+                                       $result[$iterator]['Bid'] = '$'. number_format($row[return_db_column($key)], 2);
                                        break;
                                    case $key == 'viewtoday':
-                                       $result[$iterator]['Views Today'] =  number_format($row["imp"]);
+                                       $result[$iterator]['Views Today'] =  number_format($row[return_db_column($key)]);
                                        break;
                                    case $key == 'totalspent':
-                                       $result[$iterator]['Total Spent'] =   number_format($row["today_spent"], 2);
+                                       $result[$iterator]['Total Spent'] =   number_format($row[return_db_column($key)], 2);
                                        break;
                                    default:
                                        break;
@@ -58,25 +67,25 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
                    }
                 }
                 else {
-                    $result[$iterator]['ID'] = $row['id'];
-                    $result[$iterator]['Status'] = $row['status'];
+                    $result[$iterator]['ID'] = $row[return_db_column('ID')];
+                    $result[$iterator]['Status'] = $row[return_db_column('Status')];
                     foreach ($_POST['filter']['column_options'] as $key => $value) {
                         if ($value == 'true') {
                             switch (true) {
                                 case $key == 'campaign':
-                                    $result[$iterator]['Campaign Name'] = $row['title'];
+                                    $result[$iterator]['Campaign Name'] = $row[return_db_column($key)];
                                     break;
                                 case $key == 'url':
-                                    $result[$iterator]['URL'] = $row['url'];
+                                    $result[$iterator]['URL'] = $row[return_db_column($key)];
                                     break;
                                 case $key == 'bid':
-                                    $result[$iterator]['Bid'] = '$' . number_format($row["cpm"], 2);
+                                    $result[$iterator]['Bid'] = '$' . number_format($row[return_db_column($key)], 2);
                                     break;
                                 case $key == 'viewtoday':
-                                    $result[$iterator]['Views Today'] = number_format($row["imp"]);
+                                    $result[$iterator]['Views Today'] = number_format($row[return_db_column($key)]);
                                     break;
                                 case $key == 'totalspent':
-                                    $result[$iterator]['Total Spent'] = number_format($row["today_spent"], 2);
+                                    $result[$iterator]['Total Spent'] = number_format($row[return_db_column($key)], 2);
                                     break;
                                 default:
                                     break;
@@ -275,6 +284,28 @@ while ($row = mysql_fetch_array($a)) {
                 <td class="totalspent">$' . number_format($row["today_spent"], 2) . '</td>
                
                 </tr>';
+    }
+}
+
+function return_db_column($name)
+{
+    switch (true){
+        case $name === 'ID' || $name === 'idd':
+            return 'id';
+        case $name === 'Status' || $name === 'Statuss':
+            return 'status';
+        case $name === 'campaign' || $name === 'CampaignNamee':
+            return 'title';
+        case $name === 'url' || $name === 'urll':
+            return 'url';
+        case $name === 'bid' || $name === 'Bidd':
+            return "cpm";
+        case $name === 'viewtoday' || $name === 'ViewsTodayy':
+            return "imp"    ;
+        case $name === 'totalspent' || $name === 'TotalSpentt':
+            return "today_spent";
+        default:
+            return '';
     }
 }
 ?>

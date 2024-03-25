@@ -189,6 +189,7 @@ jQuery(document).ready(function ($) {
         let filter = {};
         filter['column_options'] = {};
         filter['ids'] = {};
+        filter['sorting'] = {};
         $('.view_columns_button_inner_div').children("li").each(function (index, item) {
             let input = $(this).children("input");
             filter['column_options'][input.val()] = input.is(':checked');
@@ -199,12 +200,52 @@ jQuery(document).ready(function ($) {
                 filter['campaigns_option'] = option.html()
             }
         })
-        $('.dm_checkbox_as').each(function (index, item) {
-            let input = $(this);
-            if(input.is(':checked')) {
-                filter['ids'][input.data("id")] = input.is(':checked');
+
+        if($('.sorting_desc').length > 0) {
+            filter['sorting']['desc'] = $('.sorting_desc').attr('id');
+        }else if($('.sorting_asc').length > 0) {
+            filter['sorting']['asc'] = $('.sorting_asc').attr('id');
+        } else {
+            filter['sorting'] = {};
+        }
+
+        let existChecked = false;
+
+        table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+            var data = this.node();
+            if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                existChecked = true;
             }
-        })
+        });
+
+        if($('#search-in-database').val() == '') {
+            if(!$('.checkall_box').is(':checked')) {
+                table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                        var id = $(data).find('input.dm_checkbox_as').data('id');
+                        filter['ids'][id] = true;
+                    }
+                });
+            }
+        }
+        else{
+            if(existChecked) {
+                table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                        var id = $(data).find('input.dm_checkbox_as').data('id');
+                        filter['ids'][id] = true;
+                    }
+                });
+            } else{
+                table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    var id = $(data).find('input.dm_checkbox_as').data('id');
+                    filter['ids'][id] = true;
+                });
+            }
+        }
 
         $.ajax({
             cache: false,
