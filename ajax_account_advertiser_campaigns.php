@@ -9,7 +9,7 @@ if ($user_details["myDSP"] && $user_details['couponCategory']) {
 
 if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
     if (isset($_POST['filter'])) {
-        $separator = ";";
+        $separator = ",";
         $inner_join_query = '';
         $status_val = '';
         $order_by = ' ORDER BY `campaigns`.`id` DESC';
@@ -44,19 +44,19 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
                            if($value == 'true'){
                                switch (true){
                                    case $key == 'campaign':
-                                       $result[$iterator]['Campaign Name'] = $row[return_db_column($key)];
+                                       $result[$iterator]['Campaign Name'] = '"'.str_replace('"','""',$row[return_db_column($key)]).'"';
                                        break;
                                    case $key == 'url':
-                                       $result[$iterator]['URL'] = $row[return_db_column($key)];
+                                       $result[$iterator]['URL'] = '"'.str_replace('"','""',$row[return_db_column($key)]).'"';
                                        break;
                                    case $key == 'bid':
-                                       $result[$iterator]['Bid'] = '$'. number_format($row[return_db_column($key)], 2);
+                                       $result[$iterator]['Bid'] = '"$'. str_replace('"','""',number_format($row[return_db_column($key)], 2)).'"';
                                        break;
                                    case $key == 'viewtoday':
-                                       $result[$iterator]['Views Today'] =  number_format($row[return_db_column($key)]);
+                                       $result[$iterator]['Views Today'] =  '"'.str_replace('"','""',number_format($row[return_db_column($key)])).'"';
                                        break;
                                    case $key == 'totalspent':
-                                       $result[$iterator]['Total Spent'] =   number_format($row[return_db_column($key)], 2);
+                                       $result[$iterator]['Total Spent'] =   '"'.str_replace('"','""',number_format($row[return_db_column($key)], 2)).'"';
                                        break;
                                    default:
                                        break;
@@ -73,19 +73,19 @@ if(isset($_POST['action']) && $_POST['action'] == 'export_to_csv') {
                         if ($value == 'true') {
                             switch (true) {
                                 case $key == 'campaign':
-                                    $result[$iterator]['Campaign Name'] = $row[return_db_column($key)];
+                                    $result[$iterator]['Campaign Name'] = '"'.str_replace('"','""',$row[return_db_column($key)]).'"';
                                     break;
                                 case $key == 'url':
-                                    $result[$iterator]['URL'] = $row[return_db_column($key)];
+                                    $result[$iterator]['URL'] = '"'.str_replace('"','""',$row[return_db_column($key)]).'"';
                                     break;
                                 case $key == 'bid':
-                                    $result[$iterator]['Bid'] = '$' . number_format($row[return_db_column($key)], 2);
+                                    $result[$iterator]['Bid'] = '"$' . str_replace('"','""',number_format($row[return_db_column($key)], 2)).'"';
                                     break;
                                 case $key == 'viewtoday':
-                                    $result[$iterator]['Views Today'] = number_format($row[return_db_column($key)]);
+                                    $result[$iterator]['Views Today'] = '"'.str_replace('"','""',number_format($row[return_db_column($key)])).'"';
                                     break;
                                 case $key == 'totalspent':
-                                    $result[$iterator]['Total Spent'] = number_format($row[return_db_column($key)], 2);
+                                    $result[$iterator]['Total Spent'] = '"'.str_replace('"','""',number_format($row[return_db_column($key)], 2)).'"';
                                     break;
                                 default:
                                     break;
