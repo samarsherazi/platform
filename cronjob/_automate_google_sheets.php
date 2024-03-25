@@ -305,7 +305,7 @@ class GoogleSheetAutomation
                                         ],
                                     ],
                                 ]),
-                            ],),
+                            ]),
                             'range' => [
                                 'sheetId' => $this->googleSheetData['sheets']['daily_revenue']['sheet_id'],
                                 'startRowIndex' => $k - 1,
