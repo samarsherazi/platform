@@ -27,6 +27,9 @@ if($user_details['usertype']!='admin'){header('location: /logout.php');}
 
 	$ds = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' , `previous_status` = '$f[status]' WHERE `id`='$cid'");
 
+    $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where `id`='$cid' and `status`='Paused' and status_adv != " . _CAMPAIGN_STATUS_PAUSED;
+    mysql_query($query);
+
 	$email_content_low_balance = getEmailContent('campaign_paused_declined');
 
 	$emailQueueData=array();
