@@ -1017,6 +1017,7 @@ $main_sub_categories = [
                                                 </a>
                                             </div>
                                             <div class="campaigns-tools pull-left">
+                                                <h5 id="selected_id_val" style="display:none;"></h5>
                                                 <select id="ends" class="enable_disable_select_option"
                                                         disabled>
                                                     <option selected>Set Status</option>
