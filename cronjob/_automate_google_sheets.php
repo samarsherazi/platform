@@ -5,6 +5,13 @@ namespace Cronjob;
 class GoogleSheetAutomation
 {
     /**
+     * Passed arguments
+     *
+     * @var array
+     */
+    private $args = [];
+
+    /**
      * The host
      *
      * @var string
@@ -52,7 +59,7 @@ class GoogleSheetAutomation
      * @var array
      */
     private $googleSheetData = [
-        'credentials_path' => '../credentials/silentium.json',
+        'credentials_path' => '../credentials/silentium.json', // __DIR__ . '/../credentials/silentium.json',
         'spreadsheet_id' => '1Kqzh9_U9-6y-8jhs-GZgkedvmqb0cHNCaOCPaif_Lxc',
         'sheets' => [
             'feeds_report' => [
@@ -75,17 +82,25 @@ class GoogleSheetAutomation
 
     public function __construct()
     {
-        $date = !empty($_GET['date']) ? $_GET['date'] : date('Y-m-d', strtotime("-1 days"));
-        // Loop on
-        if (!empty($_GET['end_date'])) {
+        if (php_sapi_name() === 'cli') {
+            $this->args = getopt(null, array('date:', 'end_date:', 'tabs:'));
+        } else {
+            $this->args = array_intersect_key(
+                $_GET, array_flip(['date', 'end_date', 'tabs'])
+            );
+        }
+        $date = !empty($this->args['date']) ? $this->args['date'] : date('Y-m-d', strtotime("-1 days"));
+        if (!empty($this->args['end_date'])) {
+            // Loop on
             $begin = new \DateTime($date);
-            $end = new \DateTime($_GET['end_date']);
+            $end = new \DateTime($this->args['end_date']);
             $interval = \DateInterval::createFromDateString('1 day');
             $period = new \DatePeriod($begin, $interval, $end);
             foreach ($period as $loop_date) {
                 $loop_date_format = $loop_date->format('Y-m-d');
                 $this->runImport($loop_date_format);
             }
+            $this->runImport($end->format('Y-m-d')); // Include last date also
         } else {
             $this->runImport($date);
         }
@@ -99,8 +114,8 @@ class GoogleSheetAutomation
      */
     private function runImport($date)
     {
-        if (!empty($_GET['tabs'])) {
-            $tabsToUpdate = explode(',', $_GET['tabs']);
+        if (!empty($this->args['tabs'])) {
+            $tabsToUpdate = explode(',', $this->args['tabs']);
         } else {
             $tabsToUpdate = ['feed_reports', 'daily_revenue', 'discrepancy'];
         }
@@ -305,7 +320,7 @@ class GoogleSheetAutomation
                                         ],
                                     ],
                                 ]),
-                            ],),
+                            ]),
                             'range' => [
                                 'sheetId' => $this->googleSheetData['sheets']['daily_revenue']['sheet_id'],
                                 'startRowIndex' => $k - 1,
@@ -389,7 +404,6 @@ class GoogleSheetAutomation
     private function insertDiscrepancyTabData($date, $data, $prev_data = null)
     {
         $all_cols = [
-            'D',
             'E',
             'F',
             'G',
@@ -513,6 +527,7 @@ class GoogleSheetAutomation
             'DU',
             'DV',
             'DW',
+            'DX',
         ];
         try {
             // Get client
@@ -559,7 +574,7 @@ class GoogleSheetAutomation
                     $tabId = $response->getReplies()[0]->getDuplicateSheet()->getProperties()->getSheetId();
                     $duplicated = true;
                     // Clear dates row
-                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A1:DW1",
+                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A1:DX1",
                         new \Google\Service\Sheets\ClearValuesRequest());
                     // Update first row dates
                     $lastDayOfTheMonth = date('t', strtotime($date));
@@ -582,7 +597,7 @@ class GoogleSheetAutomation
                         'valueInputOption' => "USER_ENTERED"
                     ]);
                     // Clear data
-                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A3:EA999",
+                    $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A3:EB999",
                         new \Google\Service\Sheets\ClearValuesRequest());
                 } else {
                     // Create new sheet
@@ -612,6 +627,39 @@ class GoogleSheetAutomation
                 // If created new tab then add headers
                 // Helpers
                 $as_discr_cols = [
+                    "G%d",
+                    "K%d",
+                    "O%d",
+                    "S%d",
+                    "W%d",
+                    "AA%d",
+                    "AE%d",
+                    "AI%d",
+                    "AM%d",
+                    "AQ%d",
+                    "AU%d",
+                    "AY%d",
+                    "BC%d",
+                    "BG%d",
+                    "BK%d",
+                    "BO%d",
+                    "BS%d",
+                    "BW%d",
+                    "CA%d",
+                    "CE%d",
+                    "CI%d",
+                    "CM%d",
+                    "CQ%d",
+                    "CU%d",
+                    "CY%d",
+                    "DC%d",
+                    "DG%d",
+                    "DK%d",
+                    "DO%d",
+                    "DS%d",
+                    "DW%d",
+                ];
+                $per_day_cols = [
                     'F%d',
                     'J%d',
                     'N%d',
@@ -644,111 +692,214 @@ class GoogleSheetAutomation
                     'DR%d',
                     'DV%d'
                 ];
-                $per_day_cols = [
-                    'E%d',
-                    'I%d',
-                    'M%d',
-                    'Q%d',
-                    'U%d',
-                    'Y%d',
-                    'AC%d',
-                    'AG%d',
-                    'AK%d',
-                    'AO%d',
-                    'AS%d',
-                    'AW%d',
-                    'BA%d',
-                    'BE%d',
-                    'BI%d',
-                    'BM%d',
-                    'BQ%d',
-                    'BU%d',
-                    'BY%d',
-                    'CC%d',
-                    'CG%d',
-                    'CK%d',
-                    'CO%d',
-                    'CS%d',
-                    'CW%d',
-                    'DA%d',
-                    'DE%d',
-                    'DI%d',
-                    'DM%d',
-                    'DQ%d',
-                    'DU%d'
-                ];
                 $day = (int)date('j', strtotime($date));
                 // First col name index of the day
                 $k = ($day - 1) * 5 - ($day - 1);
                 /**
                  * Update feeds list
                  */
-                // Clear feed list before to update
-                $service->spreadsheets_values->clear($this->googleSheetData['spreadsheet_id'], "$tabName!A3:C999",
-                    new \Google\Service\Sheets\ClearValuesRequest());
-                $range1 = "$tabName!A3:C" . (count($data) + 2);
-                $range2 = "$tabName!$all_cols[$k]3:" . $all_cols[$k + 3] . (count($data) + 2);
+                // Get IDs of the feeds
+                $result = $service->spreadsheets_values->get($this->googleSheetData['spreadsheet_id'], "$tabName!A3:A999");
+                $IDs = $result->getValues() ?: [];
+                if (!empty($IDs)) {
+                    $IDs = array_column($IDs, 0);
+                }
                 // Prepare data to import
                 $feedsData = array();
                 $dataOfTheDay = array();
-                foreach ($data as $i => $row) {
-                    if (empty($row[0])) {
-                        continue;
-                    }
-                    if ($row[1] === 'Offers') {
-                        $this->feeds_report_offer_rem_feed_net = $row[20];
-                    }
-                    // Sheet row number
-                    $j = $i + 3;
-                    // Generate feeds rows data
-                    $as_discr_sheet_cols = str_replace('%d', $j,
-                        implode(',', array_slice($as_discr_cols, 0, $day)));
-                    $per_day_sheet_cols = str_replace('%d', $j, implode(',', array_slice($per_day_cols, 0, $day)));
-                    $feedsData[] = array(
-                        $row[1],
-                        '=AVERAGE(' . $as_discr_sheet_cols . ')',
-                        '=AVERAGE(' . $per_day_sheet_cols . ')'
-                    );
-                    // Only for first day
-                    if ($day === 1 && !empty($prev_data)) {
-                        $l = false;
-                        foreach ($prev_data as $m => $prevDataRow) {
-                            if ($row[1] === $prevDataRow[1]) {
-                                $l = $m;
-                                break;
+                if (empty($IDs)) {
+                    // Feeds are empty - just insert data
+                    $range1 = "$tabName!A3:D" . (count($data) + 2);
+                    $range2 = "$tabName!$all_cols[$k]3:" . $all_cols[$k + 3] . (count($data) + 2);
+                    foreach ($data as $i => $row) {
+                        if (empty($row[0])) {
+                            continue;
+                        }
+                        if ($row[1] === 'Offers') {
+                            $this->feeds_report_offer_rem_feed_net = $row[20];
+                        }
+                        // Sheet row number
+                        $j = $i + 3;
+                        // Generate feeds rows data
+                        $as_discr_sheet_cols = str_replace('%d', $j,
+                            implode(',', array_slice($as_discr_cols, 0, $day)));
+                        $per_day_sheet_cols = str_replace('%d', $j, implode(',', array_slice($per_day_cols, 0, $day)));
+                        $feedsData[] = array(
+                            $row[0],
+                            $row[1],
+                            '=AVERAGE(' . $as_discr_sheet_cols . ')',
+                            '=AVERAGE(' . $per_day_sheet_cols . ')'
+                        );
+                        // Only for first day
+                        if ($day === 1 && !empty($prev_data)) {
+                            $l = false;
+                            foreach ($prev_data as $m => $prevDataRow) {
+                                if (!$prevDataRow) {
+                                    continue;
+                                }
+                                if ($row[1] === $prevDataRow[1]) {
+                                    $l = $m;
+                                    break;
+                                }
+                            }
+                            if ($l !== false) {
+                                $fourthColData = $row[20] - $prev_data[$l][20];
                             }
                         }
-                        if ($l !== false) {
-                            $fourthColData = $row[20] - $prev_data[$l][20];
+                        // Generate rows of the day
+                        $dataOfTheDay[] = array(
+                            $row[8] / 0.7,
+                            $row[20],
+                            '=(' . $all_cols[$k + 1] . $j . '-' . $all_cols[$k] . $j . ')/' . $all_cols[$k] . $j,
+                            $day > 1 ? '=' . $all_cols[$k + 1] . $j . '-' . $all_cols[($day - 2) * 5 - ($day - 2) + 1] . $j : (isset($fourthColData) ? $fourthColData : ''),
+                        );
+                    }
+                    // Request body
+                    $body = array(
+                        array(
+                            'range' => $range1,
+                            'values' => $feedsData,
+                        ),
+                        array(
+                            'range' => $range2,
+                            'values' => $dataOfTheDay,
+                        ),
+                    );
+                    // Batch update request
+                    $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateValuesRequest([
+                        'valueInputOption' => "USER_ENTERED",
+                        'data' => $body
+                    ]);
+                    // Send request
+                    $result = $service->spreadsheets_values->batchUpdate($this->googleSheetData['spreadsheet_id'],
+                        $batchUpdateRequest);
+                } else {
+                    $body = [];
+                    $feeds_should_be_added = [];
+//                    $feeds_added = [];
+                    foreach ($data as $i => $row) {
+                        if (empty($row[0])) {
+                            continue;
+                        }
+                        if ($row[1] === 'Offers') {
+                            $this->feeds_report_offer_rem_feed_net = $row[20];
+                        }
+                        // Only for first day
+                        if ($day === 1 && !empty($prev_data)) {
+                            $l = false;
+                            foreach ($prev_data as $m => $prevDataRow) {
+                                if (!$prevDataRow) {
+                                    continue;
+                                }
+                                if ($row[1] === $prevDataRow[1]) {
+                                    $l = $m;
+                                    break;
+                                }
+                            }
+                            if ($l !== false) {
+                                $fourthColData = $row[20] - $prev_data[$l][20];
+                            }
+                        }
+                        if (($feed_row_index = array_search($row[0], $IDs)) !== false) {
+                            $feed_row_index += 3;
+//							$feeds_added[] = [
+//								'feed_id' => $row[0],
+//								'data_index' => $feed_row_index,
+//							];
+                            // Row number
+                            $j = $feed_row_index;
+                            // Generate feeds rows data
+                            $as_discr_sheet_cols = str_replace('%d', $j,
+                                implode(',', array_slice($as_discr_cols, 0, $day)));
+                            $per_day_sheet_cols = str_replace('%d', $j, implode(',', array_slice($per_day_cols, 0, $day)));
+                            $body[] = array(
+                                'range' => "$tabName!A$feed_row_index:D$feed_row_index",
+                                'values' => array(array(
+                                    $row[0],
+                                    $row[1],
+                                    '=AVERAGE(' . $as_discr_sheet_cols . ')',
+                                    '=AVERAGE(' . $per_day_sheet_cols . ')'
+                                ))
+                            );
+                            $body[] = array(
+                                'range' => "$tabName!$all_cols[$k]$feed_row_index:" . $all_cols[$k + 3] . $feed_row_index,
+                                'values' => array(array(
+                                    $row[8] / 0.7,
+                                    $row[20],
+                                    '=(' . $all_cols[$k + 1] . $j . '-' . $all_cols[$k] . $j . ')/' . $all_cols[$k] . $j,
+                                    $day > 1 ? '=' . $all_cols[$k + 1] . $j . '-' . $all_cols[($day - 2) * 5 - ($day - 2) + 1] . $j : (isset($fourthColData) ? $fourthColData : ''),
+                                ))
+                            );
+                        } else {
+                            $feeds_should_be_added[] = [
+                                'feed_id' => $row[0],
+                                'new_data_index' => $i,
+                            ];
                         }
                     }
-                    // Generate rows of the day
-                    $dataOfTheDay[] = array(
-                        $row[8] / 0.7,
-                        $row[20],
-                        '=(' . $all_cols[$k + 1] . $j . '-' . $all_cols[$k] . $j . ')/' . $all_cols[$k] . $j,
-                        $day > 1 ? '=' . $all_cols[$k + 1] . $j . '-' . $all_cols[($day - 2) * 5 - ($day - 2) + 1] . $j : (isset($fourthColData) ? $fourthColData : ''),
-                    );
+                    // Added new feeds
+                    if (!empty($feeds_should_be_added)) {
+                        $feed_row_index = count($IDs) + 3;
+                        foreach ($feeds_should_be_added as $feed_should_be_added) {
+                            $row = $data[$feed_should_be_added['new_data_index']];
+                            if (empty($row[0])) {
+                                continue;
+                            }
+                            if ($row[1] === 'Offers') {
+                                $this->feeds_report_offer_rem_feed_net = $row[20];
+                            }
+                            // Only for first day
+                            if ($day === 1 && !empty($prev_data)) {
+                                $l = false;
+                                foreach ($prev_data as $m => $prevDataRow) {
+                                    if (!$prevDataRow) {
+                                        continue;
+                                    }
+                                    if ($row[1] === $prevDataRow[1]) {
+                                        $l = $m;
+                                        break;
+                                    }
+                                }
+                                if ($l !== false) {
+                                    $fourthColData = $row[20] - $prev_data[$l][20];
+                                }
+                            }
+                            // Row number
+                            $j = $feed_row_index;
+                            // Generate feeds rows data
+                            $as_discr_sheet_cols = str_replace('%d', $j,
+                                implode(',', array_slice($as_discr_cols, 0, $day)));
+                            $per_day_sheet_cols = str_replace('%d', $j, implode(',', array_slice($per_day_cols, 0, $day)));
+                            $body[] = array(
+                                'range' => "$tabName!A$feed_row_index:D$feed_row_index",
+                                'values' => array(array(
+                                    $row[0],
+                                    $row[1],
+                                    '=AVERAGE(' . $as_discr_sheet_cols . ')',
+                                    '=AVERAGE(' . $per_day_sheet_cols . ')'
+                                ))
+                            );
+                            $body[] = array(
+                                'range' => "$tabName!$all_cols[$k]$feed_row_index:" . $all_cols[$k + 3] . $feed_row_index,
+                                'values' => array(array(
+                                    $row[8] / 0.7,
+                                    $row[20],
+                                    '=(' . $all_cols[$k + 1] . $j . '-' . $all_cols[$k] . $j . ')/' . $all_cols[$k] . $j,
+                                    $day > 1 ? '=' . $all_cols[$k + 1] . $j . '-' . $all_cols[($day - 2) * 5 - ($day - 2) + 1] . $j : (isset($fourthColData) ? $fourthColData : ''),
+                                ))
+                            );
+                            $feed_row_index++;
+                        }
+                    }
+                    // Batch update request
+                    $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateValuesRequest([
+                        'valueInputOption' => "USER_ENTERED",
+                        'data' => $body
+                    ]);
+                    // Send request
+                    $result = $service->spreadsheets_values->batchUpdate($this->googleSheetData['spreadsheet_id'],
+                        $batchUpdateRequest);
                 }
-                // Request body
-                $body = array(
-                    array(
-                        'range' => $range1,
-                        'values' => $feedsData,
-                    ),
-                    array(
-                        'range' => $range2,
-                        'values' => $dataOfTheDay,
-                    ),
-                );
-                // Batch update request
-                $batchUpdateRequest = new \Google\Service\Sheets\BatchUpdateValuesRequest([
-                    'valueInputOption' => "USER_ENTERED",
-                    'data' => $body
-                ]);
-                // Send request
-                $result = $service->spreadsheets_values->batchUpdate($this->googleSheetData['spreadsheet_id'],
-                    $batchUpdateRequest);
                 return $result;
             }
         } catch (\Exception $e) {

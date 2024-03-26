@@ -102,7 +102,7 @@ try {
             if (isset($arCampaignPublisherSubid[$publisherId][$subid])) {
                 $newBitAdjustment = $arCampaignPublisherSubid[$publisherId][$subid];
                 if ($bid_adjustment != $newBitAdjustment) {   // ** Update
-                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBitAdjustment} where campaign_id = {$campaignId} and publisher_id = '{$publisherId}' and publisher_subid = '{$subid}' ";
+                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBitAdjustment}, date_updated = now() where campaign_id = {$campaignId} and publisher_id = '{$publisherId}' and publisher_subid = '{$subid}' ";
                     mysql_query($query);
                 }
                 unset($arCampaignPublisherSubid[$publisherId][$subid]);
@@ -132,7 +132,7 @@ try {
         }
     }
 
-    $query = "update campaigns set publishertargeting_all = {$allSelected}, publishertargeting = {$blackOrWhite} where id = {$campaignId} ";
+    $query = "update campaigns set publishertargeting_all = {$allSelected}, publishertargeting = {$blackOrWhite} where id = {$campaignId} and (publishertargeting_all != {$allSelected} or publishertargeting != {$blackOrWhite}) ";
     mysql_query($query);
 
 //    unset($arItems['*']);
@@ -243,6 +243,7 @@ function switchToBlack( $arCampaignPublisherSubidBefore, $blackOrWhite, $allSele
 
             $arCampaignPublisherSubid[$publisherId][$subid] = $bid_adjustment;
 
+            if ($subid != '*') continue;    // ** Items only as publishers black or white, not their subids.
             // ** Only counts pure blacklisted
             if ($bid_adjustment == 0) {
                 $counter++;

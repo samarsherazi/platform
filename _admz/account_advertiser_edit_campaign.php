@@ -185,7 +185,7 @@ while ($row = mysql_fetch_assoc($ad_formats_query)) {
     $ad_formats[strtolower(preg_replace('/[^A-Za-z0-9-]+/', '-', trim($row['name'])))] = $row;
 }
 // Traffic types
-$available_sub_categories_ids = [3, 5, 6, 8, 0];
+$available_sub_categories_ids = [3, 5, 6, 8, 0, 14];
 $available_sub_categories_query = mysql_query("SELECT * FROM `sub_categories` WHERE `sub_category_id` IN (" . implode(', ', $available_sub_categories_ids) . ")");
 $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {

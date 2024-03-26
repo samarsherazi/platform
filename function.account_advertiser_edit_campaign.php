@@ -1,12 +1,12 @@
 <?php
 
-function calculateSubidList($campaignId) {
+function calculateSubidList($campaignId, $adFormat = 1) {
     $errorDuplicated = 0;
     $errorMalformed = 0;
     $errorNotBlackWhite = 0;
     $errorPublisherNotAvailable = 0;
     $arSubidResponseList = [];
-    $arAvailablePublisherList = getAvailablePublisherListByCampaign($campaignId);
+    $arAvailablePublisherList = getAvailablePublisherListByAdFormat( $adFormat );
 
     $arSubidFromDb = $arPublisherFromDB = [];
     $query = "select publisher_id, publisher_subid, bid_adjustment from campaign_publisher_subids where campaign_id = {$campaignId} ";
@@ -32,11 +32,15 @@ function calculateSubidList($campaignId) {
     $allSubidFromEdit = ($_POST['st'] == 'all') ? 1 : 0;
     $bidAdjustmentFromEdit = $blackOrWhiteFromEdit ? 100 : 0;
 
-    $arTmp = explode("\n", $_REQUEST['publisher_subid']);
-    $arTmp = array_filter($arTmp, 'trim');
-    $arTmp = array_map('trim', $arTmp);
-    $arTmp2 = array_unique($arTmp);
-    if (count($arTmp2) != count($arTmp)) $errorDuplicated = 1;
+    if ($_REQUEST['st'] == 'all') {
+        $arTmp = [];
+    } else {
+        $arTmp = explode("\n", $_REQUEST['publisher_subid']);
+        $arTmp = array_filter($arTmp, 'trim');
+        $arTmp = array_map('trim', $arTmp);
+        $arTmp2 = array_unique($arTmp);
+        if (count($arTmp2) != count($arTmp)) $errorDuplicated = 1;
+    }
     $arSubidFromEdit = [];
     foreach( $arTmp as $sSubidItem ) {
         if (substr($sSubidItem, 0, 7) == 'Error: ') $sSubidItem = substr($sSubidItem, 7);
@@ -99,7 +103,7 @@ function calculateSubidList($campaignId) {
                 $oldBidAdjustment = $arSubidFromDb[$publisherId][$subid]['bid_adjustment'];
                 $newBidAdjustment = $arSubidFromEdit[$publisherId][$subid]['bid_adjustment'];
                 if ($oldBidAdjustment != $newBidAdjustment) {
-                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBidAdjustment} where campaign_id = {$campaignId} and publisher_id = {$publisherId} and publisher_subid = '{$subid}' ";
+                    $query = "update campaign_publisher_subids set bid_adjustment = {$newBidAdjustment}, date_updated = now() where campaign_id = {$campaignId} and publisher_id = {$publisherId} and publisher_subid = '{$subid}' ";
                     mysql_query($query);
                 }
                 unset($arSubidFromEdit[$publisherId][$subid]);
@@ -127,21 +131,4 @@ function calculateSubidList($campaignId) {
         'arSubidResponseList' => $arSubidResponseList,
     ];
     return $arDataResponse;
-}
-
-function getAvailablePublisherListByCampaign( $campaignId ) {
-    $arPublisherList = [];
-    $pubs_sql = "select pc.publiser_id as publisher_id
-                        from campaign_sub_categories csc, publisher_categories pc
-                        where csc.campaign_id = {$campaignId}
-                          and csc.category_id = pc.category_id
-                          and csc.specialization = 100
-                        group by pc.publiser_id ";
-    $oRecorset = mysql_query($pubs_sql);
-    while ($row = mysql_fetch_assoc($oRecorset)) {
-        $publisherId = $row['publisher_id'];
-        $arPublisherList[$publisherId] = $publisherId;
-    }
-
-    return $arPublisherList;
 }

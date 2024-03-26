@@ -110,6 +110,7 @@ $targetingSetDefault = 50;
                     $sSelectedPublishers = ltrim(rtrim($sSelectedPublishers, "}"), "{");
                     $arSelectedPublishers = explode(',', $sSelectedPublishers);
                     foreach ($arSelectedPublishers as $sPublisher) {
+                        if (empty($sPublisher)) continue;
                         $arTmp = explode(":", $sPublisher);
                         $publisherId =  str_replace('&quot;', '', $arTmp[0]);
                         $bid_adjustment =  str_replace('&quot;', '', $arTmp[1]);
@@ -146,88 +147,14 @@ $targetingSetDefault = 50;
                         mysql_query($query);
                     }
 
-//                    $query = "select publisher_id from campaign_publisher_subids where campaign_id = {$id} and publisher_id > 0 and publisher_subid = '*'";
-//                    $oPublishersResult = mysql_query($query);
-//                    while($row = mysql_fetch_array($oPublishersResult))
-//                    {
-//                        $publishersAll[] = $row['publisher_id'];
-//
-//                        // ** Restore default values
-//                        $query = "update campaign_publisher_subids set bid_adjustment = 100, date_updated = now() where campaign_id = {$id} and publisher_id = {$row['publisher_id']} and publisher_subid = '*' and bid_adjustment != 100 ";
-//                        mysql_query($query);
-//                    }
-//
-//                    $sSelectedPublishers = htmlspecialchars(strip_tags($_REQUEST['publishercampaigns']),ENT_QUOTES);
-//                    $sSelectedPublishers = ltrim(rtrim($sSelectedPublishers, "}"), "{");
-//                    $arSelectedPublishers = explode(',', $sSelectedPublishers);
-//
-//                    foreach ($arSelectedPublishers as $eachPubCampaign) {
-//                        $eachPublisher = explode(":", $eachPubCampaign);
-//                        $eachPublisher[0] =  str_replace('&quot;', '', $eachPublisher[0]);
-//                        $eachPublisher[1] =  str_replace('&quot;', '', $eachPublisher[1]);
-//                        $bid_adjustment = $subidtargetingpost == '0' ? 0 : (int)$eachPublisher[1];
-//
-//                        if($eachPublisher[0] > 0 && $bid_adjustment != 100 ){
-//                            $query = "update campaign_publisher_subids set bid_adjustment = {$bid_adjustment}, date_updated = now() where campaign_id = {$id} and publisher_id = {$eachPublisher[0]} and publisher_subid = '*' and bid_adjustment = 100 ";
-//                            mysql_query($query);
-//                        }
-//                    }
-//                }
-//
-//
-//                if($q[usertype] == 'admin'){
-//                    $whereCal =  "`id`='$id'";
-//                }else{
-//                    $whereCal = "`id`='$id' AND `username`='$user'";
-//                }
-//
-//                //get campaign info
-//                $campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE $whereCal "));
-//                $countryarr = explode(";",substr($campaign[country],0,-1));
-//                $categoryarr = explode(";",substr($campaign[category],0,-1));
-//                $browserarr = explode(";",substr($campaign[browser],0,-1));
-//                $opsysarr = explode(";",substr($campaign[os],0,-1));
-//                $originarr = explode(";",substr($campaign[origin],0,-1));
-//                $keywordarr = explode(";",substr($campaign[keyword],0,-1));
-//                $blockedarr = explode(";",substr($campaign[blocked],0,-1));
-//                $dtarr = explode(";",substr($campaign[domain_targeted],0,-1));
-//                //new array's
-//                $dayparting = explode(";",substr($campaign[dayparting],0,-1));
-//                $dpartarr = $dayparting;
-//                $devicetypearr = explode(";",substr($campaign[devices],0,-1));
-//                $devicebrandarr = explode(";",substr($campaign[devicebrand],0,-1));
-//                $connectiontypearr = explode(";",substr($campaign[connectiontype],0,-1));
-//                $publishersarr = explode(";",substr($campaign[publisherfeeds],0,-1));
-//                $subidsarr = str_replace(";", "\n", substr($campaign[subids],0,-1));
-//
-//                $campaign[startend] = date( "Y/m/d", strtotime( $campaign[start_date] ) )." - ".date( "Y/m/d", strtotime( $campaign[end_date] ) );
-//
-//
-//
-//                //get campaign publishers
-//                $strArray = "";
-//
-//                $campaign_publisher = "SELECT * FROM campaign_publisher_subids where campaign_id = {$id} AND publisher_id != '*' AND publisher_subid = '*' AND bid_adjustment!='0' AND bid_adjustment!='100' ";
-//                $result = mysql_query($campaign_publisher);
-//
-//                while ($row = mysql_fetch_assoc($result)) {
-//
-//                    $strArray.= $row[publisher_id].":".$row[bid_adjustment].",";
-//                }
-//
-//
-//
-//                if($strArray != ""){
-//
-//                    $strArray = rtrim($strArray, ",");
-//                    // //we don't have pubishers selected, that means that we are targeting them all
-//                    // $campaign_publisher = "SELECT * FROM publishers where status = 'active' order by id asc";
-//                    // $result = mysql_query($campaign_publisher);
-//
-//                    // while ($row = mysql_fetch_assoc($result)) {
-//                    //     $strArray.= $row[id].":100,";
-//                    // }
-//
+                    if (empty($arPublisherSpezializedList)) {
+                        $query = "select count(*) as num from campaign_publisher_subids where campaign_id = {$campaignId} and publisher_id != '*' and publisher_subid = '*' and bid_adjustment = 100 ";
+                        $arTmp = mysql_fetch_assoc(mysql_query($query));
+                        if (isset($arTmp['num']) && $arTmp['num'] == 0) {
+                            $query = "update campaign_publisher_subids set bid_adjustment = 100 where campaign_id = {$campaignId} and publisher_id = '*' and publisher_subid = '*' and bid_adjustment = 0 ";
+                            mysql_query($query);
+                        }
+                    }
                 }
 
                
