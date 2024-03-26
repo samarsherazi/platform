@@ -1,0 +1,12 @@
+.yeesshh {
+  &-box {
+    &-footer {
+      display: flex;
+      justify-content: space-between;
+
+      &:before, &:after {
+        content: unset;
+      }
+    }
+  }
+}
