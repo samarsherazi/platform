@@ -43,6 +43,10 @@ if($toupdateIDs){
 
     if (!$result=mysql_query($sql,$link)){
         $str_error.= "Error autoapproving campaigns: " . mysql_error($link)."\n";
+    } else {
+        defined('_CAMPAIGN_STATUS_ACTIVE') or define('_CAMPAIGN_STATUS_ACTIVE', 1);
+        $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where id in ({$toupdateIDs}) and `status`='Active' and status_adv != " . _CAMPAIGN_STATUS_ACTIVE;
+        mysql_query($query);
     }
 } else{
     echo "No campaigns is going to restart";

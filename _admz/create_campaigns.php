@@ -840,6 +840,9 @@ ob_start();
                                                 mysql_query($campaign_sub_categories_query);
                                             }
 
+                                            $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PENDING . " where id = {$campaign_id} and `status`='Pending' and status_adv != " . _CAMPAIGN_STATUS_PENDING;
+                                            mysql_query($query);
+
                                             // ** Publisher
                                             $publishersIds = array();
                                             if ($pt == 'all') {
