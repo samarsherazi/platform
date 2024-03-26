@@ -23,6 +23,7 @@ if (!$campaign) {
     echo "Unknown campaign, unable to edit it";
     die();
 }
+session_start();
 $adv = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='{$campaign['username']}' LIMIT 1"));
 if ($campaign['blacklisting']) {
     $blacklistingYes = "checked";
@@ -186,9 +187,8 @@ $available_sub_categories = [];
 while ($row = mysql_fetch_assoc($available_sub_categories_query)) {
     $available_sub_categories[(int)$row['sub_category_id']] = $row;
 }
-
 $uniqueId = myUniqId();
-
+ob_start();
 ?><!DOCTYPE html>
 <html>
 <head>
@@ -210,6 +210,7 @@ $uniqueId = myUniqId();
     <link href="css/default.css" rel="stylesheet"/>
     <link rel="stylesheet" href="checkbox.css"/>
     <link rel="stylesheet" href="fnon.min.css">
+    <link href="css/account_advertiser_edit_campaign.min.css" rel="stylesheet" type="text/css"/>
     <link rel="stylesheet" href="/css/platform.css?v=2"/>
     <link rel="stylesheet" href="/css/account_advertiser_edit_campaign.css?v=2">
     <style>
@@ -470,6 +471,13 @@ $uniqueId = myUniqId();
             <section class="content">
                 <div class="">
                     <form action="account_advertiser_edit_campaign.php?id=<?= $id; ?>" method=post onsubmit="return onSubmitForm();">
+                        <?php if (isset($_SESSION['client']) && isset($_SESSION['client']['clone_campaign']) && !empty($_SESSION['client']['clone_campaign']['id'])) { ?>
+                            <input type="hidden" name="cloned_just_now"
+                                   value="<?php echo $_SESSION['client']['clone_campaign']['id']; ?>">
+                            <?php
+                            $cloned_just_now = true;
+                            unset($_SESSION['client']['clone_campaign']);
+                        } ?>
                         <div class="box box-danger">
                             <div class="box-header with-border">
                                 <h3 class="box-title"><i class="fa fa-external-link fa-fw"></i> Campaign Details</h3>
@@ -643,7 +651,7 @@ $uniqueId = myUniqId();
                                         $publisherstargetingpost = '0';
                                     }
 //                                    $campaign[publishertargeting] = $pt;
-                                    // SUBID WHITLISTING/BLACKLISTING TARGETING 
+                                    // SUBID WHITLISTING/BLACKLISTING TARGETING
                                     $st = htmlspecialchars($_REQUEST['st'], ENT_QUOTES);
                                     if ($st == 'all') {
                                         $subid = 'all';
@@ -1499,7 +1507,14 @@ $uniqueId = myUniqId();
                                             $blacklistingYes = "";
                                         }
                                     }
+                                    // If cloned just now
+                                    if (!empty($_POST['cloned_just_now'])) {
+                                        // Redirect to dashboard
+                                        header('Location: /dashboard.php');
+                                        exit();
+                                    }
                                 }
+                                echo ob_get_clean();
                                 ?>
                                 <?php if (is_null($campaign['budget'])) { ?>
                                     <div class="row form-group">
@@ -3745,6 +3760,9 @@ $uniqueId = myUniqId();
                         </div>
                         <div class="">
                             <div class="box-footer" align=right>
+                                <?php if (isset($cloned_just_now) && $cloned_just_now) { ?>
+                                    <a href="/dashboard.php" class="btn btn-danger" onclick="return confirm('If you have any changes will be lost. Are you sure you want to leave the page?')">Close</a>
+                                <?php } ?>
                                 <button type="submit" name="dosub" class="btn btn-danger">Save changes</button>
                             </div>
                         </div>

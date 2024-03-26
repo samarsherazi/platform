@@ -16,6 +16,34 @@ $ip = get_client_ip();
 $dateCam = date("Y-m-d H:i:s",time());
 
 
+defined('_CAMPAIGN_STATUS_ACTIVE') or define('_CAMPAIGN_STATUS_ACTIVE', 1);
+defined('_CAMPAIGN_STATUS_PAUSED') or define('_CAMPAIGN_STATUS_PAUSED', 2);
+defined('_CAMPAIGN_STATUS_PENDING') or define('_CAMPAIGN_STATUS_PENDING', 3);
+defined('_CAMPAIGN_STATUS_DENIED') or define('_CAMPAIGN_STATUS_DENIED', 4);
+
+$step = 1;
+if ($step === 1) {
+    $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where `status`='Active' and status_adv != " . _CAMPAIGN_STATUS_ACTIVE;
+    mysql_query($query);
+
+    $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where `status` in ('Out of funds','Campaign Budget Reached') and status_adv != " . _CAMPAIGN_STATUS_ACTIVE;
+    mysql_query($query);
+} else {
+    // ** In the second step, Status_Adv could stop an active campaign.
+    $query = "update campaigns set status = 'Paused' where `status`='Active' and status_adv = " . _CAMPAIGN_STATUS_PAUSED;
+    mysql_query($query);
+}
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where `status`='Paused' and status_adv = " . _CAMPAIGN_STATUS_PENDING;
+mysql_query($query);
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_DENIED . " where `status`='Denied' and status_adv != " . _CAMPAIGN_STATUS_DENIED;
+mysql_query($query);
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PENDING . " where `status`='Pending' and status_adv != " . _CAMPAIGN_STATUS_PENDING;
+mysql_query($query);
+
+
 $userlist = mydspuser();
 
 

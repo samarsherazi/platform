@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/platform_user_validation.php';
 // User type check
 $isVIP = 0;
@@ -155,9 +155,15 @@ if ($onlyOneId) {
 if ($idListToUpdate) {
     if ($newStatus == 'Active' && $user_details['money'] > 0) {
         $re = mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status`='Paused' and `username` = '{$username}'");
+
+        $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where id in ('{$idListToUpdate}') and `status`='Active' and `username` = '{$username}' and status_adv != " . _CAMPAIGN_STATUS_ACTIVE;
+        mysql_query($query);
     } else if ($newStatus == 'Paused') {
         if ($user_details['money'] > 0) $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status` in ('Active', 'Advertiser Budget Reached', 'Out of funds', 'No Funds') and `username` = '{$username}'");
         else $re = mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0' WHERE `id` in ('$idListToUpdate') and `status` = 'Active' and `username` = '{$username}'");
+
+        $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where id in ('{$idListToUpdate}') and `status`='Paused' and `username` = '{$username}' and status_adv != " . _CAMPAIGN_STATUS_PAUSED;
+        mysql_query($query);
     }
 }
 

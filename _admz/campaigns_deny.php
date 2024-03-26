@@ -45,6 +45,15 @@ if($f[title]=='') { header('location: '.$ref.''); die(); }
 $gu = mysql_fetch_assoc(mysql_query("SELECT * FROM `users` WHERE `username`='$f[username]'"));
 
 mysql_query("UPDATE `campaigns` SET `status`='Denied' , `synched` = '0', `last_user_denied` = '$user' WHERE `id`='$cid'");
+
+defined('_CAMPAIGN_STATUS_ACTIVE') or define('_CAMPAIGN_STATUS_ACTIVE', 1);
+defined('_CAMPAIGN_STATUS_PAUSED') or define('_CAMPAIGN_STATUS_PAUSED', 2);
+defined('_CAMPAIGN_STATUS_PENDING') or define('_CAMPAIGN_STATUS_PENDING', 3);
+defined('_CAMPAIGN_STATUS_DENIED') or define('_CAMPAIGN_STATUS_DENIED', 4);
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_DENIED . " where `id`='$cid' and `status`='Denied' and status_adv != " . _CAMPAIGN_STATUS_DENIED;
+mysql_query($query);
+
 saveCampaignHistory($user,$cid);
 $time = time();
 mysql_query("INSERT INTO `notifications` (`username`,`title`,`description`,`type`,`date`,`status`) VALUES('$f[username]','Campaign status','Your campaign: <b>".$f[title]."</b> has been denied.','warning','$time','1')");
