@@ -90,6 +90,10 @@ function fetchData(onlyOneId, forceAction) {
             refreshPaginatorEvents();
             // refreshRowEvents();
             $('#ends').val('Set Status');
+            // Add event for the custom search input
+            $('#search-in-datatable').keyup(function () {
+                $('#websites_filter input[type="search"]').val($(this).val()).keyup();
+            });
         }
     });
 
@@ -178,3 +182,91 @@ function refreshRowEvents() {
         });
     });
 }
+
+jQuery(document).ready(function ($) {
+    $('#export-to-csv').click(function () {
+
+        let filter = {};
+        filter['column_options'] = {};
+        filter['ids'] = {};
+        filter['sorting'] = {};
+        $('.view_columns_button_inner_div').children("li").each(function (index, item) {
+            let input = $(this).children("input");
+            filter['column_options'][input.val()] = input.is(':checked');
+        })
+        $('#campaignlist').children("option").each(function (index, item) {
+            let option = $(this);
+            if(option.is(':selected')) {
+                filter['campaigns_option'] = option.html()
+            }
+        })
+
+        if($('.sorting_desc').length > 0) {
+            filter['sorting']['desc'] = $('.sorting_desc').attr('id');
+        }else if($('.sorting_asc').length > 0) {
+            filter['sorting']['asc'] = $('.sorting_asc').attr('id');
+        } else {
+            filter['sorting'] = {};
+        }
+
+        let existChecked = false;
+
+        table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+            var data = this.node();
+            if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                existChecked = true;
+            }
+        });
+
+        if($('#search-in-database').val() == '') {
+            if(!$('.checkall_box').is(':checked')) {
+                table.rows().every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                        var id = $(data).find('input.dm_checkbox_as').data('id');
+                        filter['ids'][id] = true;
+                    }
+                });
+            }
+        }
+        else{
+            if(existChecked) {
+                table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    if ($(data).find('input.dm_checkbox_as').prop('checked')) {
+                        var id = $(data).find('input.dm_checkbox_as').data('id');
+                        filter['ids'][id] = true;
+                    }
+                });
+            } else{
+                table.rows( {search:'applied'} ).every(function (rowIdx, tableLoop, rowLoop) {
+                    var data = this.node();
+                    var id = $(data).find('input.dm_checkbox_as').data('id');
+                    filter['ids'][id] = true;
+                });
+            }
+        }
+
+        $.ajax({
+            cache: false,
+            type: "POST",
+            url: "ajax_account_advertiser_campaigns.php",
+            data: {
+                'action' : 'export_to_csv',
+                'filter' : filter
+            },
+            error: function () {
+
+            },
+            success: function (result) {
+                var blob = new Blob([result], { type: 'text/csv' });
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = "advertiser-campaigns.csv";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        });
+    });
+});

@@ -38,3 +38,75 @@
     }
   }
 }
+
+#export-to-csv{
+  background: white;
+}
+
+#websites_wrapper {
+  overflow-x: hidden;
+
+  .row {
+    &:first-of-type {
+      display: none;
+    }
+
+    .dataTables_filter {
+      text-align: left;
+    }
+
+
+
+  }
+}
+
+#sndmenu > div {
+  flex: unset;
+}
+
+.table-responsive {
+  overflow-x: unset;
+
+  select {
+    border-color: #ddd;
+    border-radius: 3px;
+  }
+
+  .tabletopbtns {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 20px 0;
+  }
+
+  .campaign_button{
+    height: 34px;
+    border-color: #ddd;
+    border-radius: 3px;
+    #search-in-datatable{
+      height: 34px;
+      border: 1px solid #ddd;
+      border-radius: 3px;
+      padding: 1px 10px;
+    }
+  }
+  .campaign_tools{
+    height: 34px;
+  }
+}
+@media (max-width: 767px){
+  .table-responsive {
+    border: none;
+  }
+}
+
+.rgtsidecontent .container {
+  padding: 0 30px;
+}
+
+.box-danger a.top_deletete_button_for_array {
+  border: 1px solid #ddd;
+  line-height: 23px;
+}
