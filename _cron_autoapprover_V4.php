@@ -76,8 +76,8 @@ class AutoApproverV4
         $this->checkCampaignsFirstStage();
         $this->checkCampaignsSecondAndThirdStage();
         $this->fourthStage();
-        //$this->approveCampaigns();
-        //$this->updateStatus();
+        $this->approveCampaigns();
+        $this->updateStatus();
     }
 
     public function connectToDb()
@@ -834,9 +834,9 @@ class AutoApproverV4
                 $statusUpdateUrl = 'https://login.yeesshh.com/admin/api/Campaign/'.$campaignId .'?userToken=aIhpX7i5f2evyJpR';
 
                 
-            $result = $this->link->query("SELECT * FROM `campaigns_adk` WHERE `campaign_id`='{$campaignId}'") ;
-            $details = mysqli_fetch_array($result);
-            // $details['status_after_approval'] = 1 ;
+                $result = $this->link->query("SELECT * FROM `campaigns_adk` WHERE `campaign_id`='{$campaignId}'") ;
+                $details = mysqli_fetch_array($result);
+                // $details['status_after_approval'] = 1 ;
                 if(mysqli_num_rows($result)!== 0){
                     $statusAfterApproval = $details['status_after_approval'];
 
@@ -896,11 +896,11 @@ class AutoApproverV4
                     $this->writeLog($logMessage);
 
                 }else{
-                    echo 'No data found if this campaign '. $approvedCampaign["campaign_name"].' in vampaign_adk table ';
+                    echo 'No data found if this campaign '. $approvedCampaign["campaign_name"].' in campaign_adk table ';
                 }
     
             }        
-        }else{echo '<p> No status is updated as their are no Approved Campaigns </p>'; }
+        }else{echo '<p>No status is updated as their are no Approved Campaigns </p>'; }
     }
 
 }
