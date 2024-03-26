@@ -47,6 +47,9 @@ if($gu['money']<=0){
 		//we are now setting a campaign to Paused when it gets approved
 		mysql_query("UPDATE `campaigns` SET `status`='Paused', `synched` = '0', `last_user_approved` = '$user' WHERE `id`='$cid'");
 
+        $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where id = {$cid} and `status`='Paused' and status_adv != " . _CAMPAIGN_STATUS_PAUSED;
+        mysql_query($query);
+
 		$_SESSION['message'] =  "This is working I think";
 
 		$email_content = getEmailContent('campaign_approved');
