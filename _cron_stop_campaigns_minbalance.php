@@ -29,31 +29,6 @@ mysql_query($query);
 
 
 
-
-
-
-
-
-
-
-require_once __DIR__ . '/function.php';
-require_once __DIR__ . '/_admz/helper.php';
-
-$ip = get_client_ip();
-$dateCam = date("Y-m-d H:i:s",time());
-
-
-
-
-
-
-
-
-
-
-
-
-
 require_once __DIR__ . '/function.php';
 require_once __DIR__ . '/_admz/helper.php';
 
