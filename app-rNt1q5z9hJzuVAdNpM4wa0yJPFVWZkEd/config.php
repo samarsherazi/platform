@@ -11,10 +11,15 @@ if ($serverName !== 'commandLine') {
     else if (substr($serverName, 0, 8) == 'staging.') $serverEnvironment = 'staging';
     else $serverEnvironment = 'prod';
 } else {
-    $serverName = $_SERVER['HOSTNAME'];
-    if ($serverName == 'popeyeads.net') $serverEnvironment = 'prod';
-    else if ($serverName == 'popeyeads.net') $serverEnvironment = 'staging';
-    else $serverEnvironment = 'local';
+    $serverEnvironment = 'prod';
+    $phpSelf = $_SERVER['PHP_SELF'];
+    $toSearch = "/var/www/popeyeads.net/";
+    if ( substr( $phpSelf, 0, strlen($toSearch)) !== $toSearch ) {
+        $toSearch = "/var/www/platform.yeesshh.com/";
+        if ( substr( $phpSelf, 0, strlen($toSearch)) === $toSearch ) {
+            $serverEnvironment = 'local';
+        } else $serverEnvironment = 'staging';
+    }
 
     $_SERVER['HTTP_USER_AGENT'] = '';   // ** Fix warning.
 }
