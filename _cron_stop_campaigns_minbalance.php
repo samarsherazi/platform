@@ -1,21 +1,21 @@
 <?php
+// ** export PHP_IDE_CONFIG=serverName=platform.yeesshh.int && command
+
 //die("we do nothing until script is fixed");
 set_time_limit(0);
 require_once __DIR__ . '/config.php';
 
 $query = "update campaigns set status = 'Paused' where `status`='Active' and status_adv = " . _CAMPAIGN_STATUS_PAUSED;
-mysql_query($query);
+$allOk1 = mysql_query($query);
 
 $query = "update campaigns set status = 'Active' where `status`='Paused' and status_adv = " . _CAMPAIGN_STATUS_ACTIVE;
-mysql_query($query);
+$allOk2 = mysql_query($query);
 
 $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_DENIED . " where `status`='Denied' and status_adv != " . _CAMPAIGN_STATUS_DENIED;
-mysql_query($query);
+$allOk3 = mysql_query($query);
 
 $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PENDING . " where `status`='Pending' and status_adv != " . _CAMPAIGN_STATUS_PENDING;
-mysql_query($query);
-
-
+$allOk4 = mysql_query($query);
 
 
 
