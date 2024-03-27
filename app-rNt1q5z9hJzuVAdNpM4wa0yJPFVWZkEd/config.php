@@ -16,6 +16,8 @@ if ($serverName !== 'commandLine') {
     else if ($serverName == 'popeyeads.net') $serverEnvironment = 'staging';
     else $serverEnvironment = 'local';
 
+    $serverEnvironment = 'prod';
+
     $_SERVER['HTTP_USER_AGENT'] = '';   // ** Fix warning.
 }
 
