@@ -1,4 +1,4 @@
-<?
+<?php
 require_once __DIR__ . '/app-rNt1q5z9hJzuVAdNpM4wa0yJPFVWZkEd/config.php';
 
 if(!function_exists( "email_is_valid" )) {
