@@ -5,17 +5,44 @@
 set_time_limit(0);
 require_once __DIR__ . '/config.php';
 
-$query = "update campaigns set status = 'Paused' where `status`='Active' and status_adv = " . _CAMPAIGN_STATUS_PAUSED;
-$allOk1 = mysql_query($query);
+$query = "update campaigns set status = 'Paused', `synched` = '0' where `status`='Active' and status_adv = " . _CAMPAIGN_STATUS_PAUSED;
+mysql_query($query);
 
-$query = "update campaigns set status = 'Active' where `status`='Paused' and status_adv = " . _CAMPAIGN_STATUS_ACTIVE;
-$allOk2 = mysql_query($query);
+$arUsernames = [];
+$query = "select username from users where money > 0";
+$recorset = mysql_query($query);
+while($row=mysql_fetch_array($recorset)){
+    $arUsernames[] = $row['username'];
+}
+$sUsernames = implode("','", $arUsernames);
+
+// ** Only active if you have money.
+$query = "update campaigns set status = 'Active', `synched` = '0' where `status`='Paused' and username in ('{$sUsernames}') and status_adv = " . _CAMPAIGN_STATUS_ACTIVE;
+mysql_query($query);
 
 $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_DENIED . " where `status`='Denied' and status_adv != " . _CAMPAIGN_STATUS_DENIED;
-$allOk3 = mysql_query($query);
+mysql_query($query);
 
 $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PENDING . " where `status`='Pending' and status_adv != " . _CAMPAIGN_STATUS_PENDING;
-$allOk4 = mysql_query($query);
+mysql_query($query);
+
+
+
+
+
+
+
+
+
+
+
+require_once __DIR__ . '/function.php';
+require_once __DIR__ . '/_admz/helper.php';
+
+$ip = get_client_ip();
+$dateCam = date("Y-m-d H:i:s",time());
+
+
 
 
 
