@@ -1,11 +1,28 @@
 <?php
 
-$serverName = $_SERVER['SERVER_NAME'];
-if(preg_match("/popeyeads.net/i",$serverName)){ header('location: /404.php'); die(); }
+$serverName = isset($_SERVER['SERVER_NAME']) ? $_SERVER['SERVER_NAME'] : 'commandLine';
+if ($serverName !== 'commandLine') {
+    if (preg_match("/popeyeads.net/i", $serverName)) {
+        header('location: /404.php');
+        die();
+    }
 
-if (substr($serverName, -4) == '.int') $serverEnvironment = 'local';
-else if (substr($serverName, 0, 8)  == 'staging.') $serverEnvironment = 'staging';
-else $serverEnvironment = 'prod';
+    if (substr($serverName, -4) == '.int') $serverEnvironment = 'local';
+    else if (substr($serverName, 0, 8) == 'staging.') $serverEnvironment = 'staging';
+    else $serverEnvironment = 'prod';
+} else {
+    $serverEnvironment = 'prod';
+    $phpSelf = $_SERVER['PHP_SELF'];
+    $toSearch = "/var/www/popeyeads.net/";
+    if ( substr( $phpSelf, 0, strlen($toSearch)) !== $toSearch ) {
+        $toSearch = "/var/www/platform.yeesshh.com/";
+        if ( substr( $phpSelf, 0, strlen($toSearch)) === $toSearch ) {
+            $serverEnvironment = 'local';
+        } else $serverEnvironment = 'staging';
+    }
+
+    $_SERVER['HTTP_USER_AGENT'] = '';   // ** Fix warning.
+}
 
 defined('_SERVER_ENVIRONMENT') or define('_SERVER_ENVIRONMENT', $serverEnvironment);
 
