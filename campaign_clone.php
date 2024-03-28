@@ -27,7 +27,7 @@ $arRequest = [
     'username' => $campaign['username'],
     'editor' => $username,
 ];
-$arResponse = \api\Yeesshh\v2\ApiCalls::campaignClone(_USER_API_ADMIN, $campaignId, $arRequest);
+$arResponse = \api\Yeesshh\v2\ApiCalls::campaignClone(1, $campaignId, $arRequest);
 $status = isset($arResponse['status']) ? $arResponse['status'] : 'Error';
 if ($status !== 'Success') die('Error');
 $newCampaignId = isset($arResponse['data']['id']) ? $arResponse['data']['id'] : false;
