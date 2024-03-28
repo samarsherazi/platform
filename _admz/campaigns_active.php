@@ -31,7 +31,10 @@ if($f[title]=='')
 
 if($gu['money']>0){
 	mysql_query("UPDATE `campaigns` SET `status`='Active', `synched` = '0' , `previous_status` = '$f[status]' WHERE `id`='$cid' ");
-	$resp['msg'] ='Campaign_start';
+    $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where `id`='$cid' and `status`='Active' and status_adv != " . _CAMPAIGN_STATUS_ACTIVE;
+    mysql_query($query);
+
+    $resp['msg'] ='Campaign_start';
 	echo json_encode($resp);
 }
 else{
