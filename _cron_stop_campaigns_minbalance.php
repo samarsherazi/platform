@@ -26,6 +26,15 @@ mysql_query($query);
 $query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PENDING . " where `status`='Pending' and status_adv != " . _CAMPAIGN_STATUS_PENDING;
 mysql_query($query);
 
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_ACTIVE . " where `status`='Active' and status_adv = " . _CAMPAIGN_STATUS_PENDING;
+mysql_query($query);
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where `status` not in ('Active', 'Denied', 'Pending') and status_adv = " . _CAMPAIGN_STATUS_PENDING;
+mysql_query($query);
+
+$query = "update campaigns set status_adv = " . _CAMPAIGN_STATUS_PAUSED . " where `status`in ('Paused', 'Out of funds') and status_adv = " . _CAMPAIGN_STATUS_PENDING;
+mysql_query($query);
+
 
 
 
