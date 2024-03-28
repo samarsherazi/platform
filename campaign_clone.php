@@ -20,14 +20,14 @@ $extra_condition = "";
 if ($user_details['usertype'] != 'admin') {
     $extra_condition = " AND `username`='$username' ";
 }
-$campaign = mysql_fetch_assoc(mysql_query("SELECT id FROM `campaigns` WHERE `id`='{$campaignId}' {$extra_condition} "));
+$campaign = mysql_fetch_assoc(mysql_query("SELECT * FROM `campaigns` WHERE `id`='{$campaignId}' {$extra_condition} "));
 if (!$campaign) die('Campaign not found.');
 
 $arRequest = [
-    'username' => $username,
+    'username' => $campaign['username'],
     'editor' => $username,
 ];
-$arResponse = \api\Yeesshh\v2\ApiCalls::campaignClone(1, $campaignId, $arRequest);
+$arResponse = \api\Yeesshh\v2\ApiCalls::campaignClone(_USER_API_ADMIN, $campaignId, $arRequest);
 $status = isset($arResponse['status']) ? $arResponse['status'] : 'Error';
 if ($status !== 'Success') die('Error');
 $newCampaignId = isset($arResponse['data']['id']) ? $arResponse['data']['id'] : false;
